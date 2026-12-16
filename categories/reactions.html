@@ -6,7 +6,7 @@
     <title>Likes, ratings and reactions · Awesome UI interactions</title>
     <meta
       name="description"
-      content="6 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="22 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1015,6 +1015,754 @@ main {
   }
 }
 
+/* 132. Heart burst */
+.heart-burst {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--mute);
+}
+.heart-burst svg {
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
+}
+.heart-burst[aria-pressed='true'] {
+  color: #e0245e;
+}
+.heart-burst[aria-pressed='true'] svg {
+  animation: heart-burst-p 0.5s var(--spring);
+}
+.heart-burst .ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 3px solid #e0245e;
+  opacity: 0;
+}
+.heart-burst[aria-pressed='true'] .ring {
+  animation: heart-burst-r 0.45s var(--out);
+}
+.heart-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.heart-burst[aria-pressed='true'] i {
+  animation: heart-burst-d 0.6s 0.1s var(--out);
+}
+@keyframes heart-burst-p {
+  0% {
+    scale: 0;
+  }
+  60% {
+    scale: 1.25;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes heart-burst-r {
+  0% {
+    scale: 0.2;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.4;
+    opacity: 0;
+    border-width: 0;
+  }
+}
+@keyframes heart-burst-d {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-30px) scale(0.3);
+  }
+}
+
+/* 133. Clap counter */
+.clap-counter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.clap-counter button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 28px;
+  padding: 0;
+  transition:
+    scale 0.1s,
+    border-color 0.2s;
+}
+.clap-counter button:active {
+  scale: 0.9;
+}
+.clap-counter button.on {
+  border-color: var(--green);
+}
+.clap-counter .f {
+  position: absolute;
+  top: -6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+}
+.clap-counter .f.go {
+  animation: clap-counter-f 0.6s var(--out);
+}
+@keyframes clap-counter-f {
+  0% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -10px;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -30px;
+  }
+}
+
+/* 134. Mood slider */
+.mood-slider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 240px;
+}
+.mood-slider svg {
+  transition: color 0.2s;
+}
+.mood-slider input {
+  width: 100%;
+  accent-color: var(--c, var(--amber));
+}
+.mood-slider b {
+  font-size: 15px;
+}
+
+/* 135. Up and down votes */
+.vote-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.vote-arrows button {
+  width: 40px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.vote-arrows button:hover {
+  background: var(--s2);
+}
+.vote-arrows .u[aria-pressed='true'] {
+  color: #ff5700;
+}
+.vote-arrows .d[aria-pressed='true'] {
+  color: #6a5cff;
+}
+.vote-arrows button[aria-pressed='true'] svg {
+  animation: vote-arrows-j 0.35s var(--spring);
+}
+.vote-arrows .n {
+  height: 24px;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.vote-arrows .n span {
+  display: block;
+  line-height: 24px;
+}
+@keyframes vote-arrows-j {
+  50% {
+    translate: 0 var(--j, -5px);
+  }
+}
+
+/* 136. Half-star rating */
+.half-star-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.half-star-rating .s {
+  display: flex;
+  gap: 2px;
+  outline-offset: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+.half-star-rating svg {
+  width: 34px;
+  height: 34px;
+}
+.half-star-rating .bg {
+  fill: var(--s3);
+}
+.half-star-rating .fg {
+  fill: var(--amber);
+}
+.half-star-rating b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 137. Zero to ten scale */
+.nps-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.nps-scale div {
+  display: flex;
+  gap: 3px;
+}
+.nps-scale button {
+  width: 24px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--s2);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0;
+  transition: 0.2s var(--spring);
+}
+.nps-scale button[aria-checked='true'] {
+  background: var(--c);
+  color: #fff;
+  scale: 1.15;
+}
+.nps-scale p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+}
+.nps-scale output {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  min-height: 18px;
+}
+
+/* 138. Floating hearts */
+.floating-hearts {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  border-radius: 16px;
+  background: linear-gradient(#222, #444);
+  overflow: hidden;
+}
+.floating-hearts button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff2;
+  color: #ff4d79;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  backdrop-filter: blur(4px);
+}
+.floating-hearts button:active {
+  scale: 0.9;
+}
+.floating-hearts i {
+  position: absolute;
+  right: 22px;
+  bottom: 50px;
+  font-style: normal;
+  font-size: 22px;
+  pointer-events: none;
+}
+.floating-hearts span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--red);
+}
+
+/* 139. Liked by avatars */
+.liked-by-avatars {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.liked-by-avatars .st {
+  display: flex;
+}
+.liked-by-avatars .st i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  margin-left: -8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 11px system-ui;
+  font-style: normal;
+}
+.liked-by-avatars .st i:first-child {
+  margin-left: 0;
+}
+.liked-by-avatars .st i.me {
+  background: var(--blue);
+  animation: liked-by-avatars-in 0.4s var(--spring);
+}
+@keyframes liked-by-avatars-in {
+  from {
+    scale: 0;
+    margin-left: -28px;
+  }
+}
+.liked-by-avatars button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 16px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.liked-by-avatars button[aria-pressed='true'] {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* 140. Face rating */
+.face-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.face-rating div {
+  display: flex;
+  gap: 8px;
+}
+.face-rating button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  padding: 0;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: 0.25s var(--spring);
+}
+.face-rating button:hover {
+  opacity: 0.9;
+  filter: none;
+}
+.face-rating button[aria-checked='true'] {
+  filter: none;
+  opacity: 1;
+  scale: 1.35;
+}
+.face-rating b {
+  font-size: 14px;
+  min-height: 18px;
+}
+
+/* 141. Reaction tally */
+.reaction-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 260px;
+}
+.reaction-tally button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  font-size: 13px;
+}
+.reaction-tally button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: rgb(10 92 255/0.1);
+  color: var(--blue);
+}
+.reaction-tally b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+.reaction-tally b.bump {
+  animation: reaction-tally-b 0.3s var(--spring);
+}
+.reaction-tally .add {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+  color: var(--mute);
+}
+.reaction-tally button.new {
+  animation: reaction-tally-n 0.35s var(--spring);
+}
+@keyframes reaction-tally-b {
+  50% {
+    scale: 1.4;
+  }
+}
+@keyframes reaction-tally-n {
+  from {
+    scale: 0;
+  }
+}
+
+/* 142. Heartbreak unlike */
+.heart-break {
+  border: 0;
+  background: none;
+  padding: 8px;
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+.heart-break svg {
+  position: absolute;
+  inset: 8px;
+  transition: color 0.2s;
+}
+.heart-break .l,
+.heart-break .r {
+  color: #e0245e;
+}
+.heart-break[aria-pressed='false'] .l,
+.heart-break[aria-pressed='false'] .r {
+  color: var(--s3);
+}
+.heart-break.br .l {
+  animation: heart-break-l 0.55s var(--out);
+}
+.heart-break.br .r {
+  animation: heart-break-r 0.55s var(--out);
+}
+@keyframes heart-break-l {
+  0% {
+    color: #e0245e;
+  }
+  40% {
+    transform: translate(-6px, 2px) rotate(-14deg);
+    color: #e0245e;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes heart-break-r {
+  0% {
+    color: #e0245e;
+  }
+  40% {
+    transform: translate(6px, 2px) rotate(14deg);
+    color: #e0245e;
+  }
+  100% {
+    transform: none;
+  }
+}
+.heart-break[aria-pressed='true'] svg {
+  animation: heart-break-p 0.4s var(--spring);
+}
+@keyframes heart-break-p {
+  50% {
+    scale: 1.2;
+  }
+}
+
+/* 143. Save to a collection */
+.save-to-collection {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 220px;
+}
+.save-to-collection > button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+}
+.save-to-collection > button.saved {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.save-to-collection ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  width: 200px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: top right;
+  scale: 0.9;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s var(--out);
+}
+.save-to-collection.open ul {
+  scale: 1;
+  opacity: 1;
+  visibility: visible;
+}
+.save-to-collection li button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+}
+.save-to-collection li button:hover {
+  background: var(--s2);
+}
+.save-to-collection li button[aria-checked='true'] {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* 144. Charge-up super like */
+.charge-superlike {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.charge-superlike button {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #1da1f2;
+}
+.charge-superlike svg.ring {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.charge-superlike .ring circle {
+  fill: none;
+  stroke: #1da1f2;
+  stroke-width: 5;
+  stroke-dasharray: 239;
+  stroke-dashoffset: 239;
+}
+.charge-superlike button.done {
+  background: #1da1f2;
+  color: #fff;
+  animation: charge-superlike-b 0.5s var(--spring);
+}
+.charge-superlike button.done .ring {
+  opacity: 0;
+}
+@keyframes charge-superlike-b {
+  40% {
+    scale: 1.25;
+  }
+}
+
+/* 145. Spinning favourite */
+.spinning-star {
+  border: 0;
+  background: none;
+  padding: 10px;
+  color: var(--mute);
+}
+.spinning-star svg {
+  transition: color 0.2s;
+}
+.spinning-star[aria-pressed='true'] {
+  color: var(--amber);
+}
+.spinning-star[aria-pressed='true'] svg {
+  animation: spinning-star-s 0.6s var(--out);
+}
+.spinning-star[aria-pressed='true'] svg path {
+  fill: currentColor;
+}
+@keyframes spinning-star-s {
+  0% {
+    rotate: 0deg;
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.3;
+  }
+  100% {
+    rotate: 216deg;
+    scale: 1;
+  }
+}
+
+/* 146. Emoji rain */
+.emoji-rain {
+  position: relative;
+  width: 240px;
+  height: 200px;
+  border-radius: 16px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+.emoji-rain div {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.emoji-rain button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 20px;
+  padding: 0;
+}
+.emoji-rain i {
+  position: absolute;
+  top: -30px;
+  font-style: normal;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+/* 147. Was this helpful? */
+.helpful-feedback {
+  width: 260px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.helpful-feedback .row {
+  justify-content: space-between;
+}
+.helpful-feedback .row button {
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+.helpful-feedback .row button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.helpful-feedback .more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.helpful-feedback.open .more {
+  grid-template-rows: 1fr;
+}
+.helpful-feedback .more > div {
+  overflow: hidden;
+}
+.helpful-feedback textarea {
+  width: 100%;
+  margin-top: 10px;
+  height: 60px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 8px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+  resize: none;
+}
+.helpful-feedback .btn {
+  margin-top: 8px;
+  height: 32px;
+  font-size: 13px;
+}
+
 </style>
   </head>
   <body style="--c:#00a05a">
@@ -1022,7 +1770,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Likes, ratings and reactions</h1>
       <p class="lede">
-        Numbers 126 to 131. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 126 to 147. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1414,6 +2162,591 @@ UI.push({
 }
 UI.at(-1).n = 131;
 UI.at(-1).path = '../components/04-reactions/060-bookmark-fold/demo.html';
+/* 132. Heart burst */
+{
+UI.push({
+  id: 'heart-burst',
+  title: 'Heart burst',
+  desc: 'Liking pops the heart out of a fading ring with a scatter of coloured dots.',
+  html: `<button class="heart-burst" aria-pressed="false" aria-label="Like"><span class="ring"></span>${Array.from({ length: 8 }, (_, k) => `<i style="--a:${k * 45}deg;background:hsl(${k * 45} 80% 60%)"></i>`).join('')}<svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 132;
+UI.at(-1).path = '../components/04-reactions/070-heart-burst/demo.html';
+/* 133. Clap counter */
+{
+UI.push({
+  id: 'clap-counter',
+  title: 'Clap counter',
+  desc: 'Tap or hold to clap repeatedly; a bubble floats up with your running total, capped at 50.',
+  html: `<div class="clap-counter"><span class="f" aria-hidden="true">+1</span><button aria-label="Clap"><span aria-hidden="true">👏</span></button><span aria-live="polite">128 claps</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      f = q(r, '.f'),
+      s = q(r, 'span[aria-live]');
+    let mine = 0,
+      t;
+    const clap = () => {
+      if (mine >= 50) return;
+      mine++;
+      b.classList.add('on');
+      f.textContent = '+' + mine;
+      f.classList.remove('go');
+      void f.offsetWidth;
+      f.classList.add('go');
+      s.textContent = 128 + mine + ' claps';
+    };
+    b.addEventListener('pointerdown', () => {
+      clap();
+      clearInterval(t);
+      t = setInterval(clap, 150);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) =>
+      b.addEventListener(e, () => clearInterval(t)),
+    );
+    b.addEventListener('keydown', (e) => {
+      if (e.key == ' ' || e.key == 'Enter') {
+        e.preventDefault();
+        clap();
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 133;
+UI.at(-1).path = '../components/04-reactions/080-clap-counter/demo.html';
+/* 134. Mood slider */
+{
+UI.push({
+  id: 'mood-slider',
+  title: 'Mood slider',
+  desc: 'Drag the slider and the face changes its mouth, eyebrows and colour to match how you feel.',
+  html: `<div class="mood-slider"><svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="currentColor"/><circle cx="22" cy="26" r="4" fill="#222"/><circle cx="42" cy="26" r="4" fill="#222"/><path class="m" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/><path class="e" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg><input type="range" min="0" max="100" value="50" aria-label="How was your day?"><b aria-live="polite">Okay</b></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      m = q(r, '.m'),
+      e = q(r, '.e'),
+      s = q(r, 'svg'),
+      b = q(r, 'b');
+    const up = () => {
+      const v = i.value / 100,
+        c = 46 + (v - 0.5) * 28;
+      m.setAttribute('d', `M20 44 Q32 ${c} 44 44`);
+      const t = (v - 0.5) * 6;
+      e.setAttribute('d', `M16 ${17 + t} L27 ${17 - t} M37 ${17 - t} L48 ${17 + t}`);
+      const h = Math.round(v * 120);
+      s.style.color = `hsl(${h} 80% 55%)`;
+      i.style.setProperty('--c', `hsl(${h} 80% 45%)`);
+      b.textContent = ['Awful', 'Not great', 'Okay', 'Good', 'Brilliant'][
+        Math.min(4, Math.floor(v * 5))
+      ];
+    };
+    i.oninput = up;
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 134;
+UI.at(-1).path = '../components/04-reactions/090-mood-slider/demo.html';
+/* 135. Up and down votes */
+{
+UI.push({
+  id: 'vote-arrows',
+  title: 'Up and down votes',
+  desc: 'Vote up or down; the arrow hops, takes its colour, and the score rolls to the new number.',
+  html: `<div class="vote-arrows"><button class="u" aria-pressed="false" aria-label="Upvote">${ic('arU', 22, 2.5)}</button><div class="n" aria-live="polite"><span>412</span></div><button class="d" aria-pressed="false" aria-label="Downvote" style="--j:5px">${ic('arD', 22, 2.5)}</button></div>`,
+  init(r) {
+    const u = q(r, '.u'),
+      d = q(r, '.d'),
+      n = q(r, '.n');
+    let v = 0;
+    const show = (from, to) => {
+      const s = document.createElement('span');
+      s.textContent = 412 + to;
+      n.innerHTML = '';
+      n.append(s);
+      if (!RM && s.animate)
+        s.animate(
+          [{ transform: `translateY(${to > from ? 100 : -100}%)` }, { transform: 'none' }],
+          { duration: 250, easing: 'ease-out' },
+        );
+    };
+    const set = (x) => {
+      const o = v;
+      v = v == x ? 0 : x;
+      u.setAttribute('aria-pressed', v == 1);
+      d.setAttribute('aria-pressed', v == -1);
+      show(o, v);
+    };
+    u.onclick = () => set(1);
+    d.onclick = () => set(-1);
+  },
+});
+
+}
+UI.at(-1).n = 135;
+UI.at(-1).path = '../components/04-reactions/100-vote-arrows/demo.html';
+/* 136. Half-star rating */
+{
+UI.push({
+  id: 'half-star-rating',
+  title: 'Half-star rating',
+  desc: 'Hover over the left or right half of a star to rate in half steps; arrow keys move by a half too.',
+  html: `<div class="half-star-rating"><div class="s" role="slider" tabindex="0" aria-label="Rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3.5" aria-valuetext="3.5 stars">${Array.from({ length: 5 }, (_, k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hsr${k}"><rect class="cl" width="0" height="24"/></clipPath></defs><path class="bg" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/><path class="fg" clip-path="url(#hsr${k})" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>`).join('')}</div><b aria-hidden="true">3.5</b></div>`,
+  init(r) {
+    const s = q(r, '.s'),
+      cl = qa(s, '.cl'),
+      b = q(r, 'b');
+    let val = 3.5;
+    const paint = (v) => {
+      cl.forEach((c, k) => c.setAttribute('width', 24 * clamp(v - k, 0, 1)));
+      b.textContent = v.toFixed(1);
+    };
+    const at = (e) => {
+      const R = s.getBoundingClientRect();
+      return clamp(Math.ceil(((e.clientX - R.left) / R.width) * 10) / 2, 0.5, 5);
+    };
+    const set = (v) => {
+      val = v;
+      s.setAttribute('aria-valuenow', v);
+      s.setAttribute('aria-valuetext', v + ' stars');
+      paint(v);
+    };
+    s.addEventListener('pointermove', (e) => paint(at(e)));
+    s.addEventListener('pointerleave', () => paint(val));
+    s.addEventListener('click', (e) => set(at(e)));
+    s.addEventListener('keydown', (e) => {
+      const d =
+        e.key == 'ArrowRight' || e.key == 'ArrowUp'
+          ? 0.5
+          : e.key == 'ArrowLeft' || e.key == 'ArrowDown'
+            ? -0.5
+            : 0;
+      if (d) {
+        e.preventDefault();
+        set(clamp(val + d, 0, 5));
+      }
+    });
+    paint(val);
+  },
+});
+
+}
+UI.at(-1).n = 136;
+UI.at(-1).path = '../components/04-reactions/110-half-star-rating/demo.html';
+/* 137. Zero to ten scale */
+{
+UI.push({
+  id: 'nps-scale',
+  title: 'Zero to ten scale',
+  desc: 'A 0 to 10 scale where the picked number takes a colour from red to green and the label explains the group.',
+  html: `<div class="nps-scale"><div role="radiogroup" aria-label="How likely are you to recommend us?">${Array.from({ length: 11 }, (_, i) => `<button role="radio" aria-checked="false" style="--c:hsl(${i * 12} 75% 45%)">${i}</button>`).join('')}</div><p><span>Not likely</span><span>Very likely</span></p><output aria-live="polite"></output></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      o = q(r, 'output');
+    bs.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          bs.forEach((x) => x.setAttribute('aria-checked', x == b));
+          o.textContent =
+            i >= 9
+              ? 'Thanks, glad you love it'
+              : i >= 7
+                ? 'Thanks! What would make it a 10?'
+                : 'Sorry to hear it. What went wrong?';
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 137;
+UI.at(-1).path = '../components/04-reactions/120-nps-scale/demo.html';
+/* 138. Floating hearts */
+{
+UI.push({
+  id: 'floating-hearts',
+  title: 'Floating hearts',
+  desc: 'Each tap during a live stream sends a heart drifting up the screen on its own wavy path.',
+  html: `<div class="floating-hearts"><span>LIVE</span><button aria-label="Send a heart">${'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg>'}</button></div>`,
+  init(r) {
+    const w = q(r, '.floating-hearts'),
+      E = ['❤️', '💖', '💜', '💙', '🧡'];
+    q(w, 'button').onclick = () => {
+      const i = document.createElement('i');
+      i.textContent = E[Math.floor(Math.random() * 5)];
+      w.append(i);
+      const x = (Math.random() - 0.5) * 60;
+      if (!i.animate || RM) {
+        later(600, () => i.remove());
+        return;
+      }
+      i.animate(
+        [
+          { transform: 'translate(0,0) scale(.4)', opacity: 0 },
+          { transform: `translate(${x / 2}px,-50px) scale(1)`, opacity: 1, offset: 0.2 },
+          { transform: `translate(${-x / 2}px,-110px)`, offset: 0.6 },
+          { transform: `translate(${x}px,-160px) scale(.9)`, opacity: 0 },
+        ],
+        { duration: 1800, easing: 'ease-out' },
+      ).onfinish = () => i.remove();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 138;
+UI.at(-1).path = '../components/04-reactions/130-floating-hearts/demo.html';
+/* 139. Liked by avatars */
+{
+UI.push({
+  id: 'liked-by-avatars',
+  title: 'Liked by avatars',
+  desc: 'Liking slides your own avatar into the front of the stack and rewrites the sentence beside it.',
+  html: `<div class="liked-by-avatars"><button aria-pressed="false">♥ Like</button><div class="st">${[
+    ['M', '#e6261f'],
+    ['J', '#00a05a'],
+    ['P', '#ffb400'],
+  ]
+    .map(([l, c]) => `<i style="background:${c}" aria-hidden="true">${l}</i>`)
+    .join('')}</div><span aria-live="polite">Liked by Maya and 12 others</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      st = q(r, '.st'),
+      s = q(r, 'span');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      b.setAttribute('aria-pressed', on);
+      if (on) {
+        st.insertAdjacentHTML('afterbegin', '<i class="me" aria-hidden="true">You</i>');
+        s.textContent = 'Liked by you, Maya and 12 others';
+      } else {
+        q(st, '.me')?.remove();
+        s.textContent = 'Liked by Maya and 12 others';
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 139;
+UI.at(-1).path = '../components/04-reactions/140-liked-by-avatars/demo.html';
+/* 140. Face rating */
+{
+UI.push({
+  id: 'face-rating',
+  title: 'Face rating',
+  desc: 'Five grey faces; the one you pick comes to life in colour and grows.',
+  html: `<div class="face-rating"><div role="radiogroup" aria-label="Rate your stay">${[
+    ['😠', 'Terrible'],
+    ['🙁', 'Poor'],
+    ['😐', 'Okay'],
+    ['🙂', 'Good'],
+    ['😍', 'Loved it'],
+  ]
+    .map(([e, t]) => `<button role="radio" aria-checked="false" aria-label="${t}">${e}</button>`)
+    .join('')}</div><b aria-live="polite"></b></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      b = q(r, 'b');
+    bs.forEach(
+      (x) =>
+        (x.onclick = () => {
+          bs.forEach((y) => y.setAttribute('aria-checked', y == x));
+          b.textContent = x.getAttribute('aria-label');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 140;
+UI.at(-1).path = '../components/04-reactions/150-face-rating/demo.html';
+/* 141. Reaction tally */
+{
+UI.push({
+  id: 'reaction-tally',
+  title: 'Reaction tally',
+  desc: 'Tap a reaction to add yours and bump its count; the plus button adds a new reaction to the row.',
+  html: `<div class="reaction-tally">${[
+    ['👍', 4],
+    ['🎉', 2],
+    ['👀', 1],
+  ]
+    .map(
+      ([e, n]) =>
+        `<button aria-pressed="false" aria-label="${e} ${n}"><span aria-hidden="true">${e}</span><b aria-hidden="true">${n}</b></button>`,
+    )
+    .join(
+      '',
+    )}<button class="add" aria-label="Add a reaction">${ic('plus', 14, 2.5)}</button></div>`,
+  init(r) {
+    const w = q(r, '.reaction-tally'),
+      add = q(w, '.add'),
+      X = ['🚀', '❤️', '😂', '🙏'];
+    let xi = 0;
+    const wire = (b) =>
+      (b.onclick = () => {
+        const on = b.getAttribute('aria-pressed') != 'true',
+          n = q(b, 'b');
+        const v = +n.textContent + (on ? 1 : -1);
+        if (v == 0) {
+          b.remove();
+          return;
+        }
+        b.setAttribute('aria-pressed', on);
+        n.textContent = v;
+        b.setAttribute('aria-label', b.firstChild.textContent + ' ' + v);
+        n.classList.remove('bump');
+        void n.offsetWidth;
+        n.classList.add('bump');
+      });
+    qa(w, 'button:not(.add)').forEach(wire);
+    add.onclick = () => {
+      const e = X[xi++ % 4];
+      const b = document.createElement('button');
+      b.className = 'new';
+      b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('aria-label', e + ' 1');
+      b.innerHTML = `<span aria-hidden="true">${e}</span><b aria-hidden="true">1</b>`;
+      w.insertBefore(b, add);
+      wire(b);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 141;
+UI.at(-1).path = '../components/04-reactions/160-reaction-tally/demo.html';
+/* 142. Heartbreak unlike */
+{
+UI.push({
+  id: 'heart-break',
+  title: 'Heartbreak unlike',
+  desc: 'Removing a like cracks the heart in two before it fades back to grey.',
+  html: `<button class="heart-break" aria-pressed="true" aria-label="Liked">${['l', 'r'].map((s) => `<svg class="${s}" viewBox="0 0 24 24" width="54" height="54" fill="currentColor" aria-hidden="true"><path d="${s == 'l' ? 'M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6L12 8l-2 4 3 3-1.5 2 .5 4z' : 'M12 21s7.5-4.6 9.6-9.1C23.1 8.4 21 4.5 17.3 4.5c-2.1 0-3.6 1.1-4.6 2.6L12 8l-2 4 3 3-1.5 2 .5 4z'}"/></svg>`).join('')}</button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      b.classList.remove('br');
+      if (!on) {
+        void b.offsetWidth;
+        b.classList.add('br');
+      }
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', on ? 'Liked' : 'Like');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 142;
+UI.at(-1).path = '../components/04-reactions/170-heart-break/demo.html';
+/* 143. Save to a collection */
+{
+UI.push({
+  id: 'save-to-collection',
+  title: 'Save to a collection',
+  desc: 'Saving opens a short list of collections; ticking one saves it there and the button remembers.',
+  html: `<div class="save-to-collection"><button aria-expanded="false" aria-haspopup="true">${ic('book', 16, 2)}<span>Save</span></button><ul role="menu">${['Read later', 'Recipes', 'Trip ideas'].map((t) => `<li><button role="menuitemcheckbox" aria-checked="false">${t}<span aria-hidden="true"></span></button></li>`).join('')}</ul></div>`,
+  init(r) {
+    const w = q(r, '.save-to-collection'),
+      t = q(w, 'button'),
+      s = q(t, 'span'),
+      is = qa(w, 'li button');
+    const open = (o) => {
+      w.classList.toggle('open', o);
+      t.setAttribute('aria-expanded', o);
+    };
+    t.onclick = () => open(!w.classList.contains('open'));
+    is.forEach(
+      (i) =>
+        (i.onclick = () => {
+          const on = i.getAttribute('aria-checked') != 'true';
+          i.setAttribute('aria-checked', on);
+          i.lastChild.textContent = on ? '✓' : '';
+          const n = is.filter((x) => x.getAttribute('aria-checked') == 'true');
+          t.classList.toggle('saved', n.length > 0);
+          s.textContent = n.length
+            ? n.length == 1
+              ? 'Saved to ' + n[0].firstChild.textContent
+              : `Saved to ${n.length}`
+            : 'Save';
+        }),
+    );
+    outside(w, () => open(false));
+  },
+});
+
+}
+UI.at(-1).n = 143;
+UI.at(-1).path = '../components/04-reactions/180-save-to-collection/demo.html';
+/* 144. Charge-up super like */
+{
+UI.push({
+  id: 'charge-superlike',
+  title: 'Charge-up super like',
+  desc: 'Press and hold to fill the ring; let go early and it drains, hold to the end and it bursts into a super like.',
+  html: `<div class="charge-superlike"><button aria-label="Hold to super like"><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/></svg>${ic('star', 32, 2.2)}</button><span aria-live="polite">Hold to super like</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      c = q(b, 'circle'),
+      s = q(r, 'span');
+    let p = 0,
+      raf,
+      dir = 0,
+      last;
+    const tick = (t) => {
+      const dt = last ? t - last : 16;
+      last = t;
+      p = clamp(p + (dir * dt) / 900, 0, 1);
+      c.style.strokeDashoffset = 239 * (1 - p);
+      if (p >= 1) {
+        dir = 0;
+        b.classList.add('done');
+        s.textContent = 'Super liked!';
+        return;
+      }
+      if (p > 0 || dir > 0) raf = requestAnimationFrame(tick);
+    };
+    const go = (d) => {
+      if (b.classList.contains('done')) {
+        if (d > 0) {
+          b.classList.remove('done');
+          p = 0;
+          c.style.strokeDashoffset = 239;
+          s.textContent = 'Hold to super like';
+        }
+        return;
+      }
+      dir = d;
+      last = 0;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    };
+    b.addEventListener('pointerdown', () => go(1));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) =>
+      b.addEventListener(e, () => {
+        if (dir > 0) go(-2);
+      }),
+    );
+    b.addEventListener('keydown', (e) => {
+      if (e.key == ' ' && !e.repeat) {
+        e.preventDefault();
+        go(1);
+      }
+    });
+    b.addEventListener('keyup', (e) => {
+      if (e.key == ' ') go(-2);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 144;
+UI.at(-1).path = '../components/04-reactions/190-charge-superlike/demo.html';
+/* 145. Spinning favourite */
+{
+UI.push({
+  id: 'spinning-star',
+  title: 'Spinning favourite',
+  desc: 'Favouriting spins the star most of a turn as it grows, settling on its points again.',
+  html: `<button class="spinning-star" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 145;
+UI.at(-1).path = '../components/04-reactions/200-spinning-star/demo.html';
+/* 146. Emoji rain */
+{
+UI.push({
+  id: 'emoji-rain',
+  title: 'Emoji rain',
+  desc: 'Pick an emoji and a short shower of it falls down the panel, each one at its own speed.',
+  html: `<div class="emoji-rain"><div role="group" aria-label="Celebrate">${['🎉', '🍕', '🌸', '⭐'].map((e) => `<button aria-label="Rain ${e}">${e}</button>`).join('')}</div></div>`,
+  init(r) {
+    const w = q(r, '.emoji-rain');
+    qa(w, 'button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (RM) return;
+          for (let k = 0; k < 14; k++) {
+            const i = document.createElement('i');
+            i.textContent = b.textContent;
+            i.style.left = Math.random() * 220 + 'px';
+            w.append(i);
+            if (!i.animate) {
+              i.remove();
+              continue;
+            }
+            i.animate(
+              [
+                { transform: 'translateY(0) rotate(0)' },
+                { transform: `translateY(250px) rotate(${(Math.random() - 0.5) * 180}deg)` },
+              ],
+              {
+                duration: 900 + Math.random() * 900,
+                delay: Math.random() * 400,
+                easing: 'ease-in',
+                fill: 'forwards',
+              },
+            ).onfinish = () => i.remove();
+          }
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 146;
+UI.at(-1).path = '../components/04-reactions/210-emoji-rain/demo.html';
+/* 147. Was this helpful? */
+{
+UI.push({
+  id: 'helpful-feedback',
+  title: 'Was this helpful?',
+  desc: 'A yes thanks you straight away; a no opens a small box asking what was missing.',
+  html: `<div class="helpful-feedback"><div class="row"><span aria-live="polite">Was this page helpful?</span><span class="row"><button aria-pressed="false" class="y">Yes</button><button aria-pressed="false" class="n">No</button></span></div><div class="more"><div><textarea aria-label="What was missing?" placeholder="What were you looking for?"></textarea><button class="btn">Send</button></div></div></div>`,
+  init(r) {
+    const w = q(r, '.helpful-feedback'),
+      s = q(w, 'span'),
+      y = q(w, '.y'),
+      n = q(w, '.n');
+    y.onclick = () => {
+      y.setAttribute('aria-pressed', 'true');
+      n.setAttribute('aria-pressed', 'false');
+      w.classList.remove('open');
+      s.textContent = 'Thanks for letting us know';
+    };
+    n.onclick = () => {
+      n.setAttribute('aria-pressed', 'true');
+      y.setAttribute('aria-pressed', 'false');
+      w.classList.add('open');
+      s.textContent = 'Sorry about that';
+      later(300, () => q(w, 'textarea').focus());
+    };
+    q(w, '.btn').onclick = () => {
+      w.classList.remove('open');
+      s.textContent = 'Thanks, we read every reply';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 147;
+UI.at(-1).path = '../components/04-reactions/220-helpful-feedback/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

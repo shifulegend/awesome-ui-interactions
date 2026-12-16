@@ -1,0 +1,49 @@
+.reaction-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 260px;
+}
+.reaction-tally button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  font-size: 13px;
+}
+.reaction-tally button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: rgb(10 92 255/0.1);
+  color: var(--blue);
+}
+.reaction-tally b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+.reaction-tally b.bump {
+  animation: reaction-tally-b 0.3s var(--spring);
+}
+.reaction-tally .add {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+  color: var(--mute);
+}
+.reaction-tally button.new {
+  animation: reaction-tally-n 0.35s var(--spring);
+}
+@keyframes reaction-tally-b {
+  50% {
+    scale: 1.4;
+  }
+}
+@keyframes reaction-tally-n {
+  from {
+    scale: 0;
+  }
+}

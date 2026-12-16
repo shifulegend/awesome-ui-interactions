@@ -1,0 +1,59 @@
+.heart-break {
+  border: 0;
+  background: none;
+  padding: 8px;
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+.heart-break svg {
+  position: absolute;
+  inset: 8px;
+  transition: color 0.2s;
+}
+.heart-break .l,
+.heart-break .r {
+  color: #e0245e;
+}
+.heart-break[aria-pressed='false'] .l,
+.heart-break[aria-pressed='false'] .r {
+  color: var(--s3);
+}
+.heart-break.br .l {
+  animation: heart-break-l 0.55s var(--out);
+}
+.heart-break.br .r {
+  animation: heart-break-r 0.55s var(--out);
+}
+@keyframes heart-break-l {
+  0% {
+    color: #e0245e;
+  }
+  40% {
+    transform: translate(-6px, 2px) rotate(-14deg);
+    color: #e0245e;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes heart-break-r {
+  0% {
+    color: #e0245e;
+  }
+  40% {
+    transform: translate(6px, 2px) rotate(14deg);
+    color: #e0245e;
+  }
+  100% {
+    transform: none;
+  }
+}
+.heart-break[aria-pressed='true'] svg {
+  animation: heart-break-p 0.4s var(--spring);
+}
+@keyframes heart-break-p {
+  50% {
+    scale: 1.2;
+  }
+}

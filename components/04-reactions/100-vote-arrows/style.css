@@ -1,0 +1,48 @@
+.vote-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.vote-arrows button {
+  width: 40px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.vote-arrows button:hover {
+  background: var(--s2);
+}
+.vote-arrows .u[aria-pressed='true'] {
+  color: #ff5700;
+}
+.vote-arrows .d[aria-pressed='true'] {
+  color: #6a5cff;
+}
+.vote-arrows button[aria-pressed='true'] svg {
+  animation: vote-arrows-j 0.35s var(--spring);
+}
+.vote-arrows .n {
+  height: 24px;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.vote-arrows .n span {
+  display: block;
+  line-height: 24px;
+}
+@keyframes vote-arrows-j {
+  50% {
+    translate: 0 var(--j, -5px);
+  }
+}

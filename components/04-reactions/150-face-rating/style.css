@@ -1,0 +1,35 @@
+.face-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.face-rating div {
+  display: flex;
+  gap: 8px;
+}
+.face-rating button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  padding: 0;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: 0.25s var(--spring);
+}
+.face-rating button:hover {
+  opacity: 0.9;
+  filter: none;
+}
+.face-rating button[aria-checked='true'] {
+  filter: none;
+  opacity: 1;
+  scale: 1.35;
+}
+.face-rating b {
+  font-size: 14px;
+  min-height: 18px;
+}

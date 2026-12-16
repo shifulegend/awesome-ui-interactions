@@ -1,0 +1,51 @@
+.helpful-feedback {
+  width: 260px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.helpful-feedback .row {
+  justify-content: space-between;
+}
+.helpful-feedback .row button {
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+.helpful-feedback .row button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.helpful-feedback .more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.helpful-feedback.open .more {
+  grid-template-rows: 1fr;
+}
+.helpful-feedback .more > div {
+  overflow: hidden;
+}
+.helpful-feedback textarea {
+  width: 100%;
+  margin-top: 10px;
+  height: 60px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 8px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+  resize: none;
+}
+.helpful-feedback .btn {
+  margin-top: 8px;
+  height: 32px;
+  font-size: 13px;
+}

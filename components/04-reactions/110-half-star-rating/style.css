@@ -1,0 +1,28 @@
+.half-star-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.half-star-rating .s {
+  display: flex;
+  gap: 2px;
+  outline-offset: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+.half-star-rating svg {
+  width: 34px;
+  height: 34px;
+}
+.half-star-rating .bg {
+  fill: var(--s3);
+}
+.half-star-rating .fg {
+  fill: var(--amber);
+}
+.half-star-rating b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,58 @@
+.save-to-collection {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 220px;
+}
+.save-to-collection > button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+}
+.save-to-collection > button.saved {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.save-to-collection ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  width: 200px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: top right;
+  scale: 0.9;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s var(--out);
+}
+.save-to-collection.open ul {
+  scale: 1;
+  opacity: 1;
+  visibility: visible;
+}
+.save-to-collection li button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+}
+.save-to-collection li button:hover {
+  background: var(--s2);
+}
+.save-to-collection li button[aria-checked='true'] {
+  color: var(--blue);
+  font-weight: 700;
+}

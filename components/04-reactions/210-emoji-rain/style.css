@@ -1,0 +1,35 @@
+.emoji-rain {
+  position: relative;
+  width: 240px;
+  height: 200px;
+  border-radius: 16px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+.emoji-rain div {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.emoji-rain button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 20px;
+  padding: 0;
+}
+.emoji-rain i {
+  position: absolute;
+  top: -30px;
+  font-style: normal;
+  font-size: 22px;
+  pointer-events: none;
+}

@@ -1,0 +1,17 @@
+.mood-slider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 240px;
+}
+.mood-slider svg {
+  transition: color 0.2s;
+}
+.mood-slider input {
+  width: 100%;
+  accent-color: var(--c, var(--amber));
+}
+.mood-slider b {
+  font-size: 15px;
+}
