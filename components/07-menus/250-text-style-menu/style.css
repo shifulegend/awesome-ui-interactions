@@ -1,0 +1,60 @@
+.text-style-menu {
+  position: relative;
+  font-size: 13px;
+}
+.text-style-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.text-style-menu [role='listbox'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: text-style-menu-in 0.15s var(--out);
+}
+.text-style-menu [role='listbox'][hidden] {
+  display: none;
+}
+.text-style-menu [role='option'] {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.2;
+}
+.text-style-menu [role='option'].a {
+  background: var(--s1);
+}
+.text-style-menu [role='option'][aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.text-style-menu p {
+  margin: 10px 0 0;
+  width: 220px;
+  color: var(--ink);
+  transition:
+    font-size 0.2s,
+    font-weight 0.2s;
+}
+@keyframes text-style-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

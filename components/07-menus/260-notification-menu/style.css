@@ -1,0 +1,112 @@
+.notification-menu {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 280px;
+  font-size: 13px;
+}
+.notification-menu > button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.notification-menu > button b {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff;
+  font: 700 11px system-ui;
+  display: grid;
+  place-items: center;
+  transition: scale 0.25s var(--spring);
+}
+.notification-menu > button b.z {
+  scale: 0;
+}
+.notification-menu .pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 280px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  transform-origin: top right;
+  animation: notification-menu-in 0.2s var(--out);
+}
+.notification-menu .pop[hidden] {
+  display: none;
+}
+.notification-menu header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+.notification-menu header button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: 600 12px system-ui;
+  padding: 2px;
+}
+.notification-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow: auto;
+}
+.notification-menu li {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  position: relative;
+}
+.notification-menu li.u {
+  background: rgb(10 92 255/0.05);
+}
+.notification-menu li.u::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: scale 0.2s;
+}
+.notification-menu li small {
+  display: block;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.notification-menu li i {
+  font-style: normal;
+  font-size: 18px;
+}
+@keyframes notification-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}

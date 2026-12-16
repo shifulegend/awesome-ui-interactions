@@ -1,0 +1,97 @@
+.zoom-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.zoom-menu > button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.zoom-menu > button:hover {
+  background: var(--s1);
+}
+.zoom-menu > button.v {
+  width: auto;
+  min-width: 58px;
+  padding: 0 6px;
+  font: 600 13px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.zoom-menu [role='menu'] {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  z-index: 5;
+  width: 170px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: zoom-menu-in 0.15s var(--out);
+}
+.zoom-menu [role='menu'][hidden] {
+  display: none;
+}
+.zoom-menu [role='menuitem'] {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.zoom-menu [role='menuitem']:focus,
+.zoom-menu [role='menuitem']:hover {
+  background: var(--s1);
+  outline: none;
+}
+.zoom-menu kbd {
+  font: 11px system-ui;
+  color: var(--mute);
+}
+.zoom-menu .stage {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 12px);
+  translate: -50% 0;
+  width: 160px;
+  height: 70px;
+  border-radius: 8px;
+  background: var(--s1);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.zoom-menu .stage i {
+  width: 60px;
+  height: 40px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--blue), #8a5cf6);
+  scale: var(--z, 1);
+  transition: scale 0.25s var(--out);
+}
+@keyframes zoom-menu-in {
+  from {
+    opacity: 0;
+    translate: -50% -4px;
+  }
+}

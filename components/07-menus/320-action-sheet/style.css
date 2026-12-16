@@ -1,0 +1,91 @@
+.action-sheet {
+  position: relative;
+  width: 260px;
+  height: 300px;
+  border-radius: 24px;
+  background: var(--s1);
+  overflow: hidden;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-sheet > button.t {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--pri);
+  color: var(--onpri);
+  font: 700 14px system-ui;
+}
+.action-sheet .dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0/0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.action-sheet .sh {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  translate: 0 110%;
+  transition: translate 0.35s var(--spring);
+}
+.action-sheet.open .dim {
+  opacity: 1;
+  pointer-events: auto;
+}
+.action-sheet.open .sh {
+  translate: 0 0;
+}
+.action-sheet .g {
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.action-sheet .g p {
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+}
+.action-sheet .g button {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--blue);
+  font: 500 16px system-ui;
+}
+.action-sheet .g button:last-child {
+  border-bottom: 0;
+}
+.action-sheet .g button.d {
+  color: var(--red);
+}
+.action-sheet .g button.c {
+  font-weight: 700;
+}
+.action-sheet .g button:active {
+  background: var(--s1);
+}
+.action-sheet output {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 12px;
+}

@@ -6,7 +6,7 @@
     <title>Menus and dropdowns · Awesome UI interactions</title>
     <meta
       name="description"
-      content="18 menus and dropdowns interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="32 menus and dropdowns interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2094,6 +2094,1161 @@ main {
   }
 }
 
+/* 274. Slash command menu */
+.slash-command {
+  position: relative;
+  width: 280px;
+  font-size: 14px;
+}
+.slash-command .ed {
+  min-height: 90px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  line-height: 1.5;
+  outline: none;
+  white-space: pre-wrap;
+}
+.slash-command .ed:focus {
+  border-color: var(--blue);
+}
+.slash-command .ed:empty::before {
+  content: attr(data-ph);
+  color: var(--mute);
+}
+.slash-command [role='listbox'] {
+  position: absolute;
+  left: 12px;
+  top: 44px;
+  z-index: 5;
+  width: 210px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+  animation: slash-command-in 0.15s var(--out);
+}
+.slash-command [role='listbox'][hidden] {
+  display: none;
+}
+.slash-command [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.slash-command [role='option'] i {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+}
+.slash-command [role='option'] small {
+  display: block;
+  color: var(--mute);
+  font-size: 11px;
+}
+.slash-command [role='option'].a {
+  background: var(--s1);
+}
+.slash-command .ed h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.slash-command .ed ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.slash-command .ed hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 8px 0;
+}
+@keyframes slash-command-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 275. Status dropdown */
+.status-select {
+  position: relative;
+  font-size: 13px;
+}
+.status-select > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border-radius: 15px;
+  border: 0;
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  color: var(--ink);
+  font: 600 13px system-ui;
+  transition: background-color 0.25s;
+}
+.status-select i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  flex: none;
+}
+.status-select i.p {
+  background: conic-gradient(var(--c) 50%, transparent 0);
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+.status-select i.o {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+.status-select [role='listbox'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 180px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: status-select-in 0.15s var(--out);
+}
+.status-select [role='listbox'][hidden] {
+  display: none;
+}
+.status-select [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.status-select [role='option'] kbd {
+  margin-left: auto;
+  font: 11px system-ui;
+  color: var(--mute);
+}
+.status-select [role='option'].a {
+  background: var(--s1);
+}
+.status-select > button.bump {
+  animation: status-select-b 0.35s var(--spring);
+}
+@keyframes status-select-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes status-select-b {
+  40% {
+    scale: 1.1;
+  }
+}
+
+/* 276. Assign to someone */
+.assignee-select {
+  position: relative;
+  font-size: 13px;
+}
+.assignee-select > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 4px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 13px system-ui;
+}
+.assignee-select .av {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 10px system-ui;
+  color: #fff;
+  background: hsl(var(--h) 55% 48%);
+  flex: none;
+}
+.assignee-select .av.none {
+  background: none;
+  border: 1.5px dashed var(--s3);
+  color: var(--mute);
+}
+.assignee-select .pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  animation: assignee-select-in 0.15s var(--out);
+}
+.assignee-select .pop[hidden] {
+  display: none;
+}
+.assignee-select .pop input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+.assignee-select ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 180px;
+  overflow: auto;
+}
+.assignee-select li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.assignee-select li.a {
+  background: var(--s1);
+}
+.assignee-select li small {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 11px;
+}
+.assignee-select li[aria-selected='true']::after {
+  content: '✓';
+  color: var(--blue);
+  font-weight: 700;
+}
+@keyframes assignee-select-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 277. Menu of switches */
+.quick-settings-menu {
+  width: 250px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+}
+.quick-settings-menu label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.quick-settings-menu label:hover {
+  background: var(--s1);
+}
+.quick-settings-menu label > span {
+  flex: 1;
+}
+.quick-settings-menu label small {
+  display: block;
+  color: var(--mute);
+  font-size: 11px;
+}
+.quick-settings-menu .sw {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  flex: none;
+}
+.quick-settings-menu .sw input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.quick-settings-menu .sw i {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: var(--s3);
+  transition: background-color 0.2s;
+  pointer-events: none;
+}
+.quick-settings-menu .sw i::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.25s var(--spring);
+}
+.quick-settings-menu .sw input:checked + i {
+  background: var(--green);
+}
+.quick-settings-menu .sw input:checked + i::after {
+  translate: 14px 0;
+}
+.quick-settings-menu .sw input:focus-visible + i {
+  box-shadow: 0 0 0 3px rgb(10 92 255/0.35);
+}
+.quick-settings-menu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 4px 8px;
+}
+
+/* 278. Filter with counts */
+.filter-counts-menu {
+  width: 240px;
+  font-size: 13px;
+}
+.filter-counts-menu .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.filter-counts-menu .bar > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--s3);
+  background: none;
+  color: var(--ink);
+  font: 600 12px system-ui;
+}
+.filter-counts-menu .bar > button.on {
+  border-style: solid;
+  border-color: var(--blue);
+  color: var(--blue);
+  background: rgb(10 92 255/0.06);
+}
+.filter-counts-menu .pop {
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: filter-counts-menu-in 0.15s var(--out);
+}
+.filter-counts-menu .pop[hidden] {
+  display: none;
+}
+.filter-counts-menu label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.filter-counts-menu label:hover {
+  background: var(--s1);
+}
+.filter-counts-menu label input {
+  accent-color: var(--blue);
+  margin: 0;
+}
+.filter-counts-menu label small {
+  margin-left: auto;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.filter-counts-menu .clr {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--mute);
+  font: inherit;
+}
+.filter-counts-menu p {
+  margin: 8px 2px 0;
+  color: var(--mute);
+}
+@keyframes filter-counts-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 279. Date range presets */
+.date-presets-menu {
+  position: relative;
+  font-size: 13px;
+}
+.date-presets-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.date-presets-menu > button small {
+  font-weight: 500;
+  color: var(--mute);
+}
+.date-presets-menu .pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 230px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: date-presets-menu-in 0.15s var(--out);
+}
+.date-presets-menu .pop[hidden] {
+  display: none;
+}
+.date-presets-menu [role='menuitemradio'] {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.date-presets-menu [role='menuitemradio'] small {
+  color: var(--mute);
+}
+.date-presets-menu [role='menuitemradio']:focus,
+.date-presets-menu [role='menuitemradio']:hover {
+  background: var(--s1);
+  outline: none;
+}
+.date-presets-menu [role='menuitemradio'][aria-checked='true'] {
+  color: var(--blue);
+  font-weight: 700;
+}
+.date-presets-menu .cus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.date-presets-menu .cus input {
+  min-width: 0;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 12px system-ui;
+  padding: 0 4px;
+}
+.date-presets-menu .cus button {
+  grid-column: 1/-1;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+}
+@keyframes date-presets-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 280. Text style dropdown */
+.text-style-menu {
+  position: relative;
+  font-size: 13px;
+}
+.text-style-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.text-style-menu [role='listbox'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: text-style-menu-in 0.15s var(--out);
+}
+.text-style-menu [role='listbox'][hidden] {
+  display: none;
+}
+.text-style-menu [role='option'] {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.2;
+}
+.text-style-menu [role='option'].a {
+  background: var(--s1);
+}
+.text-style-menu [role='option'][aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.text-style-menu p {
+  margin: 10px 0 0;
+  width: 220px;
+  color: var(--ink);
+  transition:
+    font-size 0.2s,
+    font-weight 0.2s;
+}
+@keyframes text-style-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 281. Notifications dropdown */
+.notification-menu {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 280px;
+  font-size: 13px;
+}
+.notification-menu > button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.notification-menu > button b {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--red);
+  color: #fff;
+  font: 700 11px system-ui;
+  display: grid;
+  place-items: center;
+  transition: scale 0.25s var(--spring);
+}
+.notification-menu > button b.z {
+  scale: 0;
+}
+.notification-menu .pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 280px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  transform-origin: top right;
+  animation: notification-menu-in 0.2s var(--out);
+}
+.notification-menu .pop[hidden] {
+  display: none;
+}
+.notification-menu header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+.notification-menu header button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: 600 12px system-ui;
+  padding: 2px;
+}
+.notification-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow: auto;
+}
+.notification-menu li {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  position: relative;
+}
+.notification-menu li.u {
+  background: rgb(10 92 255/0.05);
+}
+.notification-menu li.u::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: scale 0.2s;
+}
+.notification-menu li small {
+  display: block;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.notification-menu li i {
+  font-style: normal;
+  font-size: 18px;
+}
+@keyframes notification-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* 282. Bulk action bar */
+.bulk-action-bar {
+  position: relative;
+  width: 280px;
+  font-size: 13px;
+  padding-bottom: 54px;
+}
+.bulk-action-bar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
+}
+.bulk-action-bar li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.bulk-action-bar li:last-child {
+  border-bottom: 0;
+}
+.bulk-action-bar li:has(input:checked) {
+  background: rgb(10 92 255/0.06);
+}
+.bulk-action-bar li input {
+  accent-color: var(--blue);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.bulk-action-bar .bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  translate: 0 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.3s var(--spring),
+    opacity 0.2s;
+}
+.bulk-action-bar .bar.on {
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+.bulk-action-bar .bar span {
+  flex: 1;
+  font-weight: 700;
+}
+.bulk-action-bar .bar button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.bulk-action-bar .bar button:hover {
+  background: rgb(255 255 255/0.15);
+}
+.bulk-action-bar li.gone {
+  animation: bulk-action-bar-o 0.3s var(--out) forwards;
+}
+@keyframes bulk-action-bar-o {
+  to {
+    opacity: 0;
+    translate: -30px 0;
+  }
+}
+
+/* 283. Magnifying dock */
+.dock-magnify {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 84px;
+  padding: 6px 8px;
+  border-radius: 18px;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dock-magnify button {
+  width: calc(40px * var(--s, 1));
+  height: calc(40px * var(--s, 1));
+  border: 0;
+  border-radius: calc(10px * var(--s, 1));
+  background: var(--c);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition:
+    width 0.12s,
+    height 0.12s,
+    border-radius 0.12s;
+  position: relative;
+  flex: none;
+}
+.dock-magnify button svg {
+  width: 45%;
+  height: 45%;
+}
+.dock-magnify button::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 11px system-ui;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.dock-magnify button:hover::after,
+.dock-magnify button:focus-visible::after {
+  opacity: 1;
+}
+.dock-magnify button.b {
+  animation: dock-magnify-j 0.6s var(--out);
+}
+@keyframes dock-magnify-j {
+  30% {
+    translate: 0 -16px;
+  }
+  60% {
+    translate: 0 0;
+  }
+  80% {
+    translate: 0 -5px;
+  }
+}
+
+/* 284. Linked dropdowns */
+.cascading-select {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.cascading-select select {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+.cascading-select select:disabled {
+  opacity: 0.45;
+}
+.cascading-select select.fresh {
+  animation: cascading-select-f 0.5s;
+}
+.cascading-select p {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 18px;
+}
+@keyframes cascading-select-f {
+  30% {
+    box-shadow: 0 0 0 3px rgb(10 92 255/0.3);
+  }
+}
+
+/* 285. Tag menu with create */
+.tag-assign-menu {
+  width: 230px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+  overflow: hidden;
+}
+.tag-assign-menu input.s {
+  display: block;
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+.tag-assign-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 170px;
+  overflow: auto;
+}
+.tag-assign-menu li label,
+.tag-assign-menu li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tag-assign-menu li label:hover,
+.tag-assign-menu li button:hover {
+  background: var(--s1);
+}
+.tag-assign-menu li input {
+  accent-color: var(--blue);
+  margin: 0;
+}
+.tag-assign-menu li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.tag-assign-menu li button {
+  color: var(--blue);
+}
+.tag-assign-menu li.new {
+  animation: tag-assign-menu-in 0.3s var(--spring);
+}
+.tag-assign-menu footer {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  min-height: 34px;
+}
+@keyframes tag-assign-menu-in {
+  from {
+    scale: 0.8;
+    opacity: 0;
+  }
+}
+
+/* 286. Zoom control */
+.zoom-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.zoom-menu > button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.zoom-menu > button:hover {
+  background: var(--s1);
+}
+.zoom-menu > button.v {
+  width: auto;
+  min-width: 58px;
+  padding: 0 6px;
+  font: 600 13px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.zoom-menu [role='menu'] {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  z-index: 5;
+  width: 170px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: zoom-menu-in 0.15s var(--out);
+}
+.zoom-menu [role='menu'][hidden] {
+  display: none;
+}
+.zoom-menu [role='menuitem'] {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.zoom-menu [role='menuitem']:focus,
+.zoom-menu [role='menuitem']:hover {
+  background: var(--s1);
+  outline: none;
+}
+.zoom-menu kbd {
+  font: 11px system-ui;
+  color: var(--mute);
+}
+.zoom-menu .stage {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 12px);
+  translate: -50% 0;
+  width: 160px;
+  height: 70px;
+  border-radius: 8px;
+  background: var(--s1);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.zoom-menu .stage i {
+  width: 60px;
+  height: 40px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--blue), #8a5cf6);
+  scale: var(--z, 1);
+  transition: scale 0.25s var(--out);
+}
+@keyframes zoom-menu-in {
+  from {
+    opacity: 0;
+    translate: -50% -4px;
+  }
+}
+
+/* 287. Action sheet */
+.action-sheet {
+  position: relative;
+  width: 260px;
+  height: 300px;
+  border-radius: 24px;
+  background: var(--s1);
+  overflow: hidden;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-sheet > button.t {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--pri);
+  color: var(--onpri);
+  font: 700 14px system-ui;
+}
+.action-sheet .dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0/0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.action-sheet .sh {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  translate: 0 110%;
+  transition: translate 0.35s var(--spring);
+}
+.action-sheet.open .dim {
+  opacity: 1;
+  pointer-events: auto;
+}
+.action-sheet.open .sh {
+  translate: 0 0;
+}
+.action-sheet .g {
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.action-sheet .g p {
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+}
+.action-sheet .g button {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--blue);
+  font: 500 16px system-ui;
+}
+.action-sheet .g button:last-child {
+  border-bottom: 0;
+}
+.action-sheet .g button.d {
+  color: var(--red);
+}
+.action-sheet .g button.c {
+  font-weight: 700;
+}
+.action-sheet .g button:active {
+  background: var(--s1);
+}
+.action-sheet output {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 12px;
+}
+
 </style>
   </head>
   <body style="--c:#ffb400">
@@ -2101,7 +3256,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Menus and dropdowns</h1>
       <p class="lede">
-        Numbers 256 to 273. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 256 to 287. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3478,6 +4633,869 @@ UI.push({
 }
 UI.at(-1).n = 273;
 UI.at(-1).path = '../components/07-menus/180-move-to-menu/demo.html';
+/* 274. Slash command menu */
+{
+UI.push({
+  id: 'slash-command',
+  title: 'Slash command menu',
+  desc: 'Typing / in the editor opens a list of blocks to insert; keep typing to filter it and press Enter to add one.',
+  html: `<div class="slash-command"><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Type / for blocks"></div><div role="listbox" hidden aria-label="Insert block"></div></div>`,
+  init(r) {
+    const B = [
+        ['H', 'Heading', 'Big section title', '<h3>Heading</h3>'],
+        ['•', 'List', 'Bulleted list', '<ul><li>Item</li></ul>'],
+        ['—', 'Divider', 'A line across', '<hr>'],
+        ['☐', 'To-do', 'A checkbox item', '☐ Task'],
+        ['❝', 'Quote', 'Pull out a line', '❝ Quote'],
+      ],
+      ed = q(r, '.ed'),
+      lb = q(r, '[role=listbox]');
+    let L = B,
+      a = 0,
+      q0 = '';
+    const draw = () => {
+      L = B.filter((b) => b[1].toLowerCase().startsWith(q0));
+      a = clamp(a, 0, Math.max(0, L.length - 1));
+      lb.innerHTML =
+        L.map(
+          (b, k) =>
+            `<div role="option" class="${k == a ? 'a' : ''}" data-k="${k}"><i>${b[0]}</i><span>${b[1]}<small>${b[2]}</small></span></div>`,
+        ).join('') || '<div style="padding:8px;color:var(--mute)">No blocks</div>';
+    };
+    const close = () => {
+      lb.hidden = true;
+      q0 = '';
+    };
+    const ins = (k) => {
+      const b = L[k];
+      if (!b) return;
+      ed.innerHTML = ed.innerHTML.replace(/\/[a-z-]*$/i, '') + b[3] + '<br>';
+      close();
+      ed.focus();
+      const s = getSelection?.();
+      if (s && document.createRange) {
+        const R = document.createRange();
+        R.selectNodeContents(ed);
+        R.collapse(false);
+        s.removeAllRanges();
+        s.addRange(R);
+      }
+    };
+    ed.oninput = () => {
+      const t = ed.textContent,
+        m = t.match(/(?:^|\s)\/([a-z-]*)$/i);
+      if (m) {
+        q0 = m[1].toLowerCase();
+        lb.hidden = false;
+        draw();
+      } else close();
+    };
+    ed.onkeydown = (e) => {
+      if (lb.hidden) return;
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, L.length - 1);
+        draw();
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        ins(a);
+      } else if (e.key == 'Escape') close();
+    };
+    lb.onmousedown = (e) => e.preventDefault();
+    lb.onclick = (e) => {
+      const o = e.target.closest('[role=option][data-k]');
+      if (o) ins(+o.dataset.k);
+    };
+    outside(r, close);
+  },
+});
+
+}
+UI.at(-1).n = 274;
+UI.at(-1).path = '../components/07-menus/190-slash-command/demo.html';
+/* 275. Status dropdown */
+{
+UI.push({
+  id: 'status-select',
+  title: 'Status dropdown',
+  desc: 'A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast.',
+  html: `<div class="status-select"><button aria-haspopup="listbox" aria-expanded="false" aria-label="Status"></button><div role="listbox" tabindex="-1" hidden aria-label="Status"></div></div>`,
+  init(r) {
+    const S = [
+        ['To do', '#8a8f98', 'o'],
+        ['In progress', '#ffb400', 'p'],
+        ['In review', '#0a5cff', 'p'],
+        ['Done', '#20b486', ''],
+        ['Blocked', '#e6261f', ''],
+      ],
+      b = q(r, '.status-select>button'),
+      lb = q(r, '[role=listbox]');
+    let cur = 1,
+      a = 1;
+    const pill = () => {
+      const [n, c, k] = S[cur];
+      b.style.setProperty('--c', c);
+      b.innerHTML = `<i class="${k}" style="--c:${c}"></i>${n}`;
+      b.classList.remove('bump');
+      void b.offsetWidth;
+      b.classList.add('bump');
+    };
+    const draw = () => {
+      lb.innerHTML = S.map(
+        ([n, c, k], j) =>
+          `<div role="option" id="status-select-${j}" aria-selected="${j == cur}" class="${j == a ? 'a' : ''}" data-k="${j}"><i class="${k}" style="--c:${c}"></i>${n}<kbd>${j + 1}</kbd></div>`,
+      ).join('');
+      lb.setAttribute('aria-activedescendant', 'status-select-' + a);
+    };
+    const open = (x) => {
+      lb.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        a = cur;
+        draw();
+        lb.focus();
+      }
+    };
+    const pick = (j) => {
+      cur = j;
+      pill();
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(lb.hidden);
+    lb.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, 4);
+        draw();
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (/^[1-5]$/.test(e.key)) pick(+e.key - 1);
+      else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    lb.onclick = (e) => {
+      const o = e.target.closest('[role=option][data-k]');
+      if (o) pick(+o.dataset.k);
+    };
+    outside(r, () => {
+      if (!lb.hidden) open(false);
+    });
+    pill();
+  },
+});
+
+}
+UI.at(-1).n = 275;
+UI.at(-1).path = '../components/07-menus/200-status-select/demo.html';
+/* 276. Assign to someone */
+{
+UI.push({
+  id: 'assignee-select',
+  title: 'Assign to someone',
+  desc: 'A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has.',
+  html: `<div class="assignee-select"><button aria-haspopup="listbox" aria-expanded="false"><span class="av none">?</span><span>Unassigned</span></button><div class="pop" hidden><input aria-label="Search people" placeholder="Assign to…" role="combobox" aria-expanded="true" aria-controls="assignee-select-l" autocomplete="off"><ul role="listbox" id="assignee-select-l"></ul></div></div>`,
+  init(r) {
+    const P = [
+        ['Me (Asha)', 'AR', 20, 3],
+        ['Unassigned', '?', 0, 0],
+        ['Dev Mehta', 'DM', 200, 7],
+        ['Lina Park', 'LP', 320, 1],
+        ['Omar Haddad', 'OH', 140, 4],
+        ['Priya Nair', 'PN', 260, 2],
+      ],
+      b = q(r, '.assignee-select>button'),
+      pop = q(r, '.pop'),
+      i = q(pop, 'input'),
+      ul = q(r, 'ul');
+    let L = P,
+      a = 0,
+      sel = 'Unassigned';
+    const av = (p) =>
+      p[1] == '?'
+        ? '<span class="av none">?</span>'
+        : `<span class="av" style="--h:${p[2]}">${p[1]}</span>`;
+    const draw = () => {
+      const v = i.value.toLowerCase();
+      L = P.filter((p) => p[0].toLowerCase().includes(v));
+      a = clamp(a, 0, Math.max(0, L.length - 1));
+      ul.innerHTML = L.map(
+        (p, k) =>
+          `<li role="option" id="assignee-select-o${k}" data-k="${k}" class="${k == a ? 'a' : ''}" aria-selected="${p[0] == sel}">${av(p)}${p[0]}${p[3] ? `<small>${p[3]} open</small>` : ''}</li>`,
+      ).join('');
+      i.setAttribute('aria-activedescendant', 'assignee-select-o' + a);
+    };
+    const open = (x) => {
+      pop.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        i.value = '';
+        a = 0;
+        draw();
+        i.focus();
+      }
+    };
+    const pick = (k) => {
+      const p = L[k];
+      if (!p) return;
+      sel = p[0];
+      b.innerHTML = av(p) + `<span>${p[0]}</span>`;
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(pop.hidden);
+    i.oninput = () => {
+      a = 0;
+      draw();
+    };
+    i.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, L.length - 1);
+        draw();
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    ul.onclick = (e) => {
+      const li = e.target.closest('li');
+      if (li) pick(+li.dataset.k);
+    };
+    outside(r, () => {
+      if (!pop.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 276;
+UI.at(-1).path = '../components/07-menus/210-assignee-select/demo.html';
+/* 277. Menu of switches */
+{
+UI.push({
+  id: 'quick-settings-menu',
+  title: 'Menu of switches',
+  desc: 'A dropdown whose items are switches, so you can change several settings without it closing; the subtitle says what each one is doing now.',
+  html: `<div class="quick-settings-menu" role="group" aria-label="Quick settings">${[
+    ['Do not disturb', 'Notifications are on', 'Notifications are paused', 0],
+    ['Compact view', 'Comfortable spacing', 'Tighter rows', 0],
+    ['Auto-save', 'Saving as you type', 'Save by hand', 1],
+  ]
+    .map(
+      ([n, off, on, c]) =>
+        `<label><span>${n}<small data-on="${on}" data-off="${off}">${c ? on : off}</small></span><span class="sw"><input type="checkbox" role="switch" ${c ? 'checked' : ''}><i></i></span></label>`,
+    )
+    .join('<hr>')}</div>`,
+  init(r) {
+    qa(r, 'input').forEach(
+      (i) =>
+        (i.onchange = () => {
+          const s = q(i.closest('label'), 'small');
+          s.textContent = i.checked ? s.dataset.on : s.dataset.off;
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 277;
+UI.at(-1).path = '../components/07-menus/220-quick-settings-menu/demo.html';
+/* 278. Filter with counts */
+{
+UI.push({
+  id: 'filter-counts-menu',
+  title: 'Filter with counts',
+  desc: 'A filter chip that opens checkboxes showing how many results each choice has; the chip then names what’s on.',
+  html: `<div class="filter-counts-menu"><div class="bar"><button aria-expanded="false">${ic('plus', 12, 2.5)} <span>Status</span></button></div><div class="pop" hidden role="group" aria-label="Status filter">${[
+    ['Open', 24],
+    ['Waiting', 7],
+    ['Closed', 112],
+    ['Spam', 3],
+  ]
+    .map(
+      ([n, c]) =>
+        `<label><input type="checkbox" value="${n}" data-c="${c}">${n}<small>${c}</small></label>`,
+    )
+    .join(
+      '',
+    )}<button class="clr">Clear filter</button></div><p aria-live="polite">146 results</p></div>`,
+  init(r) {
+    const b = q(r, '.bar>button'),
+      pop = q(r, '.pop'),
+      p = q(r, 'p'),
+      I = qa(pop, 'input');
+    const up = () => {
+      const on = I.filter((i) => i.checked);
+      b.classList.toggle('on', on.length > 0);
+      q(b, 'span').textContent = !on.length
+        ? 'Status'
+        : on.length < 3
+          ? 'Status: ' + on.map((i) => i.value).join(', ')
+          : `Status: ${on.length} selected`;
+      p.textContent = (on.length ? on.reduce((s, i) => s + +i.dataset.c, 0) : 146) + ' results';
+    };
+    b.onclick = () => {
+      pop.hidden = !pop.hidden;
+      b.setAttribute('aria-expanded', !pop.hidden);
+      if (!pop.hidden) I[0].focus();
+    };
+    I.forEach((i) => (i.onchange = up));
+    q(pop, '.clr').onclick = () => {
+      I.forEach((i) => (i.checked = false));
+      up();
+    };
+    r.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape' && !pop.hidden) {
+        pop.hidden = true;
+        b.setAttribute('aria-expanded', 'false');
+        b.focus();
+      }
+    });
+    outside(r, () => {
+      pop.hidden = true;
+      b.setAttribute('aria-expanded', 'false');
+    });
+  },
+});
+
+}
+UI.at(-1).n = 278;
+UI.at(-1).path = '../components/07-menus/230-filter-counts-menu/demo.html';
+/* 279. Date range presets */
+{
+UI.push({
+  id: 'date-presets-menu',
+  title: 'Date range presets',
+  desc: 'Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it.',
+  html: `<div class="date-presets-menu"><button aria-haspopup="menu" aria-expanded="false">${ic('book', 14, 2)}<span>Last 7 days</span><small></small>${ic('chD', 12, 2.5)}</button><div class="pop" role="menu" hidden></div></div>`,
+  init(r) {
+    const b = q(r, '.date-presets-menu>button'),
+      pop = q(r, '.pop'),
+      T = new Date(),
+      f = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' });
+    const ago = (n) => {
+      const d = new Date(T);
+      d.setDate(d.getDate() - n);
+      return d;
+    };
+    const P = [
+      ['Today', 0],
+      ['Last 7 days', 6],
+      ['Last 30 days', 29],
+      ['Last 90 days', 89],
+      ['This year', Math.floor((T - new Date(T.getFullYear(), 0, 1)) / 864e5)],
+    ];
+    let sel = 1;
+    const rng = (n) => (n ? `${f.format(ago(n))} – ${f.format(T)}` : f.format(T));
+    const draw = () => {
+      pop.innerHTML =
+        P.map(
+          ([n, d], k) =>
+            `<button role="menuitemradio" aria-checked="${k == sel}" data-k="${k}" tabindex="-1">${n}<small>${rng(d)}</small></button>`,
+        ).join('') +
+        `<div class="cus"><input type="date" aria-label="From"><input type="date" aria-label="To"><button>Apply custom range</button></div>`;
+      const [fr, to] = qa(pop, 'input');
+      q(pop, '.cus button').onclick = () => {
+        if (!fr.value || !to.value) return (fr.value ? to : fr).focus();
+        sel = -1;
+        q(b, 'span').textContent = 'Custom';
+        q(b, 'small').textContent =
+          `${f.format(new Date(fr.value))} – ${f.format(new Date(to.value))}`;
+        open(false);
+      };
+    };
+    const set = () => {
+      if (sel >= 0) {
+        q(b, 'span').textContent = P[sel][0];
+        q(b, 'small').textContent = rng(P[sel][1]);
+      }
+    };
+    const open = (x) => {
+      pop.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        draw();
+        q(pop, '[role=menuitemradio]').focus();
+      }
+    };
+    b.onclick = () => open(pop.hidden);
+    pop.onclick = (e) => {
+      const m = e.target.closest('[role=menuitemradio]');
+      if (m) {
+        sel = +m.dataset.k;
+        set();
+        open(false);
+        b.focus();
+      }
+    };
+    pop.onkeydown = (e) => {
+      const L = qa(pop, '[role=menuitemradio]'),
+        i = L.indexOf(document.activeElement);
+      if (i >= 0 && (e.key == 'ArrowDown' || e.key == 'ArrowUp')) {
+        e.preventDefault();
+        L[(i + (e.key == 'ArrowDown' ? 1 : -1) + L.length) % L.length].focus();
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    outside(r, () => {
+      if (!pop.hidden) open(false);
+    });
+    set();
+  },
+});
+
+}
+UI.at(-1).n = 279;
+UI.at(-1).path = '../components/07-menus/240-date-presets-menu/demo.html';
+/* 280. Text style dropdown */
+{
+UI.push({
+  id: 'text-style-menu',
+  title: 'Text style dropdown',
+  desc: 'Each style is shown at its real size and weight in the list, and the sample paragraph takes it on as you move through.',
+  html: `<div class="text-style-menu"><button aria-haspopup="listbox" aria-expanded="false"><span>Body</span>${ic('chD', 12, 2.5)}</button><div role="listbox" tabindex="-1" hidden aria-label="Text style"></div><p>Small details make an interface feel considered.</p></div>`,
+  init(r) {
+    const S = [
+        ['Title', '26px', '800'],
+        ['Heading', '20px', '700'],
+        ['Subheading', '16px', '700'],
+        ['Body', '14px', '400'],
+        ['Caption', '12px', '500'],
+      ],
+      b = q(r, '.text-style-menu>button'),
+      lb = q(r, '[role=listbox]'),
+      p = q(r, 'p');
+    let cur = 3,
+      a = 3;
+    const apply = (k) => {
+      p.style.fontSize = S[k][1];
+      p.style.fontWeight = S[k][2];
+    };
+    const draw = () => {
+      lb.innerHTML = S.map(
+        ([n, s, w], k) =>
+          `<div role="option" id="text-style-menu-${k}" data-k="${k}" aria-selected="${k == cur}" class="${k == a ? 'a' : ''}" style="font-size:${s};font-weight:${w}">${n}</div>`,
+      ).join('');
+      lb.setAttribute('aria-activedescendant', 'text-style-menu-' + a);
+    };
+    const open = (x) => {
+      lb.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        a = cur;
+        draw();
+        lb.focus();
+      } else apply(cur);
+    };
+    const pick = (k) => {
+      cur = k;
+      q(b, 'span').textContent = S[k][0];
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(lb.hidden);
+    lb.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, 4);
+        draw();
+        apply(a);
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    lb.onpointerover = (e) => {
+      const o = e.target.closest('[role=option][data-k]');
+      if (o && +o.dataset.k != a) {
+        a = +o.dataset.k;
+        draw();
+        apply(a);
+      }
+    };
+    lb.onclick = (e) => {
+      const o = e.target.closest('[role=option][data-k]');
+      if (o) pick(+o.dataset.k);
+    };
+    outside(r, () => {
+      if (!lb.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 280;
+UI.at(-1).path = '../components/07-menus/250-text-style-menu/demo.html';
+/* 281. Notifications dropdown */
+{
+UI.push({
+  id: 'notification-menu',
+  title: 'Notifications dropdown',
+  desc: 'Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go.',
+  html: `<div class="notification-menu"><button aria-haspopup="true" aria-expanded="false" aria-label="Notifications, 3 unread">${ic('bell', 18, 2)}<b aria-hidden="true">3</b></button><div class="pop" hidden><header>Notifications<button>Mark all read</button></header><ul>${[
+    ['💬', 'Lina replied to your comment', '2 min ago'],
+    ['✅', 'Dev approved “Pricing page”', '1 h ago'],
+    ['📅', 'Design review moved to 4 pm', '3 h ago'],
+    ['🎉', 'You hit 1,000 downloads', 'Yesterday'],
+  ]
+    .map(
+      ([i, t, s], k) =>
+        `<li tabindex="0" class="${k < 3 ? 'u' : ''}"><i aria-hidden="true">${i}</i><span>${t}<small>${s}</small></span></li>`,
+    )
+    .join('')}</ul></div></div>`,
+  init(r) {
+    const b = q(r, '.notification-menu>button'),
+      bd = q(b, 'b'),
+      pop = q(r, '.pop');
+    const up = () => {
+      const n = qa(r, 'li.u').length;
+      bd.textContent = n;
+      bd.classList.toggle('z', !n);
+      b.setAttribute('aria-label', `Notifications, ${n} unread`);
+    };
+    const open = (x) => {
+      pop.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+    };
+    b.onclick = () => open(pop.hidden);
+    qa(r, 'li').forEach((li) => {
+      li.onclick = () => {
+        li.classList.remove('u');
+        up();
+      };
+      li.onkeydown = (e) => {
+        if (e.key == 'Enter') li.click();
+      };
+    });
+    q(r, 'header button').onclick = () => {
+      qa(r, 'li.u').forEach((l) => l.classList.remove('u'));
+      up();
+    };
+    r.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape' && !pop.hidden) {
+        open(false);
+        b.focus();
+      }
+    });
+    outside(r, () => {
+      if (!pop.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 281;
+UI.at(-1).path = '../components/07-menus/260-notification-menu/demo.html';
+/* 282. Bulk action bar */
+{
+UI.push({
+  id: 'bulk-action-bar',
+  title: 'Bulk action bar',
+  desc: 'Ticking any row raises a dark bar with the count and actions that apply to all of them at once.',
+  html: `<div class="bulk-action-bar"><ul>${['Invoice #2041', 'Invoice #2042', 'Invoice #2043', 'Invoice #2044'].map((n) => `<li><input type="checkbox" aria-label="Select ${n}">${n}</li>`).join('')}</ul><div class="bar" role="toolbar" aria-label="Selected items"><span aria-live="polite"></span><button aria-label="Download selected">${ic('arD', 16, 2)}</button><button aria-label="Archive selected">${ic('folder', 16, 2)}</button><button aria-label="Delete selected">${ic('bin', 16, 2)}</button><button aria-label="Clear selection">${ic('x', 16, 2)}</button></div></div>`,
+  init(r) {
+    const bar = q(r, '.bar'),
+      s = q(bar, 'span');
+    const up = () => {
+      const n = qa(r, 'li input:checked').length;
+      bar.classList.toggle('on', n > 0);
+      s.textContent = n ? `${n} selected` : '';
+    };
+    r.addEventListener('change', up);
+    const [dl, ar, del, clr] = qa(bar, 'button');
+    clr.onclick = () => {
+      qa(r, 'li input').forEach((i) => (i.checked = false));
+      up();
+    };
+    const remove = () => {
+      qa(r, 'li input:checked').forEach((i) => {
+        const li = i.closest('li');
+        li.classList.add('gone');
+        i.checked = false;
+        later(RM ? 0 : 300, () => li.remove());
+      });
+      up();
+    };
+    del.onclick = remove;
+    ar.onclick = remove;
+    dl.onclick = () => {
+      s.textContent = 'Downloading…';
+      later(900, up);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 282;
+UI.at(-1).path = '../components/07-menus/270-bulk-action-bar/demo.html';
+/* 283. Magnifying dock */
+{
+UI.push({
+  id: 'dock-magnify',
+  title: 'Magnifying dock',
+  desc: 'Icons grow as the pointer passes over them, with neighbours swelling a little; clicking one makes it bounce like it’s opening.',
+  html: `<div class="dock-magnify" role="toolbar" aria-label="Apps">${[
+    ['home', 'Home', '#0a5cff'],
+    ['chat', 'Messages', '#20b486'],
+    ['img', 'Photos', '#ff7a59'],
+    ['book', 'Notes', '#ffb400'],
+    ['gear', 'Settings', '#8a8f98'],
+    ['mic', 'Voice', '#8a5cf6'],
+  ]
+    .map(([i, n, c]) => `<button aria-label="${n}" style="--c:${c}">${ic(i, 20, 2)}</button>`)
+    .join('')}</div>`,
+  init(r) {
+    const d = q(r, '.dock-magnify'),
+      B = qa(d, 'button');
+    const mag = (x) =>
+      B.forEach((b) => {
+        if (x == null) {
+          b.style.setProperty('--s', 1);
+          return;
+        }
+        const R = b.getBoundingClientRect(),
+          c = R.left + R.width / 2,
+          dist = Math.abs(x - c);
+        b.style.setProperty('--s', RM ? 1 : (1 + 0.6 * Math.max(0, 1 - dist / 110)).toFixed(3));
+      });
+    d.onpointermove = (e) => mag(e.clientX);
+    d.onpointerleave = () => mag(null);
+    B.forEach(
+      (b) =>
+        (b.onclick = () => {
+          b.classList.remove('b');
+          void b.offsetWidth;
+          b.classList.add('b');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 283;
+UI.at(-1).path = '../components/07-menus/280-dock-magnify/demo.html';
+/* 284. Linked dropdowns */
+{
+UI.push({
+  id: 'cascading-select',
+  title: 'Linked dropdowns',
+  desc: 'Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick.',
+  html: `<div class="cascading-select"><label>State<select class="a"><option value="">Choose a state</option></select></label><label>City<select class="b" disabled><option>Choose a state first</option></select></label><p aria-live="polite"></p></div>`,
+  init(r) {
+    const D = {
+        Karnataka: ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi'],
+        Maharashtra: ['Mumbai', 'Pune', 'Nagpur', 'Nashik'],
+        'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai'],
+        Rajasthan: ['Jaipur', 'Udaipur', 'Jodhpur'],
+      },
+      a = q(r, '.a'),
+      b = q(r, '.b'),
+      p = q(r, 'p');
+    a.innerHTML += Object.keys(D)
+      .map((s) => `<option>${s}</option>`)
+      .join('');
+    a.onchange = () => {
+      const L = D[a.value];
+      b.disabled = !L;
+      b.innerHTML = L
+        ? '<option value="">Choose a city</option>' + L.map((c) => `<option>${c}</option>`).join('')
+        : '<option>Choose a state first</option>';
+      p.textContent = L ? `${L.length} cities in ${a.value}` : '';
+      if (L) {
+        b.classList.remove('fresh');
+        void b.offsetWidth;
+        b.classList.add('fresh');
+      }
+    };
+    b.onchange = () => {
+      p.textContent = b.value ? `${b.value}, ${a.value}` : '';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 284;
+UI.at(-1).path = '../components/07-menus/290-cascading-select/demo.html';
+/* 285. Tag menu with create */
+{
+UI.push({
+  id: 'tag-assign-menu',
+  title: 'Tag menu with create',
+  desc: 'Tick existing tags or type a new name: when nothing matches, the last row offers to create it with a fresh colour.',
+  html: `<div class="tag-assign-menu"><input class="s" aria-label="Find or create a tag" placeholder="Find or create a tag" autocomplete="off"><ul role="group" aria-label="Tags"></ul><footer aria-live="polite"></footer></div>`,
+  init(r) {
+    const T = [
+        ['Design', '#8a5cf6', 1],
+        ['Bug', '#e6261f', 0],
+        ['Urgent', '#ff7a59', 0],
+        ['Backend', '#0a5cff', 1],
+      ],
+      ul = q(r, 'ul'),
+      s = q(r, 'input.s'),
+      f = q(r, 'footer'),
+      P = ['#20b486', '#ffb400', '#e6436d', '#00a3bf'];
+    let fresh = '';
+    const foot = () => {
+      const on = T.filter((t) => t[2]).map((t) => t[0]);
+      f.textContent = on.length ? 'Tagged: ' + on.join(', ') : 'No tags';
+    };
+    const draw = () => {
+      const v = s.value.trim();
+      const L = T.filter((t) => t[0].toLowerCase().includes(v.toLowerCase()));
+      ul.innerHTML =
+        L.map(
+          (t) =>
+            `<li class="${t[0] == fresh ? 'new' : ''}"><label><input type="checkbox" ${t[2] ? 'checked' : ''} data-n="${escH(t[0])}"><i style="--c:${t[1]}"></i>${escH(t[0])}</label></li>`,
+        ).join('') +
+        (v && !T.some((t) => t[0].toLowerCase() == v.toLowerCase())
+          ? `<li><button class="cr">${ic('plus', 12, 2.5)} Create “${escH(v)}”</button></li>`
+          : '');
+      foot();
+    };
+    s.oninput = draw;
+    s.onkeydown = (e) => {
+      if (e.key == 'Enter') {
+        e.preventDefault();
+        q(ul, '.cr')?.click();
+      }
+    };
+    ul.onchange = (e) => {
+      const t = T.find((t) => t[0] == e.target.dataset.n);
+      if (t) {
+        t[2] = e.target.checked ? 1 : 0;
+        foot();
+      }
+    };
+    ul.onclick = (e) => {
+      if (e.target.closest('.cr')) {
+        const v = s.value.trim();
+        T.push([v, P[T.length % P.length], 1]);
+        fresh = v;
+        s.value = '';
+        draw();
+        s.focus();
+      }
+    };
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 285;
+UI.at(-1).path = '../components/07-menus/300-tag-assign-menu/demo.html';
+/* 286. Zoom control */
+{
+UI.push({
+  id: 'zoom-menu',
+  title: 'Zoom control',
+  desc: 'Minus and plus step through sensible zoom levels, and clicking the percentage opens presets like Fit and 100%.',
+  html: `<div class="zoom-menu" style="margin-bottom:90px"><button class="m" aria-label="Zoom out">${ic('minus', 14, 2.5)}</button><button class="v" aria-haspopup="menu" aria-expanded="false" aria-label="Zoom level">100%</button><button class="p" aria-label="Zoom in">${ic('plus', 14, 2.5)}</button><div role="menu" hidden>${[
+    ['Zoom to fit', '⇧1', 'fit'],
+    ['50%', '', '0.5'],
+    ['100%', '⌘0', '1'],
+    ['200%', '', '2'],
+  ]
+    .map(
+      ([n, k, v]) =>
+        `<button role="menuitem" tabindex="-1" data-v="${v}">${n}<kbd>${k}</kbd></button>`,
+    )
+    .join('')}</div><div class="stage" aria-hidden="true"><i></i></div></div>`,
+  init(r) {
+    const L = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3],
+      v = q(r, '.v'),
+      m = q(r, '[role=menu]'),
+      st = q(r, '.stage i');
+    let z = 1;
+    const set = (n) => {
+      z = clamp(n, 0.25, 3);
+      v.textContent = Math.round(z * 100) + '%';
+      st.style.setProperty('--z', z);
+    };
+    q(r, '.m').onclick = () => set([...L].reverse().find((x) => x < z - 0.001) ?? z);
+    q(r, '.p').onclick = () => set(L.find((x) => x > z + 0.001) ?? z);
+    const open = (x) => {
+      m.hidden = !x;
+      v.setAttribute('aria-expanded', x);
+      if (x) q(m, 'button').focus();
+    };
+    v.onclick = () => open(m.hidden);
+    m.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      set(b.dataset.v == 'fit' ? 1.8 : +b.dataset.v);
+      open(false);
+      v.focus();
+    };
+    m.onkeydown = (e) => {
+      const B = qa(m, 'button'),
+        i = B.indexOf(document.activeElement);
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        B[(i + (e.key == 'ArrowDown' ? 1 : -1) + B.length) % B.length].focus();
+      } else if (e.key == 'Escape') {
+        open(false);
+        v.focus();
+      }
+    };
+    outside(r, () => {
+      if (!m.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 286;
+UI.at(-1).path = '../components/07-menus/310-zoom-menu/demo.html';
+/* 287. Action sheet */
+{
+UI.push({
+  id: 'action-sheet',
+  title: 'Action sheet',
+  desc: 'The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels.',
+  html: `<div class="action-sheet"><output aria-live="polite"></output><button class="t" aria-haspopup="dialog">Photo options</button><div class="dim"></div><div class="sh" role="dialog" aria-label="Photo options" aria-modal="true"><div class="g"><p>This photo is shared with 3 people</p><button>Save to device</button><button>Copy link</button><button class="d">Delete photo</button></div><div class="g"><button class="c">Cancel</button></div></div></div>`,
+  init(r) {
+    const w = q(r, '.action-sheet'),
+      t = q(r, '.t'),
+      o = q(r, 'output'),
+      sh = q(r, '.sh'),
+      B = qa(sh, 'button');
+    B.forEach((b) => (b.tabIndex = -1));
+    const open = (x) => {
+      w.classList.toggle('open', x);
+      B.forEach((b) => (b.tabIndex = x ? 0 : -1));
+      if (x) later(50, () => B[0].focus());
+      else t.focus();
+    };
+    t.onclick = () => open(true);
+    q(r, '.dim').onclick = () => open(false);
+    B.forEach(
+      (b) =>
+        (b.onclick = () => {
+          o.textContent = b.classList.contains('c') ? 'Cancelled' : b.textContent;
+          open(false);
+        }),
+    );
+    sh.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape') open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 287;
+UI.at(-1).path = '../components/07-menus/320-action-sheet/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */
