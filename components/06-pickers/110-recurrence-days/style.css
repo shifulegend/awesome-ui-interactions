@@ -1,0 +1,48 @@
+.recurrence-days {
+  font-size: 13px;
+  color: var(--mute);
+  width: 260px;
+}
+.recurrence-days .d {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.recurrence-days .d button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 700 12px system-ui;
+  padding: 0;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    scale 0.2s var(--spring);
+}
+.recurrence-days .d button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+.recurrence-days .d button:active {
+  scale: 0.9;
+}
+.recurrence-days .pre {
+  display: flex;
+  gap: 6px;
+}
+.recurrence-days .pre button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  padding: 2px 0;
+}
+.recurrence-days p {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+}

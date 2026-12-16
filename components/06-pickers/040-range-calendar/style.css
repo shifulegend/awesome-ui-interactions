@@ -1,0 +1,60 @@
+.range-calendar {
+  width: 252px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.range-calendar p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+.range-calendar p small {
+  font-weight: 500;
+  color: var(--mute);
+}
+.range-calendar .g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+  text-align: center;
+}
+.range-calendar .g b {
+  font-size: 11px;
+  color: var(--mute);
+  font-weight: 600;
+  padding: 4px 0;
+}
+.range-calendar .g button {
+  height: 32px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 0;
+  position: relative;
+}
+.range-calendar .g button.in {
+  background: rgb(10 92 255/0.12);
+}
+.range-calendar .g button.s,
+.range-calendar .g button.e {
+  background: var(--pri);
+  color: var(--onpri);
+  border-radius: 50%;
+}
+.range-calendar .g button.s.r {
+  border-radius: 50% 0 0 50%;
+}
+.range-calendar .g button.e.r {
+  border-radius: 0 50% 50% 0;
+}
+.range-calendar .g button.s.e {
+  border-radius: 50%;
+}
+.range-calendar .g button.pv {
+  background: rgb(10 92 255/0.06);
+}

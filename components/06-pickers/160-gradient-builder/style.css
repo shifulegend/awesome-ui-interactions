@@ -1,0 +1,56 @@
+.gradient-builder {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.gradient-builder .pv {
+  height: 90px;
+  border-radius: 14px;
+  background: linear-gradient(var(--ang), var(--a), var(--b));
+}
+.gradient-builder .bar {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--a), var(--b));
+}
+.gradient-builder .bar label {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0/0.35);
+  overflow: hidden;
+  cursor: pointer;
+}
+.gradient-builder .bar label input {
+  position: absolute;
+  inset: -8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.gradient-builder .row2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gradient-builder .row2 input[type='range'] {
+  flex: 1;
+}
+.gradient-builder code {
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--s1);
+  color: var(--ink);
+  word-break: break-all;
+}

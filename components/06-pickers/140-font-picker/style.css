@@ -1,0 +1,48 @@
+.font-picker {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.font-picker ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.font-picker li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+}
+.font-picker li:hover,
+.font-picker li:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.font-picker li[aria-selected='true'] {
+  background: rgb(10 92 255/0.1);
+}
+.font-picker li svg {
+  color: var(--blue);
+  opacity: 0;
+}
+.font-picker li[aria-selected='true'] svg {
+  opacity: 1;
+}
+.font-picker .pv {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+  transition: font-family 0.2s;
+}

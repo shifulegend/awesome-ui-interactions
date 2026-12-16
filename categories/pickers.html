@@ -6,7 +6,7 @@
     <title>Pickers and uploads · Awesome UI interactions</title>
     <meta
       name="description"
-      content="2 pickers and uploads interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="18 pickers and uploads interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -723,6 +723,1010 @@ main {
   font-weight: 700;
 }
 
+/* 223. Month calendar */
+.mini-calendar {
+  width: 252px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.mini-calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.mini-calendar header button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.mini-calendar header button:hover {
+  background: var(--s1);
+}
+.mini-calendar .g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.mini-calendar .g b {
+  font-size: 11px;
+  color: var(--mute);
+  font-weight: 600;
+  padding: 4px 0;
+}
+.mini-calendar .g button {
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 0;
+}
+.mini-calendar .g button:hover {
+  background: var(--s1);
+}
+.mini-calendar .g button.o {
+  color: var(--s3);
+}
+.mini-calendar .g button.t {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.mini-calendar .g button[aria-selected='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+  animation: mini-calendar-p 0.3s var(--spring);
+}
+.mini-calendar .g.slideL {
+  animation: mini-calendar-l 0.25s var(--out);
+}
+.mini-calendar .g.slideR {
+  animation: mini-calendar-r 0.25s var(--out);
+}
+@keyframes mini-calendar-p {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes mini-calendar-l {
+  from {
+    translate: 20px;
+    opacity: 0;
+  }
+}
+@keyframes mini-calendar-r {
+  from {
+    translate: -20px;
+    opacity: 0;
+  }
+}
+
+/* 224. Date range picker */
+.range-calendar {
+  width: 252px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.range-calendar p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+.range-calendar p small {
+  font-weight: 500;
+  color: var(--mute);
+}
+.range-calendar .g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+  text-align: center;
+}
+.range-calendar .g b {
+  font-size: 11px;
+  color: var(--mute);
+  font-weight: 600;
+  padding: 4px 0;
+}
+.range-calendar .g button {
+  height: 32px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 0;
+  position: relative;
+}
+.range-calendar .g button.in {
+  background: rgb(10 92 255/0.12);
+}
+.range-calendar .g button.s,
+.range-calendar .g button.e {
+  background: var(--pri);
+  color: var(--onpri);
+  border-radius: 50%;
+}
+.range-calendar .g button.s.r {
+  border-radius: 50% 0 0 50%;
+}
+.range-calendar .g button.e.r {
+  border-radius: 0 50% 50% 0;
+}
+.range-calendar .g button.s.e {
+  border-radius: 50%;
+}
+.range-calendar .g button.pv {
+  background: rgb(10 92 255/0.06);
+}
+
+/* 225. Time wheel */
+.time-wheel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  position: relative;
+}
+.time-wheel::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 38px;
+  margin-top: -19px;
+  border-radius: 10px;
+  background: var(--s1);
+  z-index: 0;
+}
+.time-wheel ul {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 57px 0;
+  height: 152px;
+  width: 54px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  mask: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+  outline: none;
+}
+.time-wheel ul::-webkit-scrollbar {
+  display: none;
+}
+.time-wheel li {
+  height: 38px;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  font: 600 20px system-ui;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+  cursor: pointer;
+}
+.time-wheel li.on {
+  color: var(--ink);
+}
+.time-wheel b {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+}
+
+/* 226. Emoji picker */
+.emoji-picker {
+  width: 262px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
+  font-size: 13px;
+}
+.emoji-picker input {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 8px;
+  height: 34px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--s1);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+}
+.emoji-picker nav {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.emoji-picker nav button {
+  flex: 1;
+  height: 32px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  padding: 0;
+  opacity: 0.5;
+}
+.emoji-picker nav button[aria-selected='true'] {
+  opacity: 1;
+}
+.emoji-picker nav i {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 25%;
+  background: var(--blue);
+  transition: translate 0.25s var(--out);
+}
+.emoji-picker .g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 150px;
+  overflow: auto;
+  padding: 6px;
+  align-content: start;
+}
+.emoji-picker .g button {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 20px;
+  padding: 0;
+  transition: scale 0.15s var(--spring);
+}
+.emoji-picker .g button:hover,
+.emoji-picker .g button:focus-visible {
+  background: var(--s1);
+  scale: 1.2;
+}
+.emoji-picker footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+}
+.emoji-picker footer span {
+  font-size: 20px;
+}
+
+/* 227. Colour picker */
+.hsv-picker {
+  width: 220px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hsv-picker .sv {
+  position: relative;
+  height: 130px;
+  border-radius: 10px;
+  background:
+    linear-gradient(transparent, #000), linear-gradient(90deg, #fff, hsl(var(--h) 100% 50%));
+  touch-action: none;
+  cursor: crosshair;
+}
+.hsv-picker .hu {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, #f0f, red);
+  touch-action: none;
+}
+.hsv-picker .k {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0/0.4);
+  background: var(--c);
+  outline: none;
+}
+.hsv-picker .hu .k {
+  top: 50%;
+}
+.hsv-picker .k:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.hsv-picker footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 13px ui-monospace,
+    monospace;
+}
+.hsv-picker footer i {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--c);
+}
+
+/* 228. Quick date choices */
+.quick-dates {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.quick-dates .c {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.quick-dates .c button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13px system-ui;
+  transition: 0.2s;
+}
+.quick-dates .c button small {
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 11px;
+}
+.quick-dates .c button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: rgb(10 92 255/0.08);
+}
+.quick-dates .c button[aria-pressed='true'] small {
+  color: var(--blue);
+}
+.quick-dates p {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 18px;
+}
+
+/* 229. Size picker */
+.size-picker {
+  font-size: 13px;
+  color: var(--mute);
+  width: 250px;
+}
+.size-picker .g {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.size-picker button {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 700 14px system-ui;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.size-picker button[aria-checked='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.size-picker button[aria-disabled='true'] {
+  color: var(--s3);
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--s1) 6px 7px);
+}
+.size-picker button.shake {
+  animation: size-picker-s 0.35s;
+}
+.size-picker small {
+  display: block;
+  margin-top: 8px;
+  min-height: 16px;
+}
+@keyframes size-picker-s {
+  25% {
+    translate: -4px;
+  }
+  75% {
+    translate: 4px;
+  }
+}
+
+/* 230. Seat map */
+.seat-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.seat-picker .scr {
+  width: 200px;
+  height: 6px;
+  border-radius: 50%/0 0 100% 100%;
+  border-top: 3px solid var(--s3);
+  text-align: center;
+  padding-top: 4px;
+  margin-bottom: 6px;
+}
+.seat-picker .g {
+  display: grid;
+  grid-template-columns: repeat(4, 22px) 14px repeat(4, 22px);
+  gap: 5px;
+}
+.seat-picker .g button {
+  width: 22px;
+  height: 20px;
+  border: 0;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--s2);
+  padding: 0;
+  transition:
+    background-color 0.15s,
+    scale 0.2s var(--spring);
+}
+.seat-picker .g button:disabled {
+  background: var(--s3);
+  opacity: 0.45;
+}
+.seat-picker .g button[aria-pressed='true'] {
+  background: var(--green);
+  scale: 1.12;
+}
+.seat-picker p {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+/* 231. Repeat on days */
+.recurrence-days {
+  font-size: 13px;
+  color: var(--mute);
+  width: 260px;
+}
+.recurrence-days .d {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.recurrence-days .d button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 700 12px system-ui;
+  padding: 0;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    scale 0.2s var(--spring);
+}
+.recurrence-days .d button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+.recurrence-days .d button:active {
+  scale: 0.9;
+}
+.recurrence-days .pre {
+  display: flex;
+  gap: 6px;
+}
+.recurrence-days .pre button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  padding: 2px 0;
+}
+.recurrence-days p {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 232. Phone country code */
+.country-code {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+  position: relative;
+}
+.country-code .f {
+  display: flex;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.country-code .f:focus-within {
+  border-color: var(--blue);
+}
+.country-code .cc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  padding: 0 8px 0 12px;
+  font: 600 14px system-ui;
+  color: var(--ink);
+}
+.country-code .f input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.country-code .pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 100%;
+  z-index: 5;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  transform-origin: top left;
+  animation: country-code-in 0.2s var(--out);
+}
+.country-code .pop[hidden] {
+  display: none;
+}
+.country-code .pop input {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 6px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s1);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+}
+.country-code ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 4px;
+  max-height: 150px;
+  overflow: auto;
+}
+.country-code li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.country-code li span {
+  margin-left: auto;
+  color: var(--mute);
+}
+.country-code li.a {
+  background: var(--s1);
+}
+@keyframes country-code-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* 233. Duration picker */
+.duration-picker {
+  font-size: 13px;
+  color: var(--mute);
+  width: 260px;
+}
+.duration-picker .row2 {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.duration-picker .u {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.duration-picker .u button {
+  width: 36px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.duration-picker .u button:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+.duration-picker .u output {
+  font: 700 26px system-ui;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  display: block;
+  overflow: hidden;
+  height: 32px;
+}
+.duration-picker .u output span {
+  display: block;
+  animation: var(--a, none) 0.2s var(--out);
+}
+.duration-picker .pre {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.duration-picker .pre button {
+  flex: 1;
+  height: 30px;
+  border-radius: 15px;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 600 12px system-ui;
+}
+@keyframes duration-picker-up {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes duration-picker-dn {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+/* 234. Font picker */
+.font-picker {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.font-picker ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.font-picker li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+}
+.font-picker li:hover,
+.font-picker li:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.font-picker li[aria-selected='true'] {
+  background: rgb(10 92 255/0.1);
+}
+.font-picker li svg {
+  color: var(--blue);
+  opacity: 0;
+}
+.font-picker li[aria-selected='true'] svg {
+  opacity: 1;
+}
+.font-picker .pv {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+  transition: font-family 0.2s;
+}
+
+/* 235. Avatar picker */
+.avatar-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.avatar-picker .big {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  background: var(--bgc, var(--s2));
+  transition: background-color 0.3s;
+}
+.avatar-picker .big span {
+  animation: var(--a, none) 0.35s var(--spring);
+}
+.avatar-picker .g {
+  display: flex;
+  gap: 6px;
+}
+.avatar-picker .g button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 20px;
+  background: var(--s1);
+  padding: 0;
+  transition:
+    box-shadow 0.2s,
+    scale 0.2s var(--spring);
+}
+.avatar-picker .g button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--blue);
+}
+.avatar-picker .cl {
+  display: flex;
+  gap: 6px;
+}
+.avatar-picker .cl button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--c);
+}
+.avatar-picker .cl button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--ink);
+}
+@keyframes avatar-picker-pop {
+  from {
+    scale: 0.3;
+    rotate: -30deg;
+  }
+}
+
+/* 236. Gradient builder */
+.gradient-builder {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.gradient-builder .pv {
+  height: 90px;
+  border-radius: 14px;
+  background: linear-gradient(var(--ang), var(--a), var(--b));
+}
+.gradient-builder .bar {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--a), var(--b));
+}
+.gradient-builder .bar label {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0/0.35);
+  overflow: hidden;
+  cursor: pointer;
+}
+.gradient-builder .bar label input {
+  position: absolute;
+  inset: -8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.gradient-builder .row2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gradient-builder .row2 input[type='range'] {
+  flex: 1;
+}
+.gradient-builder code {
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--s1);
+  color: var(--ink);
+  word-break: break-all;
+}
+
+/* 237. Time zone picker */
+.timezone-picker {
+  width: 270px;
+  font-size: 13px;
+}
+.timezone-picker input {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.timezone-picker ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow: auto;
+}
+.timezone-picker li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.timezone-picker li button:hover {
+  background: var(--s1);
+}
+.timezone-picker li button[aria-pressed='true'] {
+  background: rgb(10 92 255/0.1);
+}
+.timezone-picker li i {
+  font-style: normal;
+  font-size: 16px;
+}
+.timezone-picker li span {
+  flex: 1;
+}
+.timezone-picker li small {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.timezone-picker mark {
+  background: rgb(255 180 0/0.35);
+  color: inherit;
+  border-radius: 3px;
+}
+
+/* 238. Icon picker */
+.icon-picker {
+  width: 260px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 12px;
+  color: var(--mute);
+}
+.icon-picker input {
+  width: 100%;
+  height: 34px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--s1);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+.icon-picker .g {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  height: 120px;
+  overflow: auto;
+  align-content: start;
+}
+.icon-picker .g button {
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.icon-picker .g button:hover {
+  background: var(--s1);
+}
+.icon-picker .g button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.icon-picker footer {
+  margin-top: 6px;
+  min-height: 16px;
+}
+
 </style>
   </head>
   <body style="--c:#0a5cff">
@@ -730,7 +1734,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Pickers and uploads</h1>
       <p class="lede">
-        Numbers 221 to 222. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 221 to 238. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -991,6 +1995,972 @@ UI.push({
 }
 UI.at(-1).n = 222;
 UI.at(-1).path = '../components/06-pickers/020-drop-zone/demo.html';
+/* 223. Month calendar */
+{
+UI.push({
+  id: 'mini-calendar',
+  title: 'Month calendar',
+  desc: 'A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker.',
+  html: `<div class="mini-calendar"><header><button class="pv" aria-label="Previous month">${ic('chR', 16, 2.5).replace('<svg', '<svg style="rotate:180deg"')}</button><span aria-live="polite"></span><button class="nx" aria-label="Next month">${ic('chR', 16, 2.5)}</button></header><div class="g" role="grid"></div></div>`,
+  init(r) {
+    const g = q(r, '.g'),
+      lab = q(r, 'header span'),
+      T = new Date();
+    T.setHours(0, 0, 0, 0);
+    let sel = new Date(T),
+      view = new Date(T.getFullYear(), T.getMonth(), 1);
+    const fm = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }),
+      fd = new Intl.DateTimeFormat('en', { dateStyle: 'full' });
+    const draw = (dir, focus) => {
+      lab.textContent = fm.format(view);
+      const s = new Date(view);
+      s.setDate(1 - ((view.getDay() + 6) % 7));
+      let h = 'MTWTFSS'
+        .split('')
+        .map((d) => `<b>${d}</b>`)
+        .join('');
+      for (let k = 0; k < 42; k++) {
+        const d = new Date(s);
+        d.setDate(s.getDate() + k);
+        const on = +d == +sel;
+        h += `<button data-t="${+d}" class="${d.getMonth() != view.getMonth() ? 'o' : ''} ${+d == +T ? 't' : ''}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="${fd.format(d)}">${d.getDate()}</button>`;
+      }
+      g.innerHTML = h;
+      g.classList.remove('slideL', 'slideR');
+      if (dir) {
+        void g.offsetWidth;
+        g.classList.add(dir);
+      }
+      if (focus) q(g, '[aria-selected="true"]')?.focus();
+    };
+    const pick = (d, f) => {
+      const dir =
+        d.getMonth() != view.getMonth() || d.getFullYear() != view.getFullYear()
+          ? d > view
+            ? 'slideL'
+            : 'slideR'
+          : '';
+      sel = d;
+      view = new Date(d.getFullYear(), d.getMonth(), 1);
+      draw(dir, f);
+    };
+    g.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) pick(new Date(+b.dataset.t), true);
+    };
+    g.onkeydown = (e) => {
+      const m = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (m) {
+        e.preventDefault();
+        const d = new Date(sel);
+        d.setDate(d.getDate() + m);
+        pick(d, true);
+      }
+    };
+    q(r, '.pv').onclick = () => {
+      view.setMonth(view.getMonth() - 1);
+      draw('slideR');
+    };
+    q(r, '.nx').onclick = () => {
+      view.setMonth(view.getMonth() + 1);
+      draw('slideL');
+    };
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 223;
+UI.at(-1).path = '../components/06-pickers/030-mini-calendar/demo.html';
+/* 224. Date range picker */
+{
+UI.push({
+  id: 'range-calendar',
+  title: 'Date range picker',
+  desc: 'Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates.',
+  html: `<div class="range-calendar"><p><span></span><small aria-live="polite">Pick check-in</small></p><div class="g"></div></div>`,
+  init(r) {
+    const g = q(r, '.g'),
+      h = q(r, 'p span'),
+      st = q(r, 'small'),
+      T = new Date();
+    T.setHours(0, 0, 0, 0);
+    const v = new Date(T.getFullYear(), T.getMonth(), 1);
+    h.textContent = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(v);
+    let a = null,
+      b = null,
+      hov = null;
+    const n = new Date(v.getFullYear(), v.getMonth() + 1, 0).getDate(),
+      off = (v.getDay() + 6) % 7;
+    const draw = () => {
+      const lo = a,
+        hi = b ?? (a && hov && hov > a ? hov : null);
+      let x =
+        'MTWTFSS'
+          .split('')
+          .map((d) => `<b>${d}</b>`)
+          .join('') + '<span></span>'.repeat(off);
+      for (let d = 1; d <= n; d++) {
+        const c = [];
+        if (d == a) c.push('s');
+        if (d == b) c.push('e');
+        if (lo && hi && d > lo && d < hi) c.push(b ? 'in' : 'pv');
+        if (lo && hi && hi != lo) c.push('r');
+        x += `<button data-d="${d}" class="${c.join(' ')}" aria-pressed="${d == a || d == b}" aria-label="Day ${d}">${d}</button>`;
+      }
+      g.innerHTML = x;
+      st.textContent = !a
+        ? 'Pick check-in'
+        : !b
+          ? 'Pick check-out'
+          : `${b - a} night${b - a > 1 ? 's' : ''}`;
+    };
+    g.onclick = (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      const d = +t.dataset.d;
+      if (!a || b || d <= a) {
+        a = d;
+        b = null;
+      } else b = d;
+      draw();
+    };
+    g.onpointerover = (e) => {
+      const t = e.target.closest('button');
+      const d = t ? +t.dataset.d : null;
+      if (a && !b && d != hov) {
+        hov = d;
+        draw();
+      }
+    };
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 224;
+UI.at(-1).path = '../components/06-pickers/040-range-calendar/demo.html';
+/* 225. Time wheel */
+{
+UI.push({
+  id: 'time-wheel',
+  title: 'Time wheel',
+  desc: 'Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place.',
+  html: `<div class="time-wheel" role="group" aria-label="Alarm time"><ul tabindex="0" aria-label="Hour" role="listbox">${[...Array(12)].map((_, k) => `<li role="option">${k + 1}</li>`).join('')}</ul><b aria-hidden="true">:</b><ul tabindex="0" aria-label="Minute" role="listbox">${[...Array(12)].map((_, k) => `<li role="option">${String(k * 5).padStart(2, '0')}</li>`).join('')}</ul><ul tabindex="0" aria-label="AM or PM" role="listbox"><li role="option">AM</li><li role="option">PM</li></ul></div>`,
+  init(r) {
+    qa(r, 'ul').forEach((u, k) => {
+      const L = qa(u, 'li');
+      const cur = () => clamp(Math.round(u.scrollTop / 38), 0, L.length - 1);
+      const mark = () => {
+        const c = cur();
+        L.forEach((l, j) => {
+          l.classList.toggle('on', j == c);
+          l.setAttribute('aria-selected', j == c);
+        });
+      };
+      const go = (i) => {
+        u.scrollTo({ top: i * 38, behavior: RM ? 'auto' : 'smooth' });
+        later(RM ? 0 : 250, mark);
+      };
+      u.addEventListener('scroll', mark, { passive: true });
+      L.forEach((l, j) => (l.onclick = () => go(j)));
+      u.onkeydown = (e) => {
+        if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+          e.preventDefault();
+          go(clamp(cur() + (e.key == 'ArrowDown' ? 1 : -1), 0, L.length - 1));
+        }
+      };
+      const start = [6, 6, 0][k];
+      u.scrollTop = start * 38;
+      L[start].classList.add('on');
+      L[start].setAttribute('aria-selected', 'true');
+    });
+  },
+});
+
+}
+UI.at(-1).n = 225;
+UI.at(-1).path = '../components/06-pickers/050-time-wheel/demo.html';
+/* 226. Emoji picker */
+{
+UI.push({
+  id: 'emoji-picker',
+  title: 'Emoji picker',
+  desc: 'Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it.',
+  html: `<div class="emoji-picker"><input aria-label="Search emoji" placeholder="Search emoji"><nav role="tablist"></nav><div class="g" role="grid" aria-label="Emoji"></div><footer aria-live="polite"><span></span><small>Pick an emoji</small></footer></div>`,
+  init(r) {
+    const E = {
+        Smileys: [
+          ['😀', 'grinning'],
+          ['😂', 'tears of joy'],
+          ['🥲', 'smile with tear'],
+          ['😍', 'heart eyes'],
+          ['🤔', 'thinking'],
+          ['😴', 'sleeping'],
+          ['😎', 'cool'],
+          ['🥳', 'party'],
+          ['😬', 'grimace'],
+          ['🙃', 'upside down'],
+          ['😇', 'halo'],
+          ['🤯', 'mind blown'],
+          ['😤', 'huff'],
+          ['🫠', 'melting'],
+        ],
+        Hands: [
+          ['👍', 'thumbs up'],
+          ['👏', 'clap'],
+          ['🙌', 'raised hands'],
+          ['👋', 'wave'],
+          ['🤝', 'handshake'],
+          ['✌️', 'victory'],
+          ['🙏', 'folded hands'],
+          ['💪', 'muscle'],
+          ['👌', 'ok'],
+          ['🤞', 'fingers crossed'],
+        ],
+        Nature: [
+          ['🌱', 'seedling'],
+          ['🌸', 'blossom'],
+          ['🔥', 'fire'],
+          ['🌈', 'rainbow'],
+          ['⭐', 'star'],
+          ['🌙', 'moon'],
+          ['☀️', 'sun'],
+          ['🌊', 'wave water'],
+          ['🍀', 'clover'],
+        ],
+        Food: [
+          ['🍕', 'pizza'],
+          ['☕', 'coffee'],
+          ['🍩', 'doughnut'],
+          ['🥑', 'avocado'],
+          ['🍜', 'noodles'],
+          ['🍎', 'apple'],
+          ['🧁', 'cupcake'],
+          ['🍉', 'watermelon'],
+        ],
+      },
+      K = Object.keys(E),
+      nav = q(r, 'nav'),
+      g = q(r, '.g'),
+      inp = q(r, 'input'),
+      fs = q(r, 'footer span'),
+      fl = q(r, 'footer small');
+    let tab = 0;
+    nav.innerHTML =
+      K.map(
+        (k, j) =>
+          `<button role="tab" aria-selected="${!j}" aria-label="${k}">${E[k][0][0]}</button>`,
+      ).join('') + '<i></i>';
+    const bar = q(nav, 'i');
+    const show = (list) => {
+      g.innerHTML = list.length
+        ? list.map(([e, n]) => `<button aria-label="${n}" data-n="${n}">${e}</button>`).join('')
+        : '<small style="grid-column:1/-1;color:var(--mute);padding:10px">No emoji found</small>';
+    };
+    const setTab = (j) => {
+      tab = j;
+      qa(nav, 'button').forEach((b, i) => b.setAttribute('aria-selected', i == j));
+      bar.style.translate = j * 100 + '%';
+      inp.value = '';
+      show(E[K[j]]);
+    };
+    qa(nav, 'button').forEach((b, j) => (b.onclick = () => setTab(j)));
+    inp.oninput = () => {
+      const v = inp.value.trim().toLowerCase();
+      if (!v) return setTab(tab);
+      show(K.flatMap((k) => E[k]).filter(([, n]) => n.includes(v)));
+    };
+    const hov = (b) => {
+      if (b) {
+        fs.textContent = b.textContent;
+        fl.textContent = b.dataset.n;
+      }
+    };
+    g.onpointerover = (e) => hov(e.target.closest('button'));
+    g.addEventListener('focusin', (e) => hov(e.target.closest('button')));
+    g.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) {
+        hov(b);
+        fl.textContent = 'Picked ' + b.dataset.n;
+      }
+    };
+    setTab(0);
+  },
+});
+
+}
+UI.at(-1).n = 226;
+UI.at(-1).path = '../components/06-pickers/060-emoji-picker/demo.html';
+/* 227. Colour picker */
+{
+UI.push({
+  id: 'hsv-picker',
+  title: 'Colour picker',
+  desc: 'Drag in the square for shade and along the bar for hue, or use the arrow keys on either handle.',
+  html: `<div class="hsv-picker"><div class="sv"><span class="k" tabindex="0" role="slider" aria-label="Saturation and brightness"></span></div><div class="hu"><span class="k" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360"></span></div><footer><i></i><span aria-live="polite"></span></footer></div>`,
+  init(r) {
+    const w = q(r, '.hsv-picker'),
+      sv = q(r, '.sv'),
+      hu = q(r, '.hu'),
+      [k1, k2] = qa(r, '.k'),
+      out = q(r, 'footer span');
+    let h = 215,
+      s = 0.9,
+      v = 0.95;
+    const hex = () => {
+      const f = (n) => {
+        const k = (n + h / 60) % 6;
+        return v - v * s * Math.max(0, Math.min(k, 4 - k, 1));
+      };
+      return (
+        '#' +
+        [f(5), f(3), f(1)]
+          .map((x) =>
+            Math.round(x * 255)
+              .toString(16)
+              .padStart(2, '0'),
+          )
+          .join('')
+      );
+    };
+    const draw = () => {
+      const c = hex();
+      w.style.setProperty('--h', h);
+      w.style.setProperty('--c', c);
+      k1.style.left = s * 100 + '%';
+      k1.style.top = (1 - v) * 100 + '%';
+      k2.style.left = h / 3.6 + '%';
+      k2.setAttribute('aria-valuenow', Math.round(h));
+      k1.setAttribute(
+        'aria-valuetext',
+        `saturation ${Math.round(s * 100)}%, brightness ${Math.round(v * 100)}%`,
+      );
+      out.textContent = c.toUpperCase();
+    };
+    const P = (el, e) => {
+      const R = el.getBoundingClientRect();
+      return [
+        clamp((e.clientX - R.left) / (R.width || 1), 0, 1),
+        clamp((e.clientY - R.top) / (R.height || 1), 0, 1),
+      ];
+    };
+    drag(sv, {
+      down: (e) => {
+        [s, v] = P(sv, e);
+        v = 1 - v;
+        draw();
+      },
+      move: (e) => {
+        [s, v] = P(sv, e);
+        v = 1 - v;
+        draw();
+      },
+    });
+    drag(hu, {
+      down: (e) => {
+        h = P(hu, e)[0] * 360;
+        draw();
+      },
+      move: (e) => {
+        h = P(hu, e)[0] * 360;
+        draw();
+      },
+    });
+    k1.onkeydown = (e) => {
+      const d = {
+        ArrowLeft: [-0.05, 0],
+        ArrowRight: [0.05, 0],
+        ArrowUp: [0, 0.05],
+        ArrowDown: [0, -0.05],
+      }[e.key];
+      if (d) {
+        e.preventDefault();
+        s = clamp(s + d[0], 0, 1);
+        v = clamp(v + d[1], 0, 1);
+        draw();
+      }
+    };
+    k2.onkeydown = (e) => {
+      const d = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -5, ArrowUp: 5 }[e.key];
+      if (d) {
+        e.preventDefault();
+        h = clamp(h + d, 0, 360);
+        draw();
+      }
+    };
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 227;
+UI.at(-1).path = '../components/06-pickers/070-hsv-picker/demo.html';
+/* 228. Quick date choices */
+{
+UI.push({
+  id: 'quick-dates',
+  title: 'Quick date choices',
+  desc: 'Common choices like Tomorrow or Next Monday show the real date underneath, so nobody has to count days.',
+  html: `<div class="quick-dates"><span>Remind me</span><div class="c" role="group" aria-label="When"></div><p aria-live="polite"></p></div>`,
+  init(r) {
+    const c = q(r, '.c'),
+      p = q(r, 'p'),
+      T = new Date(),
+      f = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' });
+    const add = (n) => {
+      const d = new Date(T);
+      d.setDate(d.getDate() + n);
+      return d;
+    };
+    const nextDow = (w) => {
+      const d = new Date(T);
+      d.setDate(d.getDate() + ((w - d.getDay() + 7) % 7 || 7));
+      return d;
+    };
+    const O = [
+      [
+        'Later today',
+        (() => {
+          const d = new Date(T);
+          d.setHours(Math.min(T.getHours() + 3, 22), 0);
+          return d;
+        })(),
+        1,
+      ],
+      ['Tomorrow', add(1)],
+      ['This weekend', nextDow(6)],
+      ['Next Monday', nextDow(1)],
+      ['In a month', add(30)],
+    ];
+    c.innerHTML = O.map(
+      ([n, d, t], k) =>
+        `<button data-k="${k}" aria-pressed="false">${n}<small>${t ? d.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' }) : f.format(d)}</small></button>`,
+    ).join('');
+    c.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      qa(c, 'button').forEach((x) => x.setAttribute('aria-pressed', x == b));
+      const [n, d] = O[+b.dataset.k];
+      p.textContent = `Reminder set for ${new Intl.DateTimeFormat('en', { dateStyle: 'full' }).format(d)}`;
+    };
+  },
+});
+
+}
+UI.at(-1).n = 228;
+UI.at(-1).path = '../components/06-pickers/080-quick-dates/demo.html';
+/* 229. Size picker */
+{
+UI.push({
+  id: 'size-picker',
+  title: 'Size picker',
+  desc: 'Sold-out sizes stay visible but crossed through; tapping one says so and offers to notify you instead of doing nothing.',
+  html: `<div class="size-picker"><span id="size-picker-l">Size</span><div class="g" role="radiogroup" aria-labelledby="size-picker-l">${['XS', 'S', 'M', 'L', 'XL'].map((s) => `<button role="radio" aria-checked="false" ${s == 'S' || s == 'XL' ? 'aria-disabled="true"' : ''} aria-label="${s}${s == 'S' || s == 'XL' ? ', sold out' : ''}">${s}</button>`).join('')}</div><small aria-live="polite">Pick a size</small></div>`,
+  init(r) {
+    const bs = qa(r, '.g button'),
+      s = q(r, 'small');
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (b.getAttribute('aria-disabled') == 'true') {
+            b.classList.remove('shake');
+            void b.offsetWidth;
+            b.classList.add('shake');
+            s.innerHTML = `${b.textContent} is sold out. <a href="#" style="color:var(--blue)">Email me when it’s back</a>`;
+            q(s, 'a').onclick = (e) => {
+              e.preventDefault();
+              s.textContent = `We’ll email you when ${b.textContent} is back`;
+            };
+            return;
+          }
+          bs.forEach((x) => x.setAttribute('aria-checked', x == b));
+          s.textContent = `Size ${b.textContent} selected`;
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 229;
+UI.at(-1).path = '../components/06-pickers/090-size-picker/demo.html';
+/* 230. Seat map */
+{
+UI.push({
+  id: 'seat-picker',
+  title: 'Seat map',
+  desc: 'Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose.',
+  html: `<div class="seat-picker"><div class="scr">Screen</div><div class="g" role="group" aria-label="Seats"></div><p aria-live="polite">Choose up to 4 seats</p></div>`,
+  init(r) {
+    const g = q(r, '.g'),
+      p = q(r, 'p'),
+      taken = new Set(['A3', 'A4', 'B6', 'C1', 'C2', 'D5', 'D6', 'D7', 'E4']);
+    let h = '';
+    'ABCDE'.split('').forEach((R) => {
+      for (let c = 1; c <= 8; c++) {
+        if (c == 5) h += '<span></span>';
+        const id = R + c;
+        h += `<button aria-pressed="false" ${taken.has(id) ? 'disabled' : ''} aria-label="Seat ${id}${taken.has(id) ? ', taken' : ''}" data-id="${id}"></button>`;
+      }
+    });
+    g.innerHTML = h;
+    g.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      const on = qa(g, '[aria-pressed="true"]');
+      if (b.getAttribute('aria-pressed') == 'false' && on.length >= 4) {
+        p.textContent = 'You can pick up to 4 seats';
+        return;
+      }
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') == 'false');
+      const ids = qa(g, '[aria-pressed="true"]').map((x) => x.dataset.id);
+      p.textContent = ids.length
+        ? `${ids.join(', ')} · ₹${ids.length * 240}`
+        : 'Choose up to 4 seats';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 230;
+UI.at(-1).path = '../components/06-pickers/100-seat-picker/demo.html';
+/* 231. Repeat on days */
+{
+UI.push({
+  id: 'recurrence-days',
+  title: 'Repeat on days',
+  desc: 'Tap the days a habit repeats; the sentence below turns the choice into plain words like “Every weekday”.',
+  html: `<div class="recurrence-days"><span>Repeat on</span><div class="d" role="group" aria-label="Days">${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d, k) => `<button aria-pressed="${k < 5}" aria-label="${d}" data-k="${k}">${d[0]}</button>`).join('')}</div><div class="pre"><button data-p="weekdays">Weekdays</button>·<button data-p="weekends">Weekends</button>·<button data-p="all">Every day</button></div><p aria-live="polite"></p></div>`,
+  init(r) {
+    const bs = qa(r, '.d button'),
+      p = q(r, 'p'),
+      N = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const say = () => {
+      const on = bs.map((b) => b.getAttribute('aria-pressed') == 'true');
+      const k = on
+        .map((x, i) => (x ? i : -1))
+        .filter((i) => i >= 0)
+        .join();
+      p.textContent =
+        k == ''
+          ? 'Never repeats'
+          : k == '0,1,2,3,4,5,6'
+            ? 'Every day'
+            : k == '0,1,2,3,4'
+              ? 'Every weekday'
+              : k == '5,6'
+                ? 'Every weekend'
+                : 'Every ' +
+                  on
+                    .map((x, i) => (x ? N[i] : ''))
+                    .filter(Boolean)
+                    .join(', ')
+                    .replace(/, ([^,]*)$/, ' and $1');
+    };
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+          say();
+        }),
+    );
+    qa(r, '.pre button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const P = { weekdays: [0, 1, 2, 3, 4], weekends: [5, 6], all: [0, 1, 2, 3, 4, 5, 6] }[
+            b.dataset.p
+          ];
+          bs.forEach((x, i) => x.setAttribute('aria-pressed', P.includes(i)));
+          say();
+        }),
+    );
+    say();
+  },
+});
+
+}
+UI.at(-1).n = 231;
+UI.at(-1).path = '../components/06-pickers/110-recurrence-days/demo.html';
+/* 232. Phone country code */
+{
+UI.push({
+  id: 'country-code',
+  title: 'Phone country code',
+  desc: 'The flag and code sit inside the phone field; the list is searchable by country name or code.',
+  html: `<div class="country-code"><label for="country-code-n">Mobile number</label><div class="f"><button class="cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><span class="fl">🇮🇳</span><span class="co">+91</span>${ic('chD', 12, 2.5)}</button><input id="country-code-n" inputmode="tel" placeholder="98765 43210" autocomplete="off"></div><div class="pop" hidden><input aria-label="Search countries" placeholder="Search"><ul role="listbox"></ul></div></div>`,
+  init(r) {
+    const C = [
+      ['🇮🇳', 'India', '+91'],
+      ['🇺🇸', 'United States', '+1'],
+      ['🇬🇧', 'United Kingdom', '+44'],
+      ['🇦🇪', 'United Arab Emirates', '+971'],
+      ['🇸🇬', 'Singapore', '+65'],
+      ['🇦🇺', 'Australia', '+61'],
+      ['🇩🇪', 'Germany', '+49'],
+      ['🇯🇵', 'Japan', '+81'],
+      ['🇧🇷', 'Brazil', '+55'],
+      ['🇰🇪', 'Kenya', '+254'],
+    ];
+    const b = q(r, '.cc'),
+      pop = q(r, '.pop'),
+      s = q(pop, 'input'),
+      ul = q(r, 'ul'),
+      num = q(r, '#country-code-n');
+    let L = C,
+      a = 0;
+    const draw = () => {
+      ul.innerHTML =
+        L.map(
+          (c, k) =>
+            `<li role="option" data-k="${k}" class="${k == a ? 'a' : ''}">${c[0]} ${c[1]}<span>${c[2]}</span></li>`,
+        ).join('') || '<li>No match</li>';
+    };
+    const open = (o) => {
+      pop.hidden = !o;
+      b.setAttribute('aria-expanded', o);
+      if (o) {
+        s.value = '';
+        L = C;
+        a = 0;
+        draw();
+        s.focus();
+      }
+    };
+    const pick = (k) => {
+      const c = L[k];
+      if (!c) return;
+      q(b, '.fl').textContent = c[0];
+      q(b, '.co').textContent = c[2];
+      open(false);
+      num.focus();
+    };
+    b.onclick = () => open(pop.hidden);
+    s.oninput = () => {
+      const v = s.value.toLowerCase().replace('+', '');
+      L = C.filter((c) => c[1].toLowerCase().includes(v) || c[2].includes(v));
+      a = 0;
+      draw();
+    };
+    s.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, L.length - 1);
+        draw();
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    ul.onclick = (e) => {
+      const li = e.target.closest('li[data-k]');
+      if (li) pick(+li.dataset.k);
+    };
+    outside(r, () => {
+      if (!pop.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 232;
+UI.at(-1).path = '../components/06-pickers/120-country-code/demo.html';
+/* 233. Duration picker */
+{
+UI.push({
+  id: 'duration-picker',
+  title: 'Duration picker',
+  desc: 'Hours and minutes step up and down with a rolling digit, and minutes carry over into hours past 55.',
+  html: `<div class="duration-picker"><span>Timer length</span><div class="row2"><div class="u" data-u="h"><button aria-label="More hours">${ic('chD', 14, 2.5).replace('<svg', '<svg style="rotate:180deg"')}</button><output aria-live="polite" aria-label="Hours"><span>0</span></output><button aria-label="Fewer hours">${ic('chD', 14, 2.5)}</button><small>hours</small></div><div class="u" data-u="m"><button aria-label="More minutes">${ic('chD', 14, 2.5).replace('<svg', '<svg style="rotate:180deg"')}</button><output aria-live="polite" aria-label="Minutes"><span>25</span></output><button aria-label="Fewer minutes">${ic('chD', 14, 2.5)}</button><small>minutes</small></div></div><div class="pre"><button data-m="5">5 min</button><button data-m="25">25 min</button><button data-m="90">1 h 30</button></div></div>`,
+  init(r) {
+    let t = 25;
+    const [oh, om] = qa(r, 'output');
+    const put = (o, v, dir) => {
+      if (o.textContent == String(v)) return;
+      o.innerHTML = `<span style="--a:${dir > 0 ? 'duration-picker-up' : 'duration-picker-dn'}">${v}</span>`;
+    };
+    const set = (n, dir) => {
+      t = clamp(n, 0, 23 * 60 + 55);
+      put(oh, Math.floor(t / 60), dir);
+      put(om, String(t % 60).padStart(2, '0'), dir);
+    };
+    qa(r, '.u').forEach((u) => {
+      const st = u.dataset.u == 'h' ? 60 : 5,
+        [up, dn] = qa(u, 'button');
+      up.onclick = () => set(t + st, 1);
+      dn.onclick = () => set(t - st, -1);
+    });
+    qa(r, '.pre button').forEach(
+      (b) => (b.onclick = () => set(+b.dataset.m, +b.dataset.m > t ? 1 : -1)),
+    );
+    set(25, 1);
+  },
+});
+
+}
+UI.at(-1).n = 233;
+UI.at(-1).path = '../components/06-pickers/130-duration-picker/demo.html';
+/* 234. Font picker */
+{
+UI.push({
+  id: 'font-picker',
+  title: 'Font picker',
+  desc: 'Each option is written in its own typeface, and hovering previews it on the sample text before you choose.',
+  html: `<div class="font-picker"><span id="font-picker-l">Heading font</span><ul role="listbox" aria-labelledby="font-picker-l" tabindex="0"></ul><div class="pv">The quick brown fox jumps over the lazy dog</div></div>`,
+  init(r) {
+    const F = [
+        ['System', 'system-ui'],
+        ['Serif', 'Georgia,serif'],
+        ['Mono', 'ui-monospace,monospace'],
+        ['Rounded', 'ui-rounded,"Arial Rounded MT Bold",system-ui'],
+        ['Condensed', '"Arial Narrow",sans-serif-condensed,system-ui'],
+      ],
+      ul = q(r, 'ul'),
+      pv = q(r, '.pv');
+    let sel = 0;
+    ul.innerHTML = F.map(
+      ([n, f], k) =>
+        `<li role="option" tabindex="-1" data-k="${k}" style="font-family:${f}" aria-selected="${!k}">${n}${ic('check', 14, 3)}</li>`,
+    ).join('');
+    const L = qa(ul, 'li');
+    const prev = (k) => {
+      pv.style.fontFamily = F[k][1];
+    };
+    const pick = (k) => {
+      sel = k;
+      L.forEach((l, i) => l.setAttribute('aria-selected', i == k));
+      prev(k);
+    };
+    L.forEach((l, k) => {
+      l.onpointerenter = () => prev(k);
+      l.onclick = () => pick(k);
+      l.onfocus = () => prev(k);
+    });
+    ul.onpointerleave = () => prev(sel);
+    ul.onkeydown = (e) => {
+      const i = L.indexOf(document.activeElement);
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        L[clamp((i < 0 ? sel : i) + (e.key == 'ArrowDown' ? 1 : -1), 0, L.length - 1)].focus();
+      } else if (e.key == 'Enter' && i >= 0) pick(i);
+    };
+    pick(0);
+  },
+});
+
+}
+UI.at(-1).n = 234;
+UI.at(-1).path = '../components/06-pickers/140-font-picker/demo.html';
+/* 235. Avatar picker */
+{
+UI.push({
+  id: 'avatar-picker',
+  title: 'Avatar picker',
+  desc: 'Pick a face and a background colour; the large preview pops each time it changes.',
+  html: `<div class="avatar-picker"><div class="big" aria-hidden="true"><span>🦊</span></div><div class="g" role="radiogroup" aria-label="Avatar">${[
+    ['🦊', 'Fox'],
+    ['🐼', 'Panda'],
+    ['🐸', 'Frog'],
+    ['🦉', 'Owl'],
+    ['🐙', 'Octopus'],
+  ]
+    .map(([e, n], k) => `<button role="radio" aria-checked="${!k}" aria-label="${n}">${e}</button>`)
+    .join('')}</div><div class="cl" role="radiogroup" aria-label="Background">${[
+    ['#ffe2cc', 'Peach'],
+    ['#d7f0e0', 'Mint'],
+    ['#dbe7ff', 'Sky'],
+    ['#f2ddff', 'Lilac'],
+    ['#fff1b8', 'Butter'],
+  ]
+    .map(
+      ([c, n], k) =>
+        `<button role="radio" aria-checked="${!k}" aria-label="${n}" style="--c:${c}" data-c="${c}"></button>`,
+    )
+    .join('')}</div></div>`,
+  init(r) {
+    const big = q(r, '.big');
+    const pop = (e) => {
+      big.innerHTML = `<span style="--a:avatar-picker-pop">${e}</span>`;
+    };
+    const grp = (sel, fn) => {
+      const bs = qa(r, sel + ' button');
+      bs.forEach(
+        (b) =>
+          (b.onclick = () => {
+            bs.forEach((x) => x.setAttribute('aria-checked', x == b));
+            fn(b);
+          }),
+      );
+    };
+    grp('.g', (b) => pop(b.textContent));
+    grp('.cl', (b) => {
+      big.style.setProperty('--bgc', b.dataset.c);
+      pop(q(big, 'span').textContent);
+    });
+    big.style.setProperty('--bgc', '#ffe2cc');
+  },
+});
+
+}
+UI.at(-1).n = 235;
+UI.at(-1).path = '../components/06-pickers/150-avatar-picker/demo.html';
+/* 236. Gradient builder */
+{
+UI.push({
+  id: 'gradient-builder',
+  title: 'Gradient builder',
+  desc: 'Set two colour stops and an angle; the preview and the CSS line update together so you can copy the result.',
+  html: `<div class="gradient-builder"><div class="pv" aria-hidden="true"></div><div class="bar"><label style="left:0%"><input type="color" value="#ff7a59" aria-label="Start colour"></label><label style="left:100%"><input type="color" value="#7a5cff" aria-label="End colour"></label></div><div class="row2"><span>Angle</span><input type="range" min="0" max="360" value="135" aria-label="Angle"><b>135°</b></div><code aria-live="polite"></code></div>`,
+  init(r) {
+    const w = q(r, '.gradient-builder'),
+      [a, b] = qa(r, 'input[type=color]'),
+      ang = q(r, 'input[type=range]'),
+      o = q(r, 'b'),
+      code = q(r, 'code');
+    const up = () => {
+      w.style.setProperty('--a', a.value);
+      w.style.setProperty('--b', b.value);
+      w.style.setProperty('--ang', ang.value + 'deg');
+      o.textContent = ang.value + '°';
+      code.textContent = `background: linear-gradient(${ang.value}deg, ${a.value}, ${b.value});`;
+    };
+    [a, b, ang].forEach((i) => i.addEventListener('input', up));
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 236;
+UI.at(-1).path = '../components/06-pickers/160-gradient-builder/demo.html';
+/* 237. Time zone picker */
+{
+UI.push({
+  id: 'timezone-picker',
+  title: 'Time zone picker',
+  desc: 'Each city shows its current local time with a sun or moon, so you see at a glance who is awake before you choose.',
+  html: `<div class="timezone-picker"><input aria-label="Search cities" placeholder="Search a city"><ul></ul></div>`,
+  init(r) {
+    const Z = [
+        ['Kolkata', 'Asia/Kolkata'],
+        ['London', 'Europe/London'],
+        ['New York', 'America/New_York'],
+        ['San Francisco', 'America/Los_Angeles'],
+        ['Tokyo', 'Asia/Tokyo'],
+        ['Dubai', 'Asia/Dubai'],
+        ['Sydney', 'Australia/Sydney'],
+        ['Berlin', 'Europe/Berlin'],
+        ['São Paulo', 'America/Sao_Paulo'],
+        ['Nairobi', 'Africa/Nairobi'],
+      ],
+      ul = q(r, 'ul'),
+      inp = q(r, 'input');
+    let sel = 'Asia/Kolkata';
+    const draw = () => {
+      const v = inp.value.trim().toLowerCase(),
+        now = new Date();
+      const L = Z.filter((z) => z[0].toLowerCase().includes(v));
+      ul.innerHTML =
+        L.map(([c, z]) => {
+          let t = '',
+            h = 12;
+          try {
+            t = now.toLocaleTimeString('en', { timeZone: z, hour: 'numeric', minute: '2-digit' });
+            h = +now.toLocaleString('en', { timeZone: z, hour: 'numeric', hour12: false }) % 24;
+          } catch (e) {}
+          const nm = v
+            ? escH(c).replace(
+                new RegExp('(' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'),
+                '<mark>$1</mark>',
+              )
+            : escH(c);
+          return `<li><button aria-pressed="${z == sel}" data-z="${z}"><i aria-hidden="true">${h >= 7 && h < 19 ? '☀️' : '🌙'}</i><span>${nm}</span><small>${t}</small></button></li>`;
+        }).join('') || '<li style="padding:8px;color:var(--mute)">No city found</li>';
+    };
+    inp.oninput = draw;
+    ul.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) {
+        sel = b.dataset.z;
+        draw();
+      }
+    };
+    draw();
+    const t = setInterval(() => {
+      if (!r.isConnected) return clearInterval(t);
+      draw();
+    }, 30000);
+  },
+});
+
+}
+UI.at(-1).n = 237;
+UI.at(-1).path = '../components/06-pickers/170-timezone-picker/demo.html';
+/* 238. Icon picker */
+{
+UI.push({
+  id: 'icon-picker',
+  title: 'Icon picker',
+  desc: 'A searchable grid of icons; matching is by name and by related words, so “trash” finds the bin.',
+  html: `<div class="icon-picker"><input aria-label="Search icons" placeholder="Search icons, e.g. trash"><div class="g" role="group" aria-label="Icons"></div><footer aria-live="polite">Pick an icon</footer></div>`,
+  init(r) {
+    const I = [
+        ['bin', 'trash delete remove'],
+        ['search', 'find magnifier'],
+        ['check', 'done tick'],
+        ['bell', 'notification alert'],
+        ['star', 'favourite'],
+        ['heart', 'like love'],
+        ['home', 'house'],
+        ['chat', 'message comment'],
+        ['folder', 'directory'],
+        ['gear', 'settings cog'],
+        ['user', 'person profile account'],
+        ['moon', 'dark night'],
+        ['sun', 'light day'],
+        ['lock', 'secure private'],
+        ['cloud', 'upload sync'],
+        ['mic', 'voice record'],
+        ['img', 'picture photo image'],
+        ['pin', 'location map'],
+        ['send', 'share paper plane'],
+        ['book', 'read docs'],
+        ['eye', 'view show'],
+        ['clip', 'attach paperclip'],
+        ['edit', 'pencil write'],
+        ['copy', 'duplicate'],
+      ].filter(([k]) => ic(k, 1, 1)),
+      g = q(r, '.g'),
+      inp = q(r, 'input'),
+      f = q(r, 'footer');
+    let sel = '';
+    const draw = () => {
+      const v = inp.value.trim().toLowerCase();
+      const L = I.filter(([k, t]) => !v || k.includes(v) || t.includes(v));
+      g.innerHTML =
+        L.map(
+          ([k]) =>
+            `<button data-k="${k}" aria-label="${k}" aria-pressed="${k == sel}">${ic(k, 18, 2)}</button>`,
+        ).join('') || '<span style="grid-column:1/-1;padding:8px">No icons match</span>';
+    };
+    inp.oninput = draw;
+    g.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) {
+        sel = b.dataset.k;
+        f.textContent = 'Picked “' + sel + '”';
+        draw();
+      }
+    };
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 238;
+UI.at(-1).path = '../components/06-pickers/180-icon-picker/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

@@ -1,0 +1,57 @@
+.hsv-picker {
+  width: 220px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hsv-picker .sv {
+  position: relative;
+  height: 130px;
+  border-radius: 10px;
+  background:
+    linear-gradient(transparent, #000), linear-gradient(90deg, #fff, hsl(var(--h) 100% 50%));
+  touch-action: none;
+  cursor: crosshair;
+}
+.hsv-picker .hu {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, #f0f, red);
+  touch-action: none;
+}
+.hsv-picker .k {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0/0.4);
+  background: var(--c);
+  outline: none;
+}
+.hsv-picker .hu .k {
+  top: 50%;
+}
+.hsv-picker .k:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.hsv-picker footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 13px ui-monospace,
+    monospace;
+}
+.hsv-picker footer i {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--c);
+}

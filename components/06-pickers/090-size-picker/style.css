@@ -1,0 +1,50 @@
+.size-picker {
+  font-size: 13px;
+  color: var(--mute);
+  width: 250px;
+}
+.size-picker .g {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.size-picker button {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 700 14px system-ui;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.size-picker button[aria-checked='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.size-picker button[aria-disabled='true'] {
+  color: var(--s3);
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--s1) 6px 7px);
+}
+.size-picker button.shake {
+  animation: size-picker-s 0.35s;
+}
+.size-picker small {
+  display: block;
+  margin-top: 8px;
+  min-height: 16px;
+}
+@keyframes size-picker-s {
+  25% {
+    translate: -4px;
+  }
+  75% {
+    translate: 4px;
+  }
+}
