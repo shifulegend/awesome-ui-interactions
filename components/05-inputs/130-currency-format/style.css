@@ -1,0 +1,38 @@
+.currency-format {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.currency-format .f {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  margin-top: 6px;
+}
+.currency-format .f:focus-within {
+  border-color: var(--blue);
+}
+.currency-format b {
+  font-size: 20px;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.currency-format input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 20px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.currency-format small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}

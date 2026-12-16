@@ -1,0 +1,76 @@
+.username-check {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.username-check .f {
+  position: relative;
+  margin-top: 6px;
+}
+.username-check input {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 38px 0 26px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.username-check .f::before {
+  content: '@';
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.username-check .ic {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.username-check[data-s='busy'] .ic::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+.username-check[data-s='ok'] input {
+  border-color: var(--green);
+}
+.username-check[data-s='ok'] .ic {
+  color: var(--green);
+}
+.username-check[data-s='taken'] input {
+  border-color: var(--red);
+}
+.username-check[data-s='taken'] .ic {
+  color: var(--red);
+}
+.username-check small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+.username-check[data-s='taken'] small {
+  color: var(--red);
+}
+.username-check[data-s='ok'] small {
+  color: var(--green);
+}
+.username-check .sg {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  padding: 0 4px;
+  font-size: 13px;
+}

@@ -1,0 +1,42 @@
+.underline-grow {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 240px;
+}
+.underline-grow label {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  color: var(--mute);
+}
+.underline-grow input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+}
+.underline-grow label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--blue);
+  scale: 0 1;
+  transition: scale 0.3s var(--out);
+}
+.underline-grow label:focus-within::after {
+  scale: 1 1;
+}
+.underline-grow label:focus-within {
+  color: var(--blue);
+}

@@ -6,7 +6,7 @@
     <title>Text fields and forms · Awesome UI interactions</title>
     <meta
       name="description"
-      content="9 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="24 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1115,6 +1115,713 @@ main {
   scale: 0.9;
 }
 
+/* 175. Growing underline */
+.underline-grow {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 240px;
+}
+.underline-grow label {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  color: var(--mute);
+}
+.underline-grow input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+}
+.underline-grow label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--blue);
+  scale: 0 1;
+  transition: scale 0.3s var(--out);
+}
+.underline-grow label:focus-within::after {
+  scale: 1 1;
+}
+.underline-grow label:focus-within {
+  color: var(--blue);
+}
+
+/* 176. Valid tick */
+.valid-tick {
+  width: 250px;
+  font-size: 13px;
+}
+.valid-tick label {
+  display: block;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+.valid-tick .f {
+  position: relative;
+}
+.valid-tick input {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  padding: 0 40px 0 12px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.valid-tick .f.ok input {
+  border-color: var(--green);
+}
+.valid-tick svg {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  color: var(--green);
+}
+.valid-tick path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+.valid-tick .f.ok path {
+  stroke-dashoffset: 0;
+}
+
+/* 177. Clear button */
+.clearable-input {
+  position: relative;
+  width: 250px;
+}
+.clearable-input input {
+  width: 100%;
+  height: 42px;
+  border-radius: 21px;
+  border: 1.5px solid var(--line);
+  padding: 0 40px 0 16px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+}
+.clearable-input button {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s3);
+  color: var(--ink);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  scale: 0;
+  rotate: -90deg;
+  transition: 0.25s var(--spring);
+}
+.clearable-input.has button {
+  scale: 1;
+  rotate: 0deg;
+}
+.clearable-input input.out {
+  animation: clearable-input-o 0.25s;
+}
+@keyframes clearable-input-o {
+  50% {
+    color: transparent;
+    letter-spacing: 0.3em;
+  }
+}
+
+/* 178. Amount formatting */
+.currency-format {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.currency-format .f {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  margin-top: 6px;
+}
+.currency-format .f:focus-within {
+  border-color: var(--blue);
+}
+.currency-format b {
+  font-size: 20px;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.currency-format input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 20px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.currency-format small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+/* 179. Phone mask */
+.phone-mask {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.phone-mask .f {
+  position: relative;
+  margin-top: 6px;
+  font:
+    500 17px ui-monospace,
+    monospace;
+}
+.phone-mask input,
+.phone-mask .gh {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  padding: 0 14px;
+  font: inherit;
+  letter-spacing: 0.02em;
+}
+.phone-mask input {
+  position: relative;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+.phone-mask .gh {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--s3);
+  border: 1.5px solid transparent;
+  white-space: pre;
+  pointer-events: none;
+}
+.phone-mask .gh span {
+  color: transparent;
+}
+.phone-mask .f {
+  background: var(--card);
+  border-radius: 12px;
+}
+
+/* 180. Card number field */
+.card-number {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.card-number .f {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  margin-top: 6px;
+}
+.card-number input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font:
+    500 16px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.card-number .b {
+  width: 40px;
+  height: 26px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font: 800 10px system-ui;
+  color: #fff;
+  background: var(--s3);
+  transition:
+    background-color 0.3s,
+    scale 0.3s var(--spring);
+}
+.card-number .b.hit {
+  scale: 1.1;
+}
+.card-number small {
+  display: block;
+  margin-top: 6px;
+}
+
+/* 181. Date mask */
+.date-mask {
+  width: 220px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.date-mask input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 14px;
+  font:
+    500 17px ui-monospace,
+    monospace;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+.date-mask input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.date-mask small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+.date-mask small.bad {
+  color: var(--red);
+}
+
+/* 182. Rotating placeholder */
+.rotating-placeholder {
+  position: relative;
+  width: 260px;
+}
+.rotating-placeholder input {
+  width: 100%;
+  height: 46px;
+  border-radius: 23px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 18px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.rotating-placeholder .ph {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  height: 46px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--mute);
+  font-size: 15px;
+}
+.rotating-placeholder .ph span {
+  display: block;
+  line-height: 46px;
+}
+.rotating-placeholder .ph span.in {
+  animation: rotating-placeholder-i 0.45s var(--out);
+}
+.rotating-placeholder.typed .ph {
+  display: none;
+}
+@keyframes rotating-placeholder-i {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}
+
+/* 183. Notched outline */
+.notched-outline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 240px;
+}
+.notched-outline label {
+  position: relative;
+  display: block;
+}
+.notched-outline input {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: none;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.notched-outline span {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  padding: 0 4px;
+  background: var(--card);
+  color: var(--mute);
+  font-size: 15px;
+  pointer-events: none;
+  transition: 0.2s var(--out);
+}
+.notched-outline input:focus {
+  border-color: var(--blue);
+}
+.notched-outline input:focus + span,
+.notched-outline input:not(:placeholder-shown) + span {
+  top: -9px;
+  font-size: 12px;
+}
+.notched-outline input:focus + span {
+  color: var(--blue);
+}
+
+/* 184. Password rules */
+.password-rules {
+  width: 250px;
+  font-size: 13px;
+}
+.password-rules input {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.password-rules ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mute);
+  transition: color 0.2s;
+}
+.password-rules li i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: grid;
+  place-items: center;
+  transition: 0.25s var(--spring);
+}
+.password-rules li i svg {
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.password-rules li.ok {
+  color: var(--green);
+}
+.password-rules li.ok i {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.password-rules li.ok i svg {
+  scale: 1;
+}
+
+/* 185. Caps Lock warning */
+.caps-lock-warning {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.caps-lock-warning input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.caps-lock-warning p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #a06a00;
+  font-weight: 600;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: 0.2s var(--out);
+}
+.caps-lock-warning.on p {
+  opacity: 1;
+  translate: 0 0;
+}
+.caps-lock-warning.on input {
+  border-color: var(--amber);
+}
+
+/* 186. Copy field */
+.copy-field {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.copy-field .f {
+  display: flex;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--s1);
+  overflow: hidden;
+}
+.copy-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0 12px;
+  height: 42px;
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.copy-field button {
+  position: relative;
+  width: 76px;
+  border: 0;
+  border-left: 1.5px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+}
+.copy-field button span {
+  display: block;
+  transition: translate 0.3s var(--out);
+}
+.copy-field button span + span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  translate: 0 100%;
+}
+.copy-field button.ok span:first-child {
+  translate: 0 -100%;
+}
+.copy-field button.ok span + span {
+  translate: 0 0;
+}
+.copy-field input::selection {
+  background: rgb(10 92 255/0.25);
+}
+
+/* 187. Words and reading time */
+.word-count-time {
+  width: 270px;
+  font-size: 13px;
+}
+.word-count-time textarea {
+  width: 100%;
+  height: 110px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+}
+.word-count-time footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.word-count-time b {
+  font-weight: 600;
+  display: inline-block;
+}
+.word-count-time b.tick {
+  animation: word-count-time-t 0.25s;
+}
+@keyframes word-count-time-t {
+  50% {
+    color: var(--blue);
+    translate: 0 -2px;
+  }
+}
+
+/* 188. Autosave status */
+.autosave-status {
+  width: 270px;
+  font-size: 13px;
+}
+.autosave-status header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  color: var(--mute);
+}
+.autosave-status .st {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.autosave-status .st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s3);
+}
+.autosave-status[data-s='saving'] .st i {
+  background: var(--amber);
+  animation: autosave-status-p 1s infinite;
+}
+.autosave-status[data-s='saved'] .st i {
+  background: var(--green);
+}
+.autosave-status textarea {
+  width: 100%;
+  height: 100px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+}
+@keyframes autosave-status-p {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* 189. Username check */
+.username-check {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.username-check .f {
+  position: relative;
+  margin-top: 6px;
+}
+.username-check input {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 38px 0 26px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.username-check .f::before {
+  content: '@';
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.username-check .ic {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.username-check[data-s='busy'] .ic::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+.username-check[data-s='ok'] input {
+  border-color: var(--green);
+}
+.username-check[data-s='ok'] .ic {
+  color: var(--green);
+}
+.username-check[data-s='taken'] input {
+  border-color: var(--red);
+}
+.username-check[data-s='taken'] .ic {
+  color: var(--red);
+}
+.username-check small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+.username-check[data-s='taken'] small {
+  color: var(--red);
+}
+.username-check[data-s='ok'] small {
+  color: var(--green);
+}
+.username-check .sg {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  padding: 0 4px;
+  font-size: 13px;
+}
+
 </style>
   </head>
   <body style="--c:#e6261f">
@@ -1122,7 +1829,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Text fields and forms</h1>
       <p class="lede">
-        Numbers 166 to 174. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 166 to 189. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1612,6 +2319,475 @@ UI.push({
 }
 UI.at(-1).n = 174;
 UI.at(-1).path = '../components/05-inputs/090-auto-grow-composer/demo.html';
+/* 175. Growing underline */
+{
+UI.push({
+  id: 'underline-grow',
+  title: 'Growing underline',
+  desc: 'Focusing a field draws a coloured underline out from its centre and tints the label.',
+  html: `<div class="underline-grow"><label>Full name<input autocomplete="off"></label><label>City<input autocomplete="off"></label></div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 175;
+UI.at(-1).path = '../components/05-inputs/100-underline-grow/demo.html';
+/* 176. Valid tick */
+{
+UI.push({
+  id: 'valid-tick',
+  title: 'Valid tick',
+  desc: 'As soon as the email looks right, the border turns green and a tick draws itself inside the field.',
+  html: `<div class="valid-tick"><label for="valid-tick-i">Email</label><div class="f"><input id="valid-tick-i" type="email" placeholder="you@example.com" autocomplete="off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      f = q(r, '.f');
+    i.oninput = () => {
+      const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(i.value);
+      f.classList.toggle('ok', ok);
+      i.setAttribute('aria-invalid', i.value && !ok ? 'true' : 'false');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 176;
+UI.at(-1).path = '../components/05-inputs/110-valid-tick/demo.html';
+/* 177. Clear button */
+{
+UI.push({
+  id: 'clearable-input',
+  title: 'Clear button',
+  desc: 'A clear button spins in once there is text, and clearing makes the text spread and vanish.',
+  html: `<div class="clearable-input"><input aria-label="Note title" value="Groceries for Sunday"><button aria-label="Clear">${ic('x', 12, 3)}</button></div>`,
+  init(r) {
+    const w = q(r, '.clearable-input'),
+      i = q(w, 'input'),
+      b = q(w, 'button');
+    const up = () => w.classList.toggle('has', !!i.value);
+    i.oninput = up;
+    up();
+    b.onclick = () => {
+      i.classList.add('out');
+      later(RM ? 0 : 200, () => {
+        i.value = '';
+        i.classList.remove('out');
+        up();
+        i.focus();
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 177;
+UI.at(-1).path = '../components/05-inputs/120-clearable-input/demo.html';
+/* 178. Amount formatting */
+{
+UI.push({
+  id: 'currency-format',
+  title: 'Amount formatting',
+  desc: 'Commas appear as you type an amount, the caret stays where it was, and the amount is spelled out underneath.',
+  html: `<div class="currency-format"><label for="currency-format-i">Amount</label><div class="f"><b aria-hidden="true">₹</b><input id="currency-format-i" inputmode="decimal" autocomplete="off" placeholder="0"></div><small aria-live="polite"></small></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      s = q(r, 'small');
+    const words = (n) =>
+      n >= 1e7
+        ? (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore'
+        : n >= 1e5
+          ? (n / 1e5).toFixed(2).replace(/\.?0+$/, '') + ' lakh'
+          : n >= 1e3
+            ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + ' thousand'
+            : '';
+    i.oninput = () => {
+      const pos = i.selectionStart ?? i.value.length,
+        digitsBefore = i.value.slice(0, pos).replace(/[^\d.]/g, '').length;
+      let [a, b] = i.value.replace(/[^\d.]/g, '').split('.');
+      a = (a || '').replace(/^0+(?=\d)/, '');
+      const n = +a || 0;
+      const fmt = a ? n.toLocaleString('en-IN') : '';
+      i.value = fmt + (b !== undefined ? '.' + b.slice(0, 2) : '');
+      let k = 0,
+        p = 0;
+      while (p < i.value.length && k < digitsBefore) {
+        if (/[\d.]/.test(i.value[p])) k++;
+        p++;
+      }
+      try {
+        i.setSelectionRange(p, p);
+      } catch {}
+      s.textContent = words(n) ? '₹ ' + words(n) : '';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 178;
+UI.at(-1).path = '../components/05-inputs/130-currency-format/demo.html';
+/* 179. Phone mask */
+{
+UI.push({
+  id: 'phone-mask',
+  title: 'Phone mask',
+  desc: 'Type only digits; spaces slot in for you, and the rest of the pattern waits faintly ahead of the caret.',
+  html: `<div class="phone-mask"><label for="phone-mask-i">Mobile number</label><div class="f"><div class="gh" aria-hidden="true"><span></span>+91 00000 00000</div><input id="phone-mask-i" inputmode="tel" autocomplete="off"></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      g = q(r, '.gh'),
+      M = '+91 00000 00000';
+    i.oninput = () => {
+      const d = i.value
+        .replace(/^\+?91/, '')
+        .replace(/\D/g, '')
+        .slice(0, 10);
+      let o = '';
+      if (d.length) {
+        o = '+91 ' + d.slice(0, 5) + (d.length > 5 ? ' ' + d.slice(5) : '');
+      }
+      i.value = o;
+      g.innerHTML = `<span>${o}</span>${M.slice(o.length)}`;
+    };
+  },
+});
+
+}
+UI.at(-1).n = 179;
+UI.at(-1).path = '../components/05-inputs/140-phone-mask/demo.html';
+/* 180. Card number field */
+{
+UI.push({
+  id: 'card-number',
+  title: 'Card number field',
+  desc: 'Groups the digits in fours as you type and recognises the card type from the first digits. A demo only: nothing is stored or sent.',
+  html: `<div class="card-number"><label for="card-number-i">Card number (demo)</label><div class="f"><input id="card-number-i" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456"><span class="b" aria-live="polite">CARD</span></div><small>Try a number starting with 4, 5 or 6</small></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      b = q(r, '.b'),
+      T = [
+        [/^4/, 'VISA', '#1a1f71'],
+        [/^5[1-5]/, 'MC', '#eb001b'],
+        [/^6/, 'RuPay', '#097a44'],
+        [/^3[47]/, 'AMEX', '#2e77bb'],
+      ];
+    i.oninput = () => {
+      const d = i.value.replace(/\D/g, '').slice(0, 16);
+      i.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+      const t = T.find(([re]) => re.test(d));
+      const was = b.textContent;
+      b.textContent = t ? t[1] : 'CARD';
+      b.style.background = t ? t[2] : '';
+      if (was != b.textContent) {
+        b.classList.add('hit');
+        later(250, () => b.classList.remove('hit'));
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 180;
+UI.at(-1).path = '../components/05-inputs/150-card-number/demo.html';
+/* 181. Date mask */
+{
+UI.push({
+  id: 'date-mask',
+  title: 'Date mask',
+  desc: 'Slashes appear between day, month and year as you type, and impossible dates are caught straight away.',
+  html: `<div class="date-mask"><label for="date-mask-i">Date of birth</label><input id="date-mask-i" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><small aria-live="polite"></small></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      s = q(r, 'small');
+    i.oninput = (e) => {
+      let d = i.value.replace(/\D/g, '').slice(0, 8);
+      const del = e.inputType && e.inputType.startsWith('delete');
+      let o = d.slice(0, 2);
+      if (d.length > 2 || (!del && d.length == 2)) o += '/';
+      o += d.slice(2, 4);
+      if (d.length > 4 || (!del && d.length == 4)) o += '/';
+      o += d.slice(4);
+      i.value = o;
+      const [dd, mm, yy] = [+d.slice(0, 2), +d.slice(2, 4), +d.slice(4)];
+      let msg = '';
+      if (d.length >= 2 && (dd < 1 || dd > 31)) msg = 'Day must be 1 to 31';
+      else if (d.length >= 4 && (mm < 1 || mm > 12)) msg = 'Month must be 1 to 12';
+      else if (d.length == 8) {
+        const dt = new Date(yy, mm - 1, dd);
+        if (dt.getDate() != dd) msg = 'That date does not exist';
+        else
+          s.textContent = dt.toLocaleDateString('en-GB', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+      }
+      i.setAttribute('aria-invalid', !!msg);
+      s.classList.toggle('bad', !!msg);
+      if (msg || d.length < 8) s.textContent = msg;
+    };
+  },
+});
+
+}
+UI.at(-1).n = 181;
+UI.at(-1).path = '../components/05-inputs/160-date-mask/demo.html';
+/* 182. Rotating placeholder */
+{
+UI.push({
+  id: 'rotating-placeholder',
+  title: 'Rotating placeholder',
+  desc: 'The hint text cycles through example searches, sliding up one after another until you type.',
+  html: `<div class="rotating-placeholder"><input aria-label="Ask anything"><div class="ph" aria-hidden="true">Try “<span style="display:inline-block"></span>”</div></div>`,
+  init(r) {
+    const w = q(r, '.rotating-placeholder'),
+      i = q(w, 'input'),
+      ph = q(w, '.ph'),
+      E = ['quiet cafes nearby', 'flights to Goa', 'a recipe with spinach', 'how tides work'];
+    let k = 0;
+    const show = () => {
+      ph.innerHTML = `<span class="in">Try “${E[k++ % E.length]}”</span>`;
+    };
+    show();
+    const t = setInterval(() => {
+      if (!w.isConnected) {
+        clearInterval(t);
+        return;
+      }
+      if (!i.value && document.activeElement != i) show();
+    }, 2400);
+    i.oninput = () => w.classList.toggle('typed', !!i.value);
+    i.onfocus = () => (ph.style.opacity = 0.5);
+    i.onblur = () => (ph.style.opacity = '');
+  },
+});
+
+}
+UI.at(-1).n = 182;
+UI.at(-1).path = '../components/05-inputs/170-rotating-placeholder/demo.html';
+/* 183. Notched outline */
+{
+UI.push({
+  id: 'notched-outline',
+  title: 'Notched outline',
+  desc: 'The label rises into the border and the outline opens a gap around it, like a cut in the frame.',
+  html: `<div class="notched-outline"><label><input placeholder=" " autocomplete="off"><span>Company</span></label><label><input placeholder=" " autocomplete="off" value="Product designer"><span>Job title</span></label></div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 183;
+UI.at(-1).path = '../components/05-inputs/180-notched-outline/demo.html';
+/* 184. Password rules */
+{
+UI.push({
+  id: 'password-rules',
+  title: 'Password rules',
+  desc: 'Each rule under the field ticks itself off, in green, the moment your password meets it.',
+  html: `<div class="password-rules"><input type="password" aria-label="New password" aria-describedby="password-rules-l" autocomplete="new-password"><ul id="password-rules-l">${[
+    ['len', 'At least 10 characters'],
+    ['up', 'An upper-case letter'],
+    ['num', 'A number'],
+    ['sym', 'A symbol'],
+  ]
+    .map(
+      ([k, t]) =>
+        `<li data-k="${k}"><i aria-hidden="true">${ic('check', 10, 3.5)}</i><span>${t}</span></li>`,
+    )
+    .join('')}</ul></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      T = {
+        len: (v) => v.length >= 10,
+        up: (v) => /[A-Z]/.test(v),
+        num: (v) => /\d/.test(v),
+        sym: (v) => /[^\w\s]/.test(v),
+      };
+    i.oninput = () =>
+      qa(r, 'li').forEach((l) => {
+        const ok = T[l.dataset.k](i.value);
+        l.classList.toggle('ok', ok);
+        q(l, 'span').setAttribute(
+          'aria-label',
+          (ok ? 'Met: ' : 'Not met: ') + q(l, 'span').textContent,
+        );
+      });
+  },
+});
+
+}
+UI.at(-1).n = 184;
+UI.at(-1).path = '../components/05-inputs/190-password-rules/demo.html';
+/* 185. Caps Lock warning */
+{
+UI.push({
+  id: 'caps-lock-warning',
+  title: 'Caps Lock warning',
+  desc: 'While you type a password with Caps Lock on, a small warning slides out under the field.',
+  html: `<div class="caps-lock-warning"><label for="caps-lock-warning-i">Password</label><input id="caps-lock-warning-i" type="password" autocomplete="current-password"><p role="status">${ic('arU', 14, 2.5)} Caps Lock is on</p></div>`,
+  init(r) {
+    const w = q(r, '.caps-lock-warning'),
+      i = q(w, 'input');
+    const chk = (e) => {
+      if (e.getModifierState) w.classList.toggle('on', e.getModifierState('CapsLock'));
+    };
+    i.addEventListener('keydown', chk);
+    i.addEventListener('keyup', chk);
+    i.addEventListener('blur', () => w.classList.remove('on'));
+  },
+});
+
+}
+UI.at(-1).n = 185;
+UI.at(-1).path = '../components/05-inputs/200-caps-lock-warning/demo.html';
+/* 186. Copy field */
+{
+UI.push({
+  id: 'copy-field',
+  title: 'Copy field',
+  desc: 'A read-only link with a copy button; copying highlights the text and the button rolls over to Copied.',
+  html: `<div class="copy-field"><label for="copy-field-i">Invite link</label><div class="f"><input id="copy-field-i" readonly value="https://example.com/join/k7Qp2x"><button><span>Copy</span><span aria-hidden="true">Copied</span></button></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      b = q(r, 'button');
+    let t;
+    i.onfocus = () => i.select();
+    b.onclick = () => {
+      i.select();
+      navigator.clipboard?.writeText(i.value).catch(() => {});
+      b.classList.add('ok');
+      b.setAttribute('aria-label', 'Copied');
+      clearTimeout(t);
+      t = later(1600, () => {
+        b.classList.remove('ok');
+        b.removeAttribute('aria-label');
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 186;
+UI.at(-1).path = '../components/05-inputs/210-copy-field/demo.html';
+/* 187. Words and reading time */
+{
+UI.push({
+  id: 'word-count-time',
+  title: 'Words and reading time',
+  desc: 'Live counts under a text box: words, characters and roughly how long it takes to read.',
+  html: `<div class="word-count-time"><textarea aria-label="Your post" aria-describedby="word-count-time-f">Small details make an interface feel cared for.</textarea><footer id="word-count-time-f" aria-live="polite"><span><b class="w">0</b> words · <b class="c">0</b> characters</span><span class="t"></span></footer></div>`,
+  init(r) {
+    const a = q(r, 'textarea'),
+      w = q(r, '.w'),
+      c = q(r, '.c'),
+      t = q(r, '.t');
+    const up = () => {
+      const n = (a.value.trim().match(/\S+/g) || []).length;
+      if (+w.textContent != n) {
+        w.textContent = n;
+        w.classList.remove('tick');
+        void w.offsetWidth;
+        w.classList.add('tick');
+      }
+      c.textContent = a.value.length;
+      const m = n / 220;
+      t.textContent = n ? (m < 1 ? 'under 1 min read' : Math.round(m) + ' min read') : '';
+    };
+    a.oninput = up;
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 187;
+UI.at(-1).path = '../components/05-inputs/220-word-count-time/demo.html';
+/* 188. Autosave status */
+{
+UI.push({
+  id: 'autosave-status',
+  title: 'Autosave status',
+  desc: 'Shows Editing while you type, Saving a moment after you pause, then Saved with the time.',
+  html: `<div class="autosave-status" data-s="saved"><header><b>Meeting notes</b><span class="st" role="status"><i></i><span>Saved</span></span></header><textarea aria-label="Meeting notes">Agreed to ship the beta on Friday.</textarea></div>`,
+  init(r) {
+    const w = q(r, '.autosave-status'),
+      s = q(w, '.st span');
+    let t1, t2;
+    q(w, 'textarea').oninput = () => {
+      w.dataset.s = 'editing';
+      s.textContent = 'Editing…';
+      clearTimeout(t1);
+      clearTimeout(t2);
+      t1 = later(800, () => {
+        w.dataset.s = 'saving';
+        s.textContent = 'Saving…';
+        t2 = later(700, () => {
+          w.dataset.s = 'saved';
+          s.textContent =
+            'Saved at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        });
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 188;
+UI.at(-1).path = '../components/05-inputs/230-autosave-status/demo.html';
+/* 189. Username check */
+{
+UI.push({
+  id: 'username-check',
+  title: 'Username check',
+  desc: 'Pauses in typing trigger a check; taken names turn red and offer free alternatives you can tap.',
+  html: `<div class="username-check"><label for="username-check-i">Username</label><div class="f"><input id="username-check-i" autocomplete="off" spellcheck="false"><span class="ic" aria-hidden="true"></span></div><small aria-live="polite">Try “maya” to see a taken name</small></div>`,
+  init(r) {
+    const w = q(r, '.username-check'),
+      i = q(w, 'input'),
+      mark = q(w, '.ic'),
+      s = q(w, 'small'),
+      TAKEN = ['maya', 'admin', 'alex', 'sam'],
+      ic_x = ic('x', 16, 3),
+      ic_ok = ic('check', 16, 3);
+    let t;
+    i.oninput = () => {
+      i.value = i.value.toLowerCase().replace(/[^a-z0-9_.]/g, '');
+      clearTimeout(t);
+      if (!i.value) {
+        w.dataset.s = '';
+        mark.innerHTML = '';
+        s.textContent = '';
+        return;
+      }
+      w.dataset.s = 'busy';
+      mark.innerHTML = '';
+      s.textContent = 'Checking…';
+      t = later(600, () => {
+        const v = i.value;
+        if (TAKEN.includes(v)) {
+          w.dataset.s = 'taken';
+          mark.innerHTML = ic_x;
+          s.innerHTML = `@${v} is taken. Try <button class="sg">${v}.design</button><button class="sg">${v}${new Date().getFullYear() % 100}</button>`;
+          qa(s, '.sg').forEach(
+            (b) =>
+              (b.onclick = () => {
+                i.value = b.textContent;
+                i.dispatchEvent(new Event('input'));
+                i.focus();
+              }),
+          );
+        } else {
+          w.dataset.s = 'ok';
+          mark.innerHTML = ic_ok;
+          s.textContent = `@${v} is free`;
+        }
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 189;
+UI.at(-1).path = '../components/05-inputs/240-username-check/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

@@ -1,0 +1,56 @@
+.copy-field {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.copy-field .f {
+  display: flex;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--s1);
+  overflow: hidden;
+}
+.copy-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0 12px;
+  height: 42px;
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.copy-field button {
+  position: relative;
+  width: 76px;
+  border: 0;
+  border-left: 1.5px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+}
+.copy-field button span {
+  display: block;
+  transition: translate 0.3s var(--out);
+}
+.copy-field button span + span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  translate: 0 100%;
+}
+.copy-field button.ok span:first-child {
+  translate: 0 -100%;
+}
+.copy-field button.ok span + span {
+  translate: 0 0;
+}
+.copy-field input::selection {
+  background: rgb(10 92 255/0.25);
+}

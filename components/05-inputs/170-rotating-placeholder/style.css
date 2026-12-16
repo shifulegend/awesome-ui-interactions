@@ -1,0 +1,41 @@
+.rotating-placeholder {
+  position: relative;
+  width: 260px;
+}
+.rotating-placeholder input {
+  width: 100%;
+  height: 46px;
+  border-radius: 23px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 18px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.rotating-placeholder .ph {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  height: 46px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--mute);
+  font-size: 15px;
+}
+.rotating-placeholder .ph span {
+  display: block;
+  line-height: 46px;
+}
+.rotating-placeholder .ph span.in {
+  animation: rotating-placeholder-i 0.45s var(--out);
+}
+.rotating-placeholder.typed .ph {
+  display: none;
+}
+@keyframes rotating-placeholder-i {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}

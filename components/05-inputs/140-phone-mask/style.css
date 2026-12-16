@@ -1,0 +1,44 @@
+.phone-mask {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.phone-mask .f {
+  position: relative;
+  margin-top: 6px;
+  font:
+    500 17px ui-monospace,
+    monospace;
+}
+.phone-mask input,
+.phone-mask .gh {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  padding: 0 14px;
+  font: inherit;
+  letter-spacing: 0.02em;
+}
+.phone-mask input {
+  position: relative;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+.phone-mask .gh {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--s3);
+  border: 1.5px solid transparent;
+  white-space: pre;
+  pointer-events: none;
+}
+.phone-mask .gh span {
+  color: transparent;
+}
+.phone-mask .f {
+  background: var(--card);
+  border-radius: 12px;
+}

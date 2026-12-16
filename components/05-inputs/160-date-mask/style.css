@@ -1,0 +1,31 @@
+.date-mask {
+  width: 220px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.date-mask input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 14px;
+  font:
+    500 17px ui-monospace,
+    monospace;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+.date-mask input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.date-mask small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+.date-mask small.bad {
+  color: var(--red);
+}
