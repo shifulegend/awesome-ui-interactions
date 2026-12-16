@@ -1,0 +1,106 @@
+.mega-menu {
+  position: relative;
+  width: 300px;
+  font-size: 13px;
+}
+.mega-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.mega-menu .p {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 300px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: mega-menu-in 0.2s var(--out);
+}
+.mega-menu .p[hidden] {
+  display: none;
+}
+.mega-menu .p h4 {
+  grid-column: span 1;
+  margin: 0 0 2px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mega-menu .col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mega-menu .col a {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  animation: mega-menu-i 0.25s var(--out) backwards;
+  animation-delay: calc(var(--k) * 30ms);
+}
+.mega-menu .col a:hover,
+.mega-menu .col a:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.mega-menu .col a i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+}
+.mega-menu .col a small {
+  display: block;
+  color: var(--mute);
+  font-size: 11px;
+}
+.mega-menu .ft {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgb(10 92 255/0.12), rgb(138 92 246/0.12));
+}
+.mega-menu .ft a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+@keyframes mega-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes mega-menu-i {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

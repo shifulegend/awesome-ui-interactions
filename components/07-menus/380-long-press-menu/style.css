@@ -1,0 +1,83 @@
+.long-press-menu {
+  position: relative;
+  width: 250px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.long-press-menu .msg {
+  position: relative;
+  max-width: 200px;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--s2);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: scale 0.3s var(--out);
+  outline: none;
+}
+.long-press-menu .msg:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.long-press-menu .msg.press {
+  scale: 0.96;
+}
+.long-press-menu .msg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  opacity: 0;
+  clip-path: circle(var(--rad, 0%) at var(--x, 50%) var(--y, 50%));
+}
+.long-press-menu .msg.press::after {
+  opacity: 0.06;
+  --rad: 150%;
+  transition:
+    clip-path 0.45s linear,
+    opacity 0.1s;
+}
+.long-press-menu .acts {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: bottom left;
+  animation: long-press-menu-in 0.25s var(--spring);
+}
+.long-press-menu .acts[hidden] {
+  display: none;
+}
+.long-press-menu .acts button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.long-press-menu .acts button:hover {
+  background: var(--s1);
+}
+.long-press-menu small {
+  margin-top: 10px;
+  color: var(--mute);
+}
+@keyframes long-press-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

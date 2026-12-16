@@ -1,0 +1,81 @@
+.breadcrumb-menu {
+  position: relative;
+  font-size: 13px;
+}
+.breadcrumb-menu ol {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumb-menu li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+.breadcrumb-menu li + li::before {
+  content: '/';
+  color: var(--s3);
+  padding: 0 2px;
+}
+.breadcrumb-menu li > button {
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--mute);
+  font: 500 13px system-ui;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.breadcrumb-menu li > button:hover,
+.breadcrumb-menu li > button[aria-expanded='true'] {
+  background: var(--s1);
+  color: var(--ink);
+}
+.breadcrumb-menu li:last-child > button {
+  color: var(--ink);
+  font-weight: 700;
+}
+.breadcrumb-menu .dd {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  min-width: 150px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: breadcrumb-menu-in 0.15s var(--out);
+}
+.breadcrumb-menu .dd button {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.breadcrumb-menu .dd button:hover,
+.breadcrumb-menu .dd button:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.breadcrumb-menu .dd button[aria-current='true'] {
+  font-weight: 700;
+}
+@keyframes breadcrumb-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

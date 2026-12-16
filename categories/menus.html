@@ -6,7 +6,7 @@
     <title>Menus and dropdowns · Awesome UI interactions</title>
     <meta
       name="description"
-      content="32 menus and dropdowns interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="45 menus and dropdowns interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3249,6 +3249,1104 @@ main {
   font-size: 12px;
 }
 
+/* 288. Undo history */
+.undo-history-menu {
+  position: relative;
+  font-size: 13px;
+}
+.undo-history-menu .bar {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.undo-history-menu .bar button {
+  height: 30px;
+  min-width: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.undo-history-menu .bar button:disabled {
+  color: var(--s3);
+}
+.undo-history-menu .bar button:hover:not(:disabled) {
+  background: var(--s1);
+}
+.undo-history-menu ol {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: undo-history-menu-in 0.15s var(--out);
+}
+.undo-history-menu ol[hidden] {
+  display: none;
+}
+.undo-history-menu li button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.undo-history-menu li button small {
+  color: var(--mute);
+}
+.undo-history-menu li.hl button {
+  background: rgb(10 92 255/0.1);
+}
+.undo-history-menu p {
+  margin: 8px 0 0;
+  color: var(--mute);
+  min-height: 18px;
+}
+@keyframes undo-history-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 289. Export menu with progress */
+.export-menu {
+  position: relative;
+  font-size: 13px;
+}
+.export-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font: 700 13px system-ui;
+}
+.export-menu [role='menu'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 240px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: export-menu-in 0.15s var(--out);
+}
+.export-menu [role='menu'][hidden] {
+  display: none;
+}
+.export-menu [role='menuitem'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+}
+.export-menu [role='menuitem']:focus,
+.export-menu [role='menuitem']:hover {
+  background: var(--s1);
+  outline: none;
+}
+.export-menu [role='menuitem'] b {
+  width: 36px;
+  height: 22px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: #fff;
+  background: var(--c);
+}
+.export-menu [role='menuitem'] small {
+  display: block;
+  color: var(--mute);
+}
+.export-menu [role='menuitem'] i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--p, 0%);
+  background: var(--c);
+  transition: width 0.15s linear;
+}
+.export-menu output {
+  display: block;
+  margin-top: 8px;
+  color: var(--mute);
+  min-height: 18px;
+}
+@keyframes export-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 290. Hover menu that waits */
+.hover-intent-nav {
+  position: relative;
+  width: 290px;
+  font-size: 13px;
+}
+.hover-intent-nav nav {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.hover-intent-nav nav > div {
+  position: relative;
+}
+.hover-intent-nav nav > div > button {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 600 13px system-ui;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hover-intent-nav nav > div > button[aria-expanded='true'] {
+  background: var(--s1);
+}
+.hover-intent-nav nav > div > button svg {
+  transition: rotate 0.2s;
+}
+.hover-intent-nav nav > div > button[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+.hover-intent-nav .dd {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 180px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: hover-intent-nav-in 0.18s var(--out);
+}
+.hover-intent-nav .dd::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.hover-intent-nav .dd[hidden] {
+  display: none;
+}
+.hover-intent-nav .dd a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hover-intent-nav .dd a:hover,
+.hover-intent-nav .dd a:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.hover-intent-nav small {
+  display: block;
+  margin-top: 8px;
+  color: var(--mute);
+}
+@keyframes hover-intent-nav-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 291. Links that tuck into More */
+.priority-plus {
+  width: 300px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.priority-plus nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: var(--w);
+  height: 42px;
+  padding: 0 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  transition: width 0.2s;
+}
+.priority-plus nav a {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.priority-plus nav a:hover {
+  background: var(--s1);
+}
+.priority-plus nav a[hidden] {
+  display: none;
+}
+.priority-plus .more {
+  margin-left: auto;
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--ink);
+  font: 600 12px system-ui;
+}
+.priority-plus .more[hidden] {
+  display: none;
+}
+.priority-plus .dd {
+  position: absolute;
+  right: 4px;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 150px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+}
+.priority-plus .dd[hidden] {
+  display: none;
+}
+.priority-plus .dd a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.priority-plus label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.priority-plus label input {
+  flex: 1;
+}
+
+/* 292. Recently used first */
+.recent-first-select {
+  position: relative;
+  width: 240px;
+  font-size: 13px;
+}
+.recent-first-select > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 14px system-ui;
+}
+.recent-first-select [role='listbox'] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  max-height: 220px;
+  overflow: auto;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: recent-first-select-in 0.15s var(--out);
+}
+.recent-first-select [role='listbox'][hidden] {
+  display: none;
+}
+.recent-first-select [role='group'] > span {
+  display: block;
+  padding: 6px 10px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.recent-first-select [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.recent-first-select [role='option'].a {
+  background: var(--s1);
+}
+.recent-first-select [role='option'] svg {
+  color: var(--mute);
+}
+@keyframes recent-first-select-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 293. Press and hold for actions */
+.long-press-menu {
+  position: relative;
+  width: 250px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.long-press-menu .msg {
+  position: relative;
+  max-width: 200px;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--s2);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: scale 0.3s var(--out);
+  outline: none;
+}
+.long-press-menu .msg:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.long-press-menu .msg.press {
+  scale: 0.96;
+}
+.long-press-menu .msg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  opacity: 0;
+  clip-path: circle(var(--rad, 0%) at var(--x, 50%) var(--y, 50%));
+}
+.long-press-menu .msg.press::after {
+  opacity: 0.06;
+  --rad: 150%;
+  transition:
+    clip-path 0.45s linear,
+    opacity 0.1s;
+}
+.long-press-menu .acts {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: bottom left;
+  animation: long-press-menu-in 0.25s var(--spring);
+}
+.long-press-menu .acts[hidden] {
+  display: none;
+}
+.long-press-menu .acts button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.long-press-menu .acts button:hover {
+  background: var(--s1);
+}
+.long-press-menu small {
+  margin-top: 10px;
+  color: var(--mute);
+}
+@keyframes long-press-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* 294. Wide menu with columns */
+.mega-menu {
+  position: relative;
+  width: 300px;
+  font-size: 13px;
+}
+.mega-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.mega-menu .p {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 300px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: mega-menu-in 0.2s var(--out);
+}
+.mega-menu .p[hidden] {
+  display: none;
+}
+.mega-menu .p h4 {
+  grid-column: span 1;
+  margin: 0 0 2px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mega-menu .col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mega-menu .col a {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  animation: mega-menu-i 0.25s var(--out) backwards;
+  animation-delay: calc(var(--k) * 30ms);
+}
+.mega-menu .col a:hover,
+.mega-menu .col a:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.mega-menu .col a i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+}
+.mega-menu .col a small {
+  display: block;
+  color: var(--mute);
+  font-size: 11px;
+}
+.mega-menu .ft {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgb(10 92 255/0.12), rgb(138 92 246/0.12));
+}
+.mega-menu .ft a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+@keyframes mega-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes mega-menu-i {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+/* 295. Workspace switcher */
+.workspace-switcher {
+  position: relative;
+  width: 230px;
+  font-size: 13px;
+}
+.workspace-switcher > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--card);
+  box-shadow: var(--sh);
+  color: var(--ink);
+  font: 600 14px system-ui;
+  text-align: left;
+}
+.workspace-switcher .lg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 800 13px system-ui;
+  color: #fff;
+  background: var(--c);
+}
+.workspace-switcher > button span {
+  flex: 1;
+}
+.workspace-switcher > button small {
+  display: block;
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 11px;
+}
+.workspace-switcher [role='menu'] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: workspace-switcher-in 0.15s var(--out);
+}
+.workspace-switcher [role='menu'][hidden] {
+  display: none;
+}
+.workspace-switcher [role='menuitemradio'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.workspace-switcher [role='menuitemradio']:focus,
+.workspace-switcher [role='menuitemradio']:hover {
+  background: var(--s1);
+  outline: none;
+}
+.workspace-switcher [role='menuitemradio'] .lg {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.workspace-switcher [role='menuitemradio'] span {
+  flex: 1;
+}
+.workspace-switcher kbd {
+  font: 11px system-ui;
+  color: var(--mute);
+}
+.workspace-switcher [aria-checked='true'] kbd::before {
+  content: '✓ ';
+  color: var(--blue);
+}
+.workspace-switcher > button.sw .lg {
+  animation: workspace-switcher-f 0.4s var(--spring);
+}
+@keyframes workspace-switcher-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes workspace-switcher-f {
+  from {
+    rotate: -90deg;
+    scale: 0.5;
+  }
+}
+
+/* 296. Currency switcher */
+.currency-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 240px;
+  font-size: 13px;
+  position: relative;
+}
+.currency-switcher .price {
+  font: 800 32px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.currency-switcher .price small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.currency-switcher .price span {
+  display: inline-block;
+  animation: var(--a, none) 0.3s var(--out);
+}
+.currency-switcher > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.currency-switcher [role='listbox'] {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 5;
+  width: 200px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: currency-switcher-in 0.15s var(--out);
+}
+.currency-switcher [role='listbox'][hidden] {
+  display: none;
+}
+.currency-switcher [role='option'] {
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.currency-switcher [role='option'] small {
+  margin-left: auto;
+  color: var(--mute);
+}
+.currency-switcher [role='option'].a {
+  background: var(--s1);
+}
+.currency-switcher p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 11px;
+}
+@keyframes currency-switcher-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes currency-switcher-c {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* 297. Breadcrumbs with sibling menus */
+.breadcrumb-menu {
+  position: relative;
+  font-size: 13px;
+}
+.breadcrumb-menu ol {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumb-menu li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+.breadcrumb-menu li + li::before {
+  content: '/';
+  color: var(--s3);
+  padding: 0 2px;
+}
+.breadcrumb-menu li > button {
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--mute);
+  font: 500 13px system-ui;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.breadcrumb-menu li > button:hover,
+.breadcrumb-menu li > button[aria-expanded='true'] {
+  background: var(--s1);
+  color: var(--ink);
+}
+.breadcrumb-menu li:last-child > button {
+  color: var(--ink);
+  font-weight: 700;
+}
+.breadcrumb-menu .dd {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  min-width: 150px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: breadcrumb-menu-in 0.15s var(--out);
+}
+.breadcrumb-menu .dd button {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.breadcrumb-menu .dd button:hover,
+.breadcrumb-menu .dd button:focus-visible {
+  background: var(--s1);
+  outline: none;
+}
+.breadcrumb-menu .dd button[aria-current='true'] {
+  font-weight: 700;
+}
+@keyframes breadcrumb-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 298. Actions on row hover */
+.row-hover-actions {
+  width: 290px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
+  font-size: 13px;
+}
+.row-hover-actions li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  list-style: none;
+}
+.row-hover-actions ul {
+  margin: 0;
+  padding: 0;
+}
+.row-hover-actions li:last-child {
+  border-bottom: 0;
+}
+.row-hover-actions li small {
+  color: var(--mute);
+  margin-left: auto;
+  transition: opacity 0.15s;
+}
+.row-hover-actions .a {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    translate 0.2s var(--out);
+}
+.row-hover-actions li:hover .a,
+.row-hover-actions li:focus-within .a {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.row-hover-actions li:hover small,
+.row-hover-actions li:focus-within small {
+  opacity: 0;
+}
+.row-hover-actions li:hover,
+.row-hover-actions li:focus-within {
+  background: var(--s1);
+}
+.row-hover-actions .a button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.row-hover-actions .a button:hover {
+  background: var(--s2);
+}
+.row-hover-actions li.done span {
+  text-decoration: line-through;
+  color: var(--mute);
+}
+
+/* 299. Pin items to the top */
+.pinned-menu {
+  width: 230px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+}
+.pinned-menu small {
+  display: block;
+  padding: 6px 10px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pinned-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pinned-menu li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 8px;
+  color: var(--ink);
+  animation: pinned-menu-in 0.3s var(--out);
+}
+.pinned-menu li:hover,
+.pinned-menu li:focus-within {
+  background: var(--s1);
+}
+.pinned-menu li span {
+  flex: 1;
+  padding: 6px 0;
+}
+.pinned-menu li button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--s3);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+}
+.pinned-menu li:hover button,
+.pinned-menu li button:focus-visible,
+.pinned-menu li button[aria-pressed='true'] {
+  opacity: 1;
+}
+.pinned-menu li button[aria-pressed='true'] {
+  color: var(--blue);
+}
+.pinned-menu .empty {
+  padding: 6px 10px;
+  color: var(--mute);
+  font-size: 12px;
+}
+@keyframes pinned-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* 300. Keyboard shortcut list */
+.shortcut-sheet {
+  width: 280px;
+  font-size: 13px;
+}
+.shortcut-sheet > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  font: 600 12px system-ui;
+}
+.shortcut-sheet .p {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: shortcut-sheet-in 0.2s var(--out);
+}
+.shortcut-sheet .p[hidden] {
+  display: none;
+}
+.shortcut-sheet input {
+  width: 100%;
+  height: 32px;
+  margin-bottom: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s1);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+}
+.shortcut-sheet h4 {
+  margin: 8px 0 4px;
+  font-size: 11px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.shortcut-sheet dl {
+  margin: 0;
+}
+.shortcut-sheet dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--ink);
+}
+.shortcut-sheet kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  margin-left: 2px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  background: var(--s1);
+  font: 600 11px system-ui;
+  text-align: center;
+}
+.shortcut-sheet .none {
+  color: var(--mute);
+  padding: 6px 0;
+}
+@keyframes shortcut-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
 </style>
   </head>
   <body style="--c:#ffb400">
@@ -3256,7 +4354,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Menus and dropdowns</h1>
       <p class="lede">
-        Numbers 256 to 287. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 256 to 300. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -5496,6 +6594,875 @@ UI.push({
 }
 UI.at(-1).n = 287;
 UI.at(-1).path = '../components/07-menus/320-action-sheet/demo.html';
+/* 288. Undo history */
+{
+UI.push({
+  id: 'undo-history-menu',
+  title: 'Undo history',
+  desc: 'The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.',
+  html: `<div class="undo-history-menu"><div class="bar"><button class="u" aria-label="Undo">${ic('refresh', 15, 2).replace('<svg', '<svg style="scale:-1 1"')}</button><button class="h" aria-haspopup="true" aria-expanded="false" aria-label="Undo history">${ic('chD', 12, 2.5)}</button><button class="r" aria-label="Redo" disabled>${ic('refresh', 15, 2)}</button></div><ol hidden></ol><p aria-live="polite"></p></div>`,
+  init(r) {
+    let done = [
+        ['Typed “Hello”', '2s'],
+        ['Made text bold', '8s'],
+        ['Inserted image', '20s'],
+        ['Changed colour', '31s'],
+        ['Deleted row', '1m'],
+      ],
+      undone = [];
+    const ol = q(r, 'ol'),
+      h = q(r, '.h'),
+      u = q(r, '.u'),
+      re = q(r, '.r'),
+      p = q(r, 'p');
+    const sync = () => {
+      u.disabled = !done.length;
+      re.disabled = !undone.length;
+    };
+    const draw = () => {
+      ol.innerHTML =
+        done
+          .map(([t, a], k) => `<li data-k="${k}"><button>${t}<small>${a} ago</small></button></li>`)
+          .join('') || '<li style="padding:8px;color:var(--mute)">Nothing to undo</li>';
+    };
+    const undoTo = (k) => {
+      const n = k + 1;
+      undone = [...done.slice(0, n).reverse(), ...undone];
+      done = done.slice(n);
+      p.textContent = `Undid ${n} step${n > 1 ? 's' : ''}`;
+      sync();
+    };
+    const open = (x) => {
+      ol.hidden = !x;
+      h.setAttribute('aria-expanded', x);
+      if (x) {
+        draw();
+        q(ol, 'button')?.focus();
+      }
+    };
+    h.onclick = () => open(ol.hidden);
+    u.onclick = () => {
+      if (done.length) undoTo(0);
+    };
+    re.onclick = () => {
+      const s = undone.shift();
+      if (s) {
+        done.unshift(s);
+        p.textContent = 'Redid: ' + s[0];
+      }
+      sync();
+    };
+    ol.onpointerover = (e) => {
+      const li = e.target.closest('li[data-k]');
+      qa(ol, 'li').forEach((l) => l.classList.toggle('hl', !!li && +l.dataset.k <= +li.dataset.k));
+    };
+    ol.addEventListener('focusin', (e) => {
+      const li = e.target.closest('li[data-k]');
+      qa(ol, 'li').forEach((l) => l.classList.toggle('hl', !!li && +l.dataset.k <= +li.dataset.k));
+    });
+    ol.onclick = (e) => {
+      const li = e.target.closest('li[data-k]');
+      if (li) {
+        undoTo(+li.dataset.k);
+        open(false);
+        h.focus();
+      }
+    };
+    ol.onkeydown = (e) => {
+      const B = qa(ol, 'button'),
+        i = B.indexOf(document.activeElement);
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        B[clamp(i + (e.key == 'ArrowDown' ? 1 : -1), 0, B.length - 1)]?.focus();
+      } else if (e.key == 'Escape') {
+        open(false);
+        h.focus();
+      }
+    };
+    outside(r, () => {
+      if (!ol.hidden) open(false);
+    });
+    sync();
+  },
+});
+
+}
+UI.at(-1).n = 288;
+UI.at(-1).path = '../components/07-menus/330-undo-history-menu/demo.html';
+/* 289. Export menu with progress */
+{
+UI.push({
+  id: 'export-menu',
+  title: 'Export menu with progress',
+  desc: 'Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready.',
+  html: `<div class="export-menu"><button aria-haspopup="menu" aria-expanded="false">${ic('arD', 14, 2.5)} Export</button><div role="menu" hidden>${[
+    ['PDF', '#e6261f', 'Best for printing'],
+    ['CSV', '#20b486', 'Opens in any spreadsheet'],
+    ['PNG', '#8a5cf6', 'A picture of the chart'],
+    ['JSON', '#111', 'For developers'],
+  ]
+    .map(
+      ([n, c, d]) =>
+        `<button role="menuitem" tabindex="-1" style="--c:${c}"><b>${n}</b><span>${n == 'PNG' ? 'Image' : n == 'JSON' ? 'Raw data' : n == 'CSV' ? 'Spreadsheet' : 'Document'}<small>${d}</small></span><i></i></button>`,
+    )
+    .join('')}</div><output aria-live="polite"></output></div>`,
+  init(r) {
+    const b = q(r, '.export-menu>button'),
+      m = q(r, '[role=menu]'),
+      I = qa(m, 'button'),
+      o = q(r, 'output');
+    const open = (x) => {
+      m.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) I[0].focus();
+    };
+    b.onclick = () => open(m.hidden);
+    I.forEach((x, k) => {
+      x.onclick = () => {
+        if (x.dataset.busy) return;
+        x.dataset.busy = 1;
+        const n = q(x, 'b').textContent;
+        o.textContent = `Preparing ${n}…`;
+        let p = 0;
+        const t = setInterval(() => {
+          p += RM ? 100 : 12;
+          x.style.setProperty('--p', Math.min(p, 100) + '%');
+          if (p >= 100) {
+            clearInterval(t);
+            o.textContent = `report.${n.toLowerCase()} is ready`;
+            later(600, () => {
+              x.style.setProperty('--p', '0%');
+              delete x.dataset.busy;
+            });
+          }
+        }, 60);
+      };
+      x.onkeydown = (e) => {
+        if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+          e.preventDefault();
+          I[(k + (e.key == 'ArrowDown' ? 1 : -1) + I.length) % I.length].focus();
+        } else if (e.key == 'Escape') {
+          open(false);
+          b.focus();
+        }
+      };
+    });
+    outside(r, () => {
+      if (!m.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 289;
+UI.at(-1).path = '../components/07-menus/340-export-menu/demo.html';
+/* 290. Hover menu that waits */
+{
+UI.push({
+  id: 'hover-intent-nav',
+  title: 'Hover menu that waits',
+  desc: 'Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them.',
+  html: `<div class="hover-intent-nav"><nav aria-label="Main">${[
+    ['Product', ['Overview', 'Pricing', 'Changelog']],
+    ['Solutions', ['Startups', 'Agencies', 'Schools']],
+    ['Help', ['Docs', 'Community', 'Contact']],
+  ]
+    .map(
+      ([n, L]) =>
+        `<div><button aria-expanded="false">${n}${ic('chD', 12, 2.5)}</button><div class="dd" hidden>${L.map((x) => `<a href="#">${x}</a>`).join('')}</div></div>`,
+    )
+    .join(
+      '',
+    )}</nav><small>Opens after 150 ms of hovering, closes 300 ms after leaving</small></div>`,
+  init(r) {
+    const G = qa(r, 'nav>div');
+    let openT,
+      closeT,
+      cur = null;
+    const show = (g) => {
+      G.forEach((x) => {
+        const o = x == g;
+        q(x, 'button').setAttribute('aria-expanded', o);
+        q(x, '.dd').hidden = !o;
+      });
+      cur = g;
+    };
+    G.forEach((g) => {
+      const b = q(g, 'button');
+      g.onpointerenter = () => {
+        clearTimeout(closeT);
+        clearTimeout(openT);
+        openT = setTimeout(() => show(g), cur ? 0 : 150);
+      };
+      g.onpointerleave = () => {
+        clearTimeout(openT);
+        closeT = setTimeout(() => show(null), 300);
+      };
+      b.onclick = () => {
+        show(cur == g ? null : g);
+        if (cur) q(g, 'a').focus();
+      };
+      qa(g, 'a').forEach(
+        (a) =>
+          (a.onclick = (e) => {
+            e.preventDefault();
+            show(null);
+            b.focus();
+          }),
+      );
+      g.addEventListener('keydown', (e) => {
+        if (e.key == 'Escape') {
+          show(null);
+          b.focus();
+        }
+      });
+    });
+    outside(r, () => show(null));
+  },
+});
+
+}
+UI.at(-1).n = 290;
+UI.at(-1).path = '../components/07-menus/350-hover-intent-nav/demo.html';
+/* 291. Links that tuck into More */
+{
+UI.push({
+  id: 'priority-plus',
+  title: 'Links that tuck into More',
+  desc: 'When the bar gets narrow, links from the end move into a More menu instead of wrapping; drag the slider to squeeze it.',
+  html: `<div class="priority-plus"><nav aria-label="Sections" style="--w:300px">${['Home', 'Explore', 'Library', 'Events', 'Shop', 'Help'].map((x) => `<a href="#">${x}</a>`).join('')}<button class="more" aria-haspopup="true" aria-expanded="false" hidden>More</button><div class="dd" hidden></div></nav><label>Width<input type="range" min="150" max="300" value="300" aria-label="Bar width"></label></div>`,
+  init(r) {
+    const nav = q(r, 'nav'),
+      A = qa(nav, ':scope>a'),
+      more = q(r, '.more'),
+      dd = q(r, '.dd'),
+      sl = q(r, 'input');
+    const W = (a) => a.offsetWidth || a.textContent.length * 7.5 + 20;
+    const fit = () => {
+      const w = +sl.value;
+      nav.style.setProperty('--w', w + 'px');
+      A.forEach((a) => (a.hidden = false));
+      let used = 8 + 60,
+        hid = [];
+      A.forEach((a) => {
+        used += W(a) + 2;
+        if (used > w) hid.push(a);
+      });
+      if (hid.length == 0) {
+        used = 8;
+        A.forEach((a) => (used += W(a) + 2));
+      }
+      hid.forEach((a) => (a.hidden = true));
+      more.hidden = !hid.length;
+      more.textContent = `More (${hid.length})`;
+      dd.innerHTML = hid.map((a) => `<a href="#">${a.textContent}</a>`).join('');
+      if (!hid.length) {
+        dd.hidden = true;
+        more.setAttribute('aria-expanded', 'false');
+      }
+    };
+    sl.oninput = fit;
+    more.onclick = () => {
+      dd.hidden = !dd.hidden;
+      more.setAttribute('aria-expanded', !dd.hidden);
+    };
+    r.addEventListener('click', (e) => {
+      if (e.target.closest('a')) e.preventDefault();
+    });
+    outside(r, () => {
+      dd.hidden = true;
+      more.setAttribute('aria-expanded', 'false');
+    });
+    later(30, fit);
+  },
+});
+
+}
+UI.at(-1).n = 291;
+UI.at(-1).path = '../components/07-menus/360-priority-plus/demo.html';
+/* 292. Recently used first */
+{
+UI.push({
+  id: 'recent-first-select',
+  title: 'Recently used first',
+  desc: 'The dropdown remembers your last picks and lists them at the top, above the full list.',
+  html: `<div class="recent-first-select"><button aria-haspopup="listbox" aria-expanded="false"><span>Choose a project</span>${ic('chD', 12, 2.5)}</button><div role="listbox" tabindex="-1" hidden aria-label="Projects"></div></div>`,
+  init(r) {
+    const P = ['Apollo', 'Atlas', 'Beacon', 'Comet', 'Delta', 'Echo', 'Falcon', 'Harbor'],
+      b = q(r, '.recent-first-select>button'),
+      lb = q(r, '[role=listbox]');
+    let R = ['Falcon', 'Atlas'],
+      flat = [],
+      a = 0;
+    const draw = () => {
+      flat = [...R, ...P];
+      let k = 0;
+      const opt = (n, rec) =>
+        `<div role="option" id="recent-first-select-${k}" data-k="${k++}" class="">${rec ? ic('refresh', 12, 2) : ic('folder', 12, 2)}${n}</div>`;
+      lb.innerHTML =
+        (R.length
+          ? `<div role="group" aria-label="Recent"><span>Recent</span>${R.map((n) => opt(n, 1)).join('')}</div>`
+          : '') +
+        `<div role="group" aria-label="All projects"><span>All projects</span>${P.map((n) => opt(n, 0)).join('')}</div>`;
+      act(a);
+    };
+    const act = (i) => {
+      const O = qa(lb, '[role=option]');
+      a = clamp(i, 0, O.length - 1);
+      O.forEach((o, k) => o.classList.toggle('a', k == a));
+      lb.setAttribute('aria-activedescendant', 'recent-first-select-' + a);
+    };
+    const open = (x) => {
+      lb.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        a = 0;
+        draw();
+        lb.focus();
+      }
+    };
+    const pick = (k) => {
+      const n = flat[k];
+      if (!n) return;
+      R = [n, ...R.filter((x) => x != n)].slice(0, 3);
+      q(b, 'span').textContent = n;
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(lb.hidden);
+    lb.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        act(a + (e.key == 'ArrowDown' ? 1 : -1));
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    lb.onclick = (e) => {
+      const o = e.target.closest('[role=option]');
+      if (o) pick(+o.dataset.k);
+    };
+    outside(r, () => {
+      if (!lb.hidden) open(false);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 292;
+UI.at(-1).path = '../components/07-menus/370-recent-first-select/demo.html';
+/* 293. Press and hold for actions */
+{
+UI.push({
+  id: 'long-press-menu',
+  title: 'Press and hold for actions',
+  desc: 'Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too.',
+  html: `<div class="long-press-menu"><div class="acts" role="menu" hidden aria-label="Message actions"><button role="menuitem" aria-label="Reply">${ic('chat', 16, 2)}</button><button role="menuitem" aria-label="Copy">${ic('copy', 16, 2)}</button><button role="menuitem" aria-label="Pin">${ic('pin', 16, 2)}</button><button role="menuitem" aria-label="Delete">${ic('bin', 16, 2)}</button></div><div class="msg" tabindex="0" aria-haspopup="menu">Can we move the call to 4?</div><small aria-live="polite">Press and hold the message</small></div>`,
+  init(r) {
+    const m = q(r, '.msg'),
+      acts = q(r, '.acts'),
+      s = q(r, 'small');
+    let t;
+    const open = (x) => {
+      acts.hidden = !x;
+      if (x) {
+        q(acts, 'button').focus();
+        s.textContent = 'Pick an action';
+      }
+    };
+    m.addEventListener('pointerdown', (e) => {
+      const R = m.getBoundingClientRect();
+      m.style.setProperty('--x', e.clientX - R.left + 'px');
+      m.style.setProperty('--y', e.clientY - R.top + 'px');
+      m.classList.add('press');
+      t = setTimeout(
+        () => {
+          m.classList.remove('press');
+          navigator.vibrate?.(15);
+          open(true);
+        },
+        RM ? 200 : 450,
+      );
+    });
+    const cancel = () => {
+      clearTimeout(t);
+      m.classList.remove('press');
+    };
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => m.addEventListener(ev, cancel));
+    m.oncontextmenu = (e) => {
+      e.preventDefault();
+      cancel();
+      open(true);
+    };
+    m.onkeydown = (e) => {
+      if (e.key == 'ContextMenu' || (e.shiftKey && e.key == 'F10') || e.key == 'Enter') {
+        e.preventDefault();
+        open(true);
+      }
+    };
+    qa(acts, 'button').forEach((b, k, B) => {
+      b.onclick = () => {
+        s.textContent = b.getAttribute('aria-label') + ' chosen';
+        open(false);
+        m.focus();
+      };
+      b.onkeydown = (e) => {
+        if (e.key == 'ArrowRight' || e.key == 'ArrowLeft') {
+          e.preventDefault();
+          B[(k + (e.key == 'ArrowRight' ? 1 : -1) + B.length) % B.length].focus();
+        } else if (e.key == 'Escape') {
+          open(false);
+          m.focus();
+        }
+      };
+    });
+    outside(r, () => {
+      if (!acts.hidden) {
+        open(false);
+        s.textContent = 'Press and hold the message';
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 293;
+UI.at(-1).path = '../components/07-menus/380-long-press-menu/demo.html';
+/* 294. Wide menu with columns */
+{
+UI.push({
+  id: 'mega-menu',
+  title: 'Wide menu with columns',
+  desc: 'A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom.',
+  html: `<div class="mega-menu"><button aria-expanded="false" aria-controls="mega-menu-p">Products ${ic('chD', 12, 2.5)}</button><div class="p" id="mega-menu-p" hidden><div class="col"><h4>Build</h4>${[
+    ['edit', 'Editor', 'Write and design'],
+    ['sparkle', 'Assistant', 'Draft with AI'],
+    ['folder', 'Assets', 'Files in one place'],
+  ]
+    .map(
+      ([i, n, d], k) =>
+        `<a href="#" style="--k:${k}"><i>${ic(i, 14, 2)}</i><span>${n}<small>${d}</small></span></a>`,
+    )
+    .join('')}</div><div class="col"><h4>Share</h4>${[
+    ['send', 'Publish', 'Go live in a click'],
+    ['chat', 'Comments', 'Feedback in context'],
+    ['eye', 'Analytics', 'See who visited'],
+  ]
+    .map(
+      ([i, n, d], k) =>
+        `<a href="#" style="--k:${k + 3}"><i>${ic(i, 14, 2)}</i><span>${n}<small>${d}</small></span></a>`,
+    )
+    .join(
+      '',
+    )}</div><div class="ft"><span>New: shared templates</span><a href="#">See what’s new →</a></div></div></div>`,
+  init(r) {
+    const b = q(r, '.mega-menu>button'),
+      p = q(r, '.p');
+    const open = (x) => {
+      p.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+    };
+    b.onclick = () => {
+      open(p.hidden);
+      if (!p.hidden) q(p, 'a').focus();
+    };
+    qa(p, 'a').forEach(
+      (a) =>
+        (a.onclick = (e) => {
+          e.preventDefault();
+          open(false);
+          b.focus();
+        }),
+    );
+    r.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape' && !p.hidden) {
+        open(false);
+        b.focus();
+      }
+    });
+    outside(r, () => open(false));
+  },
+});
+
+}
+UI.at(-1).n = 294;
+UI.at(-1).path = '../components/07-menus/390-mega-menu/demo.html';
+/* 295. Workspace switcher */
+{
+UI.push({
+  id: 'workspace-switcher',
+  title: 'Workspace switcher',
+  desc: 'Switch between teams from the sidebar header; each has a number shortcut, and the logo flips in when it changes.',
+  html: `<div class="workspace-switcher"><button aria-haspopup="menu" aria-expanded="false"></button><div role="menu" hidden></div></div>`,
+  init(r) {
+    const W = [
+        ['Acme Studio', 'A', '#0a5cff', '12 members'],
+        ['Side project', 'S', '#20b486', 'Just you'],
+        ['Northwind', 'N', '#e6436d', '48 members'],
+      ],
+      b = q(r, '.workspace-switcher>button'),
+      m = q(r, '[role=menu]');
+    let cur = 0;
+    const head = (sw) => {
+      const [n, l, c, s] = W[cur];
+      b.innerHTML = `<i class="lg" style="--c:${c}" aria-hidden="true">${l}</i><span>${n}<small>${s}</small></span>${ic('chD', 12, 2.5)}`;
+      b.classList.toggle('sw', !!sw);
+    };
+    const draw = () => {
+      m.innerHTML = W.map(
+        ([n, l, c], k) =>
+          `<button role="menuitemradio" aria-checked="${k == cur}" tabindex="-1" data-k="${k}"><i class="lg" style="--c:${c}" aria-hidden="true">${l}</i><span>${n}</span><kbd>⌘${k + 1}</kbd></button>`,
+      ).join('');
+    };
+    const open = (x) => {
+      m.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        draw();
+        q(m, '[aria-checked="true"]').focus();
+      }
+    };
+    const pick = (k) => {
+      if (k != cur) {
+        cur = k;
+        head(1);
+      }
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(m.hidden);
+    m.onclick = (e) => {
+      const x = e.target.closest('[role=menuitemradio]');
+      if (x) pick(+x.dataset.k);
+    };
+    m.onkeydown = (e) => {
+      const B = qa(m, 'button'),
+        i = B.indexOf(document.activeElement);
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        B[(i + (e.key == 'ArrowDown' ? 1 : -1) + B.length) % B.length].focus();
+      } else if (/^[1-3]$/.test(e.key)) pick(+e.key - 1);
+      else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    outside(r, () => {
+      if (!m.hidden) open(false);
+    });
+    head();
+  },
+});
+
+}
+UI.at(-1).n = 295;
+UI.at(-1).path = '../components/07-menus/400-workspace-switcher/demo.html';
+/* 296. Currency switcher */
+{
+UI.push({
+  id: 'currency-switcher',
+  title: 'Currency switcher',
+  desc: 'Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one.',
+  html: `<div class="currency-switcher"><div class="price" aria-live="polite"><span></span> <small>/ month</small></div><button aria-haspopup="listbox" aria-expanded="false" aria-label="Currency"></button><div role="listbox" tabindex="-1" hidden aria-label="Currency"></div><p>Demo rates, not live prices</p></div>`,
+  init(r) {
+    const C = [
+        ['🇮🇳', 'INR', 1, 'en-IN'],
+        ['🇺🇸', 'USD', 0.012, 'en-US'],
+        ['🇪🇺', 'EUR', 0.011, 'de-DE'],
+        ['🇬🇧', 'GBP', 0.0094, 'en-GB'],
+        ['🇯🇵', 'JPY', 1.78, 'ja-JP'],
+      ],
+      base = 999,
+      pr = q(r, '.price span'),
+      b = q(r, '.currency-switcher>button'),
+      lb = q(r, '[role=listbox]');
+    let cur = 0,
+      a = 0;
+    const show = (anim) => {
+      const [f, c, x, l] = C[cur];
+      const s = q(r, '.price span');
+      s.outerHTML = `<span style="--a:${anim ? 'currency-switcher-c' : 'none'}">${new Intl.NumberFormat(l, { style: 'currency', currency: c, maximumFractionDigits: c == 'JPY' ? 0 : 2 }).format(base * x)}</span>`;
+      b.innerHTML = `${f} ${c} ${ic('chD', 12, 2.5)}`;
+    };
+    const draw = () => {
+      lb.innerHTML = C.map(
+        ([f, c], k) =>
+          `<div role="option" id="currency-switcher-${k}" data-k="${k}" aria-selected="${k == cur}" class="${k == a ? 'a' : ''}">${f} ${c}${k == cur ? '<small>current</small>' : ''}</div>`,
+      ).join('');
+      lb.setAttribute('aria-activedescendant', 'currency-switcher-' + a);
+    };
+    const open = (x) => {
+      lb.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        a = cur;
+        draw();
+        lb.focus();
+      }
+    };
+    const pick = (k) => {
+      const ch = k != cur;
+      cur = k;
+      show(ch);
+      open(false);
+      b.focus();
+    };
+    b.onclick = () => open(lb.hidden);
+    lb.onkeydown = (e) => {
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        a = clamp(a + (e.key == 'ArrowDown' ? 1 : -1), 0, C.length - 1);
+        draw();
+      } else if (e.key == 'Enter') {
+        e.preventDefault();
+        pick(a);
+      } else if (e.key == 'Escape') {
+        open(false);
+        b.focus();
+      }
+    };
+    lb.onclick = (e) => {
+      const o = e.target.closest('[role=option]');
+      if (o) pick(+o.dataset.k);
+    };
+    outside(r, () => {
+      if (!lb.hidden) open(false);
+    });
+    show(0);
+  },
+});
+
+}
+UI.at(-1).n = 296;
+UI.at(-1).path = '../components/07-menus/410-currency-switcher/demo.html';
+/* 297. Breadcrumbs with sibling menus */
+{
+UI.push({
+  id: 'breadcrumb-menu',
+  title: 'Breadcrumbs with sibling menus',
+  desc: 'Each part of the path opens a menu of its neighbours, so you can jump sideways to another folder without going back up.',
+  html: `<nav class="breadcrumb-menu" aria-label="Breadcrumb"><ol></ol></nav>`,
+  init(r) {
+    const T = {
+      Drive: ['Work', 'Personal', 'Shared'],
+      Work: ['Clients', 'Reports', 'Templates'],
+      Personal: ['Photos', 'Taxes'],
+      Shared: ['Team wiki'],
+      Clients: ['Acme', 'Northwind'],
+      Reports: ['2025', '2026'],
+      Templates: ['Decks'],
+      Photos: ['Trips'],
+      Taxes: ['2026'],
+      'Team wiki': ['Onboarding'],
+    };
+    let path = ['Drive', 'Work', 'Reports'];
+    const ol = q(r, 'ol');
+    const parent = (n) => Object.keys(T).find((k) => T[k].includes(n));
+    const draw = () => {
+      ol.innerHTML = path
+        .map(
+          (n, k) =>
+            `<li><button aria-haspopup="true" aria-expanded="false" data-k="${k}">${n}${k ? ic('chD', 10, 2.5) : ''}</button></li>`,
+        )
+        .join('');
+    };
+    const close = () => {
+      qa(ol, '.dd').forEach((d) => d.remove());
+      qa(ol, 'li>button').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    };
+    ol.onclick = (e) => {
+      const pick = e.target.closest('.dd button');
+      if (pick) {
+        const k = +pick.dataset.k;
+        path = path.slice(0, k).concat(pick.textContent);
+        let n = pick.textContent;
+        while (T[n] && k >= 0 && false);
+        draw();
+        q(ol, 'li:last-child>button').focus();
+        return;
+      }
+      const b = e.target.closest('li>button');
+      if (!b) return;
+      const k = +b.dataset.k,
+        was = b.getAttribute('aria-expanded') == 'true';
+      close();
+      if (was || k == 0) return;
+      const sib = T[parent(path[k])] || [];
+      b.setAttribute('aria-expanded', 'true');
+      b.insertAdjacentHTML(
+        'afterend',
+        `<div class="dd">${sib.map((s) => `<button data-k="${k}" aria-current="${s == path[k]}">${s}</button>`).join('')}</div>`,
+      );
+      q(b.nextElementSibling, 'button').focus();
+    };
+    r.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape') close();
+    });
+    outside(r, close);
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 297;
+UI.at(-1).path = '../components/07-menus/420-breadcrumb-menu/demo.html';
+/* 298. Actions on row hover */
+{
+UI.push({
+  id: 'row-hover-actions',
+  title: 'Actions on row hover',
+  desc: 'Row actions stay out of sight until you hover or tab into a row, then slide in over the date so lists stay calm.',
+  html: `<div class="row-hover-actions"><ul>${[
+    ['Send invoice to Acme', 'Today'],
+    ['Review homepage copy', 'Tue'],
+    ['Book flights for offsite', 'Fri'],
+  ]
+    .map(
+      ([t, d]) =>
+        `<li><span>${t}</span><small>${d}</small><div class="a"><button aria-label="Complete ${t}">${ic('check', 14, 2.5)}</button><button aria-label="Snooze ${t}">${ic('moon', 14, 2)}</button><button aria-label="Delete ${t}">${ic('bin', 14, 2)}</button></div></li>`,
+    )
+    .join('')}</ul></div>`,
+  init(r) {
+    qa(r, 'li').forEach((li) => {
+      const [c, s, d] = qa(li, 'button');
+      c.onclick = () => li.classList.toggle('done');
+      s.onclick = () => {
+        q(li, 'small').textContent = 'Next week';
+      };
+      d.onclick = () => {
+        const n = li.nextElementSibling || li.previousElementSibling;
+        li.remove();
+        q(n || r, 'button')?.focus();
+      };
+    });
+  },
+});
+
+}
+UI.at(-1).n = 298;
+UI.at(-1).path = '../components/07-menus/430-row-hover-actions/demo.html';
+/* 299. Pin items to the top */
+{
+UI.push({
+  id: 'pinned-menu',
+  title: 'Pin items to the top',
+  desc: 'Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list.',
+  html: `<div class="pinned-menu"><small>Pinned</small><ul class="p"></ul><small>All pages</small><ul class="o"></ul></div>`,
+  init(r) {
+    const N = ['Roadmap', 'Meeting notes', 'Hiring plan', 'Brand guide', 'Q4 budget'],
+      pinned = new Set(['Roadmap']),
+      P = q(r, '.p'),
+      O = q(r, '.o');
+    const row = (n) =>
+      `<li><span>${n}</span><button aria-pressed="${pinned.has(n)}" aria-label="${pinned.has(n) ? 'Unpin' : 'Pin'} ${n}" data-n="${n}">${ic('pin', 14, 2)}</button></li>`;
+    const draw = (f) => {
+      P.innerHTML =
+        N.filter((n) => pinned.has(n))
+          .map(row)
+          .join('') || '<li class="empty">Nothing pinned</li>';
+      O.innerHTML = N.filter((n) => !pinned.has(n))
+        .map(row)
+        .join('');
+      if (f) q(r, `[data-n="${f}"]`)?.focus();
+    };
+    r.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-n]');
+      if (!b) return;
+      const n = b.dataset.n;
+      pinned.has(n) ? pinned.delete(n) : pinned.add(n);
+      draw(n);
+    });
+    draw();
+  },
+});
+
+}
+UI.at(-1).n = 299;
+UI.at(-1).path = '../components/07-menus/440-pinned-menu/demo.html';
+/* 300. Keyboard shortcut list */
+{
+UI.push({
+  id: 'shortcut-sheet',
+  title: 'Keyboard shortcut list',
+  desc: 'Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps.',
+  html: `<div class="shortcut-sheet"><button aria-expanded="false" aria-controls="shortcut-sheet-p">Shortcuts <kbd>?</kbd></button><div class="p" id="shortcut-sheet-p" hidden role="region" aria-label="Keyboard shortcuts"><input aria-label="Filter shortcuts" placeholder="Filter shortcuts"><div class="l"></div></div></div>`,
+  init(r) {
+    const S = [
+        [
+          'General',
+          [
+            ['Search', '⌘ K'],
+            ['New note', 'N'],
+            ['Show shortcuts', '?'],
+          ],
+        ],
+        [
+          'Editing',
+          [
+            ['Bold', '⌘ B'],
+            ['Undo', '⌘ Z'],
+            ['Duplicate line', '⇧ ⌥ ↓'],
+          ],
+        ],
+        [
+          'Navigation',
+          [
+            ['Next item', 'J'],
+            ['Previous item', 'K'],
+            ['Go home', 'G H'],
+          ],
+        ],
+      ],
+      b = q(r, '.shortcut-sheet>button'),
+      p = q(r, '.p'),
+      i = q(p, 'input'),
+      l = q(p, '.l');
+    const draw = () => {
+      const v = i.value.toLowerCase();
+      const h = S.map(([g, L]) => {
+        const M = L.filter(([n]) => n.toLowerCase().includes(v));
+        return M.length
+          ? `<h4>${g}</h4><dl>${M.map(
+              ([n, k]) =>
+                `<div><dt>${n}</dt><dd style="margin:0">${k
+                  .split(' ')
+                  .map((x) => `<kbd>${x}</kbd>`)
+                  .join('')}</dd></div>`,
+            ).join('')}</dl>`
+          : '';
+      }).join('');
+      l.innerHTML = h || '<div class="none">No shortcut matches</div>';
+    };
+    const open = (x) => {
+      p.hidden = !x;
+      b.setAttribute('aria-expanded', x);
+      if (x) {
+        i.value = '';
+        draw();
+        i.focus();
+      }
+    };
+    b.onclick = () => open(p.hidden);
+    i.oninput = draw;
+    r.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape' && !p.hidden) {
+        open(false);
+        b.focus();
+      } else if (e.key == '?' && e.target != i) {
+        e.preventDefault();
+        open(true);
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 300;
+UI.at(-1).path = '../components/07-menus/450-shortcut-sheet/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

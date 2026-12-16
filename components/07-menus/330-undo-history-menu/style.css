@@ -1,0 +1,75 @@
+.undo-history-menu {
+  position: relative;
+  font-size: 13px;
+}
+.undo-history-menu .bar {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.undo-history-menu .bar button {
+  height: 30px;
+  min-width: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.undo-history-menu .bar button:disabled {
+  color: var(--s3);
+}
+.undo-history-menu .bar button:hover:not(:disabled) {
+  background: var(--s1);
+}
+.undo-history-menu ol {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: undo-history-menu-in 0.15s var(--out);
+}
+.undo-history-menu ol[hidden] {
+  display: none;
+}
+.undo-history-menu li button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.undo-history-menu li button small {
+  color: var(--mute);
+}
+.undo-history-menu li.hl button {
+  background: rgb(10 92 255/0.1);
+}
+.undo-history-menu p {
+  margin: 8px 0 0;
+  color: var(--mute);
+  min-height: 18px;
+}
+@keyframes undo-history-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

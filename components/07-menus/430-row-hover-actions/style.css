@@ -1,0 +1,78 @@
+.row-hover-actions {
+  width: 290px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
+  font-size: 13px;
+}
+.row-hover-actions li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  list-style: none;
+}
+.row-hover-actions ul {
+  margin: 0;
+  padding: 0;
+}
+.row-hover-actions li:last-child {
+  border-bottom: 0;
+}
+.row-hover-actions li small {
+  color: var(--mute);
+  margin-left: auto;
+  transition: opacity 0.15s;
+}
+.row-hover-actions .a {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    translate 0.2s var(--out);
+}
+.row-hover-actions li:hover .a,
+.row-hover-actions li:focus-within .a {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.row-hover-actions li:hover small,
+.row-hover-actions li:focus-within small {
+  opacity: 0;
+}
+.row-hover-actions li:hover,
+.row-hover-actions li:focus-within {
+  background: var(--s1);
+}
+.row-hover-actions .a button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.row-hover-actions .a button:hover {
+  background: var(--s2);
+}
+.row-hover-actions li.done span {
+  text-decoration: line-through;
+  color: var(--mute);
+}

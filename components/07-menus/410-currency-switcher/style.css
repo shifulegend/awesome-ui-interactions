@@ -1,0 +1,83 @@
+.currency-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 240px;
+  font-size: 13px;
+  position: relative;
+}
+.currency-switcher .price {
+  font: 800 32px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.currency-switcher .price small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.currency-switcher .price span {
+  display: inline-block;
+  animation: var(--a, none) 0.3s var(--out);
+}
+.currency-switcher > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 13px system-ui;
+}
+.currency-switcher [role='listbox'] {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 5;
+  width: 200px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  outline: none;
+  animation: currency-switcher-in 0.15s var(--out);
+}
+.currency-switcher [role='listbox'][hidden] {
+  display: none;
+}
+.currency-switcher [role='option'] {
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.currency-switcher [role='option'] small {
+  margin-left: auto;
+  color: var(--mute);
+}
+.currency-switcher [role='option'].a {
+  background: var(--s1);
+}
+.currency-switcher p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 11px;
+}
+@keyframes currency-switcher-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes currency-switcher-c {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
