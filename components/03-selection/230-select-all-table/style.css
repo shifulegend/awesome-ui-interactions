@@ -1,0 +1,27 @@
+.select-all-table {
+  width: 260px;
+  font-size: 13px;
+}
+.select-all-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.select-all-table th,
+.select-all-table td {
+  padding: 7px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.select-all-table input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.select-all-table tr:has(td :checked) {
+  background: rgb(10 92 255/0.07);
+}
+.select-all-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 8px;
+  color: var(--mute);
+}

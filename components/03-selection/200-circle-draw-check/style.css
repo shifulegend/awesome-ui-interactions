@@ -1,0 +1,50 @@
+.circle-draw-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+.circle-draw-check label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.circle-draw-check input {
+  position: absolute;
+  opacity: 0;
+}
+.circle-draw-check svg {
+  flex: none;
+  color: var(--green);
+}
+.circle-draw-check .c {
+  stroke-dasharray: 63;
+  stroke-dashoffset: 0;
+  stroke: var(--mute);
+  transition:
+    stroke-dashoffset 0.4s,
+    stroke 0.2s;
+}
+.circle-draw-check .t {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.25s;
+}
+.circle-draw-check input:checked + svg .c {
+  stroke: currentColor;
+  animation: circle-draw-check-c 0.4s;
+}
+.circle-draw-check input:checked + svg .t {
+  stroke-dashoffset: 0;
+  transition-delay: 0.3s;
+}
+.circle-draw-check input:focus-visible + svg {
+  outline: 2px solid var(--blue);
+  border-radius: 50%;
+}
+@keyframes circle-draw-check-c {
+  from {
+    stroke-dashoffset: 63;
+  }
+}

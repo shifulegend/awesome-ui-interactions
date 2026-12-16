@@ -1,0 +1,42 @@
+.weekday-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.weekday-picker div {
+  display: flex;
+  gap: 6px;
+}
+.weekday-picker button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  transition: 0.2s;
+}
+.weekday-picker button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.weekday-picker small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.weekday-picker .q {
+  display: flex;
+  gap: 6px;
+}
+.weekday-picker .q button {
+  width: auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-weight: 600;
+  font-size: 12px;
+}

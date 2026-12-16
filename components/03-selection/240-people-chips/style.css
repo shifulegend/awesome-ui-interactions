@@ -1,0 +1,48 @@
+.people-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 290px;
+  justify-content: center;
+}
+.people-chips button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 3px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  transition: 0.2s;
+}
+.people-chips i {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 12px system-ui;
+  font-style: normal;
+  transition: 0.25s;
+}
+.people-chips i svg {
+  position: absolute;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.people-chips button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+.people-chips button[aria-pressed='true'] i {
+  background: var(--green) !important;
+  font-size: 0;
+}
+.people-chips button[aria-pressed='true'] i svg {
+  scale: 1;
+}

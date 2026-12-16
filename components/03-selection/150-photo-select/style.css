@@ -1,0 +1,50 @@
+.photo-select {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 6px;
+}
+.photo-select button {
+  position: relative;
+  height: 72px;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--s2);
+}
+.photo-select button b {
+  position: absolute;
+  inset: 0;
+  transition:
+    scale 0.25s var(--out),
+    border-radius 0.25s;
+}
+.photo-select button i {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgb(0 0 0/0.2);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: 0.2s;
+}
+.photo-select button[aria-pressed='true'] b {
+  scale: 0.82;
+  border-radius: 8px;
+}
+.photo-select button[aria-pressed='true'] i {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.photo-select button i svg {
+  scale: 0;
+  transition: scale 0.2s var(--spring);
+}
+.photo-select button[aria-pressed='true'] i svg {
+  scale: 1;
+}

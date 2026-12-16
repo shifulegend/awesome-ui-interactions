@@ -1,0 +1,45 @@
+.yes-no-maybe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+  font-size: 14px;
+}
+.yes-no-maybe .row {
+  justify-content: space-between;
+}
+.yes-no-maybe button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: 0.25s var(--spring);
+}
+.yes-no-maybe button[data-s='y'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.yes-no-maybe button[data-s='n'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.yes-no-maybe button[data-s='m'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #111;
+}
+.yes-no-maybe button:active {
+  scale: 0.85;
+}
+.yes-no-maybe p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 12px;
+}

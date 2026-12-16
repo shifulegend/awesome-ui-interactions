@@ -1,0 +1,47 @@
+.size-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.size-chips div {
+  display: flex;
+  gap: 8px;
+}
+.size-chips label {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.size-chips input {
+  position: absolute;
+  opacity: 0;
+}
+.size-chips label:has(:checked) {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+  scale: 1.06;
+}
+.size-chips label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.size-chips label:has(:disabled) {
+  color: var(--mute);
+  cursor: not-allowed;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--s2) 6px 7px);
+}
+.size-chips small {
+  color: var(--mute);
+  font-size: 12px;
+  min-height: 16px;
+}

@@ -1,0 +1,54 @@
+.selection-bar {
+  position: relative;
+  width: 250px;
+  height: 220px;
+}
+.selection-bar .g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.selection-bar button {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 0;
+  background: var(--s2);
+  position: relative;
+  transition: scale 0.2s;
+  padding: 0;
+}
+.selection-bar button[aria-pressed='true'] {
+  scale: 0.88;
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.selection-bar .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 14px;
+  translate: 0 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s var(--out);
+}
+.selection-bar.has .bar {
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+.selection-bar .bar button {
+  aspect-ratio: auto;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  scale: 1;
+}

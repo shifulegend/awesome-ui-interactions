@@ -1,0 +1,48 @@
+.ranked-choice {
+  width: 240px;
+  font-size: 14px;
+}
+.ranked-choice button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+}
+.ranked-choice i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--mute);
+  display: grid;
+  place-items: center;
+  font: 800 12px system-ui;
+  font-style: normal;
+  transition: 0.25s var(--spring);
+}
+.ranked-choice button[data-r] i {
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  scale: 1.1;
+}
+.ranked-choice small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--mute);
+}
+.ranked-choice small button {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 12px;
+}

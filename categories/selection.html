@@ -6,7 +6,7 @@
     <title>Checkboxes, radios and chips · Awesome UI interactions</title>
     <meta
       name="description"
-      content="2 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="35 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -783,6 +783,1509 @@ main {
   }
 }
 
+/* 93. Bouncy check */
+.bouncy-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+.bouncy-check label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.bouncy-check input {
+  appearance: none;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.bouncy-check input::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  margin-top: -3px;
+  scale: 0;
+}
+.bouncy-check input:checked {
+  background: var(--blue);
+  border-color: var(--blue);
+  animation: bouncy-check-b 0.45s var(--spring);
+}
+.bouncy-check input:checked::after {
+  scale: 1;
+  transition: scale 0.3s 0.05s var(--spring);
+}
+@keyframes bouncy-check-b {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 0.75;
+  }
+  70% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* 94. Strike-through to-do */
+.strike-todo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 220px;
+}
+.strike-todo label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.strike-todo input {
+  appearance: none;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+  transition: 0.2s;
+}
+.strike-todo input:checked {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 3px var(--card);
+}
+.strike-todo span {
+  position: relative;
+  transition: color 0.3s;
+}
+.strike-todo span::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.35s var(--out);
+}
+.strike-todo input:checked + span {
+  color: var(--mute);
+}
+.strike-todo input:checked + span::after {
+  scale: 1 1;
+}
+
+/* 95. Tri-state tree */
+.tri-state-tree {
+  font-size: 14px;
+  width: 220px;
+}
+.tri-state-tree ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tri-state-tree label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.tri-state-tree input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  margin: 0;
+}
+
+/* 96. Radio cards */
+.radio-cards {
+  display: flex;
+  gap: 10px;
+}
+.radio-cards label {
+  position: relative;
+  width: 92px;
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+.radio-cards label:has(input:checked) {
+  border-color: var(--blue);
+  translate: 0 -4px;
+  box-shadow: 0 8px 18px rgb(10 92 255/0.2);
+}
+.radio-cards label:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.radio-cards input {
+  position: absolute;
+  opacity: 0;
+}
+.radio-cards b {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.radio-cards i {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.radio-cards label:has(input:checked) i {
+  scale: 1;
+}
+
+/* 97. Filter chips */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 280px;
+  justify-content: center;
+}
+.filter-chips button {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  transition:
+    background-color 0.2s,
+    padding 0.25s var(--out),
+    border-color 0.2s;
+}
+.filter-chips button span {
+  display: inline-grid;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.25s var(--out);
+}
+.filter-chips button[aria-pressed='true'] {
+  background: rgb(10 92 255/0.1);
+  border-color: var(--blue);
+  color: var(--blue);
+  padding-left: 10px;
+}
+.filter-chips button[aria-pressed='true'] span {
+  width: 20px;
+}
+
+/* 98. Shift-click range */
+.shift-range-select {
+  width: 240px;
+  font-size: 14px;
+}
+.shift-range-select ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.shift-range-select li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  transition: background-color 0.15s;
+}
+.shift-range-select li:first-child {
+  border: 0;
+}
+.shift-range-select li:has(:checked) {
+  background: rgb(10 92 255/0.08);
+}
+.shift-range-select input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.shift-range-select p {
+  margin: 8px 0 0;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+/* 99. Burst check */
+.burst-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+.burst-check button {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.burst-check button[aria-checked='true'] {
+  background: var(--green);
+  border-color: var(--green);
+}
+.burst-check button svg {
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.burst-check button[aria-checked='true'] svg {
+  scale: 1;
+}
+.burst-check i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 100. Travelling radio dot */
+.travelling-radio-dot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+}
+.travelling-radio-dot label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.travelling-radio-dot input {
+  appearance: none;
+  margin: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+}
+.travelling-radio-dot input:checked {
+  border-color: var(--blue);
+}
+.travelling-radio-dot .dot {
+  position: absolute;
+  left: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  pointer-events: none;
+  transition:
+    top 0.35s var(--spring),
+    height 0.35s;
+}
+
+/* 101. Size chips */
+.size-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.size-chips div {
+  display: flex;
+  gap: 8px;
+}
+.size-chips label {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.size-chips input {
+  position: absolute;
+  opacity: 0;
+}
+.size-chips label:has(:checked) {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+  scale: 1.06;
+}
+.size-chips label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.size-chips label:has(:disabled) {
+  color: var(--mute);
+  cursor: not-allowed;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--s2) 6px 7px);
+}
+.size-chips small {
+  color: var(--mute);
+  font-size: 12px;
+  min-height: 16px;
+}
+
+/* 102. Selection bar */
+.selection-bar {
+  position: relative;
+  width: 250px;
+  height: 220px;
+}
+.selection-bar .g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.selection-bar button {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 0;
+  background: var(--s2);
+  position: relative;
+  transition: scale 0.2s;
+  padding: 0;
+}
+.selection-bar button[aria-pressed='true'] {
+  scale: 0.88;
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.selection-bar .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 14px;
+  translate: 0 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s var(--out);
+}
+.selection-bar.has .bar {
+  translate: 0 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+.selection-bar .bar button {
+  aspect-ratio: auto;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  scale: 1;
+}
+
+/* 103. Pick up to three */
+.limit-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 280px;
+}
+.limit-chips div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.limit-chips button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+  transition: 0.2s;
+}
+.limit-chips button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.limit-chips button.no {
+  animation: limit-chips-s 0.35s;
+}
+.limit-chips small {
+  font-size: 12px;
+  color: var(--mute);
+}
+.limit-chips small.warn {
+  color: var(--red);
+}
+@keyframes limit-chips-s {
+  25% {
+    translate: -5px;
+  }
+  50% {
+    translate: 5px;
+  }
+  75% {
+    translate: -3px;
+  }
+}
+
+/* 104. Drag to tick */
+.drag-to-check {
+  width: 230px;
+  user-select: none;
+  touch-action: none;
+}
+.drag-to-check li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.drag-to-check ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.drag-to-check li span {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid var(--mute);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: 0.12s;
+}
+.drag-to-check li[aria-checked='true'] span {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.drag-to-check li[aria-checked='true'] {
+  background: rgb(10 92 255/0.07);
+}
+.drag-to-check p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* 105. Photo select */
+.photo-select {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 6px;
+}
+.photo-select button {
+  position: relative;
+  height: 72px;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--s2);
+}
+.photo-select button b {
+  position: absolute;
+  inset: 0;
+  transition:
+    scale 0.25s var(--out),
+    border-radius 0.25s;
+}
+.photo-select button i {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgb(0 0 0/0.2);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: 0.2s;
+}
+.photo-select button[aria-pressed='true'] b {
+  scale: 0.82;
+  border-radius: 8px;
+}
+.photo-select button[aria-pressed='true'] i {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.photo-select button i svg {
+  scale: 0;
+  transition: scale 0.2s var(--spring);
+}
+.photo-select button[aria-pressed='true'] i svg {
+  scale: 1;
+}
+
+/* 106. Interest pills */
+.interest-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 290px;
+  justify-content: center;
+}
+.interest-pills button {
+  position: relative;
+  overflow: hidden;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  border: 0;
+  background: var(--s2);
+  font-size: 14px;
+  font-weight: 600;
+  isolation: isolate;
+  transition: color 0.25s;
+}
+.interest-pills button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.4s var(--out);
+}
+.interest-pills button[aria-pressed='true'] {
+  color: #fff;
+}
+.interest-pills button[aria-pressed='true']::before {
+  clip-path: circle(120% at var(--x, 50%) var(--y, 50%));
+}
+
+/* 107. Accept or decline */
+.accept-decline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+}
+.accept-decline .row {
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.accept-decline .row div {
+  display: flex;
+  gap: 6px;
+}
+.accept-decline button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: 0.2s;
+}
+.accept-decline button.y[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  scale: 1.1;
+}
+.accept-decline button.n[aria-pressed='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  scale: 1.1;
+}
+.accept-decline .row:has(.n[aria-pressed='true']) span {
+  color: var(--mute);
+  text-decoration: line-through;
+}
+
+/* 108. Highlighted radio list */
+.plan-radio-list {
+  width: 260px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.plan-radio-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+.plan-radio-list label + label {
+  border-top: 1px solid var(--line);
+}
+.plan-radio-list b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.plan-radio-list input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.plan-radio-list .hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: rgb(10 92 255/0.1);
+  border-left: 3px solid var(--blue);
+  transition:
+    top 0.3s var(--out),
+    height 0.3s var(--out);
+}
+
+/* 109. Expanding radio */
+.expanding-radio {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.expanding-radio .o {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.expanding-radio .o:has(:checked) {
+  border-color: var(--blue);
+}
+.expanding-radio label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.expanding-radio input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.expanding-radio .d {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.expanding-radio .o:has(:checked) .d {
+  grid-template-rows: 1fr;
+}
+.expanding-radio .d > div {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--mute);
+  padding: 0 12px 0 36px;
+}
+.expanding-radio .o:has(:checked) .d > div {
+  padding-bottom: 12px;
+}
+
+/* 110. Circle then tick */
+.circle-draw-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+.circle-draw-check label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+.circle-draw-check input {
+  position: absolute;
+  opacity: 0;
+}
+.circle-draw-check svg {
+  flex: none;
+  color: var(--green);
+}
+.circle-draw-check .c {
+  stroke-dasharray: 63;
+  stroke-dashoffset: 0;
+  stroke: var(--mute);
+  transition:
+    stroke-dashoffset 0.4s,
+    stroke 0.2s;
+}
+.circle-draw-check .t {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.25s;
+}
+.circle-draw-check input:checked + svg .c {
+  stroke: currentColor;
+  animation: circle-draw-check-c 0.4s;
+}
+.circle-draw-check input:checked + svg .t {
+  stroke-dashoffset: 0;
+  transition-delay: 0.3s;
+}
+.circle-draw-check input:focus-visible + svg {
+  outline: 2px solid var(--blue);
+  border-radius: 50%;
+}
+@keyframes circle-draw-check-c {
+  from {
+    stroke-dashoffset: 63;
+  }
+}
+
+/* 111. Circle to square check */
+.shape-morph-check {
+  display: flex;
+  gap: 16px;
+}
+.shape-morph-check button {
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--mute);
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition:
+    border-radius 0.35s var(--out),
+    background-color 0.3s,
+    border-color 0.3s,
+    rotate 0.35s var(--out);
+}
+.shape-morph-check button[aria-checked='true'] {
+  border-radius: 12px;
+  background: var(--blue);
+  border-color: var(--blue);
+  rotate: 90deg;
+}
+.shape-morph-check button svg {
+  rotate: -90deg;
+  scale: 0;
+  transition: scale 0.25s 0.1s var(--spring);
+}
+.shape-morph-check button[aria-checked='true'] svg {
+  scale: 1;
+}
+
+/* 112. Agree to continue */
+.agree-to-continue {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+.agree-to-continue label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.agree-to-continue input {
+  margin: 2px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  flex: none;
+}
+.agree-to-continue .btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}
+.agree-to-continue .btn:disabled {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.agree-to-continue .btn:not(:disabled) {
+  animation: agree-to-continue-p 0.5s var(--spring);
+}
+@keyframes agree-to-continue-p {
+  40% {
+    scale: 1.05;
+  }
+}
+
+/* 113. Select all rows */
+.select-all-table {
+  width: 260px;
+  font-size: 13px;
+}
+.select-all-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.select-all-table th,
+.select-all-table td {
+  padding: 7px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.select-all-table input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.select-all-table tr:has(td :checked) {
+  background: rgb(10 92 255/0.07);
+}
+.select-all-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 8px;
+  color: var(--mute);
+}
+
+/* 114. People chips */
+.people-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 290px;
+  justify-content: center;
+}
+.people-chips button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 3px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  transition: 0.2s;
+}
+.people-chips i {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 12px system-ui;
+  font-style: normal;
+  transition: 0.25s;
+}
+.people-chips i svg {
+  position: absolute;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.people-chips button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+.people-chips button[aria-pressed='true'] i {
+  background: var(--green) !important;
+  font-size: 0;
+}
+.people-chips button[aria-pressed='true'] i svg {
+  scale: 1;
+}
+
+/* 115. Quiz answers */
+.quiz-answers {
+  width: 260px;
+  font-size: 14px;
+}
+.quiz-answers p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.quiz-answers button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  text-align: left;
+  font-size: 14px;
+  transition: 0.25s;
+}
+.quiz-answers button.ok {
+  border-color: var(--green);
+  background: rgb(0 160 90/0.12);
+}
+.quiz-answers button.bad {
+  border-color: var(--red);
+  background: rgb(230 38 31/0.1);
+  animation: quiz-answers-s 0.35s;
+}
+.quiz-answers button:disabled {
+  cursor: default;
+}
+.quiz-answers.done button:not(.ok):not(.bad) {
+  opacity: 0.5;
+}
+@keyframes quiz-answers-s {
+  25% {
+    translate: -5px;
+  }
+  75% {
+    translate: 5px;
+  }
+}
+
+/* 116. Poll vote */
+.poll-vote {
+  width: 260px;
+  font-size: 14px;
+}
+.poll-vote p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.poll-vote button {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+  font-size: 14px;
+  isolation: isolate;
+}
+.poll-vote button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--s2);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.6s var(--out);
+}
+.poll-vote.voted button::before {
+  scale: var(--p) 1;
+}
+.poll-vote.voted button[aria-pressed='true'] {
+  border-color: var(--blue);
+}
+.poll-vote.voted button[aria-pressed='true']::before {
+  background: rgb(10 92 255/0.18);
+}
+.poll-vote b {
+  opacity: 0;
+  transition: opacity 0.3s 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+.poll-vote.voted b {
+  opacity: 1;
+}
+.poll-vote small {
+  display: block;
+  margin-top: 8px;
+  color: var(--mute);
+}
+
+/* 117. Ranked choice */
+.ranked-choice {
+  width: 240px;
+  font-size: 14px;
+}
+.ranked-choice button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+}
+.ranked-choice i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--mute);
+  display: grid;
+  place-items: center;
+  font: 800 12px system-ui;
+  font-style: normal;
+  transition: 0.25s var(--spring);
+}
+.ranked-choice button[data-r] i {
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  scale: 1.1;
+}
+.ranked-choice small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--mute);
+}
+.ranked-choice small button {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+/* 118. Yes, no, maybe */
+.yes-no-maybe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+  font-size: 14px;
+}
+.yes-no-maybe .row {
+  justify-content: space-between;
+}
+.yes-no-maybe button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: 0.25s var(--spring);
+}
+.yes-no-maybe button[data-s='y'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.yes-no-maybe button[data-s='n'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.yes-no-maybe button[data-s='m'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #111;
+}
+.yes-no-maybe button:active {
+  scale: 0.85;
+}
+.yes-no-maybe p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+/* 119. Gooey radio */
+.gooey-radio {
+  position: relative;
+  display: flex;
+  gap: 28px;
+}
+.gooey-radio .bl {
+  position: absolute;
+  inset: 0;
+  filter: url(#gooey-radio-f);
+  pointer-events: none;
+}
+.gooey-radio .bl i {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: left 0.5s var(--out);
+}
+.gooey-radio .bl i + i {
+  transition-delay: 0.07s;
+}
+.gooey-radio button {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: none;
+  font-weight: 800;
+  color: var(--ink);
+  padding: 0;
+  transition: color 0.3s;
+}
+.gooey-radio button[aria-checked='true'] {
+  color: #fff;
+  border-color: transparent;
+}
+.gooey-radio svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* 120. Fill from the tap */
+.fill-from-click-check {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+}
+.fill-from-click-check button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  text-align: left;
+  isolation: isolate;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.fill-from-click-check button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--green);
+  clip-path: circle(0 at var(--x, 0) var(--y, 50%));
+  transition: clip-path 0.45s var(--out);
+}
+.fill-from-click-check button[aria-checked='true'] {
+  color: #fff;
+  border-color: var(--green);
+}
+.fill-from-click-check button[aria-checked='true']::before {
+  clip-path: circle(150% at var(--x, 0) var(--y, 50%));
+}
+.fill-from-click-check i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+}
+.fill-from-click-check i svg {
+  opacity: 0;
+}
+.fill-from-click-check button[aria-checked='true'] i svg {
+  opacity: 1;
+}
+
+/* 121. Checklist progress */
+.checklist-progress {
+  width: 250px;
+  font-size: 14px;
+}
+.checklist-progress header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.checklist-progress .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.checklist-progress .bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  border-radius: 3px;
+  transition:
+    width 0.4s var(--out),
+    background-color 0.3s;
+}
+.checklist-progress.all .bar i {
+  background: var(--green);
+}
+.checklist-progress label {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.checklist-progress input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.checklist-progress.all header span {
+  color: var(--green);
+}
+
+/* 122. Weekday picker */
+.weekday-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.weekday-picker div {
+  display: flex;
+  gap: 6px;
+}
+.weekday-picker button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  transition: 0.2s;
+}
+.weekday-picker button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.weekday-picker small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.weekday-picker .q {
+  display: flex;
+  gap: 6px;
+}
+.weekday-picker .q button {
+  width: auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* 123. Spinning border pick */
+.spin-border-card {
+  display: flex;
+  gap: 12px;
+}
+.spin-border-card button {
+  position: relative;
+  width: 100px;
+  height: 110px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--line);
+  padding: 2px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+}
+.spin-border-card button::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(var(--blue), #8a5cf6, var(--red), var(--amber), var(--blue));
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: spin 3s linear infinite;
+}
+.spin-border-card button[aria-checked='true']::before {
+  opacity: 1;
+}
+.spin-border-card button span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--card);
+  gap: 4px;
+}
+.spin-border-card b {
+  font-size: 24px;
+}
+
+/* 124. Emoji check */
+.emoji-check {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+.emoji-check button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 15px;
+  text-align: left;
+}
+.emoji-check i {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.emoji-check i::after {
+  content: attr(data-e);
+  scale: 0;
+  transition: scale 0.35s var(--spring);
+}
+.emoji-check button[aria-checked='true'] i {
+  border-color: transparent;
+  background: var(--s2);
+}
+.emoji-check button[aria-checked='true'] i::after {
+  scale: 1;
+}
+
+/* 125. Permissions grid */
+.permissions-grid {
+  font-size: 13px;
+}
+.permissions-grid table {
+  border-collapse: collapse;
+}
+.permissions-grid th {
+  font-weight: 600;
+  color: var(--mute);
+  padding: 4px 8px;
+}
+.permissions-grid th[scope='row'] {
+  text-align: left;
+  color: var(--ink);
+}
+.permissions-grid td {
+  padding: 4px 8px;
+  text-align: center;
+}
+.permissions-grid button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: 0.15s;
+}
+.permissions-grid button[aria-checked='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.permissions-grid button svg {
+  scale: 0;
+  transition: scale 0.2s var(--spring);
+}
+.permissions-grid button[aria-checked='true'] svg {
+  scale: 1;
+}
+.permissions-grid td.on {
+  background: rgb(10 92 255/0.06);
+}
+
 </style>
   </head>
   <body style="--c:#ffb400">
@@ -790,7 +2293,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Checkboxes, radios and chips</h1>
       <p class="lede">
-        Numbers 91 to 92. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 91 to 125. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1002,6 +2505,936 @@ UI.push({
 }
 UI.at(-1).n = 92;
 UI.at(-1).path = '../components/03-selection/020-ripple-radio/demo.html';
+/* 93. Bouncy check */
+{
+UI.push({
+  id: 'bouncy-check',
+  title: 'Bouncy check',
+  desc: 'The box squashes in when pressed and springs back out with the tick.',
+  html: `<div class="bouncy-check">${['Email me updates', 'Weekly digest', 'Product tips'].map((t) => `<label><input type="checkbox"> ${t}</label>`).join('')}</div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 93;
+UI.at(-1).path = '../components/03-selection/030-bouncy-check/demo.html';
+/* 94. Strike-through to-do */
+{
+UI.push({
+  id: 'strike-todo',
+  title: 'Strike-through to-do',
+  desc: 'Ticking an item draws a line through its text from left to right and greys it out.',
+  html: `<div class="strike-todo">${['Buy oat milk', 'Call the plumber', 'Renew passport', 'Water the plants'].map((t) => `<label><input type="checkbox"><span>${t}</span></label>`).join('')}</div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 94;
+UI.at(-1).path = '../components/03-selection/040-strike-todo/demo.html';
+/* 95. Tri-state tree */
+{
+UI.push({
+  id: 'tri-state-tree',
+  title: 'Tri-state tree',
+  desc: 'Ticking some children puts the parent in a half state, and ticking the parent ticks them all.',
+  html: `<div class="tri-state-tree"><label><input type="checkbox" class="p"> <b>Photos</b></label><ul>${['2024 trip', 'Family', 'Screenshots'].map((t) => `<li><label><input type="checkbox" class="c"> ${t}</label></li>`).join('')}</ul></div>`,
+  init(r) {
+    const p = q(r, '.p'),
+      cs = qa(r, '.c');
+    p.onchange = () => cs.forEach((c) => (c.checked = p.checked));
+    cs.forEach(
+      (c) =>
+        (c.onchange = () => {
+          const n = cs.filter((c) => c.checked).length;
+          p.checked = n == cs.length;
+          p.indeterminate = n > 0 && n < cs.length;
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 95;
+UI.at(-1).path = '../components/03-selection/050-tri-state-tree/demo.html';
+/* 96. Radio cards */
+{
+UI.push({
+  id: 'radio-cards',
+  title: 'Radio cards',
+  desc: 'Each choice is a card that lifts, outlines and gets a tick badge when picked.',
+  html: `<div class="radio-cards" role="radiogroup" aria-label="Plan">${[
+    ['Free', '₹0'],
+    ['Plus', '₹199'],
+    ['Team', '₹499'],
+  ]
+    .map(
+      ([t, p], i) =>
+        `<label><input type="radio" name="radio-cards" ${i == 1 ? 'checked' : ''}><b>${p}</b>${t}<i aria-hidden="true">${ic('check', 12, 3)}</i></label>`,
+    )
+    .join('')}</div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 96;
+UI.at(-1).path = '../components/03-selection/060-radio-cards/demo.html';
+/* 97. Filter chips */
+{
+UI.push({
+  id: 'filter-chips',
+  title: 'Filter chips',
+  desc: 'Picking a chip slides a tick in from the left and tints it, nudging its neighbours along.',
+  html: `<div class="filter-chips" role="group" aria-label="Cuisine">${['Thai', 'Italian', 'Vegan', 'Under ₹300', 'Open now', 'Rated 4+'].map((t) => `<button aria-pressed="false"><span aria-hidden="true">${ic('check', 14, 2.5)}</span>${t}</button>`).join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () =>
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 97;
+UI.at(-1).path = '../components/03-selection/070-filter-chips/demo.html';
+/* 98. Shift-click range */
+{
+UI.push({
+  id: 'shift-range-select',
+  title: 'Shift-click range',
+  desc: 'Tick one item, then shift-click another to tick everything in between at once.',
+  html: `<div class="shift-range-select"><ul>${['Invoice 101', 'Invoice 102', 'Invoice 103', 'Invoice 104', 'Invoice 105', 'Invoice 106'].map((t) => `<li><input type="checkbox" aria-label="${t}"><span>${t}</span></li>`).join('')}</ul><p>Tip: hold Shift to select a range</p></div>`,
+  init(r) {
+    const cs = qa(r, 'input');
+    let last = null;
+    cs.forEach((c, i) =>
+      c.addEventListener('click', (e) => {
+        if (e.shiftKey && last != null) {
+          const [a, b] = [Math.min(last, i), Math.max(last, i)];
+          for (let k = a; k <= b; k++) cs[k].checked = c.checked;
+        }
+        last = i;
+      }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 98;
+UI.at(-1).path = '../components/03-selection/080-shift-range-select/demo.html';
+/* 99. Burst check */
+{
+UI.push({
+  id: 'burst-check',
+  title: 'Burst check',
+  desc: 'Completing the task fires a small ring of coloured sparks out of the checkbox.',
+  html: `<div class="burst-check"><button role="checkbox" aria-checked="false" aria-label="Ship the release"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button><span>Ship the release</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a'];
+    b.onclick = () => {
+      const on = b.getAttribute('aria-checked') != 'true';
+      b.setAttribute('aria-checked', on);
+      if (!on || RM) return;
+      for (let k = 0; k < 10; k++) {
+        const i = document.createElement('i'),
+          a = (k / 10) * Math.PI * 2;
+        i.style.background = C[k % 4];
+        b.append(i);
+        i.animate(
+          [
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            {
+              transform: `translate(${Math.cos(a) * 30}px,${Math.sin(a) * 30}px) scale(0)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' },
+        );
+        later(560, () => i.remove());
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 99;
+UI.at(-1).path = '../components/03-selection/090-burst-check/demo.html';
+/* 100. Travelling radio dot */
+{
+UI.push({
+  id: 'travelling-radio-dot',
+  title: 'Travelling radio dot',
+  desc: 'Instead of one dot vanishing and another appearing, a single dot slides to the new choice.',
+  html: `<div class="travelling-radio-dot" role="radiogroup" aria-label="Delivery">${['Standard', 'Express', 'Same day', 'Pick up'].map((t, i) => `<label><input type="radio" name="trd" ${i == 0 ? 'checked' : ''}>${t}</label>`).join('')}<span class="dot"></span></div>`,
+  init(r) {
+    const d = q(r, '.dot'),
+      w = q(r, '.travelling-radio-dot');
+    const mv = () => {
+      const c = q(w, ':checked');
+      if (!c) return;
+      d.style.top = c.offsetTop + 6 + 'px';
+    };
+    qa(w, 'input').forEach((i) => (i.onchange = mv));
+    later(30, mv);
+  },
+});
+
+}
+UI.at(-1).n = 100;
+UI.at(-1).path = '../components/03-selection/100-travelling-radio-dot/demo.html';
+/* 101. Size chips */
+{
+UI.push({
+  id: 'size-chips',
+  title: 'Size chips',
+  desc: 'Pick a size; sold-out sizes are hatched and say so when you hover them.',
+  html: `<div class="size-chips"><div role="radiogroup" aria-label="Size">${['XS', 'S', 'M', 'L', 'XL'].map((s) => `<label title="${s == 'XS' || s == 'XL' ? 'Sold out' : ''}"><input type="radio" name="size-chips" ${s == 'XS' || s == 'XL' ? 'disabled' : ''} ${s == 'M' ? 'checked' : ''} aria-label="${s}${s == 'XS' || s == 'XL' ? ', sold out' : ''}">${s}</label>`).join('')}</div><small aria-live="polite">Size M selected</small></div>`,
+  init(r) {
+    const s = q(r, 'small');
+    qa(r, 'input').forEach(
+      (i) => (i.onchange = () => (s.textContent = `Size ${i.parentNode.textContent} selected`)),
+    );
+    qa(r, 'label').forEach(
+      (l) =>
+        (l.onpointerenter = () => {
+          if (l.title) s.textContent = l.textContent + ' is sold out';
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 101;
+UI.at(-1).path = '../components/03-selection/110-size-chips/demo.html';
+/* 102. Selection bar */
+{
+UI.push({
+  id: 'selection-bar',
+  title: 'Selection bar',
+  desc: 'As soon as one tile is picked, an action bar slides up with a live count and a clear button.',
+  html: `<div class="selection-bar"><div class="g">${Array.from({ length: 6 }, (_, i) => `<button aria-pressed="false" aria-label="Photo ${i + 1}" style="background:hsl(${i * 50} 60% 75%)"></button>`).join('')}</div><div class="bar"><span aria-live="polite">0 selected</span><button class="x">Clear</button></div></div>`,
+  init(r) {
+    const w = q(r, '.selection-bar'),
+      ts = qa(w, '.g button'),
+      s = q(w, '.bar span');
+    const up = () => {
+      const n = ts.filter((t) => t.getAttribute('aria-pressed') == 'true').length;
+      s.textContent = n + ' selected';
+      w.classList.toggle('has', n > 0);
+    };
+    ts.forEach(
+      (t) =>
+        (t.onclick = () => {
+          t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') != 'true');
+          up();
+        }),
+    );
+    q(w, '.x').onclick = () => {
+      ts.forEach((t) => t.setAttribute('aria-pressed', 'false'));
+      up();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 102;
+UI.at(-1).path = '../components/03-selection/120-selection-bar/demo.html';
+/* 103. Pick up to three */
+{
+UI.push({
+  id: 'limit-chips',
+  title: 'Pick up to three',
+  desc: 'Once three are chosen, trying a fourth shakes the chip and flashes the limit.',
+  html: `<div class="limit-chips"><div role="group" aria-label="Topics">${['Design', 'Music', 'Travel', 'Food', 'Code', 'Film', 'Books'].map((t) => `<button aria-pressed="false">${t}</button>`).join('')}</div><small aria-live="polite">0 of 3 chosen</small></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      s = q(r, 'small');
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          const on = b.getAttribute('aria-pressed') == 'true',
+            n = bs.filter((x) => x.getAttribute('aria-pressed') == 'true').length;
+          if (!on && n >= 3) {
+            b.classList.remove('no');
+            void b.offsetWidth;
+            b.classList.add('no');
+            s.textContent = 'You can pick up to 3';
+            s.classList.add('warn');
+            return;
+          }
+          b.setAttribute('aria-pressed', !on);
+          s.classList.remove('warn');
+          s.textContent = (on ? n - 1 : n + 1) + ' of 3 chosen';
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 103;
+UI.at(-1).path = '../components/03-selection/130-limit-chips/demo.html';
+/* 104. Drag to tick */
+{
+UI.push({
+  id: 'drag-to-check',
+  title: 'Drag to tick',
+  desc: 'Press on one box and drag down the list to tick or untick every box you pass.',
+  html: `<div class="drag-to-check"><ul role="group" aria-label="Days">${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((t) => `<li role="checkbox" aria-checked="false" tabindex="0"><span aria-hidden="true">${ic('check', 12, 3)}</span>${t}</li>`).join('')}</ul><p>Drag across the boxes</p></div>`,
+  init(r) {
+    const ls = qa(r, 'li'),
+      ul = q(r, 'ul');
+    let to = null;
+    const set = (l) => l.setAttribute('aria-checked', to);
+    const at = (e) => {
+      const el = document.elementFromPoint?.(e.clientX, e.clientY);
+      return el && el.closest('li');
+    };
+    ls.forEach((l) => {
+      l.addEventListener('pointerdown', (e) => {
+        to = l.getAttribute('aria-checked') != 'true';
+        set(l);
+        ul.setPointerCapture?.(e.pointerId);
+      });
+      l.addEventListener('keydown', (e) => {
+        if (e.key == ' ') {
+          e.preventDefault();
+          l.setAttribute('aria-checked', l.getAttribute('aria-checked') != 'true');
+        }
+      });
+    });
+    ul.addEventListener('pointermove', (e) => {
+      if (to == null) return;
+      const l = at(e);
+      if (l && ul.contains(l)) set(l);
+    });
+    ul.addEventListener('pointerup', () => (to = null));
+    ul.addEventListener('pointercancel', () => (to = null));
+  },
+});
+
+}
+UI.at(-1).n = 104;
+UI.at(-1).path = '../components/03-selection/140-drag-to-check/demo.html';
+/* 105. Photo select */
+{
+UI.push({
+  id: 'photo-select',
+  title: 'Photo select',
+  desc: 'Picked photos shrink inside their frame and fill the round tick in the corner.',
+  html: `<div class="photo-select" role="group" aria-label="Photos">${Array.from({ length: 6 }, (_, i) => `<button aria-pressed="false" aria-label="Photo ${i + 1}"><b style="background:linear-gradient(${i * 60}deg,hsl(${i * 55} 70% 60%),hsl(${i * 55 + 40} 70% 75%))"></b><i>${ic('check', 12, 3)}</i></button>`).join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () =>
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 105;
+UI.at(-1).path = '../components/03-selection/150-photo-select/demo.html';
+/* 106. Interest pills */
+{
+UI.push({
+  id: 'interest-pills',
+  title: 'Interest pills',
+  desc: 'Each pill floods with its own colour from the exact point you tapped.',
+  html: `<div class="interest-pills" role="group" aria-label="Interests">${[
+    ['Hiking', '#00a05a'],
+    ['Jazz', '#8a5cf6'],
+    ['Cooking', '#e6261f'],
+    ['Startups', '#0a5cff'],
+    ['Yoga', '#ff7a00'],
+    ['Chess', '#333'],
+  ]
+    .map(([t, c]) => `<button aria-pressed="false" style="--c:${c}">${t}</button>`)
+    .join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach((b) =>
+      b.addEventListener('click', (e) => {
+        const R = b.getBoundingClientRect();
+        if (e.clientX) {
+          b.style.setProperty('--x', e.clientX - R.left + 'px');
+          b.style.setProperty('--y', e.clientY - R.top + 'px');
+        }
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+      }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 106;
+UI.at(-1).path = '../components/03-selection/160-interest-pills/demo.html';
+/* 107. Accept or decline */
+{
+UI.push({
+  id: 'accept-decline',
+  title: 'Accept or decline',
+  desc: 'Each row takes a tick or a cross; picking one clears the other and styles the row to match.',
+  html: `<div class="accept-decline">${['Cookies for analytics', 'Personalised ads', 'Crash reports'].map((t) => `<div class="row"><span>${t}</span><div role="group" aria-label="${t}"><button class="y" aria-pressed="false" aria-label="Allow">${ic('check', 16, 2.5)}</button><button class="n" aria-pressed="false" aria-label="Deny">${ic('x', 16, 2.5)}</button></div></div>`).join('')}</div>`,
+  init(r) {
+    qa(r, '.row').forEach((w) => {
+      const [y, n] = qa(w, 'button');
+      [y, n].forEach(
+        (b) =>
+          (b.onclick = () => {
+            const on = b.getAttribute('aria-pressed') != 'true';
+            y.setAttribute('aria-pressed', b == y && on);
+            n.setAttribute('aria-pressed', b == n && on);
+          }),
+      );
+    });
+  },
+});
+
+}
+UI.at(-1).n = 107;
+UI.at(-1).path = '../components/03-selection/170-accept-decline/demo.html';
+/* 108. Highlighted radio list */
+{
+UI.push({
+  id: 'plan-radio-list',
+  title: 'Highlighted radio list',
+  desc: 'A tinted band with an accent edge glides to whichever row you pick.',
+  html: `<div class="plan-radio-list" role="radiogroup" aria-label="Storage"><span class="hl"></span>${[
+    ['50 GB', '₹59'],
+    ['200 GB', '₹149'],
+    ['2 TB', '₹449'],
+  ]
+    .map(
+      ([t, p], i) =>
+        `<label><input type="radio" name="prl" ${i == 1 ? 'checked' : ''}>${t}<b>${p}/mo</b></label>`,
+    )
+    .join('')}</div>`,
+  init(r) {
+    const h = q(r, '.hl');
+    const mv = () => {
+      const l = q(r, ':checked')?.parentNode;
+      if (!l) return;
+      h.style.top = l.offsetTop + 'px';
+      h.style.height = l.offsetHeight + 'px';
+    };
+    qa(r, 'input').forEach((i) => (i.onchange = mv));
+    later(30, mv);
+  },
+});
+
+}
+UI.at(-1).n = 108;
+UI.at(-1).path = '../components/03-selection/180-plan-radio-list/demo.html';
+/* 109. Expanding radio */
+{
+UI.push({
+  id: 'expanding-radio',
+  title: 'Expanding radio',
+  desc: 'Choosing an option opens its details underneath and folds the previous one away.',
+  html: `<div class="expanding-radio" role="radiogroup" aria-label="Payment">${[
+    ['UPI', 'Pay from any UPI app. Instant.'],
+    ['Card', 'Visa, Mastercard and RuPay. 3-D Secure.'],
+    ['Net banking', 'All major banks. You will be redirected.'],
+  ]
+    .map(
+      ([t, d], i) =>
+        `<div class="o"><label><input type="radio" name="exr" ${i == 0 ? 'checked' : ''}>${t}</label><div class="d"><div>${d}</div></div></div>`,
+    )
+    .join('')}</div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 109;
+UI.at(-1).path = '../components/03-selection/190-expanding-radio/demo.html';
+/* 110. Circle then tick */
+{
+UI.push({
+  id: 'circle-draw-check',
+  title: 'Circle then tick',
+  desc: 'The ring redraws itself around the box in green, then the tick is drawn inside it.',
+  html: `<div class="circle-draw-check">${['Read the brief', 'Book the venue', 'Send invites'].map((t) => `<label><input type="checkbox"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="c" cx="12" cy="12" r="10" transform="rotate(-90 12 12)"/><path class="t" d="M7 12.5l3.5 3.5L17 9" stroke="currentColor"/></svg>${t}</label>`).join('')}</div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 110;
+UI.at(-1).path = '../components/03-selection/200-circle-draw-check/demo.html';
+/* 111. Circle to square check */
+{
+UI.push({
+  id: 'shape-morph-check',
+  title: 'Circle to square check',
+  desc: 'An empty circle turns a quarter and becomes a filled rounded square when checked.',
+  html: `<div class="shape-morph-check">${['One', 'Two', 'Three'].map((t) => `<button role="checkbox" aria-checked="false" aria-label="${t}">${ic('check', 20, 3)}</button>`).join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () =>
+          b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 111;
+UI.at(-1).path = '../components/03-selection/210-shape-morph-check/demo.html';
+/* 112. Agree to continue */
+{
+UI.push({
+  id: 'agree-to-continue',
+  title: 'Agree to continue',
+  desc: 'The button stays greyed out until the box is ticked, then wakes up with a little pop.',
+  html: `<div class="agree-to-continue"><label><input type="checkbox">I have read the house rules and will leave the flat as I found it.</label><button class="btn" disabled>Continue</button></div>`,
+  init(r) {
+    const c = q(r, 'input'),
+      b = q(r, 'button');
+    c.onchange = () => (b.disabled = !c.checked);
+    b.onclick = () => {
+      b.textContent = 'Thanks!';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 112;
+UI.at(-1).path = '../components/03-selection/220-agree-to-continue/demo.html';
+/* 113. Select all rows */
+{
+UI.push({
+  id: 'select-all-table',
+  title: 'Select all rows',
+  desc: 'The header box selects every row, shows a dash when only some are picked, and the caption keeps count.',
+  html: `<div class="select-all-table"><table><thead><tr><th><input type="checkbox" class="a" aria-label="Select all"></th><th>File</th><th>Size</th></tr></thead><tbody>${[
+    ['report.pdf', '2 MB'],
+    ['logo.svg', '14 KB'],
+    ['notes.md', '3 KB'],
+    ['clip.mp4', '48 MB'],
+  ]
+    .map(
+      ([f, s]) =>
+        `<tr><td><input type="checkbox" aria-label="${f}"></td><td>${f}</td><td>${s}</td></tr>`,
+    )
+    .join('')}</tbody><caption aria-live="polite">None selected</caption></table></div>`,
+  init(r) {
+    const a = q(r, '.a'),
+      cs = qa(r, 'tbody input'),
+      c = q(r, 'caption');
+    const up = () => {
+      const n = cs.filter((x) => x.checked).length;
+      a.checked = n == cs.length;
+      a.indeterminate = n && n < cs.length;
+      c.textContent = n ? `${n} of ${cs.length} selected` : 'None selected';
+    };
+    a.onchange = () => {
+      cs.forEach((x) => (x.checked = a.checked));
+      up();
+    };
+    cs.forEach((x) => (x.onchange = up));
+  },
+});
+
+}
+UI.at(-1).n = 113;
+UI.at(-1).path = '../components/03-selection/230-select-all-table/demo.html';
+/* 114. People chips */
+{
+UI.push({
+  id: 'people-chips',
+  title: 'People chips',
+  desc: 'Picking a person swaps their initials for a tick and inverts the chip.',
+  html: `<div class="people-chips" role="group" aria-label="Share with">${[
+    ['Asha Rao', '#e6261f'],
+    ['Dev Mehta', '#0a5cff'],
+    ['Lina Ortiz', '#ffb400'],
+    ['Sam Lee', '#8a5cf6'],
+  ]
+    .map(
+      ([n, c]) =>
+        `<button aria-pressed="false"><i style="background:${c}" aria-hidden="true">${n
+          .split(' ')
+          .map((x) => x[0])
+          .join('')}${ic('check', 14, 3)}</i>${n}</button>`,
+    )
+    .join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () =>
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 114;
+UI.at(-1).path = '../components/03-selection/240-people-chips/demo.html';
+/* 115. Quiz answers */
+{
+UI.push({
+  id: 'quiz-answers',
+  title: 'Quiz answers',
+  desc: 'Pick an answer and it shakes red if wrong, while the right one lights up green either way.',
+  html: `<div class="quiz-answers"><p>Which planet has the shortest day?</p>${['Earth', 'Jupiter', 'Mars', 'Venus'].map((t) => `<button>${t}<span aria-hidden="true"></span></button>`).join('')}<button class="btn g" style="justify-content:center;border:0;margin-top:10px" hidden>Try again</button></div>`,
+  init(r) {
+    const w = q(r, '.quiz-answers'),
+      bs = qa(w, 'button').slice(0, 4),
+      again = qa(w, 'button')[4];
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          const right = bs[1];
+          right.classList.add('ok');
+          right.lastChild.textContent = '✓';
+          if (b != right) {
+            b.classList.add('bad');
+            b.lastChild.textContent = '✕';
+          }
+          bs.forEach((x) => (x.disabled = true));
+          w.classList.add('done');
+          again.hidden = false;
+          again.focus();
+        }),
+    );
+    again.onclick = () => {
+      bs.forEach((x) => {
+        x.disabled = false;
+        x.className = '';
+        x.lastChild.textContent = '';
+      });
+      w.classList.remove('done');
+      again.hidden = true;
+    };
+  },
+});
+
+}
+UI.at(-1).n = 115;
+UI.at(-1).path = '../components/03-selection/250-quiz-answers/demo.html';
+/* 116. Poll vote */
+{
+UI.push({
+  id: 'poll-vote',
+  title: 'Poll vote',
+  desc: 'Voting reveals every option’s share as bars that grow behind the labels.',
+  html: `<div class="poll-vote"><p>Best time for the team lunch?</p>${['12:30', '1:00', '1:30'].map((t) => `<button aria-pressed="false"><span>${t}</span><b></b></button>`).join('')}<small aria-live="polite">31 votes · tap to vote</small></div>`,
+  init(r) {
+    const w = q(r, '.poll-vote'),
+      bs = qa(w, 'button'),
+      base = [9, 14, 8],
+      s = q(w, 'small');
+    bs.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          if (w.classList.contains('voted')) return;
+          b.setAttribute('aria-pressed', 'true');
+          const v = base.map((x, k) => x + (k == i ? 1 : 0)),
+            t = v.reduce((a, b) => a + b);
+          bs.forEach((x, k) => {
+            const p = v[k] / t;
+            x.style.setProperty('--p', p);
+            q(x, 'b').textContent = Math.round(p * 100) + '%';
+          });
+          w.classList.add('voted');
+          s.textContent = t + ' votes · you voted ' + q(b, 'span').textContent;
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 116;
+UI.at(-1).path = '../components/03-selection/260-poll-vote/demo.html';
+/* 117. Ranked choice */
+{
+UI.push({
+  id: 'ranked-choice',
+  title: 'Ranked choice',
+  desc: 'Tap options in order of preference to number them; tap a numbered one to remove it and renumber the rest.',
+  html: `<div class="ranked-choice">${['Goa', 'Ladakh', 'Kerala', 'Sikkim'].map((t) => `<button class="o"><i aria-hidden="true"></i>${t}</button>`).join('')}<small><span aria-live="polite">Tap in order of preference</span><button class="x">Reset</button></small></div>`,
+  init(r) {
+    const os = qa(r, '.o'),
+      s = q(r, 'small span');
+    let ord = [];
+    const up = () => {
+      os.forEach((o) => {
+        const k = ord.indexOf(o);
+        if (k < 0) {
+          delete o.dataset.r;
+          q(o, 'i').textContent = '';
+          o.removeAttribute('aria-label');
+        } else {
+          o.dataset.r = k + 1;
+          q(o, 'i').textContent = k + 1;
+          o.setAttribute('aria-label', `${o.textContent.replace(/^\d/, '')}, choice ${k + 1}`);
+        }
+      });
+      s.textContent = ord.length
+        ? 'Your order: ' + ord.map((o) => o.lastChild.textContent).join(' › ')
+        : 'Tap in order of preference';
+    };
+    os.forEach(
+      (o) =>
+        (o.onclick = () => {
+          ord = ord.includes(o) ? ord.filter((x) => x != o) : [...ord, o];
+          up();
+        }),
+    );
+    q(r, '.x').onclick = () => {
+      ord = [];
+      up();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 117;
+UI.at(-1).path = '../components/03-selection/270-ranked-choice/demo.html';
+/* 118. Yes, no, maybe */
+{
+UI.push({
+  id: 'yes-no-maybe',
+  title: 'Yes, no, maybe',
+  desc: 'A single box that cycles through yes, no, maybe and empty with each tap.',
+  html: `<div class="yes-no-maybe">${['Fri dinner', 'Sat hike', 'Sun brunch'].map((t) => `<div class="row"><span>${t}</span><button aria-label="${t}: no answer" data-s=""></button></div>`).join('')}<p>Tap a box to cycle through yes, no and maybe</p></div>`,
+  init(r) {
+    const S = ['', 'y', 'n', 'm'],
+      G = { '': '', y: '✓', n: '✕', m: '?' },
+      L = { '': 'no answer', y: 'yes', n: 'no', m: 'maybe' };
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const s = S[(S.indexOf(b.dataset.s) + 1) % 4];
+          b.dataset.s = s;
+          b.textContent = G[s];
+          b.setAttribute('aria-label', b.previousElementSibling.textContent + ': ' + L[s]);
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 118;
+UI.at(-1).path = '../components/03-selection/280-yes-no-maybe/demo.html';
+/* 119. Gooey radio */
+{
+UI.push({
+  id: 'gooey-radio',
+  title: 'Gooey radio',
+  desc: 'The selection blob stretches like liquid from one option to the next.',
+  html: `<div class="gooey-radio" role="radiogroup" aria-label="Guests"><div class="bl"><i></i><i></i></div>${[1, 2, 3, 4].map((n, i) => `<button role="radio" aria-checked="${i == 0}">${n}</button>`).join('')}<svg aria-hidden="true"><filter id="gooey-radio-f"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      is = qa(r, '.bl i');
+    const go = (b) => {
+      bs.forEach((x) => {
+        x.setAttribute('aria-checked', x == b);
+        x.tabIndex = x == b ? 0 : -1;
+      });
+      is.forEach((i) => (i.style.left = b.offsetLeft + 'px'));
+    };
+    bs.forEach((b, k) => {
+      b.onclick = () => go(b);
+      b.onkeydown = (e) => {
+        const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
+        if (d) {
+          e.preventDefault();
+          const n = bs[(k + d + 4) % 4];
+          go(n);
+          n.focus();
+        }
+      };
+    });
+    later(30, () => go(bs[0]));
+  },
+});
+
+}
+UI.at(-1).n = 119;
+UI.at(-1).path = '../components/03-selection/290-gooey-radio/demo.html';
+/* 120. Fill from the tap */
+{
+UI.push({
+  id: 'fill-from-click-check',
+  title: 'Fill from the tap',
+  desc: 'Checking a row floods it with colour outwards from the spot you tapped.',
+  html: `<div class="fill-from-click-check">${['Pack charger', 'Print tickets', 'Lock windows'].map((t) => `<button role="checkbox" aria-checked="false"><i aria-hidden="true">${ic('check', 12, 3)}</i>${t}</button>`).join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach((b) =>
+      b.addEventListener('click', (e) => {
+        const R = b.getBoundingClientRect();
+        b.style.setProperty('--x', (e.clientX ? e.clientX - R.left : 20) + 'px');
+        b.style.setProperty('--y', (e.clientY ? e.clientY - R.top : R.height / 2) + 'px');
+        b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+      }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 120;
+UI.at(-1).path = '../components/03-selection/300-fill-from-click-check/demo.html';
+/* 121. Checklist progress */
+{
+UI.push({
+  id: 'checklist-progress',
+  title: 'Checklist progress',
+  desc: 'A bar above the list fills as items are ticked and turns green when all are done.',
+  html: `<div class="checklist-progress"><header><b>Launch checklist</b><span aria-live="polite">0/4</span></header><div class="bar"><i></i></div>${['Write changelog', 'Tag release', 'Update docs', 'Post announcement'].map((t) => `<label><input type="checkbox">${t}</label>`).join('')}</div>`,
+  init(r) {
+    const w = q(r, '.checklist-progress'),
+      cs = qa(w, 'input'),
+      b = q(w, '.bar i'),
+      s = q(w, 'header span');
+    cs.forEach(
+      (c) =>
+        (c.onchange = () => {
+          const n = cs.filter((x) => x.checked).length;
+          b.style.width = (n / cs.length) * 100 + '%';
+          s.textContent = n == cs.length ? 'All done' : `${n}/${cs.length}`;
+          w.classList.toggle('all', n == cs.length);
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 121;
+UI.at(-1).path = '../components/03-selection/310-checklist-progress/demo.html';
+/* 122. Weekday picker */
+{
+UI.push({
+  id: 'weekday-picker',
+  title: 'Weekday picker',
+  desc: 'Pick the days a habit repeats; the summary below says it in plain words, like Weekdays or Every day.',
+  html: `<div class="weekday-picker"><div role="group" aria-label="Repeat on">${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => `<button aria-pressed="false" aria-label="${d}">${d[0]}</button>`).join('')}</div><div class="q"><button data-p="0,1,2,3,4">Weekdays</button><button data-p="5,6">Weekends</button></div><small aria-live="polite">Never</small></div>`,
+  init(r) {
+    const ds = qa(r, '[role=group] button'),
+      s = q(r, 'small'),
+      N = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const up = () => {
+      const on = ds
+          .map((d, i) => (d.getAttribute('aria-pressed') == 'true' ? i : -1))
+          .filter((i) => i >= 0),
+        k = on.join();
+      s.textContent = !on.length
+        ? 'Never'
+        : on.length == 7
+          ? 'Every day'
+          : k == '0,1,2,3,4'
+            ? 'Weekdays'
+            : k == '5,6'
+              ? 'Weekends'
+              : on.map((i) => N[i]).join(', ');
+    };
+    ds.forEach(
+      (d) =>
+        (d.onclick = () => {
+          d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') != 'true');
+          up();
+        }),
+    );
+    qa(r, '.q button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const p = b.dataset.p.split(',').map(Number);
+          ds.forEach((d, i) => d.setAttribute('aria-pressed', p.includes(i)));
+          up();
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 122;
+UI.at(-1).path = '../components/03-selection/320-weekday-picker/demo.html';
+/* 123. Spinning border pick */
+{
+UI.push({
+  id: 'spin-border-card',
+  title: 'Spinning border pick',
+  desc: 'The chosen card gets a rainbow border that keeps circling around its edge.',
+  html: `<div class="spin-border-card" role="radiogroup" aria-label="Theme">${[
+    ['☀', 'Light'],
+    ['☾', 'Dark'],
+  ]
+    .map(
+      ([g, t], i) =>
+        `<button role="radio" aria-checked="${i == 0}"><span><b aria-hidden="true">${g}</b>${t}</span></button>`,
+    )
+    .join('')}</div>`,
+  init(r) {
+    const bs = qa(r, 'button');
+    bs.forEach(
+      (b) => (b.onclick = () => bs.forEach((x) => x.setAttribute('aria-checked', x == b))),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 123;
+UI.at(-1).path = '../components/03-selection/330-spin-border-card/demo.html';
+/* 124. Emoji check */
+{
+UI.push({
+  id: 'emoji-check',
+  title: 'Emoji check',
+  desc: 'Each item gets its own emoji instead of a tick, popping in with a bounce.',
+  html: `<div class="emoji-check">${[
+    ['Gym', '💪'],
+    ['Read 20 pages', '📚'],
+    ['Drink water', '💧'],
+    ['Sleep by 11', '😴'],
+  ]
+    .map(
+      ([t, e]) =>
+        `<button role="checkbox" aria-checked="false"><i data-e="${e}" aria-hidden="true"></i>${t}</button>`,
+    )
+    .join('')}</div>`,
+  init(r) {
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () =>
+          b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 124;
+UI.at(-1).path = '../components/03-selection/340-emoji-check/demo.html';
+/* 125. Permissions grid */
+{
+UI.push({
+  id: 'permissions-grid',
+  title: 'Permissions grid',
+  desc: 'Tick roles against actions; giving Edit also gives View, and taking View away takes Edit too.',
+  html: `<div class="permissions-grid"><table><thead><tr><th></th><th>View</th><th>Edit</th><th>Delete</th></tr></thead><tbody>${['Owner', 'Editor', 'Guest'].map((g) => `<tr><th scope="row">${g}</th>${['View', 'Edit', 'Delete'].map((a) => `<td><button role="checkbox" aria-checked="false" aria-label="${g} can ${a.toLowerCase()}" data-a="${a}">${ic('check', 14, 3)}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+  init(r) {
+    qa(r, 'tbody tr').forEach((tr) => {
+      const b = (a) => q(tr, `[data-a="${a}"]`),
+        set = (a, v) => b(a).setAttribute('aria-checked', v),
+        is = (a) => b(a).getAttribute('aria-checked') == 'true';
+      qa(tr, 'button').forEach(
+        (x) =>
+          (x.onclick = () => {
+            const a = x.dataset.a,
+              v = !is(a);
+            set(a, v);
+            if (v && a != 'View') set('View', true);
+            if (!v && a == 'View') {
+              set('Edit', false);
+              set('Delete', false);
+            }
+          }),
+      );
+    });
+  },
+});
+
+}
+UI.at(-1).n = 125;
+UI.at(-1).path = '../components/03-selection/350-permissions-grid/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

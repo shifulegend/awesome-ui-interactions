@@ -1,0 +1,35 @@
+.interest-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 290px;
+  justify-content: center;
+}
+.interest-pills button {
+  position: relative;
+  overflow: hidden;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  border: 0;
+  background: var(--s2);
+  font-size: 14px;
+  font-weight: 600;
+  isolation: isolate;
+  transition: color 0.25s;
+}
+.interest-pills button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.4s var(--out);
+}
+.interest-pills button[aria-pressed='true'] {
+  color: #fff;
+}
+.interest-pills button[aria-pressed='true']::before {
+  clip-path: circle(120% at var(--x, 50%) var(--y, 50%));
+}

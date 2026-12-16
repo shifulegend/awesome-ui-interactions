@@ -1,0 +1,24 @@
+.tri-state-tree {
+  font-size: 14px;
+  width: 220px;
+}
+.tri-state-tree ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tri-state-tree label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.tri-state-tree input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  margin: 0;
+}

@@ -1,0 +1,43 @@
+.checklist-progress {
+  width: 250px;
+  font-size: 14px;
+}
+.checklist-progress header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.checklist-progress .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.checklist-progress .bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  border-radius: 3px;
+  transition:
+    width 0.4s var(--out),
+    background-color 0.3s;
+}
+.checklist-progress.all .bar i {
+  background: var(--green);
+}
+.checklist-progress label {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.checklist-progress input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.checklist-progress.all header span {
+  color: var(--green);
+}

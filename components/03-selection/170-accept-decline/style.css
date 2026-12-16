@@ -1,0 +1,46 @@
+.accept-decline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+}
+.accept-decline .row {
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.accept-decline .row div {
+  display: flex;
+  gap: 6px;
+}
+.accept-decline button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: 0.2s;
+}
+.accept-decline button.y[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  scale: 1.1;
+}
+.accept-decline button.n[aria-pressed='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  scale: 1.1;
+}
+.accept-decline .row:has(.n[aria-pressed='true']) span {
+  color: var(--mute);
+  text-decoration: line-through;
+}

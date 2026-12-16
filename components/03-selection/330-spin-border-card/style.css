@@ -1,0 +1,40 @@
+.spin-border-card {
+  display: flex;
+  gap: 12px;
+}
+.spin-border-card button {
+  position: relative;
+  width: 100px;
+  height: 110px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--line);
+  padding: 2px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+}
+.spin-border-card button::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(var(--blue), #8a5cf6, var(--red), var(--amber), var(--blue));
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: spin 3s linear infinite;
+}
+.spin-border-card button[aria-checked='true']::before {
+  opacity: 1;
+}
+.spin-border-card button span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--card);
+  gap: 4px;
+}
+.spin-border-card b {
+  font-size: 24px;
+}

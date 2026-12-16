@@ -1,0 +1,58 @@
+.bouncy-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+.bouncy-check label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.bouncy-check input {
+  appearance: none;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.bouncy-check input::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  margin-top: -3px;
+  scale: 0;
+}
+.bouncy-check input:checked {
+  background: var(--blue);
+  border-color: var(--blue);
+  animation: bouncy-check-b 0.45s var(--spring);
+}
+.bouncy-check input:checked::after {
+  scale: 1;
+  transition: scale 0.3s 0.05s var(--spring);
+}
+@keyframes bouncy-check-b {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 0.75;
+  }
+  70% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}

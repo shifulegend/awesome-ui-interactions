@@ -1,0 +1,39 @@
+.plan-radio-list {
+  width: 260px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.plan-radio-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+.plan-radio-list label + label {
+  border-top: 1px solid var(--line);
+}
+.plan-radio-list b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.plan-radio-list input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.plan-radio-list .hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: rgb(10 92 255/0.1);
+  border-left: 3px solid var(--blue);
+  transition:
+    top 0.3s var(--out),
+    height 0.3s var(--out);
+}

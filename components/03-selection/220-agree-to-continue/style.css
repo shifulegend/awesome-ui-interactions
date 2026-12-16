@@ -1,0 +1,41 @@
+.agree-to-continue {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+.agree-to-continue label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.agree-to-continue input {
+  margin: 2px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  flex: none;
+}
+.agree-to-continue .btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}
+.agree-to-continue .btn:disabled {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.agree-to-continue .btn:not(:disabled) {
+  animation: agree-to-continue-p 0.5s var(--spring);
+}
+@keyframes agree-to-continue-p {
+  40% {
+    scale: 1.05;
+  }
+}

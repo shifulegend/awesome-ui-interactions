@@ -1,0 +1,45 @@
+.permissions-grid {
+  font-size: 13px;
+}
+.permissions-grid table {
+  border-collapse: collapse;
+}
+.permissions-grid th {
+  font-weight: 600;
+  color: var(--mute);
+  padding: 4px 8px;
+}
+.permissions-grid th[scope='row'] {
+  text-align: left;
+  color: var(--ink);
+}
+.permissions-grid td {
+  padding: 4px 8px;
+  text-align: center;
+}
+.permissions-grid button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: 0.15s;
+}
+.permissions-grid button[aria-checked='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.permissions-grid button svg {
+  scale: 0;
+  transition: scale 0.2s var(--spring);
+}
+.permissions-grid button[aria-checked='true'] svg {
+  scale: 1;
+}
+.permissions-grid td.on {
+  background: rgb(10 92 255/0.06);
+}

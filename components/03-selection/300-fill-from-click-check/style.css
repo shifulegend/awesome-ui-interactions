@@ -1,0 +1,53 @@
+.fill-from-click-check {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 240px;
+}
+.fill-from-click-check button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  text-align: left;
+  isolation: isolate;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.fill-from-click-check button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--green);
+  clip-path: circle(0 at var(--x, 0) var(--y, 50%));
+  transition: clip-path 0.45s var(--out);
+}
+.fill-from-click-check button[aria-checked='true'] {
+  color: #fff;
+  border-color: var(--green);
+}
+.fill-from-click-check button[aria-checked='true']::before {
+  clip-path: circle(150% at var(--x, 0) var(--y, 50%));
+}
+.fill-from-click-check i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+}
+.fill-from-click-check i svg {
+  opacity: 0;
+}
+.fill-from-click-check button[aria-checked='true'] i svg {
+  opacity: 1;
+}

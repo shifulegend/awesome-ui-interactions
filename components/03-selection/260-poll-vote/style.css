@@ -1,0 +1,54 @@
+.poll-vote {
+  width: 260px;
+  font-size: 14px;
+}
+.poll-vote p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.poll-vote button {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+  font-size: 14px;
+  isolation: isolate;
+}
+.poll-vote button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--s2);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.6s var(--out);
+}
+.poll-vote.voted button::before {
+  scale: var(--p) 1;
+}
+.poll-vote.voted button[aria-pressed='true'] {
+  border-color: var(--blue);
+}
+.poll-vote.voted button[aria-pressed='true']::before {
+  background: rgb(10 92 255/0.18);
+}
+.poll-vote b {
+  opacity: 0;
+  transition: opacity 0.3s 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+.poll-vote.voted b {
+  opacity: 1;
+}
+.poll-vote small {
+  display: block;
+  margin-top: 8px;
+  color: var(--mute);
+}

@@ -1,0 +1,34 @@
+.shift-range-select {
+  width: 240px;
+  font-size: 14px;
+}
+.shift-range-select ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.shift-range-select li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  transition: background-color 0.15s;
+}
+.shift-range-select li:first-child {
+  border: 0;
+}
+.shift-range-select li:has(:checked) {
+  background: rgb(10 92 255/0.08);
+}
+.shift-range-select input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.shift-range-select p {
+  margin: 8px 0 0;
+  color: var(--mute);
+  font-size: 12px;
+}
