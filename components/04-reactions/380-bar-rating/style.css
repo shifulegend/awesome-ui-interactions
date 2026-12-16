@@ -1,0 +1,36 @@
+.bar-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bar-rating .s {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 6px;
+  outline-offset: 6px;
+}
+.bar-rating i {
+  width: 12px;
+  height: calc(var(--i) * 6px);
+  border-radius: 3px;
+  background: var(--s3);
+  transition:
+    background-color 0.12s,
+    scale 0.2s var(--spring);
+  transform-origin: bottom;
+}
+.bar-rating i.on {
+  background: hsl(calc(var(--i) * 12) 75% 48%);
+}
+.bar-rating i.top {
+  scale: 1 1.12;
+}
+.bar-rating b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}

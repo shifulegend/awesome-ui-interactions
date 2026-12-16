@@ -1,0 +1,47 @@
+.kudos-levels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.kudos-levels button {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  font-size: 30px;
+  background: var(--c, var(--s2));
+  box-shadow:
+    0 0 0 4px var(--card),
+    0 0 0 6px var(--c, var(--line));
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.kudos-levels button.up {
+  animation: kudos-levels-u 0.5s var(--spring);
+}
+.kudos-levels .bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.kudos-levels .bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c, var(--blue));
+  transition: width 0.25s;
+}
+@keyframes kudos-levels-u {
+  40% {
+    scale: 1.25;
+    rotate: -10deg;
+  }
+}

@@ -1,0 +1,39 @@
+.labelled-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.labelled-rating div {
+  display: flex;
+  gap: 2px;
+}
+.labelled-rating button {
+  border: 0;
+  background: none;
+  padding: 2px;
+  color: var(--s3);
+  transition: color 0.12s;
+}
+.labelled-rating button.hot {
+  color: var(--amber);
+}
+.labelled-rating button.hot svg {
+  fill: currentColor;
+}
+.labelled-rating b {
+  height: 22px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.labelled-rating b span {
+  display: block;
+  line-height: 22px;
+  animation: labelled-rating-u 0.2s var(--out);
+}
+@keyframes labelled-rating-u {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}

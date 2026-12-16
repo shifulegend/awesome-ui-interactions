@@ -1,0 +1,30 @@
+.hold-to-love {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.hold-to-love button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 30px;
+  padding: 0;
+  transition: scale 0.15s;
+}
+.hold-to-love button.grow {
+  transition: scale 1s linear;
+  scale: 1.4;
+}
+.hold-to-love button.pop {
+  animation: hold-to-love-p 0.4s var(--spring);
+}
+@keyframes hold-to-love-p {
+  50% {
+    scale: 1.5;
+  }
+}

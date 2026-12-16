@@ -1,0 +1,40 @@
+.five-star-confetti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.five-star-confetti div {
+  display: flex;
+  gap: 4px;
+}
+.five-star-confetti button {
+  border: 0;
+  background: none;
+  padding: 2px;
+  color: var(--s3);
+  transition:
+    color 0.15s,
+    scale 0.2s var(--spring);
+}
+.five-star-confetti button.on {
+  color: var(--amber);
+}
+.five-star-confetti button:hover {
+  scale: 1.15;
+}
+.five-star-confetti i {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.five-star-confetti small {
+  font-size: 13px;
+  color: var(--mute);
+  min-height: 16px;
+}

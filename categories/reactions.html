@@ -6,7 +6,7 @@
     <title>Likes, ratings and reactions · Awesome UI interactions</title>
     <meta
       name="description"
-      content="22 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="40 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1763,6 +1763,945 @@ main {
   font-size: 13px;
 }
 
+/* 148. Five-star confetti */
+.five-star-confetti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.five-star-confetti div {
+  display: flex;
+  gap: 4px;
+}
+.five-star-confetti button {
+  border: 0;
+  background: none;
+  padding: 2px;
+  color: var(--s3);
+  transition:
+    color 0.15s,
+    scale 0.2s var(--spring);
+}
+.five-star-confetti button.on {
+  color: var(--amber);
+}
+.five-star-confetti button:hover {
+  scale: 1.15;
+}
+.five-star-confetti i {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.five-star-confetti small {
+  font-size: 13px;
+  color: var(--mute);
+  min-height: 16px;
+}
+
+/* 149. Fly to wishlist */
+.wishlist-fly {
+  position: relative;
+  width: 240px;
+  height: 200px;
+}
+.wishlist-fly header {
+  display: flex;
+  justify-content: flex-end;
+}
+.wishlist-fly .cnt {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.wishlist-fly .cnt b {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e0245e;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  scale: 0;
+  transition: scale 0.3s var(--spring);
+}
+.wishlist-fly .cnt b.has {
+  scale: 1;
+}
+.wishlist-fly .cnt.bump {
+  animation: wishlist-fly-b 0.35s var(--spring);
+}
+.wishlist-fly .item {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 140px;
+  height: 130px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffd6a5, #ffadad);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wishlist-fly .item button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  color: #e0245e;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.wishlist-fly .item button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.wishlist-fly .h {
+  position: absolute;
+  color: #e0245e;
+  pointer-events: none;
+}
+@keyframes wishlist-fly-b {
+  50% {
+    scale: 1.2;
+  }
+}
+
+/* 150. Double-tap like */
+.double-tap-like {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #5ee7df, #b490ca);
+  user-select: none;
+  touch-action: manipulation;
+}
+.double-tap-like .big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -45px;
+  color: #fff;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0/0.3));
+  opacity: 0;
+  scale: 0;
+}
+.double-tap-like .big.go {
+  animation: double-tap-like-h 0.9s var(--out);
+}
+.double-tap-like footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: linear-gradient(transparent, rgb(0 0 0/0.45));
+  color: #fff;
+  font-size: 13px;
+}
+.double-tap-like footer button {
+  border: 0;
+  background: none;
+  color: #fff;
+  padding: 0;
+  display: grid;
+}
+.double-tap-like footer button[aria-pressed='true'] {
+  color: #ff4d79;
+}
+.double-tap-like footer button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+@keyframes double-tap-like-h {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+  15% {
+    opacity: 0.95;
+    scale: 1.2;
+  }
+  30% {
+    scale: 0.95;
+  }
+  45% {
+    scale: 1;
+  }
+  80% {
+    opacity: 0.95;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.1;
+    translate: 0 -20px;
+  }
+}
+
+/* 151. Approval stamp */
+.approval-stamp {
+  position: relative;
+  width: 230px;
+  height: 150px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--mute);
+}
+.approval-stamp p {
+  margin: 0 0 6px;
+}
+.approval-stamp p b {
+  color: var(--ink);
+}
+.approval-stamp .st {
+  position: absolute;
+  right: 16px;
+  top: 44px;
+  padding: 4px 10px;
+  border: 3px solid var(--c);
+  border-radius: 6px;
+  color: var(--c);
+  font: 900 20px system-ui;
+  letter-spacing: 0.08em;
+  rotate: -12deg;
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.approval-stamp .st.go {
+  animation: approval-stamp-s 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+}
+.approval-stamp .row {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  gap: 8px;
+}
+.approval-stamp .row button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  font-size: 13px;
+}
+@keyframes approval-stamp-s {
+  0% {
+    opacity: 0;
+    scale: 2.4;
+  }
+  60% {
+    opacity: 0.9;
+    scale: 0.92;
+  }
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+}
+
+/* 152. Spice level */
+.chili-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.chili-rating div {
+  display: flex;
+  gap: 2px;
+}
+.chili-rating button {
+  border: 0;
+  background: none;
+  font-size: 28px;
+  padding: 2px;
+  filter: grayscale(1);
+  opacity: 0.35;
+  transition: 0.2s var(--spring);
+}
+.chili-rating button.on {
+  filter: none;
+  opacity: 1;
+}
+.chili-rating button.on:last-of-type {
+  animation: chili-rating-w 0.4s;
+}
+.chili-rating b {
+  font-size: 14px;
+}
+@keyframes chili-rating-w {
+  25% {
+    rotate: -12deg;
+  }
+  75% {
+    rotate: 12deg;
+  }
+}
+
+/* 153. Thumb scale */
+.thumb-scale {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 250px;
+}
+.thumb-scale div {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.thumb-scale button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--mute);
+  transition: 0.25s var(--spring);
+}
+.thumb-scale button svg {
+  rotate: var(--r);
+}
+.thumb-scale button[aria-checked='true'] {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+  scale: 1.15;
+}
+.thumb-scale b {
+  font-size: 14px;
+  min-height: 18px;
+}
+
+/* 154. Agree or disagree */
+.likert-scale {
+  width: 270px;
+  font-size: 13px;
+}
+.likert-scale p {
+  margin: 0 0 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.likert-scale div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.likert-scale div::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--line);
+}
+.likert-scale button {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  background: var(--card);
+  padding: 0;
+  transition:
+    background-color 0.2s,
+    scale 0.25s var(--spring);
+}
+.likert-scale button[aria-checked='true'] {
+  background: var(--c);
+  scale: 1.15;
+}
+.likert-scale footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--mute);
+}
+
+/* 155. Sticker slap */
+.sticker-slap {
+  position: relative;
+  width: 240px;
+  height: 200px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px dashed var(--line);
+  overflow: hidden;
+  cursor: copy;
+}
+.sticker-slap p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+  pointer-events: none;
+}
+.sticker-slap i {
+  position: absolute;
+  font-style: normal;
+  font-size: 40px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0/0.2));
+  animation: sticker-slap-s 0.35s cubic-bezier(0.3, 1.7, 0.6, 1);
+}
+.sticker-slap .row {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  gap: 4px;
+}
+.sticker-slap .row button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 18px;
+  padding: 0;
+  cursor: pointer;
+}
+.sticker-slap .row button[aria-pressed='true'] {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+@keyframes sticker-slap-s {
+  0% {
+    scale: 2.2;
+    opacity: 0;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* 156. Rocket boost */
+.rocket-boost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.rocket-boost button {
+  position: relative;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow: visible;
+}
+.rocket-boost button span {
+  display: inline-block;
+}
+.rocket-boost button.go span {
+  animation: rocket-boost-l 1s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+.rocket-boost button.done {
+  background: var(--green);
+}
+@keyframes rocket-boost-l {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  30% {
+    transform: translate(2px, -1px);
+  }
+  100% {
+    transform: translate(80px, -140px) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* 157. Rating with words */
+.labelled-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.labelled-rating div {
+  display: flex;
+  gap: 2px;
+}
+.labelled-rating button {
+  border: 0;
+  background: none;
+  padding: 2px;
+  color: var(--s3);
+  transition: color 0.12s;
+}
+.labelled-rating button.hot {
+  color: var(--amber);
+}
+.labelled-rating button.hot svg {
+  fill: currentColor;
+}
+.labelled-rating b {
+  height: 22px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.labelled-rating b span {
+  display: block;
+  line-height: 22px;
+  animation: labelled-rating-u 0.2s var(--out);
+}
+@keyframes labelled-rating-u {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}
+
+/* 158. Reaction wheel */
+.reaction-wheel {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+.reaction-wheel > button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 24px;
+  padding: 0;
+  z-index: 1;
+  touch-action: none;
+}
+.reaction-wheel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reaction-wheel li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+}
+.reaction-wheel li button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 22px;
+  padding: 0;
+  scale: 0;
+  transition:
+    transform 0.3s var(--spring),
+    scale 0.3s var(--spring);
+  transform: none;
+}
+.reaction-wheel.open li button {
+  scale: 1;
+  transform: rotate(var(--a)) translateY(-72px) rotate(calc(var(--a) * -1));
+}
+.reaction-wheel.open li button.hot {
+  scale: 1.35;
+}
+.reaction-wheel p {
+  position: absolute;
+  bottom: -6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* 159. Kudos levels */
+.kudos-levels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.kudos-levels button {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  font-size: 30px;
+  background: var(--c, var(--s2));
+  box-shadow:
+    0 0 0 4px var(--card),
+    0 0 0 6px var(--c, var(--line));
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.kudos-levels button.up {
+  animation: kudos-levels-u 0.5s var(--spring);
+}
+.kudos-levels .bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.kudos-levels .bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c, var(--blue));
+  transition: width 0.25s;
+}
+@keyframes kudos-levels-u {
+  40% {
+    scale: 1.25;
+    rotate: -10deg;
+  }
+}
+
+/* 160. Streak flame */
+.streak-flame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.streak-flame .f {
+  font-size: calc(22px + var(--n) * 5px);
+  line-height: 1;
+  transition: font-size 0.35s var(--spring);
+  filter: saturate(calc(0.4 + var(--n) * 0.1));
+}
+.streak-flame .f.lit {
+  animation: streak-flame-f 0.5s var(--spring);
+}
+.streak-flame div {
+  display: flex;
+  gap: 4px;
+}
+.streak-flame i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--s2);
+  font: 700 10px/24px system-ui;
+  font-style: normal;
+  text-align: center;
+  color: var(--mute);
+}
+.streak-flame i.on {
+  background: #ff7a00;
+  color: #fff;
+}
+.streak-flame .row {
+  gap: 8px;
+}
+@keyframes streak-flame-f {
+  50% {
+    scale: 1.3;
+    rotate: -6deg;
+  }
+}
+
+/* 161. Reaction summary */
+.reaction-summary {
+  position: relative;
+  font-size: 13px;
+}
+.reaction-summary > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 4px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+.reaction-summary > button span {
+  display: flex;
+}
+.reaction-summary > button i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--s2);
+  border: 2px solid var(--card);
+  margin-left: -6px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+}
+.reaction-summary > button i:first-child {
+  margin-left: 0;
+}
+.reaction-summary ul {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  width: 200px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  opacity: 0;
+  translate: 0 -6px;
+  visibility: hidden;
+  transition: 0.2s var(--out);
+}
+.reaction-summary.open ul {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+}
+.reaction-summary li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+}
+.reaction-summary li b {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  position: relative;
+  overflow: hidden;
+}
+.reaction-summary li b::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: var(--p);
+  background: var(--blue);
+  border-radius: 3px;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.4s 0.1s var(--out);
+}
+.reaction-summary.open li b::after {
+  scale: 1 1;
+}
+.reaction-summary li small {
+  width: 20px;
+  text-align: right;
+  color: var(--mute);
+}
+
+/* 162. Love meter */
+.love-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.love-meter button {
+  border: 0;
+  background: none;
+  padding: 0;
+  position: relative;
+}
+.love-meter button:active {
+  scale: 0.94;
+}
+.love-meter .lvl {
+  transition:
+    y 0.35s var(--spring),
+    height 0.35s var(--spring);
+}
+
+/* 163. Bar rating */
+.bar-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bar-rating .s {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 6px;
+  outline-offset: 6px;
+}
+.bar-rating i {
+  width: 12px;
+  height: calc(var(--i) * 6px);
+  border-radius: 3px;
+  background: var(--s3);
+  transition:
+    background-color 0.12s,
+    scale 0.2s var(--spring);
+  transform-origin: bottom;
+}
+.bar-rating i.on {
+  background: hsl(calc(var(--i) * 12) 75% 48%);
+}
+.bar-rating i.top {
+  scale: 1 1.12;
+}
+.bar-rating b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 164. Tap to like, hold to love */
+.hold-to-love {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.hold-to-love button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 30px;
+  padding: 0;
+  transition: scale 0.15s;
+}
+.hold-to-love button.grow {
+  transition: scale 1s linear;
+  scale: 1.4;
+}
+.hold-to-love button.pop {
+  animation: hold-to-love-p 0.4s var(--spring);
+}
+@keyframes hold-to-love-p {
+  50% {
+    scale: 1.5;
+  }
+}
+
+/* 165. Thumbs down with reasons */
+.thumbs-reasons {
+  width: 260px;
+  font-size: 14px;
+}
+.thumbs-reasons .row {
+  gap: 8px;
+}
+.thumbs-reasons .row button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--mute);
+}
+.thumbs-reasons .row button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--c);
+  border-color: var(--c);
+}
+.thumbs-reasons .why {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.thumbs-reasons.open .why {
+  grid-template-rows: 1fr;
+}
+.thumbs-reasons .why > div {
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.thumbs-reasons.open .why > div {
+  padding-top: 10px;
+}
+.thumbs-reasons .why button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  font-size: 12px;
+  opacity: 0;
+  translate: 0 6px;
+  transition: 0.25s var(--out);
+}
+.thumbs-reasons.open .why button {
+  opacity: 1;
+  translate: 0 0;
+}
+.thumbs-reasons .why button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
 </style>
   </head>
   <body style="--c:#00a05a">
@@ -1770,7 +2709,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Likes, ratings and reactions</h1>
       <p class="lede">
-        Numbers 126 to 147. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 126 to 165. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2747,6 +3686,720 @@ UI.push({
 }
 UI.at(-1).n = 147;
 UI.at(-1).path = '../components/04-reactions/220-helpful-feedback/demo.html';
+/* 148. Five-star confetti */
+{
+UI.push({
+  id: 'five-star-confetti',
+  title: 'Five-star confetti',
+  desc: 'Any rating fills the stars, and a full five bursts a little confetti over them.',
+  html: `<div class="five-star-confetti"><div role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) => `<button role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}">${ic('star', 30, 2)}</button>`).join('')}</div><small aria-live="polite"></small></div>`,
+  init(r) {
+    const w = q(r, '.five-star-confetti'),
+      bs = qa(w, 'button'),
+      s = q(w, 'small'),
+      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a', '#8a5cf6'];
+    bs.forEach(
+      (b, k) =>
+        (b.onclick = () => {
+          bs.forEach((x, j) => {
+            x.classList.toggle('on', j <= k);
+            x.setAttribute('aria-checked', j == k);
+            q(x, 'svg').style.fill = j <= k ? 'currentColor' : 'none';
+          });
+          s.textContent = k == 4 ? 'Thank you!' : `You rated ${k + 1} of 5`;
+          if (k < 4 || RM) return;
+          for (let i = 0; i < 24; i++) {
+            const p = document.createElement('i');
+            p.style.background = C[i % 5];
+            w.append(p);
+            if (!p.animate) {
+              p.remove();
+              continue;
+            }
+            const a = Math.random() * Math.PI - Math.PI,
+              d = 60 + Math.random() * 60;
+            p.animate(
+              [
+                { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+                {
+                  transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 80}px) rotate(${Math.random() * 720}deg)`,
+                  opacity: 0,
+                },
+              ],
+              { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)' },
+            ).onfinish = () => p.remove();
+          }
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 148;
+UI.at(-1).path = '../components/04-reactions/230-five-star-confetti/demo.html';
+/* 149. Fly to wishlist */
+{
+UI.push({
+  id: 'wishlist-fly',
+  title: 'Fly to wishlist',
+  desc: 'Hearting an item sends a small heart arcing up to the wishlist icon, which bumps its count.',
+  html: `<div class="wishlist-fly"><header><span class="cnt" aria-label="Wishlist">${ic('star', 18, 2)}<b aria-live="polite">0</b></span></header><div class="item">Linen shirt<button aria-pressed="false" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.5C1.6 8.3 3.6 5 7 5c2 0 3.3 1 4.3 2.4h1.4C13.7 6 15 5 17 5c3.4 0 5.4 3.3 4 6.5-2 4.2-9 8.5-9 8.5z"/></svg></button></div></div>`,
+  init(r) {
+    const w = q(r, '.wishlist-fly'),
+      b = q(w, '.item button'),
+      c = q(w, '.cnt'),
+      n = q(c, 'b');
+    let cnt = 0;
+    const bump = (d) => {
+      cnt += d;
+      n.textContent = cnt;
+      n.classList.toggle('has', cnt > 0);
+      c.classList.remove('bump');
+      void c.offsetWidth;
+      c.classList.add('bump');
+    };
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', on ? 'Remove from wishlist' : 'Add to wishlist');
+      if (!on) {
+        bump(-1);
+        return;
+      }
+      const W = w.getBoundingClientRect(),
+        B = b.getBoundingClientRect(),
+        C = c.getBoundingClientRect();
+      const h = document.createElement('span');
+      h.className = 'h';
+      h.innerHTML = q(b, 'svg').outerHTML;
+      h.style.left = B.left - W.left + 8 + 'px';
+      h.style.top = B.top - W.top + 8 + 'px';
+      q(h, 'svg').style.fill = 'currentColor';
+      w.append(h);
+      const dx = C.left - B.left + 2,
+        dy = C.top - B.top;
+      if (RM || !h.animate) {
+        h.remove();
+        bump(1);
+        return;
+      }
+      h.animate(
+        [
+          { transform: 'translate(0,0) scale(1)' },
+          { transform: `translate(${dx * 0.5}px,${dy - 40}px) scale(1.3)` },
+          { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: 0.6 },
+        ],
+        { duration: 650, easing: 'ease-in-out' },
+      ).onfinish = () => {
+        h.remove();
+        bump(1);
+      };
+    };
+  },
+});
+
+}
+UI.at(-1).n = 149;
+UI.at(-1).path = '../components/04-reactions/240-wishlist-fly/demo.html';
+/* 150. Double-tap like */
+{
+UI.push({
+  id: 'double-tap-like',
+  title: 'Double-tap like',
+  desc: 'Double-tap the photo and a big heart pops over it while the like button below fills in.',
+  html: `<div class="double-tap-like" role="img" aria-label="Photo. Double-tap to like"><svg class="big" viewBox="0 0 24 24" width="90" height="90" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg><footer><button aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg></button><span aria-live="polite">Double-tap the photo</span></footer></div>`,
+  init(r) {
+    const w = q(r, '.double-tap-like'),
+      h = q(w, '.big'),
+      b = q(w, 'footer button'),
+      s = q(w, 'footer span');
+    const set = (on) => {
+      b.setAttribute('aria-pressed', on);
+      s.textContent = on ? 'You liked this' : 'Double-tap the photo';
+    };
+    w.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button')) return;
+      set(true);
+      h.classList.remove('go');
+      void h.offsetWidth;
+      h.classList.add('go');
+    });
+    b.onclick = () => set(b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 150;
+UI.at(-1).path = '../components/04-reactions/250-double-tap-like/demo.html';
+/* 151. Approval stamp */
+{
+UI.push({
+  id: 'approval-stamp',
+  title: 'Approval stamp',
+  desc: 'Approving or rejecting slams a rubber stamp onto the document at a slight angle.',
+  html: `<div class="approval-stamp"><p><b>Expense claim #2291</b></p><p>Team dinner · ₹6,400</p><span class="st" aria-live="polite"></span><div class="row"><button class="a">Approve</button><button class="x">Reject</button></div></div>`,
+  init(r) {
+    const s = q(r, '.st');
+    const go = (t, c) => {
+      s.textContent = t;
+      s.style.setProperty('--c', c);
+      s.classList.remove('go');
+      void s.offsetWidth;
+      s.classList.add('go');
+    };
+    q(r, '.a').onclick = () => go('APPROVED', '#00a05a');
+    q(r, '.x').onclick = () => go('REJECTED', '#e6261f');
+  },
+});
+
+}
+UI.at(-1).n = 151;
+UI.at(-1).path = '../components/04-reactions/260-approval-stamp/demo.html';
+/* 152. Spice level */
+{
+UI.push({
+  id: 'chili-rating',
+  title: 'Spice level',
+  desc: 'Pick how hot you want it; the chillies light up and the label goes from mild to fiery.',
+  html: `<div class="chili-rating"><div role="radiogroup" aria-label="Spice level">${['Mild', 'Medium', 'Hot', 'Very hot', 'Fiery'].map((t) => `<button role="radio" aria-checked="false" aria-label="${t}">🌶️</button>`).join('')}</div><b aria-live="polite">Pick a spice level</b></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      b = q(r, 'b');
+    bs.forEach(
+      (x, k) =>
+        (x.onclick = () => {
+          bs.forEach((y, j) => {
+            y.classList.toggle('on', j <= k);
+            y.setAttribute('aria-checked', j == k);
+          });
+          b.textContent = x.getAttribute('aria-label');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 152;
+UI.at(-1).path = '../components/04-reactions/270-chili-rating/demo.html';
+/* 153. Thumb scale */
+{
+UI.push({
+  id: 'thumb-scale',
+  title: 'Thumb scale',
+  desc: 'Five thumbs that rotate from straight down to straight up, so the angle itself shows the answer.',
+  html: `<div class="thumb-scale"><div role="radiogroup" aria-label="How useful was the session?">${[
+    ['Not useful', 180, '#e6261f'],
+    ['Slightly', 135, '#ff7a00'],
+    ['Somewhat', 90, '#ffb400'],
+    ['Useful', 45, '#7cb342'],
+    ['Very useful', 0, '#00a05a'],
+  ]
+    .map(
+      ([t, a, c]) =>
+        `<button role="radio" aria-checked="false" aria-label="${t}" style="--r:${a}deg;--c:${c}">${ic('thumb', 18, 2)}</button>`,
+    )
+    .join('')}</div><b aria-live="polite"></b></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      b = q(r, 'b');
+    bs.forEach(
+      (x) =>
+        (x.onclick = () => {
+          bs.forEach((y) => y.setAttribute('aria-checked', y == x));
+          b.textContent = x.getAttribute('aria-label');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 153;
+UI.at(-1).path = '../components/04-reactions/280-thumb-scale/demo.html';
+/* 154. Agree or disagree */
+{
+UI.push({
+  id: 'likert-scale',
+  title: 'Agree or disagree',
+  desc: 'Circles grow toward each end of the scale, so the strong answers look strong before you read a word.',
+  html: `<div class="likert-scale"><p>The new layout is easier to use.</p><div role="radiogroup" aria-label="The new layout is easier to use">${[
+    ['Strongly disagree', 34, '#e6261f'],
+    ['Disagree', 26, '#e6261f'],
+    ['Neutral', 20, 'var(--mute)'],
+    ['Agree', 26, '#00a05a'],
+    ['Strongly agree', 34, '#00a05a'],
+  ]
+    .map(
+      ([t, s, c]) =>
+        `<button role="radio" aria-checked="false" aria-label="${t}" style="--s:${s}px;--c:${c}"></button>`,
+    )
+    .join('')}</div><footer><span>Disagree</span><span>Agree</span></footer></div>`,
+  init(r) {
+    const bs = qa(r, 'button');
+    bs.forEach(
+      (x) => (x.onclick = () => bs.forEach((y) => y.setAttribute('aria-checked', y == x))),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 154;
+UI.at(-1).path = '../components/04-reactions/290-likert-scale/demo.html';
+/* 155. Sticker slap */
+{
+UI.push({
+  id: 'sticker-slap',
+  title: 'Sticker slap',
+  desc: 'Pick a sticker and tap anywhere on the board to slap it down at a random tilt.',
+  html: `<div class="sticker-slap"><p>Tap the board to add a sticker</p><div class="row" role="radiogroup" aria-label="Sticker">${['🔥', '💯', '✨', '👏'].map((e, i) => `<button role="radio" aria-pressed="${i == 0}" aria-checked="${i == 0}" aria-label="${e}">${e}</button>`).join('')}</div></div>`,
+  init(r) {
+    const w = q(r, '.sticker-slap'),
+      bs = qa(w, '.row button'),
+      p = q(w, 'p');
+    let cur = '🔥';
+    bs.forEach(
+      (b) =>
+        (b.onclick = (e) => {
+          e.stopPropagation();
+          cur = b.textContent;
+          bs.forEach((x) => {
+            x.setAttribute('aria-pressed', x == b);
+            x.setAttribute('aria-checked', x == b);
+          });
+        }),
+    );
+    w.addEventListener('click', (e) => {
+      if (e.target.closest('.row')) return;
+      const R = w.getBoundingClientRect();
+      const i = document.createElement('i');
+      i.textContent = cur;
+      i.style.left = (e.clientX ? e.clientX - R.left : 120) - 22 + 'px';
+      i.style.top = (e.clientY ? e.clientY - R.top : 90) - 26 + 'px';
+      i.style.rotate = Math.random() * 40 - 20 + 'deg';
+      w.insertBefore(i, q(w, '.row'));
+      p.hidden = true;
+      const all = qa(w, 'i');
+      if (all.length > 12) all[0].remove();
+    });
+  },
+});
+
+}
+UI.at(-1).n = 155;
+UI.at(-1).path = '../components/04-reactions/300-sticker-slap/demo.html';
+/* 156. Rocket boost */
+{
+UI.push({
+  id: 'rocket-boost',
+  title: 'Rocket boost',
+  desc: 'Boosting a post shakes the rocket on the launch pad, then fires it off the top of the screen.',
+  html: `<div class="rocket-boost"><button><span aria-hidden="true">🚀</span><b>Boost post</b></button><small aria-live="polite">Reaches about 2× more people</small></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      t = q(b, 'b'),
+      s = q(r, 'small');
+    b.onclick = () => {
+      if (b.classList.contains('done')) {
+        b.classList.remove('done', 'go');
+        t.textContent = 'Boost post';
+        s.textContent = 'Reaches about 2× more people';
+        return;
+      }
+      b.classList.add('go');
+      later(RM ? 0 : 900, () => {
+        b.classList.add('done');
+        t.textContent = 'Boosted';
+        s.textContent = 'Boost runs for 24 hours';
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 156;
+UI.at(-1).path = '../components/04-reactions/310-rocket-boost/demo.html';
+/* 157. Rating with words */
+{
+UI.push({
+  id: 'labelled-rating',
+  title: 'Rating with words',
+  desc: 'As you hover the stars, a word slides in under them saying what that number means.',
+  html: `<div class="labelled-rating"><div role="radiogroup" aria-label="Rate the recipe">${['Poor', 'Fair', 'Good', 'Very good', 'Excellent'].map((t) => `<button role="radio" aria-checked="false" aria-label="${t}">${ic('star', 28, 2)}</button>`).join('')}</div><b aria-live="polite"><span>Hover to rate</span></b></div>`,
+  init(r) {
+    const bs = qa(r, 'button'),
+      b = q(r, 'b');
+    let set = -1;
+    const show = (k) => {
+      bs.forEach((x, j) => x.classList.toggle('hot', j <= k));
+      const t = k < 0 ? 'Hover to rate' : bs[k].getAttribute('aria-label');
+      if (b.textContent != t) b.innerHTML = `<span>${t}</span>`;
+    };
+    bs.forEach((x, k) => {
+      x.addEventListener('pointerenter', () => show(k));
+      x.addEventListener('focus', () => show(k));
+      x.onclick = () => {
+        set = k;
+        bs.forEach((y, j) => y.setAttribute('aria-checked', j == k));
+        show(k);
+      };
+    });
+    q(r, 'div').addEventListener('pointerleave', () => show(set));
+  },
+});
+
+}
+UI.at(-1).n = 157;
+UI.at(-1).path = '../components/04-reactions/320-labelled-rating/demo.html';
+/* 158. Reaction wheel */
+{
+UI.push({
+  id: 'reaction-wheel',
+  title: 'Reaction wheel',
+  desc: 'Press and hold to fan reactions out in a circle, slide onto one and let go to pick it.',
+  html: `<div class="reaction-wheel"><button aria-expanded="false" aria-label="React">👍</button><ul>${['😂', '😮', '😢', '😡', '❤️', '👍'].map((e, i) => `<li><button style="--a:${i * 60 - 150}deg" aria-label="${e}" tabindex="-1">${e}</button></li>`).join('')}</ul><p aria-live="polite">Hold to react</p></div>`,
+  init(r) {
+    const w = q(r, '.reaction-wheel'),
+      t = q(w, '.reaction-wheel>button'),
+      os = qa(w, 'li button'),
+      p = q(w, 'p');
+    let hot = null;
+    const open = (o) => {
+      w.classList.toggle('open', o);
+      t.setAttribute('aria-expanded', o);
+      os.forEach((b) => (b.tabIndex = o ? 0 : -1));
+    };
+    const pick = (b) => {
+      t.textContent = b.textContent;
+      p.textContent = 'You reacted ' + b.textContent;
+      open(false);
+      t.focus();
+    };
+    t.addEventListener('pointerdown', (e) => {
+      open(true);
+      t.setPointerCapture?.(e.pointerId);
+    });
+    t.addEventListener('pointermove', (e) => {
+      if (!w.classList.contains('open')) return;
+      hot = null;
+      os.forEach((b) => {
+        const R = b.getBoundingClientRect(),
+          h =
+            R.width &&
+            e.clientX >= R.left &&
+            e.clientX <= R.right &&
+            e.clientY >= R.top &&
+            e.clientY <= R.bottom;
+        b.classList.toggle('hot', h);
+        if (h) hot = b;
+      });
+    });
+    t.addEventListener('pointerup', () => {
+      if (hot) pick(hot);
+      else if (w.classList.contains('open')) later(10, () => os[0].focus());
+      hot = null;
+      os.forEach((b) => b.classList.remove('hot'));
+    });
+    t.addEventListener('keydown', (e) => {
+      if (e.key == 'Enter' || e.key == ' ') {
+        e.preventDefault();
+        open(true);
+        os[0].focus();
+      }
+    });
+    os.forEach((b) => {
+      b.onclick = () => pick(b);
+      b.onkeydown = (e) => {
+        if (e.key == 'Escape') {
+          open(false);
+          t.focus();
+        }
+      };
+    });
+    outside(w, () => open(false));
+  },
+});
+
+}
+UI.at(-1).n = 158;
+UI.at(-1).path = '../components/04-reactions/330-reaction-wheel/demo.html';
+/* 159. Kudos levels */
+{
+UI.push({
+  id: 'kudos-levels',
+  title: 'Kudos levels',
+  desc: 'Every few kudos the badge levels up from bronze to silver to gold, with a bar showing the way to the next.',
+  html: `<div class="kudos-levels"><button aria-label="Give kudos"><span aria-hidden="true">🙌</span></button><div class="bar"><i></i></div><span aria-live="polite">0 kudos</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      bar = q(r, '.bar i'),
+      s = q(r, 'span[aria-live]'),
+      L = [
+        ['Bronze', '#cd7f32'],
+        ['Silver', '#a8a9ad'],
+        ['Gold', '#e6b800'],
+      ];
+    let n = 0;
+    b.onclick = () => {
+      n = (n + 1) % 16;
+      const lv = Math.min(3, Math.floor(n / 5));
+      const was = b.dataset.l;
+      b.dataset.l = lv;
+      const c = lv ? L[lv - 1][1] : '';
+      b.style.setProperty('--c', c);
+      q(r, '.kudos-levels').style.setProperty('--c', c);
+      bar.style.width = (lv == 3 ? 100 : ((n % 5) / 5) * 100) + '%';
+      s.textContent = `${n} kudos` + (lv ? ` · ${L[lv - 1][0]}` : '');
+      if (was != lv && lv) {
+        b.classList.remove('up');
+        void b.offsetWidth;
+        b.classList.add('up');
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 159;
+UI.at(-1).path = '../components/04-reactions/340-kudos-levels/demo.html';
+/* 160. Streak flame */
+{
+UI.push({
+  id: 'streak-flame',
+  title: 'Streak flame',
+  desc: 'Each day you check in, the flame grows and gets brighter; missing a day puts it back to a spark.',
+  html: `<div class="streak-flame" style="--n:0"><span class="f" aria-hidden="true">🔥</span><div aria-hidden="true">${'MTWTFSS'
+    .split('')
+    .map((d) => `<i>${d}</i>`)
+    .join(
+      '',
+    )}</div><b aria-live="polite">No streak yet</b><span class="row"><button class="btn">Check in</button><button class="btn g">Skip a day</button></span></div>`,
+  init(r) {
+    const w = q(r, '.streak-flame'),
+      f = q(w, '.f'),
+      ds = qa(w, 'i'),
+      b = q(w, 'b'),
+      [go, skip] = qa(w, 'button');
+    let n = 0;
+    const up = () => {
+      w.style.setProperty('--n', Math.min(n, 7));
+      ds.forEach((d, i) => d.classList.toggle('on', (i < n % 8 && i < 7) || n >= 7));
+      b.textContent = n ? `${n}-day streak` : 'No streak yet';
+    };
+    go.onclick = () => {
+      n++;
+      f.classList.remove('lit');
+      void f.offsetWidth;
+      f.classList.add('lit');
+      up();
+    };
+    skip.onclick = () => {
+      n = 0;
+      up();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 160;
+UI.at(-1).path = '../components/04-reactions/350-streak-flame/demo.html';
+/* 161. Reaction summary */
+{
+UI.push({
+  id: 'reaction-summary',
+  title: 'Reaction summary',
+  desc: 'A compact pill shows the top three reactions; open it to see the breakdown as little bars.',
+  html: `<div class="reaction-summary"><button aria-expanded="false"><span aria-hidden="true"><i>👍</i><i>❤️</i><i>😂</i></span>58 reactions</button><ul>${[
+    ['👍', 31],
+    ['❤️', 17],
+    ['😂', 7],
+    ['😮', 3],
+  ]
+    .map(
+      ([e, n]) =>
+        `<li><span aria-hidden="true">${e}</span><b style="--p:${(n / 31) * 100}%" aria-hidden="true"></b><small>${n}</small></li>`,
+    )
+    .join('')}</ul></div>`,
+  init(r) {
+    const w = q(r, '.reaction-summary'),
+      b = q(w, 'button');
+    b.onclick = () => {
+      const o = !w.classList.contains('open');
+      w.classList.toggle('open', o);
+      b.setAttribute('aria-expanded', o);
+    };
+    outside(w, () => {
+      w.classList.remove('open');
+      b.setAttribute('aria-expanded', 'false');
+    });
+  },
+});
+
+}
+UI.at(-1).n = 161;
+UI.at(-1).path = '../components/04-reactions/360-reaction-summary/demo.html';
+/* 162. Love meter */
+{
+UI.push({
+  id: 'love-meter',
+  title: 'Love meter',
+  desc: 'Each tap pours more red into the heart outline until it is full, then it empties and starts again.',
+  html: `<div class="love-meter"><button aria-label="Add love"><svg viewBox="0 0 24 24" width="96" height="96" aria-hidden="true"><defs><clipPath id="love-meter-c"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></clipPath></defs><rect class="lvl" x="0" y="21" width="24" height="0" fill="#e0245e" clip-path="url(#love-meter-c)"/><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z" fill="none" stroke="#e0245e" stroke-width="1.4"/></svg></button><span aria-live="polite">0% full</span></div>`,
+  init(r) {
+    const l = q(r, '.lvl'),
+      s = q(r, 'span');
+    let n = 0;
+    q(r, 'button').onclick = () => {
+      n = (n + 1) % 6;
+      const h = (n / 5) * 17;
+      l.setAttribute('y', 21 - h);
+      l.setAttribute('height', h);
+      s.textContent = n == 5 ? 'Full of love' : n * 20 + '% full';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 162;
+UI.at(-1).path = '../components/04-reactions/370-love-meter/demo.html';
+/* 163. Bar rating */
+{
+UI.push({
+  id: 'bar-rating',
+  title: 'Bar rating',
+  desc: 'Ten rising bars like a signal meter; drag or use the arrow keys to set a score from 1 to 10.',
+  html: `<div class="bar-rating"><div class="s" role="slider" tabindex="0" aria-label="Score" aria-valuemin="1" aria-valuemax="10" aria-valuenow="6">${Array.from({ length: 10 }, (_, i) => `<i style="--i:${i + 1}"></i>`).join('')}</div><b aria-hidden="true">6 / 10</b></div>`,
+  init(r) {
+    const s = q(r, '.s'),
+      is = qa(s, 'i'),
+      b = q(r, 'b');
+    let v = 6;
+    const set = (n) => {
+      v = clamp(n, 1, 10);
+      is.forEach((x, k) => {
+        x.classList.toggle('on', k < v);
+        x.classList.toggle('top', k == v - 1);
+      });
+      s.setAttribute('aria-valuenow', v);
+      b.textContent = v + ' / 10';
+    };
+    const at = (e) => {
+      const R = s.getBoundingClientRect();
+      return R.width ? Math.ceil(((e.clientX - R.left) / R.width) * 10) : v;
+    };
+    drag(s, { down: (e) => set(at(e)), move: (e) => set(at(e)) });
+    s.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        set(v + d);
+      }
+    });
+    set(v);
+  },
+});
+
+}
+UI.at(-1).n = 163;
+UI.at(-1).path = '../components/04-reactions/380-bar-rating/demo.html';
+/* 164. Tap to like, hold to love */
+{
+UI.push({
+  id: 'hold-to-love',
+  title: 'Tap to like, hold to love',
+  desc: 'A quick tap gives a thumbs up; keep holding and it swells into a heart.',
+  html: `<div class="hold-to-love"><button aria-label="Like. Hold for love">🤍</button><span aria-live="polite">Tap to like, hold to love</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      s = q(r, 'span');
+    let t,
+      held = false,
+      state = '';
+    const set = (g, txt) => {
+      b.textContent = g;
+      s.textContent = txt;
+      b.classList.remove('pop', 'grow');
+      void b.offsetWidth;
+      b.classList.add('pop');
+    };
+    b.addEventListener('pointerdown', () => {
+      held = false;
+      b.classList.add('grow');
+      t = later(800, () => {
+        held = true;
+        state = 'love';
+        set('❤️', 'You loved this');
+      });
+    });
+    const end = () => {
+      clearTimeout(t);
+      b.classList.remove('grow');
+    };
+    b.addEventListener('pointerleave', end);
+    b.addEventListener('pointercancel', end);
+    b.addEventListener('pointerup', () => {
+      end();
+      if (held) return;
+      if (state) {
+        state = '';
+        set('🤍', 'Tap to like, hold to love');
+      } else {
+        state = 'like';
+        set('👍', 'You liked this');
+      }
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key == 'Enter' && !e.repeat) {
+        e.preventDefault();
+        if (state) {
+          state = '';
+          set('🤍', 'Tap to like, hold to love');
+        } else {
+          state = 'like';
+          set('👍', 'You liked this');
+        }
+      }
+      if (e.key == 'l') {
+        state = 'love';
+        set('❤️', 'You loved this');
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 164;
+UI.at(-1).path = '../components/04-reactions/390-hold-to-love/demo.html';
+/* 165. Thumbs down with reasons */
+{
+UI.push({
+  id: 'thumbs-reasons',
+  title: 'Thumbs down with reasons',
+  desc: 'A thumbs down opens a row of quick reasons that fade in one after another, so the feedback is useful.',
+  html: `<div class="thumbs-reasons"><div class="row"><span>Was this answer right?</span><button aria-pressed="false" aria-label="Good answer" style="--c:var(--green)">${ic('thumb', 16, 2)}</button><button aria-pressed="false" aria-label="Bad answer" style="--c:var(--red)"><span style="rotate:180deg;display:grid">${ic('thumb', 16, 2)}</span></button></div><div class="why"><div role="group" aria-label="What went wrong?">${['Wrong facts', 'Too long', 'Off topic', 'Unsafe', 'Other'].map((t, i) => `<button aria-pressed="false" tabindex="-1" style="transition-delay:${i * 40}ms">${t}</button>`).join('')}</div></div></div>`,
+  init(r) {
+    const w = q(r, '.thumbs-reasons'),
+      [u, d] = qa(w, '.row button'),
+      rs = qa(w, '.why button');
+    const set = (b) => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      u.setAttribute('aria-pressed', b == u && on);
+      d.setAttribute('aria-pressed', b == d && on);
+      const o = b == d && on;
+      w.classList.toggle('open', o);
+      rs.forEach((x) => (x.tabIndex = o ? 0 : -1));
+    };
+    u.onclick = () => set(u);
+    d.onclick = () => set(d);
+    rs.forEach(
+      (x) =>
+        (x.onclick = () =>
+          x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') != 'true')),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 165;
+UI.at(-1).path = '../components/04-reactions/400-thumbs-reasons/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

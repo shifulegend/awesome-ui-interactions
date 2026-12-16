@@ -1,0 +1,79 @@
+.wishlist-fly {
+  position: relative;
+  width: 240px;
+  height: 200px;
+}
+.wishlist-fly header {
+  display: flex;
+  justify-content: flex-end;
+}
+.wishlist-fly .cnt {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.wishlist-fly .cnt b {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e0245e;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  scale: 0;
+  transition: scale 0.3s var(--spring);
+}
+.wishlist-fly .cnt b.has {
+  scale: 1;
+}
+.wishlist-fly .cnt.bump {
+  animation: wishlist-fly-b 0.35s var(--spring);
+}
+.wishlist-fly .item {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 140px;
+  height: 130px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffd6a5, #ffadad);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wishlist-fly .item button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  color: #e0245e;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.wishlist-fly .item button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.wishlist-fly .h {
+  position: absolute;
+  color: #e0245e;
+  pointer-events: none;
+}
+@keyframes wishlist-fly-b {
+  50% {
+    scale: 1.2;
+  }
+}

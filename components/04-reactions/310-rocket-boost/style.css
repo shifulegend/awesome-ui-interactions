@@ -1,0 +1,47 @@
+.rocket-boost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.rocket-boost button {
+  position: relative;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow: visible;
+}
+.rocket-boost button span {
+  display: inline-block;
+}
+.rocket-boost button.go span {
+  animation: rocket-boost-l 1s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+.rocket-boost button.done {
+  background: var(--green);
+}
+@keyframes rocket-boost-l {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  30% {
+    transform: translate(2px, -1px);
+  }
+  100% {
+    transform: translate(80px, -140px) rotate(10deg);
+    opacity: 0;
+  }
+}

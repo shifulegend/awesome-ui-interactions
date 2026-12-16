@@ -1,0 +1,61 @@
+.reaction-wheel {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+.reaction-wheel > button {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 24px;
+  padding: 0;
+  z-index: 1;
+  touch-action: none;
+}
+.reaction-wheel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reaction-wheel li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+}
+.reaction-wheel li button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 22px;
+  padding: 0;
+  scale: 0;
+  transition:
+    transform 0.3s var(--spring),
+    scale 0.3s var(--spring);
+  transform: none;
+}
+.reaction-wheel.open li button {
+  scale: 1;
+  transform: rotate(var(--a)) translateY(-72px) rotate(calc(var(--a) * -1));
+}
+.reaction-wheel.open li button.hot {
+  scale: 1.35;
+}
+.reaction-wheel p {
+  position: absolute;
+  bottom: -6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+}
