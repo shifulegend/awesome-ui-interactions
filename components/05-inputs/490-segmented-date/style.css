@@ -1,0 +1,38 @@
+.segmented-date {
+  font-size: 13px;
+  color: var(--mute);
+}
+.segmented-date .f {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  width: max-content;
+}
+.segmented-date .f:focus-within {
+  border-color: var(--blue);
+}
+.segmented-date input {
+  width: calc(var(--w) * 1ch + 8px);
+  border: 0;
+  outline: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 4px 2px;
+  text-align: center;
+  font:
+    600 17px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.segmented-date input:focus {
+  background: rgb(10 92 255/0.12);
+}
+.segmented-date span {
+  color: var(--mute);
+}

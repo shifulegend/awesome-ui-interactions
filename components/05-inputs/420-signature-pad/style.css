@@ -1,0 +1,5 @@
+.signature-pad{width:270px;font-size:13px;color:var(--mute)}
+.signature-pad svg{display:block;width:100%;height:120px;margin-top:6px;border-radius:12px;border:1.5px dashed var(--line);background:var(--card);touch-action:none;cursor:crosshair;color:var(--ink)}
+.signature-pad line{stroke:currentColor;stroke-linecap:round}
+.signature-pad footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.signature-pad footer button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;padding:4px}

@@ -1,0 +1,54 @@
+.limit-bounce-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.limit-bounce-number .f {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+}
+.limit-bounce-number button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--s1);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.limit-bounce-number button:disabled {
+  color: var(--s3);
+}
+.limit-bounce-number input {
+  width: 64px;
+  height: 44px;
+  border: 0;
+  text-align: center;
+  font: 700 18px system-ui;
+  background: none;
+  color: var(--ink);
+}
+.limit-bounce-number .f.hitL input {
+  animation: limit-bounce-number-l 0.3s;
+}
+.limit-bounce-number .f.hitR input {
+  animation: limit-bounce-number-r 0.3s;
+}
+@keyframes limit-bounce-number-l {
+  40% {
+    translate: -6px;
+  }
+}
+@keyframes limit-bounce-number-r {
+  40% {
+    translate: 6px;
+  }
+}

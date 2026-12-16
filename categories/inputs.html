@@ -6,7 +6,7 @@
     <title>Text fields and forms · Awesome UI interactions</title>
     <meta
       name="description"
-      content="40 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="55 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2541,6 +2541,763 @@ main {
   color: var(--mute);
 }
 
+/* 206. Colour code field */
+.hex-field {
+  width: 230px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.hex-field .f {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+}
+.hex-field .f.bad {
+  border-color: var(--red);
+}
+.hex-field i {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--c, #0a5cff);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0/0.1);
+  transition: background-color 0.2s;
+}
+.hex-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font:
+    600 16px ui-monospace,
+    monospace;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+/* 207. Drawing pad */
+.signature-pad{width:270px;font-size:13px;color:var(--mute)}
+.signature-pad svg{display:block;width:100%;height:120px;margin-top:6px;border-radius:12px;border:1.5px dashed var(--line);background:var(--card);touch-action:none;cursor:crosshair;color:var(--ink)}
+.signature-pad line{stroke:currentColor;stroke-linecap:round}
+.signature-pad footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.signature-pad footer button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;padding:4px}
+
+/* 208. Dictation button */
+.voice-dictation {
+  width: 270px;
+  font-size: 13px;
+}
+.voice-dictation .f {
+  position: relative;
+}
+.voice-dictation textarea {
+  width: 100%;
+  height: 96px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 10px 48px 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+}
+.voice-dictation button {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.voice-dictation button[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+  animation: voice-dictation-p 1.2s infinite;
+}
+.voice-dictation small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+}
+@keyframes voice-dictation-p {
+  0% {
+    box-shadow: 0 0 0 0 rgb(230 38 31/0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(230 38 31/0);
+  }
+}
+
+/* 209. Arrow-up history */
+.input-history {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.input-history .log {
+  height: 110px;
+  overflow: auto;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #111;
+  color: #9f9;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+.input-history input {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.input-history input.rec {
+  animation: input-history-r 0.25s;
+}
+@keyframes input-history-r {
+  50% {
+    background: rgb(10 92 255/0.1);
+  }
+}
+
+/* 210. Grows when focused */
+.expand-to-textarea {
+  width: 270px;
+}
+.expand-to-textarea .box {
+  border-radius: 22px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  transition:
+    border-radius 0.3s var(--out),
+    box-shadow 0.3s;
+}
+.expand-to-textarea .box:focus-within {
+  border-radius: 14px;
+  box-shadow: var(--sh);
+}
+.expand-to-textarea textarea {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+  transition: height 0.3s var(--out);
+}
+.expand-to-textarea .box:focus-within textarea,
+.expand-to-textarea .box.has textarea {
+  height: 110px;
+}
+.expand-to-textarea .act {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 8px;
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 0.3s var(--out),
+    padding 0.3s;
+}
+.expand-to-textarea .box:focus-within .act,
+.expand-to-textarea .box.has .act {
+  height: 44px;
+  padding: 0 8px 8px;
+}
+.expand-to-textarea .act button {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 0;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+.expand-to-textarea .act button.g {
+  background: none;
+  color: var(--mute);
+}
+
+/* 211. Bump at the limit */
+.limit-bounce-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.limit-bounce-number .f {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+}
+.limit-bounce-number button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--s1);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.limit-bounce-number button:disabled {
+  color: var(--s3);
+}
+.limit-bounce-number input {
+  width: 64px;
+  height: 44px;
+  border: 0;
+  text-align: center;
+  font: 700 18px system-ui;
+  background: none;
+  color: var(--ink);
+}
+.limit-bounce-number .f.hitL input {
+  animation: limit-bounce-number-l 0.3s;
+}
+.limit-bounce-number .f.hitR input {
+  animation: limit-bounce-number-r 0.3s;
+}
+@keyframes limit-bounce-number-l {
+  40% {
+    translate: -6px;
+  }
+}
+@keyframes limit-bounce-number-r {
+  40% {
+    translate: 6px;
+  }
+}
+
+/* 212. Paste a list */
+.paste-to-rows {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.paste-to-rows .box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.paste-to-rows .box span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: 14px;
+  background: var(--s2);
+  color: var(--ink);
+  font-size: 12px;
+  animation: paste-to-rows-i 0.3s var(--spring) backwards;
+  animation-delay: calc(var(--k) * 40ms);
+}
+.paste-to-rows .box span.bad {
+  background: rgb(230 38 31/0.12);
+  color: var(--red);
+}
+.paste-to-rows .box span button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.paste-to-rows input {
+  flex: 1;
+  min-width: 80px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+.paste-to-rows .ex {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+}
+@keyframes paste-to-rows-i {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}
+
+/* 213. Confirm password match */
+.confirm-match {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.confirm-match input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.confirm-match .dots {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin-top: 6px;
+}
+.confirm-match .dots i {
+  flex: 1;
+  border-radius: 3px;
+  background: var(--s2);
+  transition: background-color 0.15s;
+}
+.confirm-match .dots i.y {
+  background: var(--green);
+}
+.confirm-match .dots i.n {
+  background: var(--red);
+}
+.confirm-match small {
+  min-height: 16px;
+}
+.confirm-match.ok .b {
+  border-color: var(--green);
+}
+
+/* 214. Day, month, year boxes */
+.segmented-date {
+  font-size: 13px;
+  color: var(--mute);
+}
+.segmented-date .f {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  width: max-content;
+}
+.segmented-date .f:focus-within {
+  border-color: var(--blue);
+}
+.segmented-date input {
+  width: calc(var(--w) * 1ch + 8px);
+  border: 0;
+  outline: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 4px 2px;
+  text-align: center;
+  font:
+    600 17px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.segmented-date input:focus {
+  background: rgb(10 92 255/0.12);
+}
+.segmented-date span {
+  color: var(--mute);
+}
+
+/* 215. Fill-in-the-blanks form */
+.mad-libs {
+  width: 280px;
+  font-size: 17px;
+  line-height: 2.2;
+}
+.mad-libs select,
+.mad-libs input {
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue);
+  border: 0;
+  border-bottom: 2px solid var(--blue);
+  background: none;
+  padding: 0 2px;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.mad-libs input {
+  width: 5ch;
+  cursor: text;
+  text-align: center;
+}
+.mad-libs select:focus,
+.mad-libs input:focus {
+  outline: 2px solid rgb(10 92 255/0.3);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.mad-libs p {
+  margin: 0;
+}
+.mad-libs small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+/* 216. Revert one field */
+.field-undo {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.field-undo .f {
+  position: relative;
+  margin-top: 6px;
+}
+.field-undo input {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 80px 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.field-undo .f.ch input {
+  border-color: var(--amber);
+}
+.field-undo button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--s2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition: 0.2s var(--out);
+}
+.field-undo .f.ch button {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.field-undo small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+/* 217. Colour-ring focus */
+.gradient-focus-ring {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 250px;
+}
+.gradient-focus-ring label {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  padding: 2px;
+  background: var(--line);
+  isolation: isolate;
+  overflow: hidden;
+}
+.gradient-focus-ring label::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, #0a5cff, #8a5cf6, #e6261f, #ffb400, #0a5cff);
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: spin 2.5s linear infinite;
+  animation-play-state: paused;
+}
+.gradient-focus-ring label:focus-within::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+.gradient-focus-ring input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+}
+
+/* 218. Inline help */
+.inline-help {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.inline-help .lb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inline-help .lb button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: none;
+  color: var(--mute);
+  font: 700 11px system-ui;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.inline-help .lb button[aria-expanded='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.inline-help .h {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.inline-help .h.open {
+  grid-template-rows: 1fr;
+}
+.inline-help .h > p {
+  overflow: hidden;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.inline-help .h.open > p {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--s1);
+}
+.inline-help input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* 219. Swap from and to */
+.swap-fields {
+  position: relative;
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.swap-fields label {
+  display: block;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.swap-fields label:first-of-type {
+  border-radius: 12px 12px 0 0;
+  border-bottom: 0;
+}
+.swap-fields label:last-of-type {
+  border-radius: 0 0 12px 12px;
+}
+.swap-fields input {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 2px 0;
+  font: 600 16px system-ui;
+  color: var(--ink);
+}
+.swap-fields button {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: rotate 0.35s var(--out);
+}
+.swap-fields button.r {
+  rotate: 180deg;
+}
+.swap-fields input.mv {
+  animation: swap-fields-a 0.35s var(--out);
+}
+.swap-fields label:last-of-type input.mv {
+  animation-name: swap-fields-b;
+}
+@keyframes swap-fields-a {
+  from {
+    translate: 0 40px;
+    opacity: 0.3;
+  }
+}
+@keyframes swap-fields-b {
+  from {
+    translate: 0 -40px;
+    opacity: 0.3;
+  }
+}
+
+/* 220. PIN pad */
+.pin-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.pin-pad .dots {
+  display: flex;
+  gap: 12px;
+}
+.pin-pad .dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+  transition: 0.15s;
+}
+.pin-pad .dots i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  scale: 1.1;
+}
+.pin-pad .dots.bad {
+  animation: pin-pad-s 0.4s;
+}
+.pin-pad .dots.bad i {
+  border-color: var(--red);
+  background: var(--red);
+}
+.pin-pad .dots.ok i {
+  border-color: var(--green);
+  background: var(--green);
+}
+.pin-pad .keys {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  gap: 8px;
+}
+.pin-pad .keys button {
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--s2);
+  font: 600 18px system-ui;
+  color: var(--ink);
+  padding: 0;
+}
+.pin-pad .keys button:active {
+  background: var(--s3);
+  scale: 0.95;
+}
+@keyframes pin-pad-s {
+  25% {
+    translate: -8px;
+  }
+  50% {
+    translate: 8px;
+  }
+  75% {
+    translate: -4px;
+  }
+}
+
 </style>
   </head>
   <body style="--c:#e6261f">
@@ -2548,7 +3305,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Text fields and forms</h1>
       <p class="lede">
-        Numbers 166 to 205. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 166 to 220. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -4071,6 +4828,516 @@ UI.push({
 }
 UI.at(-1).n = 205;
 UI.at(-1).path = '../components/05-inputs/400-scrub-number/demo.html';
+/* 206. Colour code field */
+{
+UI.push({
+  id: 'hex-field',
+  title: 'Colour code field',
+  desc: 'Type a hex colour and the swatch beside it updates; short codes like f80 are expanded for you.',
+  html: `<div class="hex-field"><label for="hex-field-i">Brand colour</label><div class="f"><i aria-hidden="true"></i><input id="hex-field-i" value="#0A5CFF" maxlength="7" spellcheck="false" autocomplete="off"></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      f = q(r, '.f'),
+      sw = q(r, 'i');
+    const up = () => {
+      let v = i.value.replace(/[^0-9a-f]/gi, '').slice(0, 6);
+      i.value = '#' + v;
+      if (v.length == 3) v = v.replace(/./g, '$&$&');
+      const ok = v.length == 6;
+      f.classList.toggle('bad', !ok && v.length > 0 && document.activeElement != i);
+      i.setAttribute('aria-invalid', !ok);
+      if (ok) sw.style.setProperty('--c', '#' + v);
+    };
+    i.oninput = up;
+    i.onblur = up;
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 206;
+UI.at(-1).path = '../components/05-inputs/410-hex-field/demo.html';
+/* 207. Drawing pad */
+{
+UI.push({id:'signature-pad',title:'Drawing pad',desc:'Draw with a mouse, finger or pen; strokes get thinner when you move fast, like real ink.',
+html:`<div class="signature-pad"><span id="signature-pad-l">Sketch here</span><svg role="img" aria-labelledby="signature-pad-l"></svg><footer><small aria-live="polite">Empty</small><button>Clear</button></footer></div>`,
+init(r){const c=q(r,'svg'),s=q(r,'small'),NS='http://www.w3.org/2000/svg';let last=null,w=3,n=0;
+const pt=e=>{const R=c.getBoundingClientRect();return{x:e.clientX-R.left,y:e.clientY-R.top,t:e.timeStamp}};
+drag(c,{down:e=>{last=pt(e)},move:e=>{if(!last)return;const p=pt(e),v=Math.hypot(p.x-last.x,p.y-last.y)/Math.max(1,p.t-last.t);w=w*.6+clamp(4-v*1.5,1,4)*.4;const l=document.createElementNS(NS,'line');l.setAttribute('x1',last.x);l.setAttribute('y1',last.y);l.setAttribute('x2',p.x);l.setAttribute('y2',p.y);l.setAttribute('stroke-width',w.toFixed(2));c.appendChild(l);last=p;n++;s.textContent='Drawing'},up:()=>{last=null;if(n)s.textContent='Done'}});
+q(r,'button').onclick=()=>{c.replaceChildren();n=0;s.textContent='Empty'}}})
+
+}
+UI.at(-1).n = 207;
+UI.at(-1).path = '../components/05-inputs/420-signature-pad/demo.html';
+/* 208. Dictation button */
+{
+UI.push({
+  id: 'voice-dictation',
+  title: 'Dictation button',
+  desc: 'The mic pulses while listening and words appear in the box one at a time. This demo plays a scripted sentence.',
+  html: `<div class="voice-dictation"><div class="f"><textarea aria-label="Note"></textarea><button aria-pressed="false" aria-label="Start dictation">${ic('mic', 18, 2)}</button></div><small aria-live="polite">Tap the mic (demo text)</small></div>`,
+  init(r) {
+    const a = q(r, 'textarea'),
+      b = q(r, 'button'),
+      s = q(r, 'small'),
+      W = 'Remind me to call the bank about the new card on Friday'.split(' ');
+    let t,
+      k = 0;
+    const stop = () => {
+      clearInterval(t);
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Start dictation');
+      s.textContent = 'Tap the mic (demo text)';
+    };
+    b.onclick = () => {
+      if (b.getAttribute('aria-pressed') == 'true') {
+        stop();
+        return;
+      }
+      b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('aria-label', 'Stop dictation');
+      s.textContent = 'Listening…';
+      if (k >= W.length) {
+        k = 0;
+        a.value = '';
+      }
+      t = setInterval(
+        () => {
+          a.value += (a.value && !a.value.endsWith(' ') ? ' ' : '') + W[k++];
+          if (k >= W.length) {
+            a.value += '.';
+            stop();
+          }
+        },
+        RM ? 60 : 260,
+      );
+    };
+  },
+});
+
+}
+UI.at(-1).n = 208;
+UI.at(-1).path = '../components/05-inputs/430-voice-dictation/demo.html';
+/* 209. Arrow-up history */
+{
+UI.push({
+  id: 'input-history',
+  title: 'Arrow-up history',
+  desc: 'Like a terminal: press up and down in the field to step back through what you entered before.',
+  html: `<div class="input-history"><div class="log" aria-live="polite"><div>$ git status</div><div>$ npm test</div></div><input aria-label="Command" placeholder="Type a command, or press ↑" spellcheck="false" autocomplete="off"></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      log = q(r, '.log');
+    const H = ['git status', 'npm test'];
+    let k = H.length,
+      draft = '';
+    const show = (v) => {
+      i.value = v;
+      i.classList.remove('rec');
+      void i.offsetWidth;
+      i.classList.add('rec');
+      later(0, () => i.setSelectionRange?.(v.length, v.length));
+    };
+    i.onkeydown = (e) => {
+      if (e.key == 'ArrowUp' && k > 0) {
+        e.preventDefault();
+        if (k == H.length) draft = i.value;
+        show(H[--k]);
+      } else if (e.key == 'ArrowDown' && k < H.length) {
+        e.preventDefault();
+        k++;
+        show(k == H.length ? draft : H[k]);
+      } else if (e.key == 'Enter' && i.value.trim()) {
+        H.push(i.value.trim());
+        log.insertAdjacentHTML('beforeend', `<div>$ ${escH(i.value.trim())}</div>`);
+        log.scrollTop = log.scrollHeight;
+        i.value = '';
+        k = H.length;
+        draft = '';
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 209;
+UI.at(-1).path = '../components/05-inputs/440-input-history/demo.html';
+/* 210. Grows when focused */
+{
+UI.push({
+  id: 'expand-to-textarea',
+  title: 'Grows when focused',
+  desc: 'A slim one-line comment box that opens into a full text area with buttons once you click into it.',
+  html: `<div class="expand-to-textarea"><div class="box"><textarea aria-label="Add a comment" placeholder="Add a comment…"></textarea><div class="act"><button class="g">Cancel</button><button class="p">Comment</button></div></div></div>`,
+  init(r) {
+    const b = q(r, '.box'),
+      a = q(b, 'textarea');
+    a.oninput = () => b.classList.toggle('has', !!a.value);
+    q(b, '.g').onclick = () => {
+      a.value = '';
+      b.classList.remove('has');
+      a.blur();
+    };
+    q(b, '.p').onclick = () => {
+      if (!a.value.trim()) {
+        a.focus();
+        return;
+      }
+      a.value = '';
+      a.placeholder = 'Comment posted. Add another…';
+      b.classList.remove('has');
+      a.blur();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 210;
+UI.at(-1).path = '../components/05-inputs/450-expand-to-textarea/demo.html';
+/* 211. Bump at the limit */
+{
+UI.push({
+  id: 'limit-bounce-number',
+  title: 'Bump at the limit',
+  desc: 'Pushing past the minimum or maximum nudges the number against the wall and says what the limit is.',
+  html: `<div class="limit-bounce-number"><div class="f"><button class="m" aria-label="Fewer tickets">${ic('minus', 16, 2.5)}</button><input aria-label="Tickets" value="2" inputmode="numeric"><button class="p" aria-label="More tickets">${ic('plus', 16, 2.5)}</button></div><small aria-live="polite">1 to 6 tickets per order</small></div>`,
+  init(r) {
+    const f = q(r, '.f'),
+      i = q(r, 'input'),
+      s = q(r, 'small');
+    const hit = (c) => {
+      f.classList.remove('hitL', 'hitR');
+      void f.offsetWidth;
+      f.classList.add(c);
+    };
+    const set = (v) => {
+      if (v < 1) {
+        hit('hitL');
+        s.textContent = 'At least 1 ticket';
+        v = 1;
+      } else if (v > 6) {
+        hit('hitR');
+        s.textContent = 'Up to 6 tickets per order';
+        v = 6;
+      } else s.textContent = '1 to 6 tickets per order';
+      i.value = v;
+    };
+    q(r, '.m').onclick = () => set((+i.value || 1) - 1);
+    q(r, '.p').onclick = () => set((+i.value || 1) + 1);
+    i.onchange = () => set(parseInt(i.value) || 1);
+    i.onkeydown = (e) => {
+      if (e.key == 'ArrowUp' || e.key == 'ArrowDown') {
+        e.preventDefault();
+        set((+i.value || 1) + (e.key == 'ArrowUp' ? 1 : -1));
+      }
+    };
+  },
+});
+
+}
+UI.at(-1).n = 211;
+UI.at(-1).path = '../components/05-inputs/460-limit-bounce-number/demo.html';
+/* 212. Paste a list */
+{
+UI.push({
+  id: 'paste-to-rows',
+  title: 'Paste a list',
+  desc: 'Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged.',
+  html: `<div class="paste-to-rows"><label for="paste-to-rows-i">Invite by email</label><div class="box"><input id="paste-to-rows-i" placeholder="Paste or type emails" autocomplete="off"></div><button class="ex">Paste an example list</button></div>`,
+  init(r) {
+    const box = q(r, '.box'),
+      i = q(r, 'input');
+    const add = (txt) => {
+      txt
+        .split(/[\s,;]+/)
+        .filter(Boolean)
+        .forEach((e, k) => {
+          const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e);
+          const s = document.createElement('span');
+          s.style.setProperty('--k', k);
+          if (!ok) s.className = 'bad';
+          s.innerHTML = `${escH(e)}<button aria-label="Remove ${escH(e)}">${ic('x', 10, 3)}</button>`;
+          q(s, 'button').onclick = () => {
+            s.remove();
+            i.focus();
+          };
+          box.insertBefore(s, i);
+        });
+    };
+    i.addEventListener('paste', (e) => {
+      const t = e.clipboardData?.getData('text');
+      if (t) {
+        e.preventDefault();
+        add(t);
+      }
+    });
+    i.onkeydown = (e) => {
+      if ((e.key == 'Enter' || e.key == ',') && i.value.trim()) {
+        e.preventDefault();
+        add(i.value);
+        i.value = '';
+      } else if (e.key == 'Backspace' && !i.value) {
+        const l = i.previousElementSibling;
+        if (l) l.remove();
+      }
+    };
+    q(r, '.ex').onclick = () =>
+      add('asha@example.com, dev@example.com\nlina@example\nsam@example.com');
+  },
+});
+
+}
+UI.at(-1).n = 212;
+UI.at(-1).path = '../components/05-inputs/470-paste-to-rows/demo.html';
+/* 213. Confirm password match */
+{
+UI.push({
+  id: 'confirm-match',
+  title: 'Confirm password match',
+  desc: 'While you retype the password, a row of segments shows character by character whether it still matches.',
+  html: `<div class="confirm-match"><label>Password<input class="a" type="password" value="sunrise42" autocomplete="new-password"></label><label>Confirm password<input class="b" type="password" autocomplete="new-password"><div class="dots" aria-hidden="true"></div></label><small aria-live="polite"></small></div>`,
+  init(r) {
+    const w = q(r, '.confirm-match'),
+      a = q(w, '.a'),
+      b = q(w, '.b'),
+      d = q(w, '.dots'),
+      s = q(w, 'small');
+    const up = () => {
+      const A = a.value,
+        B = b.value;
+      d.innerHTML = [...A]
+        .map((c, k) => `<i class="${k < B.length ? (B[k] == c ? 'y' : 'n') : ''}"></i>`)
+        .join('');
+      const ok = A && A == B;
+      w.classList.toggle('ok', ok);
+      s.textContent = !B
+        ? ''
+        : ok
+          ? 'Passwords match'
+          : B.length > A.length || [...B].some((c, k) => c != A[k])
+            ? 'Doesn’t match yet'
+            : 'Keep going';
+      b.setAttribute('aria-invalid', !!B && !ok);
+    };
+    a.oninput = up;
+    b.oninput = up;
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 213;
+UI.at(-1).path = '../components/05-inputs/480-confirm-match/demo.html';
+/* 214. Day, month, year boxes */
+{
+UI.push({
+  id: 'segmented-date',
+  title: 'Day, month, year boxes',
+  desc: 'Three small boxes that hop to the next one as each fills and step back on Backspace; arrows nudge the value.',
+  html: `<fieldset class="segmented-date" style="border:0;padding:0;margin:0"><legend>Start date</legend><div class="f"><input aria-label="Day" placeholder="DD" maxlength="2" inputmode="numeric" style="--w:2" data-max="31"><span aria-hidden="true">/</span><input aria-label="Month" placeholder="MM" maxlength="2" inputmode="numeric" style="--w:2" data-max="12"><span aria-hidden="true">/</span><input aria-label="Year" placeholder="YYYY" maxlength="4" inputmode="numeric" style="--w:4" data-max="2100"></div></fieldset>`,
+  init(r) {
+    const is = qa(r, 'input');
+    is.forEach((i, k) => {
+      i.oninput = () => {
+        i.value = i.value.replace(/\D/g, '');
+        const L = +i.maxLength;
+        if (k < 2 && i.value.length == 1 && +i.value > +i.dataset.max / 10) i.value = '0' + i.value;
+        if (i.value.length >= L && is[k + 1]) {
+          is[k + 1].focus();
+          is[k + 1].select?.();
+        }
+      };
+      i.onkeydown = (e) => {
+        if (e.key == 'Backspace' && !i.value && is[k - 1]) {
+          e.preventDefault();
+          is[k - 1].focus();
+        } else if (e.key == 'ArrowUp' || e.key == 'ArrowDown') {
+          e.preventDefault();
+          const max = +i.dataset.max,
+            min = k == 2 ? 1900 : 1;
+          let v =
+            (+i.value || (k == 2 ? new Date().getFullYear() : 0)) + (e.key == 'ArrowUp' ? 1 : -1);
+          if (v > max) v = min;
+          if (v < min) v = max;
+          i.value = String(v).padStart(+i.maxLength, '0');
+        }
+      };
+    });
+  },
+});
+
+}
+UI.at(-1).n = 214;
+UI.at(-1).path = '../components/05-inputs/490-segmented-date/demo.html';
+/* 215. Fill-in-the-blanks form */
+{
+UI.push({
+  id: 'mad-libs',
+  title: 'Fill-in-the-blanks form',
+  desc: 'The form reads as a sentence; each blank is a real dropdown or field, and a summary updates underneath.',
+  html: `<div class="mad-libs"><p>I want a <select aria-label="Trip type"><option>beach</option><option>mountain</option><option>city</option></select> trip for <input aria-label="Number of people" value="2" inputmode="numeric"> people in <select aria-label="Month"><option>March</option><option>April</option><option>May</option></select>.</p><small aria-live="polite"></small></div>`,
+  init(r) {
+    const [t, m] = qa(r, 'select'),
+      n = q(r, 'input'),
+      s = q(r, 'small');
+    const up = () => {
+      n.value = n.value.replace(/\D/g, '').slice(0, 2);
+      n.style.width = Math.max(2, n.value.length + 1) + 'ch';
+      s.textContent = `Searching ${t.value} stays for ${n.value || '?'} in ${m.value}…`;
+    };
+    [t, m, n].forEach((e) => e.addEventListener('input', up));
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 215;
+UI.at(-1).path = '../components/05-inputs/500-mad-libs/demo.html';
+/* 216. Revert one field */
+{
+UI.push({
+  id: 'field-undo',
+  title: 'Revert one field',
+  desc: 'Changing a saved value shows a Revert button inside that field, which puts the original back.',
+  html: `<div class="field-undo"><label for="field-undo-i">Shipping address</label><div class="f"><input id="field-undo-i" value="12 Lake Road, Pune" autocomplete="off"><button tabindex="-1">${ic('refresh', 12, 2.5)} Revert</button></div><small aria-live="polite"></small></div>`,
+  init(r) {
+    const f = q(r, '.f'),
+      i = q(f, 'input'),
+      b = q(f, 'button'),
+      s = q(r, 'small'),
+      orig = i.value;
+    i.oninput = () => {
+      const ch = i.value != orig;
+      f.classList.toggle('ch', ch);
+      b.tabIndex = ch ? 0 : -1;
+      s.textContent = ch ? 'Was: ' + orig : '';
+    };
+    b.onclick = () => {
+      i.value = orig;
+      i.oninput();
+      s.textContent = 'Reverted';
+      i.focus();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 216;
+UI.at(-1).path = '../components/05-inputs/510-field-undo/demo.html';
+/* 217. Colour-ring focus */
+{
+UI.push({
+  id: 'gradient-focus-ring',
+  title: 'Colour-ring focus',
+  desc: 'The focused field gets a slowly circling multicolour border instead of a flat outline.',
+  html: `<div class="gradient-focus-ring"><label><input aria-label="Prompt" placeholder="Describe your image…" autocomplete="off"></label><label><input aria-label="Style" placeholder="Style, e.g. watercolour" autocomplete="off"></label></div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 217;
+UI.at(-1).path = '../components/05-inputs/520-gradient-focus-ring/demo.html';
+/* 218. Inline help */
+{
+UI.push({
+  id: 'inline-help',
+  title: 'Inline help',
+  desc: 'A small question mark beside the label opens an explanation in place, pushing the field down rather than covering it.',
+  html: `<div class="inline-help"><div class="lb"><label for="inline-help-i">GSTIN</label><button aria-expanded="false" aria-controls="inline-help-h" aria-label="What is a GSTIN?">?</button></div><div class="h" id="inline-help-h"><p>Your 15-character GST number. You’ll find it on your registration certificate or any GST invoice you’ve issued.</p></div><input id="inline-help-i" maxlength="15" autocomplete="off" spellcheck="false"></div>`,
+  init(r) {
+    const b = q(r, '.lb button'),
+      h = q(r, '.h');
+    b.onclick = () => {
+      const o = !h.classList.contains('open');
+      h.classList.toggle('open', o);
+      b.setAttribute('aria-expanded', o);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 218;
+UI.at(-1).path = '../components/05-inputs/530-inline-help/demo.html';
+/* 219. Swap from and to */
+{
+UI.push({
+  id: 'swap-fields',
+  title: 'Swap from and to',
+  desc: 'The round button between two fields swaps their values, spinning as the two texts pass each other.',
+  html: `<div class="swap-fields"><label>From<input value="Mumbai" autocomplete="off"></label><label>To<input value="Bengaluru" autocomplete="off"></label><button aria-label="Swap from and to">${'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>'}</button></div>`,
+  init(r) {
+    const [a, b] = qa(r, 'input'),
+      btn = q(r, 'button');
+    btn.onclick = () => {
+      [a.value, b.value] = [b.value, a.value];
+      btn.classList.toggle('r');
+      [a, b].forEach((i) => {
+        i.classList.remove('mv');
+        void i.offsetWidth;
+        i.classList.add('mv');
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 219;
+UI.at(-1).path = '../components/05-inputs/540-swap-fields/demo.html';
+/* 220. PIN pad */
+{
+UI.push({
+  id: 'pin-pad',
+  title: 'PIN pad',
+  desc: 'An on-screen keypad fills four dots; a wrong code shakes them red, the right one (2580 here) turns them green.',
+  html: `<div class="pin-pad"><span aria-live="polite">Enter app PIN (demo: 2580)</span><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="keys" role="group" aria-label="Keypad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k) => (k ? `<button data-k="${k}" aria-label="${k == '⌫' ? 'Delete' : k}">${k}</button>` : '<span></span>')).join('')}</div></div>`,
+  init(r) {
+    const d = q(r, '.dots'),
+      ds = qa(d, 'i'),
+      s = q(r, 'span');
+    let v = '';
+    const draw = () => ds.forEach((x, k) => x.classList.toggle('on', k < v.length));
+    const press = (k) => {
+      if (d.classList.contains('ok')) return;
+      if (k == '⌫') {
+        v = v.slice(0, -1);
+        draw();
+        return;
+      }
+      if (v.length >= 4) return;
+      v += k;
+      draw();
+      if (v.length == 4) {
+        if (v == '2580') {
+          d.classList.add('ok');
+          s.textContent = 'Unlocked';
+          later(1500, () => {
+            d.classList.remove('ok');
+            v = '';
+            draw();
+            s.textContent = 'Enter app PIN (demo: 2580)';
+          });
+        } else {
+          d.classList.add('bad');
+          s.textContent = 'Wrong PIN, try again';
+          later(450, () => {
+            d.classList.remove('bad');
+            v = '';
+            draw();
+          });
+        }
+      }
+    };
+    qa(r, '.keys button').forEach((b) => (b.onclick = () => press(b.dataset.k)));
+    r.addEventListener('keydown', (e) => {
+      if (/^\d$/.test(e.key)) press(e.key);
+      else if (e.key == 'Backspace') press('⌫');
+    });
+  },
+});
+
+}
+UI.at(-1).n = 220;
+UI.at(-1).path = '../components/05-inputs/550-pin-pad/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

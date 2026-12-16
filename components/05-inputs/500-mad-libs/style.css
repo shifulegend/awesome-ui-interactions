@@ -1,0 +1,40 @@
+.mad-libs {
+  width: 280px;
+  font-size: 17px;
+  line-height: 2.2;
+}
+.mad-libs select,
+.mad-libs input {
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue);
+  border: 0;
+  border-bottom: 2px solid var(--blue);
+  background: none;
+  padding: 0 2px;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.mad-libs input {
+  width: 5ch;
+  cursor: text;
+  text-align: center;
+}
+.mad-libs select:focus,
+.mad-libs input:focus {
+  outline: 2px solid rgb(10 92 255/0.3);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.mad-libs p {
+  margin: 0;
+}
+.mad-libs small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.4;
+  margin-top: 6px;
+}

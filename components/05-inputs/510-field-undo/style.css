@@ -1,0 +1,53 @@
+.field-undo {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.field-undo .f {
+  position: relative;
+  margin-top: 6px;
+}
+.field-undo input {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 80px 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.field-undo .f.ch input {
+  border-color: var(--amber);
+}
+.field-undo button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--s2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition: 0.2s var(--out);
+}
+.field-undo .f.ch button {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.field-undo small {
+  display: block;
+  margin-top: 6px;
+  min-height: 16px;
+}

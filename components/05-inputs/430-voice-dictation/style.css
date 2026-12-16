@@ -1,0 +1,51 @@
+.voice-dictation {
+  width: 270px;
+  font-size: 13px;
+}
+.voice-dictation .f {
+  position: relative;
+}
+.voice-dictation textarea {
+  width: 100%;
+  height: 96px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 10px 48px 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+}
+.voice-dictation button {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.voice-dictation button[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+  animation: voice-dictation-p 1.2s infinite;
+}
+.voice-dictation small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+}
+@keyframes voice-dictation-p {
+  0% {
+    box-shadow: 0 0 0 0 rgb(230 38 31/0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(230 38 31/0);
+  }
+}

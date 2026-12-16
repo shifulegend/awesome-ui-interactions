@@ -1,0 +1,64 @@
+.pin-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.pin-pad .dots {
+  display: flex;
+  gap: 12px;
+}
+.pin-pad .dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--mute);
+  transition: 0.15s;
+}
+.pin-pad .dots i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  scale: 1.1;
+}
+.pin-pad .dots.bad {
+  animation: pin-pad-s 0.4s;
+}
+.pin-pad .dots.bad i {
+  border-color: var(--red);
+  background: var(--red);
+}
+.pin-pad .dots.ok i {
+  border-color: var(--green);
+  background: var(--green);
+}
+.pin-pad .keys {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  gap: 8px;
+}
+.pin-pad .keys button {
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--s2);
+  font: 600 18px system-ui;
+  color: var(--ink);
+  padding: 0;
+}
+.pin-pad .keys button:active {
+  background: var(--s3);
+  scale: 0.95;
+}
+@keyframes pin-pad-s {
+  25% {
+    translate: -8px;
+  }
+  50% {
+    translate: 8px;
+  }
+  75% {
+    translate: -4px;
+  }
+}

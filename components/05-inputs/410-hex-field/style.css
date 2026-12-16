@@ -1,0 +1,39 @@
+.hex-field {
+  width: 230px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.hex-field .f {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+}
+.hex-field .f.bad {
+  border-color: var(--red);
+}
+.hex-field i {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--c, #0a5cff);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0/0.1);
+  transition: background-color 0.2s;
+}
+.hex-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font:
+    600 16px ui-monospace,
+    monospace;
+  color: var(--ink);
+  text-transform: uppercase;
+}

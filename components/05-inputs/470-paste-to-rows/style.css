@@ -1,0 +1,68 @@
+.paste-to-rows {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.paste-to-rows .box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.paste-to-rows .box span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: 14px;
+  background: var(--s2);
+  color: var(--ink);
+  font-size: 12px;
+  animation: paste-to-rows-i 0.3s var(--spring) backwards;
+  animation-delay: calc(var(--k) * 40ms);
+}
+.paste-to-rows .box span.bad {
+  background: rgb(230 38 31/0.12);
+  color: var(--red);
+}
+.paste-to-rows .box span button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.paste-to-rows input {
+  flex: 1;
+  min-width: 80px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+.paste-to-rows .ex {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+}
+@keyframes paste-to-rows-i {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}

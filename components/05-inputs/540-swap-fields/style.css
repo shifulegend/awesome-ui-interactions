@@ -1,0 +1,66 @@
+.swap-fields {
+  position: relative;
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.swap-fields label {
+  display: block;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.swap-fields label:first-of-type {
+  border-radius: 12px 12px 0 0;
+  border-bottom: 0;
+}
+.swap-fields label:last-of-type {
+  border-radius: 0 0 12px 12px;
+}
+.swap-fields input {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 2px 0;
+  font: 600 16px system-ui;
+  color: var(--ink);
+}
+.swap-fields button {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: rotate 0.35s var(--out);
+}
+.swap-fields button.r {
+  rotate: 180deg;
+}
+.swap-fields input.mv {
+  animation: swap-fields-a 0.35s var(--out);
+}
+.swap-fields label:last-of-type input.mv {
+  animation-name: swap-fields-b;
+}
+@keyframes swap-fields-a {
+  from {
+    translate: 0 40px;
+    opacity: 0.3;
+  }
+}
+@keyframes swap-fields-b {
+  from {
+    translate: 0 -40px;
+    opacity: 0.3;
+  }
+}

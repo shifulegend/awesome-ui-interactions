@@ -1,0 +1,63 @@
+.expand-to-textarea {
+  width: 270px;
+}
+.expand-to-textarea .box {
+  border-radius: 22px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  transition:
+    border-radius 0.3s var(--out),
+    box-shadow 0.3s;
+}
+.expand-to-textarea .box:focus-within {
+  border-radius: 14px;
+  box-shadow: var(--sh);
+}
+.expand-to-textarea textarea {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+  transition: height 0.3s var(--out);
+}
+.expand-to-textarea .box:focus-within textarea,
+.expand-to-textarea .box.has textarea {
+  height: 110px;
+}
+.expand-to-textarea .act {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 8px;
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 0.3s var(--out),
+    padding 0.3s;
+}
+.expand-to-textarea .box:focus-within .act,
+.expand-to-textarea .box.has .act {
+  height: 44px;
+  padding: 0 8px 8px;
+}
+.expand-to-textarea .act button {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 0;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--pri);
+  color: var(--onpri);
+}
+.expand-to-textarea .act button.g {
+  background: none;
+  color: var(--mute);
+}
