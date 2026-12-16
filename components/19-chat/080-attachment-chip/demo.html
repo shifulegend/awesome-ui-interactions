@@ -326,10 +326,10 @@ body {
   border-radius: 12px;
   padding: 6px 4px 6px 8px;
   font-size: 13px;
-  animation: tag-chips 0.3s var(--spring);
+  animation: attachment-chip-k 0.3s var(--spring);
 }
 .attachment-chip .ch.out {
-  animation: tag-chips-o 0.2s forwards;
+  animation: attachment-chip-ko 0.2s forwards;
 }
 .attachment-chip .ch .fi {
   position: relative;
@@ -375,13 +375,13 @@ body {
   display: grid;
   place-items: center;
 }
-@keyframes tag-chips {
+@keyframes attachment-chip-k {
   from {
     scale: 0.5;
     opacity: 0;
   }
 }
-@keyframes tag-chips-o {
+@keyframes attachment-chip-ko {
   to {
     scale: 0.5;
     opacity: 0;

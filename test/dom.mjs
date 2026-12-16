@@ -4,7 +4,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function load(html) {
+export function load(html, { reduce = false } = {}) {
   const errors = [];
   const observers = [];
   const vc = new VirtualConsole();
@@ -18,7 +18,7 @@ export function load(html) {
     virtualConsole: vc,
     beforeParse(w) {
       w.matchMedia = (q) => ({
-        matches: false,
+        matches: reduce && /prefers-reduced-motion:\s*reduce/.test(q),
         media: q,
         addEventListener() {},
         removeEventListener() {},

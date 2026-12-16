@@ -82,12 +82,12 @@
 }
 .step-tracker .dn .c svg {
   display: block;
-  animation: star-rating-p 0.4s var(--spring);
+  animation: step-tracker-kp 0.4s var(--spring);
 }
 .step-tracker .dn .c span {
   display: none;
 }
-@keyframes star-rating-p {
+@keyframes step-tracker-kp {
   0% {
     scale: 0.4;
   }

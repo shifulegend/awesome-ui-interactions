@@ -17,7 +17,7 @@
 .counter-roll[aria-pressed='true'] svg {
   color: var(--red);
   fill: var(--red);
-  animation: liquid-heart-p 0.4s var(--spring);
+  animation: counter-roll-kp 0.4s var(--spring);
 }
 .counter-roll .n {
   display: flex;
@@ -31,7 +31,7 @@
   flex-direction: column;
   transition: translate 0.45s var(--spring);
 }
-@keyframes liquid-heart-p {
+@keyframes counter-roll-kp {
   50% {
     transform: scale(1.14);
   }

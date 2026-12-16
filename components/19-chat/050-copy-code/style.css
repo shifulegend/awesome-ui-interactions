@@ -38,7 +38,7 @@
 }
 .copy-code.ok button .k {
   display: block;
-  animation: star-rating-p 0.35s var(--spring);
+  animation: copy-code-kp 0.35s var(--spring);
 }
 .copy-code.ok button .c {
   display: none;
@@ -65,7 +65,7 @@
 .copy-code .cm {
   color: #7b8496;
 }
-@keyframes star-rating-p {
+@keyframes copy-code-kp {
   0% {
     scale: 0.4;
   }

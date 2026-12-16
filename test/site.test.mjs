@@ -18,22 +18,78 @@ const count = (cat) => items(cat).length;
 const used = cats.filter(count);
 const total = cats.reduce((s, c) => s + count(c), 0);
 
-for (const cat of used) {
-  test(`${cat.name}: every card starts and responds with no script errors`, async (t) => {
-    const { w, d, errors, showAll } = load(read('categories', `${cat.key}.html`));
-    t.after(() => w.close());
-    await sleep(50);
-    assert.equal(d.querySelectorAll('.card').length, count(cat));
-    showAll();
-    await sleep(100);
-    for (const st of d.querySelectorAll('.stage')) {
-      assert.ok(st.children.length, `${st.parentElement.id} rendered nothing`);
-      poke(w, st);
-    }
-    await sleep(3000);
-    assert.deepEqual(errors, []);
-  });
+const titleOf = (cat, name) =>
+  read('components', cat.dir, name, 'script.js')
+    .match(/\btitle:\s*'((?:[^'\\]|\\.)*)'/)[1]
+    .replace(/\\'/g, "'");
+// Expected numbering: categories in order, folders in order, counting from 1
+const expected = [];
+for (const cat of cats)
+  for (const name of items(cat).sort()) expected.push({ cat, name, n: expected.length + 1 });
+
+for (const reduce of [false, true]) {
+  for (const cat of used) {
+    test(`${cat.name}${reduce ? ' with reduced motion' : ''}: every card starts and responds with no script errors`, async (t) => {
+      const { w, d, errors, showAll } = load(read('categories', `${cat.key}.html`), { reduce });
+      t.after(() => w.close());
+      await sleep(50);
+      assert.equal(d.querySelectorAll('.card').length, count(cat));
+      showAll();
+      await sleep(100);
+      for (const st of d.querySelectorAll('.stage')) {
+        assert.ok(st.children.length, `${st.parentElement.id} rendered nothing`);
+        poke(w, st);
+      }
+      await sleep(reduce ? 1500 : 3000);
+      assert.deepEqual(errors, []);
+    });
+  }
 }
+
+test('each category page shows its own designs, in folder order, with the right numbers', async (t) => {
+  for (const cat of used) {
+    const { w, d } = load(read('categories', `${cat.key}.html`));
+    t.after(() => w.close());
+    const shown = [...d.querySelectorAll('.card')].map((c) => [
+      c.id,
+      c.querySelector('h3').textContent,
+    ]);
+    const want = expected
+      .filter((e) => e.cat === cat)
+      .map((e) => [`i${e.n}`, titleOf(cat, e.name)]);
+    assert.deepEqual(shown, want, cat.name);
+  }
+});
+
+test('categories with no designs yet get no page and no tile, and nothing stale is left behind', async (t) => {
+  const pages = readdirSync(join(root, 'categories')).sort();
+  assert.deepEqual(pages, used.map((c) => `${c.key}.html`).sort());
+  const { w, d } = load(read('index.html'));
+  t.after(() => w.close());
+  const tiles = [...d.querySelectorAll('.tile')].map((a) => a.getAttribute('href'));
+  assert.deepEqual(
+    tiles,
+    used.map((c) => `categories/${c.key}.html`),
+  );
+});
+
+test('the home search index and CATALOG.md list every design exactly once', async () => {
+  const html = read('index.html');
+  const search = JSON.parse(html.match(/const SEARCH = (\[.*?\]);/s)[1]);
+  assert.deepEqual(
+    search.map(([n, title]) => [n, title]),
+    expected.map((e) => [e.n, titleOf(e.cat, e.name)]),
+  );
+  const catalog = read('CATALOG.md');
+  for (const e of expected) {
+    const line = `- **${e.n}. ${titleOf(e.cat, e.name)}**:`;
+    assert.equal(catalog.split(line).length - 1, 1, `CATALOG.md entry for ${e.cat.dir}/${e.name}`);
+    assert.ok(
+      catalog.includes(`\`components/${e.cat.dir}/${e.name}/\``),
+      `CATALOG.md path for ${e.name}`,
+    );
+  }
+});
 
 test('category filter by number shows only that card', async (t) => {
   const { w, d } = load(read('categories', `${used[0].key}.html`));

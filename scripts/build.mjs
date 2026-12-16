@@ -4,7 +4,7 @@
 //   components/.../demo.html one standalone page per component
 // Usage: node scripts/build.mjs   (no dependencies)
 // Set NO_DEMO_LINKS=1 to build pages whose titles don't link to the demo pages.
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,6 +52,8 @@ for (const c of all) {
 
 // Category pages
 mkdirSync(join(root, 'categories'), { recursive: true });
+// Start clean so a category that was emptied or renamed leaves no page behind
+for (const f of readdirSync(join(root, 'categories'))) if (f.endsWith('.html')) unlinkSync(join(root, 'categories', f));
 const catTpl = read('src', 'pages', 'category.html');
 const galleryJs = read('src', 'gallery', 'gallery.js');
 cats.forEach((cat, ci) => {
