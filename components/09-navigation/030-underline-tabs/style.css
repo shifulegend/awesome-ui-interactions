@@ -1,0 +1,37 @@
+.underline-tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  width: min(290px, 100%);
+}
+.underline-tabs button {
+  border: 0;
+  background: none;
+  height: 44px;
+  padding: 0 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--mute);
+  transition: color 0.2s;
+}
+.underline-tabs button[aria-selected='true'] {
+  color: var(--ink);
+}
+.underline-tabs .u {
+  position: absolute;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--blue);
+  transition:
+    left 0.3s var(--out),
+    width 0.3s var(--out);
+}
+.underline-tabs-p {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--mute);
+  width: min(290px, 100%);
+  min-height: 44px;
+}

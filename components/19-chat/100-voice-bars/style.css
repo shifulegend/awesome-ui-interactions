@@ -1,0 +1,52 @@
+.voice-bars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.voice-bars .bs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+}
+.voice-bars .bs i {
+  width: 5px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--ink);
+  transition: height 0.3s var(--out);
+}
+.voice-bars.on .bs i {
+  animation: voice-bars 0.9s ease-in-out infinite alternate;
+}
+@keyframes voice-bars {
+  0% {
+    height: 8px;
+  }
+  100% {
+    height: var(--h);
+  }
+}
+.voice-bars button {
+  border: 0;
+  border-radius: 99px;
+  height: 52px;
+  width: 52px;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition:
+    border-radius 0.25s,
+    scale 0.2s;
+}
+.voice-bars.on button {
+  border-radius: 16px;
+  scale: 0.9;
+}
+.voice-bars .t {
+  font-size: 14px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}

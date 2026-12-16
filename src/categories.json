@@ -1,0 +1,122 @@
+[
+  {
+    "dir": "01-buttons",
+    "name": "Buttons",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "02-toggles",
+    "name": "Switches and toggles",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "03-selection",
+    "name": "Checkboxes, radios and chips",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "04-reactions",
+    "name": "Likes, ratings and reactions",
+    "color": "#00a05a"
+  },
+  {
+    "dir": "05-inputs",
+    "name": "Text fields and forms",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "06-pickers",
+    "name": "Pickers and uploads",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "07-menus",
+    "name": "Menus and dropdowns",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "08-search",
+    "name": "Search and commands",
+    "color": "#00a05a"
+  },
+  {
+    "dir": "09-navigation",
+    "name": "Navigation and tabs",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "10-sliders",
+    "name": "Sliders, dials and steppers",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "11-loaders",
+    "name": "Spinners and loaders",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "12-progress",
+    "name": "Progress and steps",
+    "color": "#00a05a"
+  },
+  {
+    "dir": "13-feedback",
+    "name": "Toasts, alerts and badges",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "14-overlays",
+    "name": "Dialogs, sheets and drawers",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "15-tooltips",
+    "name": "Tooltips, hints and tours",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "16-cards",
+    "name": "Cards",
+    "color": "#00a05a"
+  },
+  {
+    "dir": "17-lists",
+    "name": "Lists and tables",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "18-gestures",
+    "name": "Drag, swipe and gestures",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "19-chat",
+    "name": "Chat and AI",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "20-text",
+    "name": "Text effects",
+    "color": "#00a05a"
+  },
+  {
+    "dir": "21-media",
+    "name": "Media and audio",
+    "color": "#e6261f"
+  },
+  {
+    "dir": "22-data",
+    "name": "Charts and data",
+    "color": "#0a5cff"
+  },
+  {
+    "dir": "23-pointer",
+    "name": "Cursor, hover and backgrounds",
+    "color": "#ffb400"
+  },
+  {
+    "dir": "24-states",
+    "name": "Empty, error and success states",
+    "color": "#00a05a"
+  }
+]

@@ -1,0 +1,20 @@
+.confetti-burst {
+  position: relative;
+  border: 0;
+  border-radius: 14px;
+  height: 50px;
+  padding: 0 24px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+}
+.confetti-burst-p {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+}

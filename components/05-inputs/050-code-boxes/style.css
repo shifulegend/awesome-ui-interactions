@@ -1,0 +1,49 @@
+.code-boxes {
+  display: flex;
+  gap: 8px;
+}
+.code-boxes input {
+  width: 44px;
+  height: 54px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--s1);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: 0;
+  transition:
+    border-color 0.15s,
+    scale 0.15s;
+  caret-color: var(--blue);
+}
+.code-boxes input:focus {
+  border-color: var(--blue);
+  scale: 1.06;
+}
+.code-boxes input.f {
+  border-color: var(--ink);
+}
+.code-boxes.ok input {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, var(--s1));
+  animation: code-boxes 0.4s var(--spring) backwards;
+}
+.code-boxes.ok input:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.code-boxes.ok input:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.code-boxes.ok input:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.code-boxes.ok input:nth-child(5) {
+  animation-delay: 0.16s;
+}
+@keyframes code-boxes {
+  50% {
+    translate: 0 -6px;
+  }
+}

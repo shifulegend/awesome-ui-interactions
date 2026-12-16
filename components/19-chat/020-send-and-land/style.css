@@ -1,0 +1,52 @@
+@keyframes send-and-land-i {
+  from {
+    scale: 0.85;
+    opacity: 0;
+  }
+}
+.send-and-land .ms .bu.me {
+  transform-origin: bottom right;
+}
+.send-and-land .cp {
+  display: flex;
+  gap: 6px;
+  background: var(--s1);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 4px 4px 12px;
+}
+.send-and-land .cp:focus-within {
+  border-color: var(--blue);
+}
+.send-and-land input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  color: var(--ink);
+  height: 36px;
+}
+.send-and-land .sd {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.send-and-land .sd.go svg {
+  animation: send-and-land-s 0.4s var(--out);
+}
+@keyframes send-and-land-s {
+  50% {
+    translate: 8px -8px;
+    opacity: 0;
+  }
+  51% {
+    translate: -8px 8px;
+  }
+}

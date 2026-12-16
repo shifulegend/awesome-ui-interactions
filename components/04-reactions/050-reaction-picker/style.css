@@ -1,0 +1,101 @@
+.reaction-picker {
+  position: relative;
+}
+.reaction-picker .pk {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  gap: 2px;
+  background: var(--s1);
+  border-radius: 99px;
+  box-shadow: var(--shl);
+  padding: 4px;
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  transition: 0.2s var(--out);
+}
+.reaction-picker.op .pk {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.reaction-picker .pk button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  transition:
+    scale 0.2s var(--spring),
+    translate 0.2s var(--spring);
+  padding: 0;
+}
+.reaction-picker .pk button:hover,
+.reaction-picker .pk button:focus-visible {
+  scale: 1.4;
+  translate: 0 -6px;
+}
+.reaction-picker.op .pk button {
+  animation: reaction-picker 0.3s var(--spring) backwards;
+}
+.reaction-picker.op .pk button:nth-child(2) {
+  animation-delay: 0.03s;
+}
+.reaction-picker.op .pk button:nth-child(3) {
+  animation-delay: 0.06s;
+}
+.reaction-picker.op .pk button:nth-child(4) {
+  animation-delay: 0.09s;
+}
+.reaction-picker.op .pk button:nth-child(5) {
+  animation-delay: 0.12s;
+}
+@keyframes reaction-picker {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+.reaction-picker .bb {
+  background: var(--s2);
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px;
+  font-size: 15px;
+  max-width: 220px;
+}
+.reaction-picker .rx {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  min-height: 28px;
+}
+.reaction-picker .rx span {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 1px 8px;
+  font-size: 14px;
+  animation: badge-pop 0.4s var(--spring);
+}
+.reaction-picker .ad {
+  margin-top: 6px;
+  height: 32px;
+  border: 1px dashed var(--s3);
+  background: none;
+  border-radius: 99px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+@keyframes badge-pop {
+  0% {
+    scale: 0.4;
+  }
+  60% {
+    scale: 1.3;
+  }
+}

@@ -1,0 +1,47 @@
+.reading-progress {
+  position: relative;
+  width: min(250px, 100%);
+  height: 180px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--s1);
+}
+.reading-progress .pb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--blue);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 1;
+}
+.reading-progress .sc {
+  height: 100%;
+  overflow-y: auto;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
+  overscroll-behavior: contain;
+}
+.reading-progress .sc b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.reading-progress .pc {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--pri);
+  color: var(--onpri);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}

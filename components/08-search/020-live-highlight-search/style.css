@@ -1,0 +1,70 @@
+.live-highlight-search {
+  width: min(270px, 100%);
+}
+.live-highlight-search .f {
+  position: relative;
+}
+.live-highlight-search input {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--s1);
+  padding: 0 44px 0 38px;
+  font-size: 16px;
+  color: var(--ink);
+  outline: 0;
+}
+.live-highlight-search input:focus {
+  border-color: var(--blue);
+}
+.live-highlight-search .f > svg {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  color: var(--mute);
+}
+.live-highlight-search .cl {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
+  transition: 0.2s var(--spring);
+}
+.live-highlight-search.has .cl {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+.live-highlight-search ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 14px;
+  display: grid;
+  gap: 2px;
+}
+.live-highlight-search li {
+  padding: 4px 8px;
+  border-radius: 7px;
+  transition: opacity 0.2s;
+}
+.live-highlight-search li.no {
+  opacity: 0.3;
+}
+.live-highlight-search mark {
+  background: color-mix(in srgb, var(--amber) 55%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}

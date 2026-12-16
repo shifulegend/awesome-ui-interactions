@@ -1,0 +1,52 @@
+.flip-card {
+  width: 190px;
+  height: 180px;
+  perspective: 800px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.flip-card .in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--out);
+  transform-style: preserve-3d;
+}
+.flip-card[aria-pressed='true'] .in {
+  transform: rotateY(180deg);
+}
+.flip-card .f,
+.flip-card .b {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  text-align: left;
+}
+.flip-card .f {
+  background: linear-gradient(160deg, #ffb400, #e6261f);
+  color: #fff;
+}
+.flip-card .f b {
+  font-size: 22px;
+  line-height: 1.1;
+}
+.flip-card .b {
+  background: var(--s1);
+  box-shadow: var(--sh);
+  transform: rotateY(180deg);
+  font-size: 14px;
+  color: var(--mute);
+  justify-content: center;
+}
+.flip-card .b b {
+  color: var(--ink);
+  font-size: 16px;
+  margin-bottom: 4px;
+}

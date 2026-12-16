@@ -1,0 +1,70 @@
+.number-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--s2);
+  border-radius: 14px;
+  padding: 4px;
+}
+.number-stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--s1);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0/0.1);
+}
+.number-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.number-stepper .v {
+  width: 56px;
+  height: 44px;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.number-stepper .v span {
+  position: absolute;
+  inset: 0;
+  line-height: 44px;
+}
+.number-stepper .v .in {
+  animation: number-stepper-i 0.25s var(--out);
+}
+.number-stepper .v .ou {
+  animation: number-stepper-o 0.25s var(--out) forwards;
+}
+.number-stepper[data-d='-1'] .v .in {
+  animation-name: number-stepper-id;
+}
+.number-stepper[data-d='-1'] .v .ou {
+  animation-name: number-stepper-od;
+}
+@keyframes number-stepper-i {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes number-stepper-o {
+  to {
+    translate: 0 -100%;
+  }
+}
+@keyframes number-stepper-id {
+  from {
+    translate: 0 -100%;
+  }
+}
+@keyframes number-stepper-od {
+  to {
+    translate: 0 100%;
+  }
+}

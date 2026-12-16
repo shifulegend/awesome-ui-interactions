@@ -1,0 +1,59 @@
+.bottom-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bottom-sheet .bt {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+}
+.bottom-sheet .sc {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0/0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.bottom-sheet .sh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--s1);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 18px 18px;
+  box-shadow: var(--shl);
+  translate: 0 105%;
+  transition: translate 0.4s var(--out);
+  touch-action: none;
+}
+.bottom-sheet.op .sc {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bottom-sheet.op .sh {
+  translate: 0 0;
+}
+.bottom-sheet .sh.dr {
+  transition: none;
+}
+.bottom-sheet .hd {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--s3);
+  margin: 4px auto 12px;
+  cursor: grab;
+}
+.bottom-sheet .sh b {
+  display: block;
+  font-size: 16px;
+}
+.bottom-sheet .sh p {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--mute);
+}

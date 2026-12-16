@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Switches and toggles · Awesome UI interactions</title>
+    <meta
+      name="description"
+      content="6 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* Shared by every component: colour tokens, base element styles, the demo stage,
+   small utility classes and the reduced-motion rule. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0e1116);
+  --ink: light-dark(#111318, #f1f2f4);
+  --mute: light-dark(#5f6370, #9aa0ab);
+  --line: light-dark(#e5e5eb, #262b34);
+  --card: light-dark(#f6f6f8, #151920);
+  --s1: light-dark(#ffffff, #232934);
+  --s2: light-dark(#efeff3, #2a303b);
+  --s3: light-dark(#dbdbe3, #3b424e);
+  --pri: light-dark(#1e1c21, #f3f3f5);
+  --onpri: light-dark(#ffffff, #141318);
+  --red: #e6261f;
+  --blue: #0a5cff;
+  --amber: #ffb400;
+  --green: #00a05a;
+  --sh: 0 1px 2px rgb(0 0 0/0.12), 0 6px 16px rgb(0 0 0/0.08);
+  --shl: 0 2px 6px rgb(0 0 0/0.12), 0 16px 40px rgb(0 0 0/0.14);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Figtree,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.stage {
+  position: relative;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage input,
+.stage textarea,
+.stage [contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  pointer-events: none;
+}
+.hint.l {
+  left: 14px;
+  right: auto;
+  text-align: left;
+}
+.btn {
+  border: 0;
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  background: var(--pri);
+  color: var(--onpri);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn.g {
+  background: var(--s2);
+  color: var(--ink);
+}
+.ib {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pieces used by more than one component */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fld {
+  position: relative;
+  width: min(260px, 100%);
+}
+.rng {
+  position: relative;
+  width: min(250px, 100%);
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
+}
+.rng .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.rng .fi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+  border-radius: 3px;
+}
+.rng .kn {
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0/0.3);
+  transition: scale 0.2s var(--spring);
+}
+.rng .kn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.rng .kn.ac {
+  scale: 1.2;
+}
+.rgv {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.rgv small {
+  font-size: 14px;
+  color: var(--mute);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.cw {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.cw .ms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.bu {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.bu.me {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.bu.ai {
+  align-self: flex-start;
+  background: var(--s2);
+  border-bottom-left-radius: 5px;
+}
+.gh {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: 0;
+}
+
+/* Layout of the gallery page only. Components never depend on this file. */
+html {
+  scroll-padding-top: 150px;
+}
+.band {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.hdr {
+  padding-top: clamp(28px, 5vw, 64px);
+  padding-bottom: 20px;
+  max-width: 1340px;
+  margin: 0 auto;
+}
+h1 {
+  font-weight: 800;
+  font-size: clamp(34px, 5.2vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--mute);
+  font-size: 17px;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+.barin {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 10px max(5vw, 16px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.srch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 44px;
+  flex: 1 1 220px;
+  max-width: 340px;
+  color: var(--mute);
+}
+.srch input {
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 16px;
+  flex: 1;
+  height: 100%;
+  color: var(--ink);
+}
+.srch:focus-within {
+  outline: 2px solid var(--blue);
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex: 1 1 400px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chips button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 99px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+}
+.chips button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+}
+.chips button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.count {
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+main {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+.sec {
+  padding-top: 34px;
+}
+.sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+.sec h2 .dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 6px solid var(--c);
+  background: var(--bg);
+  flex: none;
+}
+.sec h2::after {
+  content: '';
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c);
+  opacity: 0.9;
+}
+.sec h2 small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  order: 3;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card:not(.on) .stage *,
+.card:not(.on) .stage *::before,
+.card:not(.on) .stage *::after {
+  animation-play-state: paused !important;
+}
+.meta {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  align-items: flex-start;
+}
+.num {
+  flex: none;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 15px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.meta h3 {
+  margin: 2px 0 2px;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.meta p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.foot {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.meta h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.meta h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumb {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.crumb a,
+.empty a,
+.pager a {
+  color: var(--mute);
+}
+.hdr h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hdr h1 .dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 7px solid var(--c);
+  flex: none;
+}
+.chips a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chips a i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--k);
+}
+.chips a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+#main {
+  padding-top: 24px;
+}
+.pager {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+.srch.big {
+  max-width: 640px;
+  height: 54px;
+  margin-top: 22px;
+  font-size: 18px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  padding-top: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 6px solid var(--c);
+  transition:
+    translate 0.2s var(--out),
+    box-shadow 0.2s;
+}
+.tile:hover {
+  translate: 0 -3px;
+  box-shadow: var(--sh);
+}
+.tile b {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.tile small {
+  color: var(--mute);
+  font-size: 14px;
+}
+.tile .ex {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.4;
+}
+.hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.hits a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c);
+  color: var(--ink);
+  text-decoration: none;
+}
+.hits a:hover {
+  border-color: var(--c);
+}
+.hits b {
+  display: block;
+}
+.hits small {
+  color: var(--mute);
+  font-size: 14px;
+}
+#results .count {
+  margin: 16px 0 10px;
+}
+
+/* 15. Toggle squash */
+.toggle-squash {
+  width: 64px;
+  height: 36px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: light-dark(#dbdbe3, #3b424e);
+  position: relative;
+  transition: background-color 0.3s;
+}
+.toggle-squash .k {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow:
+    0 2px 5px rgb(0 0 0/0.22),
+    0 1px 1px rgb(0 0 0/0.08);
+  transition: translate 0.3s cubic-bezier(0.35, 0.75, 0.3, 1);
+}
+.toggle-squash[aria-checked='true'] {
+  background: #21b152;
+}
+.toggle-squash[aria-checked='true'] .k {
+  translate: 28px 0;
+}
+.toggle-squash.go .k {
+  animation: toggle-squash-s 0.3s ease-in-out;
+}
+@keyframes toggle-squash-s {
+  45% {
+    scale: 1.5 0.86;
+  }
+}
+.toggle-squash-w {
+  transform: scale(1.6);
+}
+
+/* 16. Icon knob switch */
+.icon-knob-switch {
+  width: 72px;
+  height: 40px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: var(--s3);
+  position: relative;
+  transition: background-color 0.25s;
+}
+.icon-knob-switch .k {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0/0.2);
+  transition: translate 0.3s var(--spring);
+  display: grid;
+  place-items: center;
+  color: #8a8f9a;
+}
+.icon-knob-switch svg {
+  position: absolute;
+  transition:
+    opacity 0.2s,
+    rotate 0.3s,
+    scale 0.3s;
+}
+.icon-knob-switch .c {
+  opacity: 0;
+  rotate: -90deg;
+  scale: 0.4;
+  color: var(--blue);
+}
+.icon-knob-switch[aria-checked='true'] {
+  background: var(--blue);
+}
+.icon-knob-switch[aria-checked='true'] .k {
+  translate: 32px 0;
+}
+.icon-knob-switch[aria-checked='true'] .c {
+  opacity: 1;
+  rotate: 0deg;
+  scale: 1;
+}
+.icon-knob-switch[aria-checked='true'] .o {
+  opacity: 0;
+  rotate: 90deg;
+  scale: 0.4;
+}
+
+/* 17. Day and night switch */
+.day-and-night-switch {
+  width: 96px;
+  height: 48px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: #69b7ff;
+  transition: background-color 0.5s;
+  isolation: isolate;
+}
+.day-and-night-switch .sn {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffc93c;
+  box-shadow: 0 0 0 6px rgb(255 255 255/0.25);
+  transition:
+    translate 0.5s var(--spring),
+    background-color 0.5s;
+  overflow: hidden;
+}
+.day-and-night-switch .sn::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1d2b5c;
+  left: 30px;
+  top: -8px;
+  transition: translate 0.5s var(--out);
+}
+.day-and-night-switch .cl {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 14px;
+  border-radius: 8px;
+  background: #fff;
+  transition:
+    translate 0.45s var(--out),
+    opacity 0.3s;
+}
+.day-and-night-switch .cl::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+.day-and-night-switch .stz i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition:
+    opacity 0.4s 0.15s,
+    translate 0.5s;
+}
+.day-and-night-switch[aria-checked='true'] {
+  background: #1d2b5c;
+}
+.day-and-night-switch[aria-checked='true'] .sn {
+  translate: 48px 0;
+  background: #e9eefc;
+}
+.day-and-night-switch[aria-checked='true'] .sn::after {
+  translate: -16px 6px;
+}
+.day-and-night-switch[aria-checked='true'] .cl {
+  translate: 20px 30px;
+  opacity: 0;
+}
+.day-and-night-switch[aria-checked='true'] .stz i {
+  opacity: 1;
+}
+
+/* 18. Three-way switch */
+.three-way-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.three-way-switch .tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  height: 40px;
+  background: var(--s2);
+  border-radius: 99px;
+  padding: 0;
+}
+.three-way-switch .kn {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 50px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  transition:
+    translate 0.3s var(--spring),
+    background-color 0.3s;
+}
+.three-way-switch button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  border-radius: 99px;
+}
+.three-way-switch button[aria-checked='true'] {
+  color: var(--ink);
+}
+.three-way-switch .tr[data-v='2'] .kn {
+  background: var(--green);
+}
+.three-way-switch .tr[data-v='2'] [aria-checked='true'] {
+  color: #fff;
+}
+.three-way-switch .tr[data-v='0'] .kn {
+  background: var(--s3);
+}
+.three-way-switch p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* 19. Pin chat */
+.pin-chat {
+  width: min(250px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--s1);
+  border-radius: 14px;
+  box-shadow: var(--sh);
+  padding: 8px 8px 8px 14px;
+}
+.pin-chat .tl {
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.pin-chat .tg {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--amber);
+  color: #1b1400;
+  border-radius: 6px;
+  padding: 1px 7px;
+  opacity: 0;
+  translate: -8px 0;
+  transition: 0.3s var(--out);
+}
+.pin-chat button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+}
+.pin-chat button svg {
+  rotate: 40deg;
+  transition:
+    rotate 0.35s var(--spring),
+    color 0.2s;
+}
+.pin-chat button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.pin-chat button[aria-pressed='true'] svg {
+  rotate: 0deg;
+  animation: pin-chat-d 0.4s var(--out);
+}
+.pin-chat button[aria-pressed='true'] svg path {
+  fill: currentColor;
+}
+.pin-chat.p .tg {
+  opacity: 1;
+  translate: 0 0;
+}
+@keyframes pin-chat-d {
+  0% {
+    translate: 0 -8px;
+  }
+  70% {
+    translate: 0 2px;
+  }
+}
+
+/* 20. Bell mute */
+.bell-mute {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  border: 0;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  position: relative;
+}
+.bell-mute svg {
+  overflow: visible;
+}
+.bell-mute .sl {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+.bell-mute[aria-pressed='true'] .sl {
+  stroke-dashoffset: 0;
+}
+.bell-mute[aria-pressed='true'] {
+  color: var(--mute);
+}
+.bell-mute.ring svg {
+  animation: bell-mute-s 0.6s ease;
+  transform-origin: 50% 10%;
+}
+@keyframes bell-mute-s {
+  15% {
+    rotate: 16deg;
+  }
+  30% {
+    rotate: -14deg;
+  }
+  45% {
+    rotate: 10deg;
+  }
+  60% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 3deg;
+  }
+}
+.bell-mute-s {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+</style>
+  </head>
+  <body style="--c:#0a5cff">
+    <header class="band hdr">
+      <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
+      <h1><span class="dot"></span>Switches and toggles</h1>
+      <p class="lede">
+        Numbers 15 to 20. Every card is live: click, hover, hold, drag or type on it.
+        Open a title to get that one on its own page.
+      </p>
+    </header>
+    <div class="bar" id="bar">
+      <div class="barin">
+        <label class="srch" for="q"
+          ><svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" /></svg
+          ><input
+            id="q"
+            type="search"
+            placeholder="Filter this page by name or number"
+            autocomplete="off"
+            aria-label="Filter this category"
+        /></label>
+        <nav class="chips" aria-label="Categories"><a href="buttons.html" style="--k:#e6261f"><i></i>Buttons</a><a href="toggles.html" style="--k:#0a5cff" aria-current="page"><i></i>Switches and toggles</a><a href="selection.html" style="--k:#ffb400"><i></i>Checkboxes, radios and chips</a><a href="reactions.html" style="--k:#00a05a"><i></i>Likes, ratings and reactions</a><a href="inputs.html" style="--k:#e6261f"><i></i>Text fields and forms</a><a href="pickers.html" style="--k:#0a5cff"><i></i>Pickers and uploads</a><a href="menus.html" style="--k:#ffb400"><i></i>Menus and dropdowns</a><a href="search.html" style="--k:#00a05a"><i></i>Search and commands</a><a href="navigation.html" style="--k:#e6261f"><i></i>Navigation and tabs</a><a href="sliders.html" style="--k:#0a5cff"><i></i>Sliders, dials and steppers</a><a href="loaders.html" style="--k:#ffb400"><i></i>Spinners and loaders</a><a href="progress.html" style="--k:#00a05a"><i></i>Progress and steps</a><a href="feedback.html" style="--k:#e6261f"><i></i>Toasts, alerts and badges</a><a href="overlays.html" style="--k:#0a5cff"><i></i>Dialogs, sheets and drawers</a><a href="tooltips.html" style="--k:#ffb400"><i></i>Tooltips, hints and tours</a><a href="cards.html" style="--k:#00a05a"><i></i>Cards</a><a href="lists.html" style="--k:#e6261f"><i></i>Lists and tables</a><a href="gestures.html" style="--k:#0a5cff"><i></i>Drag, swipe and gestures</a><a href="chat.html" style="--k:#ffb400"><i></i>Chat and AI</a><a href="text.html" style="--k:#00a05a"><i></i>Text effects</a></nav>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <main id="main" class="band"><div class="grid" id="grid"></div></main>
+    <p class="empty band" id="empty" hidden>
+      Nothing on this page matches. The <a href="../index.html">home page</a> searches every
+      category.
+    </p>
+    <nav class="band pager" aria-label="Next and previous category"><a href="buttons.html">← Buttons</a><a href="selection.html">Checkboxes, radios and chips →</a></nav>
+    <footer class="band foot">
+      No libraries and no build step needed to use a component. Motion is cut back when your device
+      asks for reduced motion.
+    </footer>
+    <script>
+/* Small helpers shared by every component. UI collects the components in the order they load. */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const UI = [];
+const q = (r, s) => r.querySelector(s),
+  qa = (r, s) => [...r.querySelectorAll(s)];
+const later = (ms, f) => setTimeout(f, ms);
+const replay = (el, c) => {
+  el.classList.remove(c);
+  void el.offsetWidth;
+  el.classList.add(c);
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const P = {
+  bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  arR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arU: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  arD: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  chD: '<path d="m6 9 6 6 6-6"/>',
+  chR: '<path d="m9 6 6 6-6 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  send: '<path d="M5 12 20 4l-4 16-4-6z"/><path d="m12 14 8-10"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 3.5v5h-5"/>',
+  pin: '<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  thumb:
+    '<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.6 6.5A2 2 0 0 1 17.4 20H7"/>',
+  book: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  clip: '<path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.9 4.9L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  home: '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  spk: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  up: '<path d="M12 4v16M5 11l7-7 7 7"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  cloud: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+  sparkle:
+    '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+};
+const ic = (k, s = 20, w = 2) =>
+  `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const drag = (el, { down, move, up }) => {
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    let o = down && down(e);
+    if (o === false) return;
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    const mv = (ev) => move && move(ev),
+      u = (ev) => {
+        el.removeEventListener('pointermove', mv);
+        el.removeEventListener('pointerup', u);
+        el.removeEventListener('pointercancel', u);
+        up && up(ev);
+      };
+    el.addEventListener('pointermove', mv);
+    el.addEventListener('pointerup', u);
+    el.addEventListener('pointercancel', u);
+  });
+};
+const outside = (root, f) =>
+  document.addEventListener('pointerdown', (e) => {
+    if (!root.contains(e.target)) f();
+  });
+const slider = (w, { min = 0, max = 100, val = 50, step = 1, on, kn }) => {
+  const k = kn || q(w, '.kn');
+  let v = val;
+  const o = () => w.getBoundingClientRect();
+  const set = (nv, src) => {
+    nv = clamp(Math.round(nv / step) * step, min, max);
+    const ch = nv != v;
+    v = nv;
+    on(v, ch, src);
+  };
+  drag(w, {
+    down: (e) => {
+      k.classList.add('ac');
+      w.classList.add('dr');
+      const b = o();
+      set(min + ((e.clientX - b.left) / b.width) * (max - min), 'p');
+    },
+    move: (e) => {
+      const b = o();
+      set(min + ((e.clientX - b.left) / b.width) * (max - min), 'p');
+    },
+    up: () => {
+      k.classList.remove('ac');
+      w.classList.remove('dr');
+    },
+  });
+  k.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d) {
+      e.preventDefault();
+      set(v + d * step, 'k');
+    }
+    if (e.key == 'Home') {
+      e.preventDefault();
+      set(min, 'k');
+    }
+    if (e.key == 'End') {
+      e.preventDefault();
+      set(max, 'k');
+    }
+  });
+  set(val, 'i');
+  return {
+    get v() {
+      return v;
+    },
+    set,
+  };
+};
+const escH = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+
+/* 15. Toggle squash */
+{
+UI.push({
+  id: 'toggle-squash',
+  title: 'Toggle squash',
+  desc: 'The knob stretches into an oval mid-slide while the track fades to green.',
+  html: `<div class="toggle-squash-w"><button class="toggle-squash" role="switch" aria-checked="false" aria-label="Toggle squash"><span class="k"></span></button></div>`,
+  init(r) {
+    const b = q(r, '.toggle-squash');
+    b.onclick = () => {
+      b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+      replay(b, 'go');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 15;
+UI.at(-1).path = '../components/02-toggles/010-toggle-squash/demo.html';
+/* 16. Icon knob switch */
+{
+UI.push({
+  id: 'icon-knob-switch',
+  title: 'Icon knob switch',
+  desc: 'A cross on the knob spins away and a tick spins in as it slides.',
+  html: `<button class="icon-knob-switch" role="switch" aria-checked="false" aria-label="Notifications"><span class="k">${ic('x', 16, 2.6).replace('<svg', '<svg class="o"')}${ic('check', 16, 2.8).replace('<svg', '<svg class="c"')}</span></button>`,
+  init(r) {
+    const b = q(r, '.icon-knob-switch');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 16;
+UI.at(-1).path = '../components/02-toggles/020-icon-knob-switch/demo.html';
+/* 17. Day and night switch */
+{
+UI.push({
+  id: 'day-and-night-switch',
+  title: 'Day and night switch',
+  desc: 'The sun slides over and turns into a moon while stars come out.',
+  html: `<button class="day-and-night-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="stz">${[
+    [14, 12],
+    [26, 30],
+    [36, 10],
+    [20, 36],
+  ]
+    .map(([x, y]) => `<i style="left:${x}px;top:${y}px"></i>`)
+    .join('')}</span><span class="cl"></span><span class="sn"></span></button>`,
+  init(r) {
+    const b = q(r, '.day-and-night-switch');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 17;
+UI.at(-1).path = '../components/02-toggles/030-day-and-night-switch/demo.html';
+/* 18. Three-way switch */
+{
+UI.push({
+  id: 'three-way-switch',
+  title: 'Three-way switch',
+  desc: 'Off, Auto and On on one track; the knob springs to each stop.',
+  html: `<div class="three-way-switch"><div class="tr" role="radiogroup" aria-label="Sync" data-v="1"><span class="kn"></span>${['Off', 'Auto', 'On'].map((t, i) => `<button role="radio" aria-checked="${i == 1}" tabindex="${i == 1 ? 0 : -1}">${t}</button>`).join('')}</div><p>Sync: Auto</p></div>`,
+  init(r) {
+    const tr = q(r, '.tr'),
+      kn = q(r, '.kn'),
+      bs = qa(r, 'button'),
+      p = q(r, 'p');
+    let v = 1;
+    const set = (n, f) => {
+      v = n;
+      tr.dataset.v = n;
+      kn.style.translate = `${n * 58}px 0`;
+      bs.forEach((b, i) => {
+        b.setAttribute('aria-checked', i == n);
+        b.tabIndex = i == n ? 0 : -1;
+      });
+      p.textContent = 'Sync: ' + bs[n].textContent;
+      f && bs[n].focus();
+    };
+    bs.forEach((b, i) => (b.onclick = () => set(i)));
+    tr.addEventListener('keydown', (e) => {
+      const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
+      if (d) {
+        e.preventDefault();
+        set(clamp(v + d, 0, 2), 1);
+      }
+    });
+    set(1);
+  },
+});
+
+}
+UI.at(-1).n = 18;
+UI.at(-1).path = '../components/02-toggles/040-three-way-switch/demo.html';
+/* 19. Pin chat */
+{
+UI.push({
+  id: 'pin-chat',
+  title: 'Pin chat',
+  desc: 'The pin swings upright and drops in, and a Pinned tag slides beside the title.',
+  html: `<div class="pin-chat"><span class="tl">Project notes<span class="tg">Pinned</span></span><button aria-pressed="false" aria-label="Pin chat">${ic('pin', 22)}</button></div>`,
+  init(r) {
+    const w = q(r, '.pin-chat'),
+      b = q(r, 'button');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      b.setAttribute('aria-pressed', on);
+      w.classList.toggle('p', on);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 19;
+UI.at(-1).path = '../components/02-toggles/050-pin-chat/demo.html';
+/* 20. Bell mute */
+{
+UI.push({
+  id: 'bell-mute',
+  title: 'Bell mute',
+  desc: 'Turning alerts on rings the bell; muting draws a slash through it.',
+  html: `<div class="col"><button class="bell-mute" aria-pressed="false" aria-label="Mute alerts"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P.bell}<path class="sl" d="M3 3l18 18"/></svg></button><span class="bell-mute-s">Alerts on</span></div>`,
+  init(r) {
+    const b = q(r, '.bell-mute'),
+      s = q(r, '.bell-mute-s');
+    b.onclick = () => {
+      const m = b.getAttribute('aria-pressed') != 'true';
+      b.setAttribute('aria-pressed', m);
+      s.textContent = m ? 'Alerts muted' : 'Alerts on';
+      if (!m) replay(b, 'ring');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 20;
+UI.at(-1).path = '../components/02-toggles/060-bell-mute/demo.html';
+/* Renders one category page. Each component has already pushed itself onto UI
+   and been given its number by the build script. Components start the first
+   time their card scrolls near the screen, so a long page stays quick. */
+const grid = document.getElementById('grid'),
+  qi = document.getElementById('q'),
+  cnt = document.getElementById('count'),
+  empty = document.getElementById('empty');
+
+grid.innerHTML = UI.map(
+  (x) =>
+    `<article class="card" id="i${x.n}" data-k="${escH([x.n, x.title, x.desc].join(' ').toLowerCase())}"><div class="stage"></div><div class="meta"><span class="num">${x.n}</span><div><h3>${x.path ? `<a href="${x.path}">${x.title}</a>` : x.title}</h3><p>${x.desc}</p></div></div></article>`,
+).join('');
+
+const start = (card) => {
+  const x = UI.find((u) => 'i' + u.n == card.id),
+    st = card.querySelector('.stage');
+  st.innerHTML = x.html;
+  try {
+    x.init && x.init(st);
+  } catch (e) {
+    console.error(`${x.title} failed to start`, e);
+  }
+  st.dispatchEvent(new Event('seen'));
+};
+
+// Start cards as they come near the screen, and pause animations in cards that leave it.
+const io = new IntersectionObserver(
+  (es) =>
+    es.forEach((e) => {
+      const c = e.target;
+      c.classList.toggle('on', e.isIntersecting);
+      if (e.isIntersecting && !c.started) {
+        c.started = 1;
+        start(c);
+      }
+    }),
+  { rootMargin: '200px' },
+);
+document.querySelectorAll('.card').forEach((c) => io.observe(c));
+
+const apply = () => {
+  const ws = qi.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  grid.querySelectorAll('.card').forEach((c) => {
+    const ok = ws.every((w) => (/^\d+$/.test(w) ? c.id == 'i' + w : c.dataset.k.includes(w)));
+    c.hidden = !ok;
+    if (ok) n++;
+  });
+  cnt.textContent = n == UI.length ? `${UI.length} on this page` : `Showing ${n} of ${UI.length}`;
+  empty.hidden = n > 0;
+};
+qi.addEventListener('input', apply);
+apply();
+
+</script>
+  </body>
+</html>

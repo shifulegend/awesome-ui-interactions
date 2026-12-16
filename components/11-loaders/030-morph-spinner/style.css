@@ -1,0 +1,33 @@
+.morph-spinner {
+  width: 48px;
+  height: 48px;
+  background: var(--red);
+  animation: morph-spinner 2.4s var(--out) infinite;
+}
+@keyframes morph-spinner {
+  0% {
+    border-radius: 4px;
+    rotate: 0deg;
+    background: var(--red);
+  }
+  25% {
+    border-radius: 50%;
+    rotate: 90deg;
+    background: var(--blue);
+  }
+  50% {
+    border-radius: 50% 4px;
+    rotate: 180deg;
+    background: var(--green);
+  }
+  75% {
+    border-radius: 4px 50%;
+    rotate: 270deg;
+    background: var(--amber);
+  }
+  100% {
+    border-radius: 4px;
+    rotate: 360deg;
+    background: var(--red);
+  }
+}

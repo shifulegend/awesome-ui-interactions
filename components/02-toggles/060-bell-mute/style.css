@@ -1,0 +1,50 @@
+.bell-mute {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  border: 0;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  position: relative;
+}
+.bell-mute svg {
+  overflow: visible;
+}
+.bell-mute .sl {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+.bell-mute[aria-pressed='true'] .sl {
+  stroke-dashoffset: 0;
+}
+.bell-mute[aria-pressed='true'] {
+  color: var(--mute);
+}
+.bell-mute.ring svg {
+  animation: bell-mute-s 0.6s ease;
+  transform-origin: 50% 10%;
+}
+@keyframes bell-mute-s {
+  15% {
+    rotate: 16deg;
+  }
+  30% {
+    rotate: -14deg;
+  }
+  45% {
+    rotate: 10deg;
+  }
+  60% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 3deg;
+  }
+}
+.bell-mute-s {
+  font-size: 14px;
+  color: var(--mute);
+}

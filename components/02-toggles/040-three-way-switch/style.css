@@ -1,0 +1,55 @@
+.three-way-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.three-way-switch .tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  height: 40px;
+  background: var(--s2);
+  border-radius: 99px;
+  padding: 0;
+}
+.three-way-switch .kn {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 50px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  transition:
+    translate 0.3s var(--spring),
+    background-color 0.3s;
+}
+.three-way-switch button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  border-radius: 99px;
+}
+.three-way-switch button[aria-checked='true'] {
+  color: var(--ink);
+}
+.three-way-switch .tr[data-v='2'] .kn {
+  background: var(--green);
+}
+.three-way-switch .tr[data-v='2'] [aria-checked='true'] {
+  color: #fff;
+}
+.three-way-switch .tr[data-v='0'] .kn {
+  background: var(--s3);
+}
+.three-way-switch p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}

@@ -1,0 +1,112 @@
+# Awesome UI interactions
+
+A big collection of small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
+
+**See them live:** https://shifulegend.github.io/awesome-ui-interactions/
+
+<!-- count -->100 interactions in 20 categories so far.<!-- /count -->
+
+## Why this exists
+
+Most component libraries give you the finished widget and hide how the motion works. This repo goes the other way. Each interaction is small enough to understand on its own, the CSS and the script sit next to each other, and nothing is minified. Steal freely.
+
+## Looking around
+
+You don't need to install anything to browse.
+
+- Open the live site above, or
+- clone the repo and open `index.html` in your browser. Everything is inlined, so it works straight from your disk.
+
+The home page has a search box that looks through every interaction by name, idea or number. Each category has its own page, and each interaction has a standalone `demo.html` with nothing else on it.
+
+## Using one in your project
+
+Every interaction lives in its own folder:
+
+```
+components/01-buttons/010-ink-ripple/
+  style.css    the styles for this one interaction
+  script.js    its markup and behaviour
+  demo.html    a page that shows it alone (generated)
+```
+
+`script.js` registers the interaction like this:
+
+```js
+UI.push({
+  id: 'ink-ripple',
+  title: 'Ink ripple',
+  desc: 'A circle of light spreads from exactly where you click.',
+  html: `<button class="ink-ripple">Click anywhere</button>`,
+  init(root) {
+    // wire up events inside root
+  },
+});
+```
+
+To reuse it:
+
+1. Copy the markup from `html` into your page.
+2. Copy `style.css`.
+3. Copy the body of `init`, with `root` pointing at whatever element wraps your markup.
+
+A few small helpers are shared by everything, such as `q()` for `querySelector`, `drag()` for pointer dragging and `ic()` for the line icons. They live in `src/core.js`, and the colour variables (`--ink`, `--blue`, `--spring` and so on) live in `src/core.css`. Grab the ones your interaction uses, or swap them for your own. Opening `demo.html` and viewing the source is the quickest way to see everything one interaction needs in a single file.
+
+Class names are prefixed with the interaction's id (`.ink-ripple`, `.ink-ripple .wave`), so they won't clash with your own styles.
+
+## Categories
+
+<!-- categories -->
+| # | Category | Interactions | Numbers |
+|---|---|---|---|
+| 1 | [Buttons](https://shifulegend.github.io/awesome-ui-interactions/categories/buttons.html) | 14 | 1 to 14 |
+| 2 | [Switches and toggles](https://shifulegend.github.io/awesome-ui-interactions/categories/toggles.html) | 6 | 15 to 20 |
+| 3 | [Checkboxes, radios and chips](https://shifulegend.github.io/awesome-ui-interactions/categories/selection.html) | 2 | 21 to 22 |
+| 4 | [Likes, ratings and reactions](https://shifulegend.github.io/awesome-ui-interactions/categories/reactions.html) | 6 | 23 to 28 |
+| 5 | [Text fields and forms](https://shifulegend.github.io/awesome-ui-interactions/categories/inputs.html) | 9 | 29 to 37 |
+| 6 | [Pickers and uploads](https://shifulegend.github.io/awesome-ui-interactions/categories/pickers.html) | 2 | 38 to 39 |
+| 7 | [Menus and dropdowns](https://shifulegend.github.io/awesome-ui-interactions/categories/menus.html) | 4 | 40 to 43 |
+| 8 | [Search and commands](https://shifulegend.github.io/awesome-ui-interactions/categories/search.html) | 3 | 44 to 46 |
+| 9 | [Navigation and tabs](https://shifulegend.github.io/awesome-ui-interactions/categories/navigation.html) | 7 | 47 to 53 |
+| 10 | [Sliders, dials and steppers](https://shifulegend.github.io/awesome-ui-interactions/categories/sliders.html) | 6 | 54 to 59 |
+| 11 | [Spinners and loaders](https://shifulegend.github.io/awesome-ui-interactions/categories/loaders.html) | 5 | 60 to 64 |
+| 12 | [Progress and steps](https://shifulegend.github.io/awesome-ui-interactions/categories/progress.html) | 4 | 65 to 68 |
+| 13 | [Toasts, alerts and badges](https://shifulegend.github.io/awesome-ui-interactions/categories/feedback.html) | 6 | 69 to 74 |
+| 14 | [Dialogs, sheets and drawers](https://shifulegend.github.io/awesome-ui-interactions/categories/overlays.html) | 2 | 75 to 76 |
+| 15 | [Tooltips, hints and tours](https://shifulegend.github.io/awesome-ui-interactions/categories/tooltips.html) | 1 | 77 to 77 |
+| 16 | [Cards](https://shifulegend.github.io/awesome-ui-interactions/categories/cards.html) | 5 | 78 to 82 |
+| 17 | [Lists and tables](https://shifulegend.github.io/awesome-ui-interactions/categories/lists.html) | 2 | 83 to 84 |
+| 18 | [Drag, swipe and gestures](https://shifulegend.github.io/awesome-ui-interactions/categories/gestures.html) | 2 | 85 to 86 |
+| 19 | [Chat and AI](https://shifulegend.github.io/awesome-ui-interactions/categories/chat.html) | 13 | 87 to 99 |
+| 20 | [Text effects](https://shifulegend.github.io/awesome-ui-interactions/categories/text.html) | 1 | 100 to 100 |
+<!-- /categories -->
+
+## Accessibility
+
+- Motion respects `prefers-reduced-motion`. A global rule in `core.css` cuts CSS animations and transitions to almost nothing, and the scripted motion checks the same setting.
+- Anything you can do with a pointer you can also do with a keyboard where it makes sense: sliders take arrow keys, menus take arrows and Escape, hold-to-confirm works with Space or Enter.
+- Controls use real buttons and inputs with labels and ARIA states, so screen readers can follow what changes.
+- Colours come from `light-dark()`, so every demo follows the system's light or dark setting.
+
+Some interactions are pure decoration, like a cursor spotlight. Treat those as decoration and don't hide anything important behind them.
+
+## Browser support
+
+Recent Chrome, Edge, Firefox and Safari. The colour tokens use `light-dark()`, which needs Chrome 123, Firefox 120 or Safari 17.5 and later. Nothing else needs a polyfill.
+
+## Working on the repo
+
+You only need Node 20 or newer.
+
+```sh
+npm install        # jsdom for the tests, prettier for formatting
+npm run build      # rebuilds index.html, the category pages and every demo.html
+npm test           # loads every page and pokes every interaction, failing on any script error
+npm run format
+```
+
+To add an interaction, make a new folder in the right category with a `style.css` and a `script.js`, then run the build. The number in the folder name only sets the order inside its category. The site numbers everything from 1 upwards when it builds, so you never renumber by hand. Please keep class names prefixed with the id, and keep keyboard and reduced-motion support.
+
+## Licence
+
+MIT. Use these in anything, commercial or not. A link back is nice but not required.

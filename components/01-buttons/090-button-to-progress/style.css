@@ -1,0 +1,75 @@
+.button-to-progress {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 60px;
+}
+.button-to-progress .b {
+  position: relative;
+  border: 0;
+  padding: 0;
+  width: 124px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 600;
+  font-size: 16px;
+  overflow: hidden;
+  transition:
+    width 0.3s var(--out),
+    height 0.3s var(--out),
+    border-radius 0.3s,
+    background-color 0.25s;
+}
+.button-to-progress .b .t {
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+.button-to-progress .b .fl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--pri);
+  border-radius: inherit;
+  transition: width 0.18s linear;
+}
+.button-to-progress.run .b {
+  width: 248px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+  cursor: default;
+}
+.button-to-progress.run .b .t {
+  opacity: 0;
+}
+.button-to-progress .pc {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-variant-numeric: tabular-nums;
+}
+.button-to-progress.run .pc {
+  opacity: 1;
+  right: calc(50% - 124px);
+}
+.button-to-progress.done .b {
+  width: 150px;
+}
+.button-to-progress.done .t {
+  animation: button-to-progress-f 0.35s ease;
+}
+@keyframes button-to-progress-f {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

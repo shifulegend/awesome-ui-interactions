@@ -1,0 +1,37 @@
+/* Layout of a single component's demo page. */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.demo {
+  width: min(420px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.demo .stage {
+  height: 300px;
+}
+.demo header {
+  padding: 14px 18px 18px;
+}
+.demo h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.demo p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.demo nav {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.demo nav a {
+  color: var(--blue);
+}

@@ -1,0 +1,64 @@
+.thumbs-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.thumbs-feedback .bs {
+  display: flex;
+  gap: 8px;
+}
+.thumbs-feedback button {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  transition:
+    opacity 0.25s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.thumbs-feedback .dn svg {
+  rotate: 180deg;
+  scale: -1 1;
+}
+.thumbs-feedback button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.thumbs-feedback button[aria-pressed='true'] svg {
+  animation: thumbs-feedback-t 0.5s var(--spring);
+}
+.thumbs-feedback .dn[aria-pressed='true'] svg {
+  animation-name: thumbs-feedback-d;
+}
+.thumbs-feedback.ch button[aria-pressed='false'] {
+  opacity: 0.35;
+}
+@keyframes thumbs-feedback-t {
+  40% {
+    transform: rotate(-18deg) scale(1.25) translateY(-2px);
+  }
+}
+@keyframes thumbs-feedback-d {
+  40% {
+    transform: rotate(18deg) scale(1.25) translateY(-2px);
+  }
+}
+.thumbs-feedback p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+  opacity: 0;
+  translate: 0 6px;
+  transition: 0.3s var(--out);
+}
+.thumbs-feedback.ch p {
+  opacity: 1;
+  translate: 0 0;
+}

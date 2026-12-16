@@ -1,0 +1,90 @@
+.delete-with-undo {
+  width: min(260px, 100%);
+}
+.delete-with-undo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.delete-with-undo li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 4px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    opacity 0.25s,
+    translate 0.25s var(--out);
+}
+.delete-with-undo li.rm {
+  opacity: 0;
+  translate: -20px 0;
+}
+.delete-with-undo li button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+.delete-with-undo .sb {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: var(--pri);
+  color: var(--onpri);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 14px;
+  height: 48px;
+  font-size: 14px;
+  translate: 0 80px;
+  transition: translate 0.35s var(--spring);
+  overflow: hidden;
+}
+.delete-with-undo .sb.op {
+  translate: 0 0;
+}
+.delete-with-undo .sb button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: #7fb0ff;
+  font-weight: 800;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+:root[data-theme='dark'] .delete-with-undo .sb button {
+  color: var(--blue);
+}
+.delete-with-undo .sb i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #7fb0ff;
+  width: 100%;
+  transform-origin: left;
+}
+.delete-with-undo .sb.op i {
+  animation: delete-with-undo 4s linear forwards;
+}
+@keyframes delete-with-undo {
+  to {
+    transform: scaleX(0);
+  }
+}

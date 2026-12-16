@@ -1,0 +1,58 @@
+.stacking-toasts-w {
+  position: absolute;
+  inset: 0;
+}
+.stacking-toasts-w .btn {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+.stacking-toasts {
+  position: absolute;
+  right: 14px;
+  left: 14px;
+  bottom: 14px;
+  height: 120px;
+}
+.stacking-toasts .t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--s1);
+  border-radius: 14px;
+  box-shadow: var(--shl);
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  transition:
+    translate 0.35s var(--out),
+    scale 0.35s var(--out),
+    opacity 0.3s;
+  transform-origin: bottom center;
+}
+.stacking-toasts .t i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.stacking-toasts .t b {
+  display: block;
+  font-size: 14px;
+}
+.stacking-toasts .t span {
+  color: var(--mute);
+  font-size: 13px;
+}
+.stacking-toasts .t.in {
+  animation: stacking-toasts 0.4s var(--out);
+}
+@keyframes stacking-toasts {
+  from {
+    translate: 0 30px;
+    opacity: 0;
+  }
+}

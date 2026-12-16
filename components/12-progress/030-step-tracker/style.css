@@ -1,0 +1,97 @@
+.step-tracker {
+  display: flex;
+  align-items: flex-start;
+  width: min(280px, 100%);
+}
+.step-tracker .st {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  font-size: 13px;
+  color: var(--mute);
+  text-align: center;
+}
+.step-tracker .st::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: var(--s3);
+  z-index: 0;
+}
+.step-tracker .st::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: var(--ink);
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--out);
+}
+.step-tracker .st:first-child::before,
+.step-tracker .st:first-child::after {
+  display: none;
+}
+.step-tracker .st.dn::after,
+.step-tracker .st.cu::after {
+  transform: scaleX(1);
+}
+.step-tracker .c {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--s2);
+  border: 2px solid var(--s3);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--mute);
+  transition:
+    background-color 0.3s 0.25s,
+    border-color 0.3s 0.25s,
+    color 0.3s 0.25s;
+}
+.step-tracker .st.cu .c {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--bg);
+}
+.step-tracker .st.dn .c {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.step-tracker .st.cu {
+  color: var(--ink);
+  font-weight: 700;
+}
+.step-tracker .c svg {
+  display: none;
+}
+.step-tracker .dn .c svg {
+  display: block;
+  animation: star-rating-p 0.4s var(--spring);
+}
+.step-tracker .dn .c span {
+  display: none;
+}
+@keyframes star-rating-p {
+  0% {
+    scale: 0.4;
+  }
+  60% {
+    scale: 1.3;
+  }
+}

@@ -1,0 +1,65 @@
+.search-expand {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--s2);
+  transition: width 0.45s var(--spring);
+  overflow: hidden;
+}
+.search-expand.op {
+  width: min(270px, calc(100vw - 80px));
+}
+.search-expand button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  padding: 0;
+  transition: translate 0.35s var(--out);
+}
+.search-expand.op button {
+  translate: 2px 0;
+}
+.search-expand input {
+  position: absolute;
+  left: 42px;
+  right: 52px;
+  top: 0;
+  height: 44px;
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: var(--ink);
+  caret-color: var(--blue);
+}
+.search-expand kbd {
+  position: absolute;
+  right: 10px;
+  top: 11px;
+  font:
+    600 12px Figtree,
+    sans-serif;
+  background: var(--s1);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity 0.2s;
+  box-shadow: 0 1px 0 var(--line);
+}
+.search-expand.op input,
+.search-expand.op kbd {
+  opacity: 1;
+  transition-delay: 0.15s;
+}

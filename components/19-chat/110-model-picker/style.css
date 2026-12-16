@@ -1,0 +1,128 @@
+.model-picker {
+  position: relative;
+  width: min(260px, 100%);
+  align-self: start;
+}
+.model-picker .tr {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  border-radius: 14px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.model-picker .tr .ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+}
+.model-picker .tr b {
+  display: block;
+  font-size: 15px;
+}
+.model-picker .tr small {
+  display: block;
+  font-size: 12px;
+  color: var(--mute);
+}
+.model-picker .tr > svg {
+  margin-left: auto;
+  transition: rotate 0.25s;
+}
+.model-picker.op .tr > svg {
+  rotate: 180deg;
+}
+.model-picker ul {
+  list-style: none;
+  margin: 0;
+  padding: 5px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--s1);
+  border-radius: 14px;
+  box-shadow: var(--shl);
+  z-index: 3;
+  opacity: 0;
+  translate: 0 -6px;
+  pointer-events: none;
+  transition: 0.2s var(--out);
+}
+.model-picker.op ul {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.model-picker li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.model-picker li:hover,
+.model-picker li.ac {
+  background: var(--s2);
+}
+.model-picker li .ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+}
+.model-picker li b {
+  display: block;
+  font-size: 14px;
+}
+.model-picker li small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--mute);
+}
+.model-picker li .ctx {
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s3);
+  overflow: hidden;
+  display: inline-block;
+}
+.model-picker li .ctx i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+.model-picker li > svg {
+  margin-left: auto;
+  color: var(--blue);
+  opacity: 0;
+}
+.model-picker li[aria-selected='true'] > svg {
+  opacity: 1;
+}
+.model-picker .tr .nm {
+  transition: opacity 0.15s;
+}
+.model-picker .tr.sw .nm {
+  animation: model-picker 0.3s var(--out);
+}
+@keyframes model-picker {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}

@@ -1,0 +1,60 @@
+.cursor-spotlight {
+  position: relative;
+  width: min(250px, 100%);
+  height: 170px;
+  border-radius: 18px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  padding: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cursor-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--blue) 22%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+.cursor-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1.5px;
+  background: radial-gradient(
+    160px circle at var(--x, 50%) var(--y, 50%),
+    var(--blue),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.cursor-spotlight:hover::before,
+.cursor-spotlight:hover::after {
+  opacity: 1;
+}
+.cursor-spotlight b {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.cursor-spotlight p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}

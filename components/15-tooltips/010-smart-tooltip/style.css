@@ -1,0 +1,49 @@
+.smart-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.smart-tooltip .tp {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 4px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    translate 0.2s var(--out);
+}
+.smart-tooltip .tp::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--pri);
+}
+.smart-tooltip.op .tp {
+  opacity: 1;
+  translate: -50% 0;
+}
+.smart-tooltip-w {
+  display: flex;
+  gap: 14px;
+}
+.smart-tooltip-w p {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0;
+}

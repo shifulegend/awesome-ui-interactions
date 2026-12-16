@@ -1,0 +1,46 @@
+.smooth-accordion {
+  width: min(270px, 100%);
+  display: grid;
+  gap: 8px;
+}
+.smooth-accordion .it {
+  background: var(--s1);
+  border-radius: 12px;
+  box-shadow: var(--sh);
+}
+.smooth-accordion button {
+  width: 100%;
+  border: 0;
+  background: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.smooth-accordion button svg {
+  transition: rotate 0.3s var(--out);
+}
+.smooth-accordion [aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+.smooth-accordion .bd {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--out);
+}
+.smooth-accordion .bd > div {
+  overflow: hidden;
+}
+.smooth-accordion .bd p {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.smooth-accordion [aria-expanded='true'] + .bd {
+  grid-template-rows: 1fr;
+}

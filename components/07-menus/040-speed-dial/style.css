@@ -1,0 +1,84 @@
+.speed-dial {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+}
+.speed-dial .fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgb(10 92 255/0.35);
+  transition:
+    rotate 0.3s var(--spring),
+    border-radius 0.3s;
+}
+.speed-dial.op .fab {
+  rotate: 135deg;
+  border-radius: 50%;
+}
+.speed-dial .it {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  translate: 0 14px;
+  scale: 0.6;
+  pointer-events: none;
+  transition: 0.25s var(--out);
+}
+.speed-dial.op .it {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  pointer-events: auto;
+}
+.speed-dial.op .it:nth-child(2) {
+  transition-delay: 0.03s;
+}
+.speed-dial.op .it:nth-child(3) {
+  transition-delay: 0.07s;
+}
+.speed-dial.op .it:nth-child(4) {
+  transition-delay: 0.11s;
+}
+.speed-dial .it span {
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 3px 8px;
+  border-radius: 7px;
+  position: absolute;
+  right: 56px;
+  white-space: nowrap;
+}
+.speed-dial .it {
+  position: relative;
+}
+.speed-dial .it button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.speed-dial-s {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-size: 14px;
+  color: var(--mute);
+}

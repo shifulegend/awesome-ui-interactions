@@ -1,0 +1,44 @@
+.swatch-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.swatch-picker .pv {
+  width: 200px;
+  height: 64px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 0.35s;
+}
+.swatch-picker .sw {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.swatch-picker button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  position: relative;
+}
+.swatch-picker button::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  scale: 0.7;
+  opacity: 0;
+  transition: 0.25s var(--spring);
+}
+.swatch-picker button[aria-checked='true']::after {
+  scale: 1;
+  opacity: 1;
+}

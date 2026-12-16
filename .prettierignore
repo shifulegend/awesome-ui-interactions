@@ -1,0 +1,4 @@
+src/**/*.html
+*.html
+categories/
+node_modules/

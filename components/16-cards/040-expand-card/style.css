@@ -1,0 +1,84 @@
+.expand-card {
+  position: absolute;
+  inset: 0;
+}
+.expand-card .cd {
+  position: absolute;
+  left: calc(50% - 90px);
+  top: calc(50% - 60px);
+  width: 180px;
+  height: 120px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--s1);
+  box-shadow: var(--sh);
+  padding: 12px;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    left 0.4s var(--out),
+    top 0.4s var(--out),
+    width 0.4s var(--out),
+    height 0.4s var(--out),
+    border-radius 0.4s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.expand-card .cd .im {
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #00a05a, #0a5cff);
+  flex: none;
+  transition: height 0.4s var(--out);
+}
+.expand-card .cd b {
+  font-size: 15px;
+}
+.expand-card .cd .ds {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.expand-card.op .cd {
+  left: 12px;
+  top: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  border-radius: 20px;
+  cursor: default;
+}
+.expand-card.op .cd .im {
+  height: 90px;
+}
+.expand-card.op .cd .ds {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+.expand-card .cl {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0/0.45);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
+  transition: 0.25s var(--spring);
+  z-index: 2;
+}
+.expand-card.op .cl {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}

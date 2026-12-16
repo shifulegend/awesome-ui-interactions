@@ -1,0 +1,26 @@
+.streamed-reply .bu.ai {
+  max-width: 92%;
+  min-height: 36px;
+}
+.streamed-reply .ca {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--ink);
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: streamed-reply 0.9s steps(1) infinite;
+}
+@keyframes streamed-reply {
+  50% {
+    opacity: 0;
+  }
+}
+.streamed-reply .row {
+  justify-content: flex-start;
+}
+.streamed-reply .btn {
+  height: 38px;
+  font-size: 14px;
+  padding: 0 14px;
+}

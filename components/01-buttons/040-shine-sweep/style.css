@@ -1,0 +1,27 @@
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  height: 52px;
+  padding: 0 30px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  left: -70%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255/0.45), transparent);
+  transform: skewX(-20deg);
+}
+.shine-sweep:hover::after,
+.shine-sweep:focus-visible::after {
+  left: 130%;
+  transition: left 0.7s ease;
+}

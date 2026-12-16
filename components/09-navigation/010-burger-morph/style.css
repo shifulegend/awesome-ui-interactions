@@ -1,0 +1,47 @@
+.burger-morph {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--s2);
+  position: relative;
+  color: var(--ink);
+}
+.burger-morph i {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    translate 0.25s 0.2s var(--out),
+    rotate 0.25s var(--out),
+    opacity 0.15s 0.2s;
+}
+.burger-morph i:nth-child(1) {
+  top: 19px;
+}
+.burger-morph i:nth-child(2) {
+  top: 27px;
+}
+.burger-morph i:nth-child(3) {
+  top: 35px;
+}
+.burger-morph[aria-expanded='true'] i {
+  transition:
+    translate 0.25s var(--out),
+    rotate 0.25s 0.2s var(--out),
+    opacity 0.15s;
+}
+.burger-morph[aria-expanded='true'] i:nth-child(1) {
+  translate: 0 8px;
+  rotate: 45deg;
+}
+.burger-morph[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+.burger-morph[aria-expanded='true'] i:nth-child(3) {
+  translate: 0 -8px;
+  rotate: -45deg;
+}

@@ -1,0 +1,257 @@
+/* Shared by every component: colour tokens, base element styles, the demo stage,
+   small utility classes and the reduced-motion rule. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0e1116);
+  --ink: light-dark(#111318, #f1f2f4);
+  --mute: light-dark(#5f6370, #9aa0ab);
+  --line: light-dark(#e5e5eb, #262b34);
+  --card: light-dark(#f6f6f8, #151920);
+  --s1: light-dark(#ffffff, #232934);
+  --s2: light-dark(#efeff3, #2a303b);
+  --s3: light-dark(#dbdbe3, #3b424e);
+  --pri: light-dark(#1e1c21, #f3f3f5);
+  --onpri: light-dark(#ffffff, #141318);
+  --red: #e6261f;
+  --blue: #0a5cff;
+  --amber: #ffb400;
+  --green: #00a05a;
+  --sh: 0 1px 2px rgb(0 0 0/0.12), 0 6px 16px rgb(0 0 0/0.08);
+  --shl: 0 2px 6px rgb(0 0 0/0.12), 0 16px 40px rgb(0 0 0/0.14);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Figtree,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.stage {
+  position: relative;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage input,
+.stage textarea,
+.stage [contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  pointer-events: none;
+}
+.hint.l {
+  left: 14px;
+  right: auto;
+  text-align: left;
+}
+.btn {
+  border: 0;
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  background: var(--pri);
+  color: var(--onpri);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn.g {
+  background: var(--s2);
+  color: var(--ink);
+}
+.ib {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pieces used by more than one component */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fld {
+  position: relative;
+  width: min(260px, 100%);
+}
+.rng {
+  position: relative;
+  width: min(250px, 100%);
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
+}
+.rng .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.rng .fi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+  border-radius: 3px;
+}
+.rng .kn {
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0/0.3);
+  transition: scale 0.2s var(--spring);
+}
+.rng .kn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.rng .kn.ac {
+  scale: 1.2;
+}
+.rgv {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.rgv small {
+  font-size: 14px;
+  color: var(--mute);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.cw {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.cw .ms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.bu {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.bu.me {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.bu.ai {
+  align-self: flex-start;
+  background: var(--s2);
+  border-bottom-left-radius: 5px;
+}
+.gh {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: 0;
+}

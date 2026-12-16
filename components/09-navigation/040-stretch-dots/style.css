@@ -1,0 +1,42 @@
+.stretch-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.stretch-dots .sl {
+  width: 220px;
+  height: 110px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  transition: background-color 0.35s;
+}
+.stretch-dots .ds {
+  display: flex;
+  gap: 2px;
+}
+.stretch-dots .ds button {
+  border: 0;
+  background: none;
+  padding: 10px 4px;
+  display: grid;
+  place-items: center;
+}
+.stretch-dots .ds i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--s3);
+  transition:
+    width 0.35s var(--spring),
+    background-color 0.3s;
+}
+.stretch-dots .ds [aria-current='true'] i {
+  width: 28px;
+  background: var(--ink);
+}

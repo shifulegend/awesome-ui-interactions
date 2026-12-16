@@ -1,0 +1,83 @@
+.attachment-chip {
+  width: min(270px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.attachment-chip .cs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+}
+.attachment-chip .ch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 4px 6px 8px;
+  font-size: 13px;
+  animation: tag-chips 0.3s var(--spring);
+}
+.attachment-chip .ch.out {
+  animation: tag-chips-o 0.2s forwards;
+}
+.attachment-chip .ch .fi {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+}
+.attachment-chip .ch .fi svg.r {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.attachment-chip .ch .fi circle {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 94.2;
+  transition: stroke-dashoffset 0.15s;
+}
+.attachment-chip .ch b {
+  display: block;
+  font-size: 13px;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attachment-chip .ch small {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.attachment-chip .ch button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+@keyframes tag-chips {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+@keyframes tag-chips-o {
+  to {
+    scale: 0.5;
+    opacity: 0;
+  }
+}

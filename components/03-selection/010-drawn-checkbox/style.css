@@ -1,0 +1,72 @@
+.drawn-checkbox {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: min(240px, 100%);
+}
+.drawn-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.drawn-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.drawn-checkbox .bx {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 7px;
+  border: 2px solid var(--s3);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.drawn-checkbox .bx path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.3s 0.05s var(--out);
+}
+.drawn-checkbox input:checked + .bx {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.drawn-checkbox input:checked + .bx path {
+  stroke-dashoffset: 0;
+}
+.drawn-checkbox input:focus-visible + .bx {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.drawn-checkbox .tx {
+  position: relative;
+}
+.drawn-checkbox .tx::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 52%;
+  height: 2px;
+  width: 100%;
+  background: var(--mute);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s 0.15s var(--out);
+}
+.drawn-checkbox input:checked ~ .tx {
+  color: var(--mute);
+}
+.drawn-checkbox input:checked ~ .tx::after {
+  transform: scaleX(1);
+}

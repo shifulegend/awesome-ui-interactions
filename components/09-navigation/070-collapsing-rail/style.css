@@ -1,0 +1,70 @@
+.collapsing-rail {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.collapsing-rail nav {
+  width: 168px;
+  background: var(--s2);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: width 0.3s var(--out);
+  overflow: hidden;
+  flex: none;
+}
+.collapsing-rail.c nav {
+  width: 56px;
+}
+.collapsing-rail nav button,
+.collapsing-rail nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.collapsing-rail nav svg {
+  flex: none;
+}
+.collapsing-rail nav a.on {
+  background: var(--s1);
+  box-shadow: var(--sh);
+}
+.collapsing-rail nav span {
+  transition: opacity 0.2s;
+}
+.collapsing-rail.c nav span {
+  opacity: 0;
+}
+.collapsing-rail .tg svg {
+  transition: rotate 0.3s;
+}
+.collapsing-rail.c .tg svg {
+  rotate: 180deg;
+}
+.collapsing-rail .ma {
+  flex: 1;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--mute);
+  background: var(--bg);
+}
+.collapsing-rail .ma b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  margin-bottom: 6px;
+}

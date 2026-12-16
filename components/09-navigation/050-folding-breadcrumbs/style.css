@@ -1,0 +1,51 @@
+.folding-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  max-width: 290px;
+  row-gap: 4px;
+}
+.folding-breadcrumbs a,
+.folding-breadcrumbs button {
+  color: var(--mute);
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 6px 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.folding-breadcrumbs a:hover,
+.folding-breadcrumbs button:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+.folding-breadcrumbs .sep {
+  color: var(--s3);
+  padding: 0 1px;
+}
+.folding-breadcrumbs .cur {
+  color: var(--ink);
+  font-weight: 700;
+  padding: 6px;
+}
+.folding-breadcrumbs .hd {
+  display: inline-flex;
+  align-items: center;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.4s var(--out),
+    opacity 0.3s;
+}
+.folding-breadcrumbs.ex .hd {
+  max-width: 220px;
+  opacity: 1;
+}
+.folding-breadcrumbs.ex .ell,
+.folding-breadcrumbs.ex .ell + .sep {
+  display: none;
+}

@@ -1,0 +1,36 @@
+.shimmer-text {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--mute) 0 40%, var(--ink) 50%, var(--mute) 60% 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 1.8s linear infinite;
+}
+@keyframes shimmer-text {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.shimmer-text-w {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shimmer-text-w svg {
+  color: var(--blue);
+  animation: shimmer-text-s 2.4s linear infinite;
+}
+@keyframes shimmer-text-s {
+  50% {
+    rotate: 180deg;
+    scale: 0.75;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}

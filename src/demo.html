@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · UI micro-interactions</title>
+<style>
+{{core_css}}
+{{demo_css}}
+</style>
+<style>
+/* {{title}} */
+{{css}}
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="stage"></div>
+  <header>
+    <h1>{{title}}</h1>
+    <p>{{desc}}</p>
+    <nav><a href="{{back}}">See the rest of this category</a></nav>
+  </header>
+</main>
+<script>
+{{core_js}}
+</script>
+<script>
+/* {{title}} */
+{{js}}
+</script>
+<script>
+// Put the component on the stage and start it.
+{
+  const c = UI[0], stage = document.querySelector('.stage');
+  stage.innerHTML = c.html;
+  c.init && c.init(stage);
+  stage.dispatchEvent(new Event('seen'));
+}
+</script>
+</body>
+</html>

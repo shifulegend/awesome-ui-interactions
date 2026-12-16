@@ -1,0 +1,54 @@
+.jump-to-latest {
+  position: absolute;
+  inset: 12px 12px 38px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.jump-to-latest .sc {
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+.jump-to-latest .jp {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 60px;
+  border: 0;
+  border-radius: 99px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shl);
+  transition: translate 0.3s var(--spring);
+}
+.jump-to-latest .jp.op {
+  translate: -50% 0;
+}
+.jump-to-latest .jp b {
+  background: var(--red);
+  color: #fff;
+  border-radius: 9px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: none;
+  place-items: center;
+  padding: 0 4px;
+}
+.jump-to-latest .jp b.on {
+  display: grid;
+}

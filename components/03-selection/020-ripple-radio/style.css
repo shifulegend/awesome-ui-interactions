@@ -1,0 +1,77 @@
+.ripple-radio {
+  display: grid;
+  gap: 4px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.ripple-radio label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.ripple-radio input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ripple-radio .o {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--s3);
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s;
+}
+.ripple-radio .o::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  scale: 0;
+  transition: scale 0.3s var(--spring);
+}
+.ripple-radio .o::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  opacity: 0;
+}
+.ripple-radio input:checked + .o {
+  border-color: var(--blue);
+}
+.ripple-radio input:checked + .o::before {
+  scale: 1;
+}
+.ripple-radio input:checked + .o::after {
+  animation: ripple-radio-r 0.55s ease-out;
+}
+.ripple-radio input:focus-visible + .o {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.ripple-radio small {
+  color: var(--mute);
+  font-size: 13px;
+  margin-left: auto;
+  padding-left: 14px;
+}
+@keyframes ripple-radio-r {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}

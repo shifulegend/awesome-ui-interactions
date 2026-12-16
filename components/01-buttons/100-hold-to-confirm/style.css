@@ -1,0 +1,62 @@
+.hold-to-confirm {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  height: 56px;
+  width: min(250px, 100%);
+  background: light-dark(#f1eff2, #2a2f38);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 0;
+  transition:
+    scale 0.25s,
+    background-color 0.25s;
+  touch-action: none;
+}
+.hold-to-confirm .f {
+  position: absolute;
+  inset: 0;
+  background: light-dark(#f3d5d3, #5b2b2c);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hold-to-confirm .f.drain {
+  transition: transform 0.4s var(--out);
+}
+.hold-to-confirm .l {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.hold-to-confirm svg {
+  color: #f2554c;
+}
+.hold-to-confirm.hold {
+  scale: 0.96;
+}
+.hold-to-confirm.done {
+  background: #f2554c;
+  color: #fff;
+  animation: hold-to-confirm-p 0.45s var(--spring);
+}
+.hold-to-confirm.done svg {
+  color: #fff;
+}
+.hold-to-confirm.done .f {
+  opacity: 0;
+}
+@keyframes hold-to-confirm-p {
+  0% {
+    scale: 0.96;
+  }
+  50% {
+    scale: 1.07;
+  }
+  100% {
+    scale: 1;
+  }
+}

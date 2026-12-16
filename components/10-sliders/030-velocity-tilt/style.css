@@ -1,0 +1,70 @@
+.velocity-tilt {
+  position: relative;
+  width: min(250px, 100%);
+  height: 70px;
+  touch-action: none;
+  margin-top: 30px;
+}
+.velocity-tilt .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.velocity-tilt .fi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--pri);
+  border-radius: 3px;
+}
+.velocity-tilt .kn {
+  position: absolute;
+  top: 37px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0/0.25);
+  cursor: grab;
+}
+.velocity-tilt .vb {
+  position: absolute;
+  bottom: 42px;
+  width: 56px;
+  margin-left: -28px;
+  transform-origin: 50% 100%;
+}
+.velocity-tilt .vb b {
+  display: block;
+  background: var(--pri);
+  color: var(--onpri);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.velocity-tilt .vb b::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--pri);
+  border-bottom: 0;
+}
+.velocity-tilt:focus-visible {
+  outline: 0;
+}
+.velocity-tilt:focus-visible .kn {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}

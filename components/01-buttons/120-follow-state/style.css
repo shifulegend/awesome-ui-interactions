@@ -1,0 +1,56 @@
+.follow-state {
+  border: 0;
+  border-radius: 99px;
+  height: 46px;
+  min-width: 136px;
+  padding: 0 20px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  display: grid;
+  overflow: hidden;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.follow-state span {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    translate 0.3s var(--out),
+    opacity 0.2s;
+}
+.follow-state .b,
+.follow-state .c {
+  translate: 0 120%;
+  opacity: 0;
+}
+.follow-state.f {
+  background: var(--s2);
+  color: var(--ink);
+}
+.follow-state.f .a {
+  translate: 0 -120%;
+  opacity: 0;
+}
+.follow-state.f .b {
+  translate: 0 0;
+  opacity: 1;
+}
+.follow-state.f.hv {
+  background: light-dark(#fde4e2, #4a2321);
+  color: var(--red);
+}
+.follow-state.f.hv .b {
+  translate: 0 -120%;
+  opacity: 0;
+}
+.follow-state.f.hv .c {
+  translate: 0 0;
+  opacity: 1;
+}

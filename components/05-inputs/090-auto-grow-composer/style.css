@@ -1,0 +1,46 @@
+.auto-grow-composer {
+  width: min(280px, 100%);
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  background: var(--s1);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 5px 5px 5px 14px;
+  box-shadow: var(--sh);
+}
+.auto-grow-composer:focus-within {
+  border-color: var(--blue);
+}
+.auto-grow-composer textarea {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 22px;
+  padding: 8px 0;
+  height: 38px;
+  max-height: 120px;
+  color: var(--ink);
+  transition: height 0.12s;
+}
+.auto-grow-composer button {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.2s,
+    scale 0.2s var(--spring);
+}
+.auto-grow-composer button:disabled {
+  opacity: 0.3;
+  scale: 0.9;
+}

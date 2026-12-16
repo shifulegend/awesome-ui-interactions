@@ -1,0 +1,90 @@
+.send-turns-to-stop {
+  width: min(270px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s1);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 5px 5px 5px 14px;
+}
+.send-turns-to-stop .tx {
+  flex: 1;
+  font-size: 15px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.send-turns-to-stop button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.send-turns-to-stop button > * {
+  grid-area: 1/1;
+  transition:
+    opacity 0.2s,
+    scale 0.3s var(--spring),
+    rotate 0.3s;
+}
+.send-turns-to-stop .sq {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0;
+  scale: 0.3;
+  rotate: -90deg;
+}
+.send-turns-to-stop.on .ar {
+  opacity: 0;
+  scale: 0.3;
+  rotate: 90deg;
+}
+.send-turns-to-stop.on .sq {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+.send-turns-to-stop .rg {
+  position: absolute;
+  inset: -4px;
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  rotate: -90deg;
+}
+.send-turns-to-stop.on .rg {
+  opacity: 1;
+}
+.send-turns-to-stop .rg circle {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-dasharray: 138.2;
+  stroke-dashoffset: 138.2;
+  stroke-linecap: round;
+}
+.send-turns-to-stop.on .rg circle {
+  animation: send-turns-to-stop 3s linear forwards;
+}
+@keyframes send-turns-to-stop {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.send-turns-to-stop-s {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+  min-height: 22px;
+}

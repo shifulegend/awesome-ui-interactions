@@ -1,0 +1,68 @@
+.pin-chat {
+  width: min(250px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--s1);
+  border-radius: 14px;
+  box-shadow: var(--sh);
+  padding: 8px 8px 8px 14px;
+}
+.pin-chat .tl {
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.pin-chat .tg {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--amber);
+  color: #1b1400;
+  border-radius: 6px;
+  padding: 1px 7px;
+  opacity: 0;
+  translate: -8px 0;
+  transition: 0.3s var(--out);
+}
+.pin-chat button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+}
+.pin-chat button svg {
+  rotate: 40deg;
+  transition:
+    rotate 0.35s var(--spring),
+    color 0.2s;
+}
+.pin-chat button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.pin-chat button[aria-pressed='true'] svg {
+  rotate: 0deg;
+  animation: pin-chat-d 0.4s var(--out);
+}
+.pin-chat button[aria-pressed='true'] svg path {
+  fill: currentColor;
+}
+.pin-chat.p .tg {
+  opacity: 1;
+  translate: 0 0;
+}
+@keyframes pin-chat-d {
+  0% {
+    translate: 0 -8px;
+  }
+  70% {
+    translate: 0 2px;
+  }
+}

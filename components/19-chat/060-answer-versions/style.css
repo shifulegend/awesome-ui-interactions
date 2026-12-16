@@ -1,0 +1,56 @@
+.answer-versions {
+  width: min(270px, 100%);
+}
+.answer-versions .bu {
+  max-width: 100%;
+  position: relative;
+  display: grid;
+}
+.answer-versions .bu p {
+  grid-area: 1/1;
+  margin: 0;
+  transition:
+    opacity 0.25s,
+    translate 0.3s var(--out);
+}
+.answer-versions .bu p.h {
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
+}
+.answer-versions .tb {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.answer-versions .tb button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+}
+.answer-versions .tb button:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+.answer-versions .tb button:disabled {
+  opacity: 0.35;
+}
+.answer-versions .tb .n {
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.answer-versions .tb .rf {
+  margin-left: auto;
+}
+.answer-versions .rf.sp svg {
+  animation: spin 0.7s linear infinite;
+}

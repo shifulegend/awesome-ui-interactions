@@ -1,0 +1,20 @@
+.magnetic-button {
+  border: 0;
+  border-radius: 99px;
+  height: 52px;
+  padding: 0 26px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgb(0 0 0/0.22);
+  transition: transform 0.5s var(--spring);
+}
+.magnetic-button span {
+  display: inline-block;
+  transition: transform 0.5s var(--spring);
+}
+.magnetic-button.mv,
+.magnetic-button.mv span {
+  transition: transform 0.12s ease-out;
+}

@@ -1,0 +1,63 @@
+.bookmark-fold {
+  border: 0;
+  background: var(--s2);
+  border-radius: 14px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.bookmark-fold .bk {
+  position: relative;
+  width: 22px;
+  height: 24px;
+}
+.bookmark-fold .bk svg {
+  position: absolute;
+  inset: 0;
+}
+.bookmark-fold .fl {
+  color: var(--amber);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.35s var(--out);
+}
+.bookmark-fold .fl svg {
+  fill: currentColor;
+}
+.bookmark-fold[aria-pressed='true'] .fl {
+  clip-path: inset(0 0 0 0);
+}
+.bookmark-fold[aria-pressed='true'] .bk {
+  animation: bookmark-fold-b 0.5s var(--spring);
+}
+.bookmark-fold .lb {
+  display: grid;
+}
+.bookmark-fold .lb span {
+  grid-area: 1/1;
+  transition:
+    translate 0.3s var(--out),
+    opacity 0.2s;
+}
+.bookmark-fold .lb span + span {
+  translate: 0 12px;
+  opacity: 0;
+}
+.bookmark-fold[aria-pressed='true'] .lb span:first-child {
+  translate: 0 -12px;
+  opacity: 0;
+}
+.bookmark-fold[aria-pressed='true'] .lb span + span {
+  translate: 0 0;
+  opacity: 1;
+}
+@keyframes bookmark-fold-b {
+  40% {
+    translate: 0 -5px;
+    scale: 1 1.15;
+  }
+}

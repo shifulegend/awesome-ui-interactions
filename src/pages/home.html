@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Awesome UI interactions</title>
+    <meta
+      name="description"
+      content="{{total}} small UI interactions in plain HTML, CSS and JavaScript. Every one is a live demo you can copy."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/*{{css}}*/
+</style>
+  </head>
+  <body>
+    <header class="band hdr">
+      <h1>Awesome UI interactions</h1>
+      <p class="lede">
+        {{total}} small interface details, each one live and each one plain HTML, CSS and JavaScript
+        you can copy. Pick a category or search all of them.
+      </p>
+      <label class="srch big" for="q"
+        ><svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" /></svg
+        ><input
+          id="q"
+          type="search"
+          placeholder="Search all {{total}} by name, idea or number"
+          autocomplete="off"
+          aria-label="Search every interaction"
+      /></label>
+    </header>
+    <main class="band">
+      <section id="results" hidden aria-live="polite">
+        <p class="count" id="count"></p>
+        <ol class="hits" id="hits"></ol>
+      </section>
+      <section id="cats" aria-label="Categories"><div class="tiles">{{tiles}}</div></section>
+    </main>
+    <footer class="band foot">
+      MIT licensed. Motion is cut back when your device asks for reduced motion.
+    </footer>
+    <script>
+/*{{js}}*/
+</script>
+  </body>
+</html>

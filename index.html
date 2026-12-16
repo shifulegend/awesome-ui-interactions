@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Awesome UI interactions</title>
+    <meta
+      name="description"
+      content="100 small UI interactions in plain HTML, CSS and JavaScript. Every one is a live demo you can copy."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* Shared by every component: colour tokens, base element styles, the demo stage,
+   small utility classes and the reduced-motion rule. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0e1116);
+  --ink: light-dark(#111318, #f1f2f4);
+  --mute: light-dark(#5f6370, #9aa0ab);
+  --line: light-dark(#e5e5eb, #262b34);
+  --card: light-dark(#f6f6f8, #151920);
+  --s1: light-dark(#ffffff, #232934);
+  --s2: light-dark(#efeff3, #2a303b);
+  --s3: light-dark(#dbdbe3, #3b424e);
+  --pri: light-dark(#1e1c21, #f3f3f5);
+  --onpri: light-dark(#ffffff, #141318);
+  --red: #e6261f;
+  --blue: #0a5cff;
+  --amber: #ffb400;
+  --green: #00a05a;
+  --sh: 0 1px 2px rgb(0 0 0/0.12), 0 6px 16px rgb(0 0 0/0.08);
+  --shl: 0 2px 6px rgb(0 0 0/0.12), 0 16px 40px rgb(0 0 0/0.14);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Figtree,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.stage {
+  position: relative;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage input,
+.stage textarea,
+.stage [contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  pointer-events: none;
+}
+.hint.l {
+  left: 14px;
+  right: auto;
+  text-align: left;
+}
+.btn {
+  border: 0;
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  background: var(--pri);
+  color: var(--onpri);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn.g {
+  background: var(--s2);
+  color: var(--ink);
+}
+.ib {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pieces used by more than one component */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fld {
+  position: relative;
+  width: min(260px, 100%);
+}
+.rng {
+  position: relative;
+  width: min(250px, 100%);
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
+}
+.rng .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.rng .fi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+  border-radius: 3px;
+}
+.rng .kn {
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0/0.3);
+  transition: scale 0.2s var(--spring);
+}
+.rng .kn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.rng .kn.ac {
+  scale: 1.2;
+}
+.rgv {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.rgv small {
+  font-size: 14px;
+  color: var(--mute);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.cw {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.cw .ms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.bu {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.bu.me {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.bu.ai {
+  align-self: flex-start;
+  background: var(--s2);
+  border-bottom-left-radius: 5px;
+}
+.gh {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: 0;
+}
+
+/* Layout of the gallery page only. Components never depend on this file. */
+html {
+  scroll-padding-top: 150px;
+}
+.band {
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.hdr {
+  padding-top: clamp(28px, 5vw, 64px);
+  padding-bottom: 20px;
+  max-width: 1340px;
+  margin: 0 auto;
+}
+h1 {
+  font-weight: 800;
+  font-size: clamp(34px, 5.2vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--mute);
+  font-size: 17px;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+.barin {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 10px max(5vw, 16px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.srch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 44px;
+  flex: 1 1 220px;
+  max-width: 340px;
+  color: var(--mute);
+}
+.srch input {
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 16px;
+  flex: 1;
+  height: 100%;
+  color: var(--ink);
+}
+.srch:focus-within {
+  outline: 2px solid var(--blue);
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex: 1 1 400px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chips button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 99px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+}
+.chips button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+}
+.chips button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.count {
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+main {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+.sec {
+  padding-top: 34px;
+}
+.sec h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+.sec h2 .dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 6px solid var(--c);
+  background: var(--bg);
+  flex: none;
+}
+.sec h2::after {
+  content: '';
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c);
+  opacity: 0.9;
+}
+.sec h2 small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  order: 3;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card:not(.on) .stage *,
+.card:not(.on) .stage *::before,
+.card:not(.on) .stage *::after {
+  animation-play-state: paused !important;
+}
+.meta {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  align-items: flex-start;
+}
+.num {
+  flex: none;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 15px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.meta h3 {
+  margin: 2px 0 2px;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.meta p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.foot {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.meta h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.meta h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumb {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.crumb a,
+.empty a,
+.pager a {
+  color: var(--mute);
+}
+.hdr h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hdr h1 .dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 7px solid var(--c);
+  flex: none;
+}
+.chips a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chips a i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--k);
+}
+.chips a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+#main {
+  padding-top: 24px;
+}
+.pager {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+.srch.big {
+  max-width: 640px;
+  height: 54px;
+  margin-top: 22px;
+  font-size: 18px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  padding-top: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 6px solid var(--c);
+  transition:
+    translate 0.2s var(--out),
+    box-shadow 0.2s;
+}
+.tile:hover {
+  translate: 0 -3px;
+  box-shadow: var(--sh);
+}
+.tile b {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.tile small {
+  color: var(--mute);
+  font-size: 14px;
+}
+.tile .ex {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.4;
+}
+.hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.hits a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c);
+  color: var(--ink);
+  text-decoration: none;
+}
+.hits a:hover {
+  border-color: var(--c);
+}
+.hits b {
+  display: block;
+}
+.hits small {
+  color: var(--mute);
+  font-size: 14px;
+}
+#results .count {
+  margin: 16px 0 10px;
+}
+
+</style>
+  </head>
+  <body>
+    <header class="band hdr">
+      <h1>Awesome UI interactions</h1>
+      <p class="lede">
+        100 small interface details, each one live and each one plain HTML, CSS and JavaScript
+        you can copy. Pick a category or search all of them.
+      </p>
+      <label class="srch big" for="q"
+        ><svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" /></svg
+        ><input
+          id="q"
+          type="search"
+          placeholder="Search all 100 by name, idea or number"
+          autocomplete="off"
+          aria-label="Search every interaction"
+      /></label>
+    </header>
+    <main class="band">
+      <section id="results" hidden aria-live="polite">
+        <p class="count" id="count"></p>
+        <ol class="hits" id="hits"></ol>
+      </section>
+      <section id="cats" aria-label="Categories"><div class="tiles"><a class="tile" href="categories/buttons.html" style="--c:#e6261f"><b>Buttons</b><small>14 interactions, numbers 1 to 14</small><span class="ex">Ink ripple, Press depth, Jelly press, Shine sweep and more</span></a><a class="tile" href="categories/toggles.html" style="--c:#0a5cff"><b>Switches and toggles</b><small>6 interactions, numbers 15 to 20</small><span class="ex">Toggle squash, Icon knob switch, Day and night switch, Three-way switch and more</span></a><a class="tile" href="categories/selection.html" style="--c:#ffb400"><b>Checkboxes, radios and chips</b><small>2 interactions, numbers 21 to 22</small><span class="ex">Drawn checkbox, Ripple radio and more</span></a><a class="tile" href="categories/reactions.html" style="--c:#00a05a"><b>Likes, ratings and reactions</b><small>6 interactions, numbers 23 to 28</small><span class="ex">Thumbs feedback, Star rating, Liquid heart, Counter roll and more</span></a><a class="tile" href="categories/inputs.html" style="--c:#e6261f"><b>Text fields and forms</b><small>9 interactions, numbers 29 to 37</small><span class="ex">Floating label, Error shake, Peek password, Strength meter and more</span></a><a class="tile" href="categories/pickers.html" style="--c:#0a5cff"><b>Pickers and uploads</b><small>2 interactions, numbers 38 to 39</small><span class="ex">Swatch picker, Drop zone and more</span></a><a class="tile" href="categories/menus.html" style="--c:#ffb400"><b>Menus and dropdowns</b><small>4 interactions, numbers 40 to 43</small><span class="ex">Origin-aware menu, Right-click menu, Custom select, Speed dial and more</span></a><a class="tile" href="categories/search.html" style="--c:#00a05a"><b>Search and commands</b><small>3 interactions, numbers 44 to 46</small><span class="ex">Search expand, Live highlight search, Command palette and more</span></a><a class="tile" href="categories/navigation.html" style="--c:#e6261f"><b>Navigation and tabs</b><small>7 interactions, numbers 47 to 53</small><span class="ex">Burger morph, Tab pill glide, Underline tabs, Stretch dots and more</span></a><a class="tile" href="categories/sliders.html" style="--c:#0a5cff"><b>Sliders, dials and steppers</b><small>6 interactions, numbers 54 to 59</small><span class="ex">Snap slider, Price range, Velocity tilt, Rotary knob and more</span></a><a class="tile" href="categories/loaders.html" style="--c:#ffb400"><b>Spinners and loaders</b><small>5 interactions, numbers 60 to 64</small><span class="ex">Dot bounce, Orbit dots, Morph spinner, Skeleton handoff and more</span></a><a class="tile" href="categories/progress.html" style="--c:#00a05a"><b>Progress and steps</b><small>4 interactions, numbers 65 to 68</small><span class="ex">Running bar, Ring progress, Step tracker, Reading progress and more</span></a><a class="tile" href="categories/feedback.html" style="--c:#e6261f"><b>Toasts, alerts and badges</b><small>6 interactions, numbers 69 to 74</small><span class="ex">Badge pop, Live dot, Stacking toasts, Timed banner and more</span></a><a class="tile" href="categories/overlays.html" style="--c:#0a5cff"><b>Dialogs, sheets and drawers</b><small>2 interactions, numbers 75 to 76</small><span class="ex">Inline confirm, Bottom sheet and more</span></a><a class="tile" href="categories/tooltips.html" style="--c:#ffb400"><b>Tooltips, hints and tours</b><small>1 interactions, numbers 77 to 77</small><span class="ex">Smart tooltip and more</span></a><a class="tile" href="categories/cards.html" style="--c:#00a05a"><b>Cards</b><small>5 interactions, numbers 78 to 82</small><span class="ex">Tilt card, Cursor spotlight, Flip card, Expand card and more</span></a><a class="tile" href="categories/lists.html" style="--c:#e6261f"><b>Lists and tables</b><small>2 interactions, numbers 83 to 84</small><span class="ex">Drag reorder, Done sinks and more</span></a><a class="tile" href="categories/gestures.html" style="--c:#0a5cff"><b>Drag, swipe and gestures</b><small>2 interactions, numbers 85 to 86</small><span class="ex">Swipe away, Pull to refresh and more</span></a><a class="tile" href="categories/chat.html" style="--c:#ffb400"><b>Chat and AI</b><small>13 interactions, numbers 87 to 99</small><span class="ex">Typing bubble, Send and land, Streamed reply, Send turns to stop and more</span></a><a class="tile" href="categories/text.html" style="--c:#00a05a"><b>Text effects</b><small>1 interactions, numbers 100 to 100</small><span class="ex">Scramble text and more</span></a></div></section>
+    </main>
+    <footer class="band foot">
+      MIT licensed. Motion is cut back when your device asks for reduced motion.
+    </footer>
+    <script>
+const CATS = [{"key":"buttons","name":"Buttons","color":"#e6261f"},{"key":"toggles","name":"Switches and toggles","color":"#0a5cff"},{"key":"selection","name":"Checkboxes, radios and chips","color":"#ffb400"},{"key":"reactions","name":"Likes, ratings and reactions","color":"#00a05a"},{"key":"inputs","name":"Text fields and forms","color":"#e6261f"},{"key":"pickers","name":"Pickers and uploads","color":"#0a5cff"},{"key":"menus","name":"Menus and dropdowns","color":"#ffb400"},{"key":"search","name":"Search and commands","color":"#00a05a"},{"key":"navigation","name":"Navigation and tabs","color":"#e6261f"},{"key":"sliders","name":"Sliders, dials and steppers","color":"#0a5cff"},{"key":"loaders","name":"Spinners and loaders","color":"#ffb400"},{"key":"progress","name":"Progress and steps","color":"#00a05a"},{"key":"feedback","name":"Toasts, alerts and badges","color":"#e6261f"},{"key":"overlays","name":"Dialogs, sheets and drawers","color":"#0a5cff"},{"key":"tooltips","name":"Tooltips, hints and tours","color":"#ffb400"},{"key":"cards","name":"Cards","color":"#00a05a"},{"key":"lists","name":"Lists and tables","color":"#e6261f"},{"key":"gestures","name":"Drag, swipe and gestures","color":"#0a5cff"},{"key":"chat","name":"Chat and AI","color":"#ffb400"},{"key":"text","name":"Text effects","color":"#00a05a"}];
+const SEARCH = [[1,"Ink ripple","A circle of light spreads from exactly where you click.",0],[2,"Press depth","A chunky button that sinks into its base while you press it.",0],[3,"Jelly press","The button squashes and wobbles like jelly when clicked.",0],[4,"Shine sweep","Hover or focus and a streak of light crosses the button.",0],[5,"Border trace","A blue line runs around the edge of the button on hover.",0],[6,"Arrow loop","On hover the arrow shoots out of its circle and slides back in from the left.",0],[7,"Magnetic button","Bring the cursor close and the button leans towards it, label first.",0],[8,"Submit with states","Label, then spinner, then a green tick, all inside one button.",0],[9,"Button to progress","The button flattens into a progress track, fills, then becomes the next action.",0],[10,"Hold to confirm","Press and hold to fill the button; let go early and it drains back.",0],[11,"Copy feedback","The copy icon flips to a tick and a Copied tag pops above it.",0],[12,"Follow state","Follow rolls to Following, and hovering it offers Unfollow.",0],[13,"Split button","A main action plus a caret that opens a menu to change it.",0],[14,"Confetti burst","A small burst of paper flies out of the button and falls away.",0],[15,"Toggle squash","The knob stretches into an oval mid-slide while the track fades to green.",1],[16,"Icon knob switch","A cross on the knob spins away and a tick spins in as it slides.",1],[17,"Day and night switch","The sun slides over and turns into a moon while stars come out.",1],[18,"Three-way switch","Off, Auto and On on one track; the knob springs to each stop.",1],[19,"Pin chat","The pin swings upright and drops in, and a Pinned tag slides beside the title.",1],[20,"Bell mute","Turning alerts on rings the bell; muting draws a slash through it.",1],[21,"Drawn checkbox","The tick draws itself in and a line strikes through the finished task.",2],[22,"Ripple radio","The chosen dot springs in and a ring pulses out from it.",2],[23,"Thumbs feedback","Pick up or down: the icon gives a little nod and the other one steps back.",3],[24,"Star rating","Hover previews the score; a click pops each star in turn.",3],[25,"Liquid heart","Red liquid rises with a wavy surface, then the heart pops and turns glossy.",3],[26,"Counter roll","Each digit of the like count rolls to its new number.",3],[27,"Reaction picker","Hover or tap React and the choices pop up in a row, growing under the pointer.",3],[28,"Bookmark fold","The bookmark fills from the top and hops, and the label flips to Saved.",3],[29,"Floating label","The label lifts and shrinks out of the way as you focus or type.",4],[30,"Error shake","A wrong email makes the field shake and go red; a good one turns green.",4],[31,"Peek password","The eye blinks and its slash wipes away as the password shows.",4],[32,"Strength meter","Four bars fill and change colour as the password gets stronger.",4],[33,"Code boxes","Each digit jumps to the next box; paste fills all five; backspace walks back.",4],[34,"Limit ring","A ring fills as you type, then turns amber and red near the limit.",4],[35,"Number stepper","Plus and minus roll the number up or down, and stop at the limits.",4],[36,"Tag chips","Enter or comma turns text into a chip; backspace removes the last one.",4],[37,"Auto-grow composer","The message box grows with each line, and Send wakes up once there is text.",4],[38,"Swatch picker","A ring springs around the colour you choose and the preview follows.",5],[39,"Drop zone","Drag a file over the box: it lifts and lights up, then names the file.",5],[40,"Origin-aware menu","The menu grows out of the corner nearest its button, with a gliding hover row.",6],[41,"Right-click menu","Right-click or long-press the area and a menu opens at the pointer.",6],[42,"Custom select","A dropdown with a sliding check, arrow keys and type to jump.",6],[43,"Speed dial","The plus turns into a cross and three actions fan up out of it.",6],[44,"Search expand","A round search button widens into a field with a slight overshoot.",7],[45,"Live highlight search","Matches light up as you type, other rows fade, and a clear button pops in.",7],[46,"Command palette","Type to filter commands, move with arrows, run with Enter.",7],[47,"Burger morph","Three lines fold into a cross: the middle fades, the others meet and rotate.",8],[48,"Tab pill glide","The pill stretches its front edge to the new tab, then the back edge catches up.",8],[49,"Underline tabs","A single underline slides and resizes to fit the tab you pick.",8],[50,"Stretch dots","The active page dot stretches into a pill as the slide changes.",8],[51,"Folding breadcrumbs","Middle levels hide behind an ellipsis that unfolds on click.",8],[52,"Smooth accordion","Panels open to their natural height and the chevron turns over.",8],[53,"Collapsing rail","The sidebar folds into an icon rail and the labels fade out.",8],[54,"Snap slider","The knob snaps to each step and gives a small bump as it lands.",9],[55,"Price range","Two knobs set a minimum and maximum and can never cross.",9],[56,"Velocity tilt","Drag fast and the value bubble swings the other way, then settles upright.",9],[57,"Rotary knob","Drag around the dial, or use arrow keys, and the arc follows.",9],[58,"Volume waves","The speaker grows and loses sound waves with the level, and mutes at zero.",9],[59,"Compare wipe","Drag the handle to wipe between two versions of the same picture.",9],[60,"Dot bounce","Three dots hop in a wave, squashing as they land.",10],[61,"Orbit dots","A comet of shrinking dots circles a common centre.",10],[62,"Morph spinner","One shape turns while it shifts between square, circle and leaf, changing colour.",10],[63,"Skeleton handoff","A light band sweeps the placeholders, and its last pass uncovers the real card.",10],[64,"Shimmer text","A highlight runs through the words while the assistant is thinking.",10],[65,"Running bar","Two segments chase each other along the track when the wait has no known end.",11],[66,"Ring progress","A ring fills as the number counts up, then turns green at 100.",11],[67,"Step tracker","The line fills between steps and each finished circle swaps its number for a tick.",11],[68,"Reading progress","A thin bar at the top tracks how far you have scrolled the text.",11],[69,"Badge pop","The unread badge pops each time the count rises and shrinks away at zero.",12],[70,"Live dot","A status dot sends out a soft ping while live; tap it to change status.",12],[71,"Stacking toasts","New notices push older ones back into a neat stack; hover to fan them out.",12],[72,"Timed banner","A banner drops in, a line shows its time running out, and hover pauses it.",12],[73,"Delete with undo","A deleted row slides away and a bar with a shrinking timer offers Undo.",12],[74,"Success morph","The form folds away and a green circle draws its tick in its place.",12],[75,"Inline confirm","A small question pops right above the button instead of a full dialog.",13],[76,"Bottom sheet","A sheet slides up over a dim backdrop and can be dragged down to close.",13],[77,"Smart tooltip","Tips wait a beat before showing, then switch instantly between neighbours.",14],[78,"Tilt card","The card leans towards the pointer in 3D and a glare follows it.",15],[79,"Cursor spotlight","A soft light and a glowing edge follow the pointer across the card.",15],[80,"Flip card","Click and the card turns over in 3D to show its back.",15],[81,"Expand card","A small card grows to fill its space with more detail, then shrinks back.",15],[82,"Card deck","Fling the top card left or right and the next one rises to take its place.",15],[83,"Drag reorder","Drag a row by its grip and the others slide out of the way.",16],[84,"Done sinks","Ticking a task slides it to the bottom while the rest glide up.",16],[85,"Swipe away","Drag a row left past the red to delete it; a short drag springs back.",17],[86,"Pull to refresh","Pull the list down against growing resistance and let go to reload.",17],[87,"Typing bubble","Three dots breathe in a bubble while the reply is on its way, then the message pops in.",18],[88,"Send and land","Your text lifts out of the box and flies into place as a new bubble.",18],[89,"Streamed reply","Words arrive in small bursts behind a blinking caret, and you can stop at any time.",18],[90,"Send turns to stop","While a reply is generating, the arrow becomes a stop square with a ring around it.",18],[91,"Copy code","The code block header has a Copy button that answers with a green tick.",18],[92,"Answer versions","Regenerate spins up a new answer, and arrows flip between the versions.",18],[93,"Edit in place","Your sent message turns into an editable box, and saving flashes it green.",18],[94,"Attachment chip","Each file becomes a chip with an upload ring that turns into its size.",18],[95,"Read ticks","A message shows a clock, then one tick, two ticks, and finally turns blue when read.",18],[96,"Voice bars","Tap record and the bars dance like a live voice level; tap again to stop.",18],[97,"Model picker","A model menu that shows each model’s context size at a glance.",18],[98,"Context meter","A bar shows how full the model’s memory is, and compacts the history when it nears the limit.",18],[99,"Jump to latest","Scroll up and a pill appears; new messages count on it, and a tap takes you down.",18],[100,"Scramble text","Letters flicker through random symbols before settling on the next word.",19]];
+/* Home page search. SEARCH holds [number, title, description, category index]
+   for every component and CATS the category names and file names; both are
+   written in by the build script. */
+const qi = document.getElementById('q'),
+  res = document.getElementById('results'),
+  hits = document.getElementById('hits'),
+  cnt = document.getElementById('count'),
+  cats = document.getElementById('cats');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const KEYS = SEARCH.map(([n, t, d, c]) => [n, t, d, CATS[c].name].join(' ').toLowerCase());
+const MAX = 60;
+
+const run = () => {
+  const ws = qi.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  res.hidden = !ws.length;
+  cats.hidden = !!ws.length;
+  if (!ws.length) return;
+  const found = SEARCH.filter((x, i) =>
+    ws.every((w) => (/^\d+$/.test(w) ? String(x[0]) == w : KEYS[i].includes(w))),
+  );
+  cnt.textContent = found.length
+    ? `${found.length} match${found.length == 1 ? '' : 'es'}${found.length > MAX ? `, showing the first ${MAX}` : ''}`
+    : 'Nothing matches. Try a shorter word, like “menu” or “drag”.';
+  hits.innerHTML = found
+    .slice(0, MAX)
+    .map(([n, t, d, c]) => {
+      const k = CATS[c];
+      return `<li style="--c:${k.color}"><a href="categories/${k.key}.html#i${n}"><span class="num">${n}</span><span><b>${esc(t)}</b><small>${esc(k.name)}. ${esc(d)}</small></span></a></li>`;
+    })
+    .join('');
+};
+qi.addEventListener('input', run);
+run();
+
+</script>
+  </body>
+</html>

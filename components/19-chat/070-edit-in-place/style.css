@@ -1,0 +1,75 @@
+.edit-in-place {
+  width: min(270px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.edit-in-place .bu.me {
+  max-width: 100%;
+  transition: background-color 0.6s;
+}
+.edit-in-place .bu.me.fl {
+  background: var(--green);
+}
+.edit-in-place .ed {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+}
+.edit-in-place .ed:hover {
+  color: var(--ink);
+  background: var(--s2);
+}
+.edit-in-place .fm {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  animation: send-and-land-i 0.25s var(--out);
+}
+.edit-in-place.ing .fm {
+  display: flex;
+}
+.edit-in-place.ing .bu,
+.edit-in-place.ing .ed {
+  display: none;
+}
+.edit-in-place textarea {
+  width: 100%;
+  min-height: 70px;
+  border: 1.5px solid var(--blue);
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 16px;
+  resize: none;
+  background: var(--s1);
+  color: var(--ink);
+  outline: 0;
+}
+.edit-in-place .row {
+  justify-content: flex-end;
+  gap: 6px;
+}
+.edit-in-place .btn {
+  height: 36px;
+  font-size: 14px;
+  padding: 0 12px;
+}
+.edit-in-place .nt {
+  font-size: 12px;
+  color: var(--mute);
+}
+@keyframes send-and-land-i {
+  from {
+    scale: 0.85;
+    opacity: 0;
+  }
+}

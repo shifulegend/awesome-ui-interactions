@@ -1,0 +1,40 @@
+.toggle-squash {
+  width: 64px;
+  height: 36px;
+  border-radius: 99px;
+  border: 0;
+  padding: 0;
+  background: light-dark(#dbdbe3, #3b424e);
+  position: relative;
+  transition: background-color 0.3s;
+}
+.toggle-squash .k {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow:
+    0 2px 5px rgb(0 0 0/0.22),
+    0 1px 1px rgb(0 0 0/0.08);
+  transition: translate 0.3s cubic-bezier(0.35, 0.75, 0.3, 1);
+}
+.toggle-squash[aria-checked='true'] {
+  background: #21b152;
+}
+.toggle-squash[aria-checked='true'] .k {
+  translate: 28px 0;
+}
+.toggle-squash.go .k {
+  animation: toggle-squash-s 0.3s ease-in-out;
+}
+@keyframes toggle-squash-s {
+  45% {
+    scale: 1.5 0.86;
+  }
+}
+.toggle-squash-w {
+  transform: scale(1.6);
+}

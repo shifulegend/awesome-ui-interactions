@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{name}} · Awesome UI interactions</title>
+    <meta
+      name="description"
+      content="{{count}} {{lname}} interactions in plain HTML, CSS and JavaScript, each a live demo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/*{{css}}*/
+</style>
+  </head>
+  <body style="--c:{{color}}">
+    <header class="band hdr">
+      <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
+      <h1><span class="dot"></span>{{name}}</h1>
+      <p class="lede">
+        Numbers {{first}} to {{last}}. Every card is live: click, hover, hold, drag or type on it.
+        Open a title to get that one on its own page.
+      </p>
+    </header>
+    <div class="bar" id="bar">
+      <div class="barin">
+        <label class="srch" for="q"
+          ><svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" /></svg
+          ><input
+            id="q"
+            type="search"
+            placeholder="Filter this page by name or number"
+            autocomplete="off"
+            aria-label="Filter this category"
+        /></label>
+        <nav class="chips" aria-label="Categories">{{chips}}</nav>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <main id="main" class="band"><div class="grid" id="grid"></div></main>
+    <p class="empty band" id="empty" hidden>
+      Nothing on this page matches. The <a href="../index.html">home page</a> searches every
+      category.
+    </p>
+    <nav class="band pager" aria-label="Next and previous category">{{pager}}</nav>
+    <footer class="band foot">
+      No libraries and no build step needed to use a component. Motion is cut back when your device
+      asks for reduced motion.
+    </footer>
+    <script>
+/*{{js}}*/
+</script>
+  </body>
+</html>

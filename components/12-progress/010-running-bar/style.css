@@ -1,0 +1,41 @@
+.running-bar {
+  width: min(250px, 100%);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+  position: relative;
+}
+.running-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--blue);
+  animation: running-bar 1.6s cubic-bezier(0.6, 0.1, 0.3, 0.9) infinite;
+}
+.running-bar i + i {
+  animation-delay: 0.8s;
+  background: var(--ink);
+}
+@keyframes running-bar {
+  0% {
+    left: -40%;
+    width: 30%;
+  }
+  60% {
+    left: 60%;
+    width: 50%;
+  }
+  100% {
+    left: 110%;
+    width: 20%;
+  }
+}
+.running-bar-w {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  font-size: 14px;
+  color: var(--mute);
+}

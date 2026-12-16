@@ -1,0 +1,71 @@
+.copy-feedback {
+  position: relative;
+}
+.copy-feedback .cb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  border-radius: 12px;
+  height: 48px;
+  padding: 0 8px 0 14px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.copy-feedback code {
+  font:
+    500 14px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--ink);
+}
+.copy-feedback button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.copy-feedback button svg {
+  position: absolute;
+  transition:
+    opacity 0.2s,
+    scale 0.3s var(--spring);
+}
+.copy-feedback .k {
+  opacity: 0;
+  scale: 0.3;
+  color: var(--green);
+}
+.copy-feedback.ok .k {
+  opacity: 1;
+  scale: 1;
+}
+.copy-feedback.ok .c {
+  opacity: 0;
+  scale: 0.3;
+}
+.copy-feedback .tp {
+  position: absolute;
+  right: -6px;
+  bottom: 52px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  translate: 0 6px;
+  transition: 0.2s var(--out);
+  pointer-events: none;
+}
+.copy-feedback.ok .tp {
+  opacity: 1;
+  translate: 0 0;
+}

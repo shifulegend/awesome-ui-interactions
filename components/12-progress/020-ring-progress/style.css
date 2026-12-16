@@ -1,0 +1,27 @@
+.ring-progress {
+  position: relative;
+  width: 130px;
+  height: 130px;
+}
+.ring-progress svg {
+  rotate: -90deg;
+}
+.ring-progress .fg {
+  stroke: var(--blue);
+  transition: stroke-dashoffset 0.1s linear;
+}
+.ring-progress .bg {
+  stroke: var(--s2);
+}
+.ring-progress b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ring-progress.ok .fg {
+  stroke: var(--green);
+}

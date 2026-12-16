@@ -1,0 +1,19 @@
+.scramble-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.scramble-text .tx {
+  font:
+    800 26px/1 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.02em;
+  min-height: 30px;
+  white-space: nowrap;
+}
+.scramble-text .tx span {
+  color: var(--blue);
+}
