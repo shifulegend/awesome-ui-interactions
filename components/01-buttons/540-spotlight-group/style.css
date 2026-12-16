@@ -1,0 +1,28 @@
+.spotlight-group {
+  display: flex;
+  gap: 8px;
+}
+.spotlight-group button {
+  border: 0;
+  border-radius: 12px;
+  height: 46px;
+  padding: 0 16px;
+  background: var(--s2);
+  font-weight: 700;
+  font-size: 15px;
+  transition:
+    opacity 0.25s,
+    filter 0.25s,
+    scale 0.25s var(--out);
+}
+.spotlight-group:has(button:hover) button:not(:hover),
+.spotlight-group:has(button:focus-visible) button:not(:focus-visible) {
+  opacity: 0.45;
+  filter: blur(1.5px);
+}
+.spotlight-group button:hover,
+.spotlight-group button:focus-visible {
+  scale: 1.06;
+  background: var(--pri);
+  color: var(--onpri);
+}

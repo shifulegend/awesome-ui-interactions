@@ -1,0 +1,16 @@
+.rubber-band {
+  border: 0;
+  border-radius: 14px;
+  height: 52px;
+  padding: 0 26px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+.rubber-band.dr {
+  cursor: grabbing;
+}

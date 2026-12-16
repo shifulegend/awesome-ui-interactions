@@ -1,0 +1,25 @@
+.icon-busy {
+  display: flex;
+  gap: 10px;
+}
+.icon-busy button {
+  position: relative;
+}
+.icon-busy button i {
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.icon-busy button.busy svg {
+  opacity: 0;
+}
+.icon-busy button.busy i {
+  display: block;
+}
+.icon-busy button.ok {
+  color: var(--green);
+}

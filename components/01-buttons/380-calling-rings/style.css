@@ -1,0 +1,47 @@
+.calling-rings {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.calling-rings::before,
+.calling-rings::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  animation: calling-rings-r 2s ease-out infinite;
+}
+.calling-rings::after {
+  animation-delay: 1s;
+}
+@keyframes calling-rings-r {
+  from {
+    scale: 1;
+    opacity: 0.8;
+  }
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+.calling-rings[aria-pressed='true'] {
+  background: var(--red);
+}
+.calling-rings[aria-pressed='true']::before,
+.calling-rings[aria-pressed='true']::after {
+  animation: none;
+  opacity: 0;
+}
+.calling-rings[aria-pressed='true'] svg {
+  rotate: 135deg;
+}
+.calling-rings svg {
+  transition: rotate 0.3s;
+}

@@ -1,0 +1,35 @@
+.dog-ear {
+  position: relative;
+  border: 0;
+  border-radius: 4px;
+  height: 60px;
+  padding: 0 30px;
+  background: var(--amber);
+  color: #1b1400;
+  font-weight: 800;
+  font-size: 16px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path 0.3s var(--out);
+}
+.dog-ear::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  background: linear-gradient(135deg, rgb(0 0 0/0.25) 50%, light-dark(#fff3c4, #5c4500) 50%);
+  transition:
+    width 0.3s var(--out),
+    height 0.3s var(--out);
+  box-shadow: -2px -2px 6px rgb(0 0 0/0.15);
+}
+.dog-ear:hover,
+.dog-ear:focus-visible {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+.dog-ear:hover::after,
+.dog-ear:focus-visible::after {
+  width: 22px;
+  height: 22px;
+}

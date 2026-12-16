@@ -1,0 +1,51 @@
+.glitch-label {
+  position: relative;
+  border: 0;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  height: 52px;
+  padding: 0 26px;
+  font-family: ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+.glitch-label span {
+  position: relative;
+  display: inline-block;
+}
+.glitch-label span::before,
+.glitch-label span::after {
+  content: attr(data-t);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+.glitch-label:hover span::before,
+.glitch-label:focus-visible span::before {
+  opacity: 1;
+  color: #ff2d55;
+  animation: glitch-label-a 0.35s steps(2) infinite;
+}
+.glitch-label:hover span::after,
+.glitch-label:focus-visible span::after {
+  opacity: 1;
+  color: #00e5ff;
+  animation: glitch-label-a 0.35s steps(2) reverse infinite;
+}
+@keyframes glitch-label-a {
+  0% {
+    clip-path: inset(0 0 60% 0);
+    translate: -3px 0;
+  }
+  50% {
+    clip-path: inset(55% 0 0 0);
+    translate: 3px 0;
+  }
+  100% {
+    clip-path: inset(30% 0 35% 0);
+    translate: -2px 0;
+  }
+}

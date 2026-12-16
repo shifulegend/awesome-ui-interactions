@@ -1,0 +1,34 @@
+.keycap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.keycap button {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(var(--s1), var(--s2));
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--ink);
+  box-shadow:
+    0 5px 0 var(--s3),
+    0 6px 10px rgb(0 0 0/0.15);
+  transition:
+    translate 0.08s,
+    box-shadow 0.08s;
+}
+.keycap button.dn {
+  translate: 0 4px;
+  box-shadow:
+    0 1px 0 var(--s3),
+    0 2px 4px rgb(0 0 0/0.15);
+}
+.keycap b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}

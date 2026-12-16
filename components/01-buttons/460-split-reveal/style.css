@@ -1,0 +1,56 @@
+.split-reveal {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 180px;
+  height: 54px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+}
+.split-reveal .h {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--pri);
+  color: var(--onpri);
+  overflow: hidden;
+  transition: translate 0.35s var(--out);
+}
+.split-reveal .h:first-child {
+  left: 0;
+  border-radius: 14px 0 0 14px;
+}
+.split-reveal .h:last-child {
+  right: 0;
+  border-radius: 0 14px 14px 0;
+}
+.split-reveal .h span {
+  position: absolute;
+  top: 0;
+  width: 180px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+}
+.split-reveal .h:last-child span {
+  right: 0;
+}
+.split-reveal .u {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--green);
+  display: grid;
+  place-items: center;
+}
+.split-reveal:hover .h:first-child,
+.split-reveal:focus-visible .h:first-child {
+  translate: -30% 0;
+}
+.split-reveal:hover .h:last-child,
+.split-reveal:focus-visible .h:last-child {
+  translate: 30% 0;
+}

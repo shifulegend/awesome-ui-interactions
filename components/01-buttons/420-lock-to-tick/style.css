@@ -1,0 +1,47 @@
+.lock-to-tick {
+  border: 0;
+  border-radius: 14px;
+  height: 54px;
+  width: 220px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition:
+    background-color 0.3s,
+    width 0.4s var(--out);
+}
+.lock-to-tick svg path {
+  transition: d 0.3s;
+}
+.lock-to-tick .sh {
+  transform-origin: 16px 11px;
+  transition: translate 0.3s var(--spring);
+}
+.lock-to-tick.open .sh {
+  translate: 0 -3px;
+}
+.lock-to-tick .ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.lock-to-tick.busy .ring {
+  display: block;
+}
+.lock-to-tick.busy .lk {
+  display: none;
+}
+.lock-to-tick.ok {
+  background: var(--green);
+  color: #fff;
+  width: 160px;
+}

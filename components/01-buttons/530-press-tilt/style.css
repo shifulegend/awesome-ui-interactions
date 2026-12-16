@@ -1,0 +1,15 @@
+.press-tilt {
+  border: 0;
+  border-radius: 16px;
+  width: 200px;
+  height: 64px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.35s var(--spring);
+  transform: perspective(500px);
+}
+.press-tilt.dn {
+  transition-duration: 0.1s;
+}

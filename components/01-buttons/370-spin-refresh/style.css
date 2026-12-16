@@ -1,0 +1,17 @@
+.spin-refresh {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.spin-refresh button svg {
+  transition: rotate 0.7s var(--out);
+}
+.spin-refresh button.go svg {
+  rotate: 360deg;
+}
+.spin-refresh button.go {
+  color: var(--blue);
+}

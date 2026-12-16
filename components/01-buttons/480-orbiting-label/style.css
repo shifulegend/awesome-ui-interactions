@@ -1,0 +1,36 @@
+.orbiting-label {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.orbiting-label svg.t {
+  position: absolute;
+  inset: 0;
+  animation: spin 12s linear infinite;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  fill: var(--ink);
+}
+.orbiting-label:hover svg.t {
+  animation-duration: 4s;
+}
+.orbiting-label .c {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  transition: scale 0.3s var(--spring);
+}
+.orbiting-label:hover .c {
+  scale: 1.12;
+}

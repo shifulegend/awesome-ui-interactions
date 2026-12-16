@@ -1,0 +1,44 @@
+.wave-fill {
+  position: relative;
+  border: 2px solid var(--blue);
+  border-radius: 14px;
+  height: 54px;
+  width: 190px;
+  background: none;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.3s 0.1s;
+}
+.wave-fill svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 150%;
+  translate: 0 100%;
+  z-index: -1;
+  transition: translate 0.7s var(--out);
+}
+.wave-fill path {
+  fill: var(--blue);
+}
+.wave-fill:hover,
+.wave-fill:focus-visible {
+  color: #fff;
+}
+.wave-fill:hover svg,
+.wave-fill:focus-visible svg {
+  translate: 0 10%;
+  animation: wave-fill-m 1.4s linear infinite;
+}
+@keyframes wave-fill-m {
+  from {
+    left: 0;
+  }
+  to {
+    left: -100%;
+  }
+}
