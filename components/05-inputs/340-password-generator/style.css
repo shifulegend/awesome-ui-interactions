@@ -1,0 +1,44 @@
+.password-generator {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.password-generator .f {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.password-generator input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font:
+    15px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.password-generator button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.password-generator button svg {
+  transition: rotate 0.5s var(--out);
+}
+.password-generator button.go svg {
+  rotate: 180deg;
+}
+.password-generator small {
+  display: block;
+  margin-top: 6px;
+}

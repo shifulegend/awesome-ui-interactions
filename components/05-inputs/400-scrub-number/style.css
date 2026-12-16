@@ -1,0 +1,46 @@
+.scrub-number {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px;
+  font-size: 13px;
+}
+.scrub-number .f {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.scrub-number .lb {
+  width: 62px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--mute);
+  border-right: 1.5px solid var(--line);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.scrub-number .lb:active {
+  color: var(--blue);
+}
+.scrub-number input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 10px;
+  font:
+    600 14px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.scrub-number small {
+  color: var(--mute);
+}

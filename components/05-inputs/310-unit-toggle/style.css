@@ -1,0 +1,56 @@
+.unit-toggle {
+  width: 220px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.unit-toggle .f {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 4px 0 12px;
+}
+.unit-toggle input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 17px system-ui;
+  color: var(--ink);
+}
+.unit-toggle .sw {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--s2);
+}
+.unit-toggle .sw::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 36px;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  transition: translate 0.25s var(--out);
+}
+.unit-toggle .sw.lb::before {
+  translate: 36px 0;
+}
+.unit-toggle .sw button {
+  position: relative;
+  width: 36px;
+  height: 30px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0;
+}

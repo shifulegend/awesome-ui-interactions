@@ -1,0 +1,43 @@
+.hashtag-highlight {
+  position: relative;
+  width: 270px;
+  font: 14px/1.5 system-ui;
+}
+.hashtag-highlight .bk,
+.hashtag-highlight textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+.hashtag-highlight .bk {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid transparent;
+  color: transparent;
+  pointer-events: none;
+}
+.hashtag-highlight .bk mark {
+  background: rgb(10 92 255/0.15);
+  color: transparent;
+  border-radius: 4px;
+}
+.hashtag-highlight .bk mark.at {
+  background: rgb(0 160 90/0.18);
+}
+.hashtag-highlight textarea {
+  position: relative;
+  display: block;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  resize: none;
+}
+.hashtag-highlight {
+  background: var(--card);
+  border-radius: 12px;
+}

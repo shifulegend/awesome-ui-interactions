@@ -1,0 +1,53 @@
+.typing-pop {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.typing-pop .f {
+  position: relative;
+  margin-top: 6px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.typing-pop .f:focus-within {
+  border-color: var(--blue);
+}
+.typing-pop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 14px;
+  font: 600 18px system-ui;
+  color: transparent;
+  caret-color: var(--blue);
+}
+.typing-pop .v {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font: 600 18px system-ui;
+  color: var(--ink);
+  white-space: pre;
+  pointer-events: none;
+  overflow: hidden;
+}
+.typing-pop .v span {
+  display: inline-block;
+}
+.typing-pop .v span.n {
+  animation: typing-pop-p 0.3s var(--spring);
+}
+@keyframes typing-pop-p {
+  0% {
+    translate: 0 10px;
+    opacity: 0;
+    scale: 0.6;
+  }
+}

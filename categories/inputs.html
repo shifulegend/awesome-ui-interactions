@@ -6,7 +6,7 @@
     <title>Text fields and forms · Awesome UI interactions</title>
     <meta
       name="description"
-      content="24 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="40 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1822,6 +1822,725 @@ main {
   font-size: 13px;
 }
 
+/* 190. Sliding error text */
+.helper-slide {
+  width: 250px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.helper-slide input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+.helper-slide .h {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s var(--out);
+}
+.helper-slide .h > p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--red);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.helper-slide.bad .h {
+  grid-template-rows: 1fr;
+}
+.helper-slide.bad .h > p {
+  padding-top: 6px;
+}
+.helper-slide.bad input {
+  border-color: var(--red);
+}
+
+/* 191. Link preview from title */
+.slug-preview {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.slug-preview input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 6px 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.slug-preview code {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--s1);
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--mute);
+  word-break: break-all;
+}
+.slug-preview code b {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* 192. Mention autocomplete */
+.mention-autocomplete {
+  position: relative;
+  width: 270px;
+}
+.mention-autocomplete textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+}
+.mention-autocomplete ul {
+  position: absolute;
+  left: 10px;
+  top: 94px;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  width: 190px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  z-index: 2;
+}
+.mention-autocomplete li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mention-autocomplete li[aria-selected='true'] {
+  background: var(--s2);
+}
+.mention-autocomplete li i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 10px system-ui;
+  font-style: normal;
+}
+
+/* 193. Hashtag highlight */
+.hashtag-highlight {
+  position: relative;
+  width: 270px;
+  font: 14px/1.5 system-ui;
+}
+.hashtag-highlight .bk,
+.hashtag-highlight textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+.hashtag-highlight .bk {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid transparent;
+  color: transparent;
+  pointer-events: none;
+}
+.hashtag-highlight .bk mark {
+  background: rgb(10 92 255/0.15);
+  color: transparent;
+  border-radius: 4px;
+}
+.hashtag-highlight .bk mark.at {
+  background: rgb(0 160 90/0.18);
+}
+.hashtag-highlight textarea {
+  position: relative;
+  display: block;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  resize: none;
+}
+.hashtag-highlight {
+  background: var(--card);
+  border-radius: 12px;
+}
+
+/* 194. Focus spotlight */
+.focus-spotlight-form {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+}
+.focus-spotlight-form label {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--mute);
+  transition:
+    opacity 0.3s,
+    background-color 0.3s,
+    scale 0.3s var(--out);
+}
+.focus-spotlight-form input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.focus-spotlight-form:focus-within label {
+  opacity: 0.4;
+}
+.focus-spotlight-form label:focus-within {
+  opacity: 1;
+  background: var(--s1);
+  scale: 1.03;
+  color: var(--ink);
+}
+
+/* 195. Linked fields */
+.unit-converter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.unit-converter label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.unit-converter input {
+  width: 100px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: 600 17px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.4s;
+}
+.unit-converter input.flash {
+  background: rgb(10 92 255/0.12);
+  transition: none;
+}
+.unit-converter span {
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+/* 196. Unit inside the field */
+.unit-toggle {
+  width: 220px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.unit-toggle .f {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 4px 0 12px;
+}
+.unit-toggle input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 17px system-ui;
+  color: var(--ink);
+}
+.unit-toggle .sw {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--s2);
+}
+.unit-toggle .sw::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 36px;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  transition: translate 0.25s var(--out);
+}
+.unit-toggle .sw.lb::before {
+  translate: 36px 0;
+}
+.unit-toggle .sw button {
+  position: relative;
+  width: 36px;
+  height: 30px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0;
+}
+
+/* 197. Field that fits its text */
+.auto-width {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 290px;
+}
+.auto-width input {
+  width: 2ch;
+  min-width: 2ch;
+  max-width: 240px;
+  border: 0;
+  border-bottom: 2px dashed var(--blue);
+  background: none;
+  font: inherit;
+  color: var(--blue);
+  text-align: center;
+  padding: 0 2px;
+  transition: width 0.12s;
+}
+.auto-width .m {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  font: inherit;
+}
+
+/* 198. Did you mean… */
+.email-typo-suggest {
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.email-typo-suggest input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.email-typo-suggest p {
+  margin: 8px 0 0;
+  min-height: 18px;
+}
+.email-typo-suggest p button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* 199. Password generator */
+.password-generator {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.password-generator .f {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.password-generator input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 12px;
+  font:
+    15px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.password-generator button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.password-generator button svg {
+  transition: rotate 0.5s var(--out);
+}
+.password-generator button.go svg {
+  rotate: 180deg;
+}
+.password-generator small {
+  display: block;
+  margin-top: 6px;
+}
+
+/* 200. Line numbers */
+.line-numbers {
+  display: flex;
+  width: 280px;
+  height: 150px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+  font:
+    13px/20px ui-monospace,
+    monospace;
+}
+.line-numbers .g {
+  padding: 8px 0;
+  width: 36px;
+  text-align: right;
+  color: var(--mute);
+  background: var(--s1);
+  overflow: hidden;
+  user-select: none;
+}
+.line-numbers .g span {
+  display: block;
+  padding-right: 8px;
+}
+.line-numbers .g span.cur {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--s2);
+}
+.line-numbers textarea {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  resize: none;
+  padding: 8px 10px;
+  font: inherit;
+  background: none;
+  color: var(--ink);
+  white-space: pre;
+  overflow: auto;
+}
+
+/* 201. Wrap selection */
+.markdown-wrap {
+  width: 280px;
+}
+.markdown-wrap [role='toolbar'] {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1.5px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--s1);
+}
+.markdown-wrap [role='toolbar'] button {
+  width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font:
+    700 13px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.markdown-wrap [role='toolbar'] button:hover {
+  background: var(--s2);
+}
+.markdown-wrap textarea {
+  display: block;
+  width: 100%;
+  height: 100px;
+  border: 1.5px solid var(--line);
+  border-radius: 0 0 12px 12px;
+  background: var(--card);
+  padding: 10px;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+  color: var(--ink);
+  resize: none;
+}
+
+/* 202. Letters pop in */
+.typing-pop {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.typing-pop .f {
+  position: relative;
+  margin-top: 6px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.typing-pop .f:focus-within {
+  border-color: var(--blue);
+}
+.typing-pop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 14px;
+  font: 600 18px system-ui;
+  color: transparent;
+  caret-color: var(--blue);
+}
+.typing-pop .v {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font: 600 18px system-ui;
+  color: var(--ink);
+  white-space: pre;
+  pointer-events: none;
+  overflow: hidden;
+}
+.typing-pop .v span {
+  display: inline-block;
+}
+.typing-pop .v span.n {
+  animation: typing-pop-p 0.3s var(--spring);
+}
+@keyframes typing-pop-p {
+  0% {
+    translate: 0 10px;
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* 203. Jump to the first error */
+.jump-to-first-error {
+  width: 260px;
+  height: 230px;
+  overflow: auto;
+  padding-right: 6px;
+  font-size: 13px;
+  color: var(--mute);
+  scroll-behavior: smooth;
+}
+.jump-to-first-error label {
+  display: block;
+  margin-bottom: 12px;
+}
+.jump-to-first-error input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.jump-to-first-error input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.jump-to-first-error input.hl {
+  animation: jump-to-first-error-h 1s;
+}
+.jump-to-first-error em {
+  display: block;
+  color: var(--red);
+  font-style: normal;
+  margin-top: 4px;
+}
+.jump-to-first-error .btn {
+  width: 100%;
+}
+@keyframes jump-to-first-error-h {
+  0%,
+  60% {
+    box-shadow: 0 0 0 4px rgb(230 38 31/0.3);
+  }
+}
+
+/* 204. Unsaved changes bar */
+.unsaved-bar {
+  position: relative;
+  width: 270px;
+  height: 210px;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--mute);
+}
+.unsaved-bar label {
+  display: block;
+  margin-bottom: 10px;
+}
+.unsaved-bar input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.unsaved-bar .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pri);
+  color: var(--onpri);
+  translate: 0 120%;
+  transition: translate 0.3s var(--out);
+}
+.unsaved-bar.dirty .bar {
+  translate: 0 0;
+}
+.unsaved-bar .bar span {
+  flex: 1;
+}
+.unsaved-bar .bar button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  font-weight: 700;
+  font-size: 12px;
+  background: var(--onpri);
+  color: var(--pri);
+}
+.unsaved-bar .bar button.g {
+  background: none;
+  color: inherit;
+}
+
+/* 205. Drag the label to scrub */
+.scrub-number {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px;
+  font-size: 13px;
+}
+.scrub-number .f {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.scrub-number .lb {
+  width: 62px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--mute);
+  border-right: 1.5px solid var(--line);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.scrub-number .lb:active {
+  color: var(--blue);
+}
+.scrub-number input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 10px;
+  font:
+    600 14px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.scrub-number small {
+  color: var(--mute);
+}
+
 </style>
   </head>
   <body style="--c:#e6261f">
@@ -1829,7 +2548,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Text fields and forms</h1>
       <p class="lede">
-        Numbers 166 to 189. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 166 to 205. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2788,6 +3507,570 @@ UI.push({
 }
 UI.at(-1).n = 189;
 UI.at(-1).path = '../components/05-inputs/240-username-check/demo.html';
+/* 190. Sliding error text */
+{
+UI.push({
+  id: 'helper-slide',
+  title: 'Sliding error text',
+  desc: 'Instead of shaking, the field opens a line of error text underneath it, pushing the form down gently.',
+  html: `<div class="helper-slide"><label for="helper-slide-i">Postcode</label><input id="helper-slide-i" inputmode="numeric" aria-describedby="helper-slide-e" autocomplete="off"><div class="h"><p id="helper-slide-e" aria-live="polite"></p></div></div>`,
+  init(r) {
+    const w = q(r, '.helper-slide'),
+      i = q(w, 'input'),
+      e = q(w, 'p');
+    const chk = () => {
+      const bad = i.value && !/^\d{6}$/.test(i.value);
+      w.classList.toggle('bad', !!bad);
+      i.setAttribute('aria-invalid', !!bad);
+      e.textContent = bad ? 'A PIN code has 6 digits, like 560001' : '';
+    };
+    i.onblur = chk;
+    i.oninput = () => {
+      if (w.classList.contains('bad')) chk();
+    };
+    i.onkeydown = (ev) => {
+      if (ev.key == 'Enter') chk();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 190;
+UI.at(-1).path = '../components/05-inputs/250-helper-slide/demo.html';
+/* 191. Link preview from title */
+{
+UI.push({
+  id: 'slug-preview',
+  title: 'Link preview from title',
+  desc: 'As you type a title, the web address underneath is built from it live, lower-case and hyphenated.',
+  html: `<div class="slug-preview"><label for="slug-preview-i">Post title</label><input id="slug-preview-i" value="10 Tips for Calmer Mornings!" autocomplete="off"><code aria-live="polite">example.com/blog/<b></b></code></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      b = q(r, 'code b');
+    const up = () =>
+      (b.textContent =
+        i.value
+          .normalize('NFKD')
+          .replace(/[̀-ͯ]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'untitled');
+    i.oninput = up;
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 191;
+UI.at(-1).path = '../components/05-inputs/260-slug-preview/demo.html';
+/* 192. Mention autocomplete */
+{
+UI.push({
+  id: 'mention-autocomplete',
+  title: 'Mention autocomplete',
+  desc: 'Typing @ opens a list of people that narrows as you type; arrows and Enter pick one into the text.',
+  html: `<div class="mention-autocomplete"><textarea aria-label="Comment" aria-autocomplete="list" aria-controls="mention-autocomplete-l" placeholder="Type @ to mention someone"></textarea><ul id="mention-autocomplete-l" role="listbox" hidden></ul></div>`,
+  init(r) {
+    const a = q(r, 'textarea'),
+      l = q(r, 'ul'),
+      P = [
+        ['Asha Rao', '#e6261f'],
+        ['Arjun Das', '#0a5cff'],
+        ['Dev Mehta', '#00a05a'],
+        ['Lina Ortiz', '#ffb400'],
+        ['Sam Lee', '#8a5cf6'],
+      ];
+    let hits = [],
+      k = 0,
+      at = -1;
+    const close = () => {
+      l.hidden = true;
+      at = -1;
+      a.removeAttribute('aria-activedescendant');
+    };
+    const draw = () => {
+      l.innerHTML = hits
+        .map(
+          ([n, c], j) =>
+            `<li role="option" id="mention-autocomplete-${j}" aria-selected="${j == k}"><i style="background:${c}" aria-hidden="true">${n[0]}</i>${n}</li>`,
+        )
+        .join('');
+      l.hidden = !hits.length;
+      a.setAttribute('aria-activedescendant', 'mention-autocomplete-' + k);
+      qa(l, 'li').forEach(
+        (li, j) =>
+          (li.onmousedown = (e) => {
+            e.preventDefault();
+            k = j;
+            pick();
+          }),
+      );
+    };
+    const pick = () => {
+      const p = a.selectionStart,
+        name = hits[k][0];
+      a.value = a.value.slice(0, at) + '@' + name + ' ' + a.value.slice(p);
+      const c = at + name.length + 2;
+      a.setSelectionRange(c, c);
+      close();
+      a.focus();
+    };
+    a.oninput = () => {
+      const p = a.selectionStart ?? a.value.length,
+        m = a.value.slice(0, p).match(/(^|\s)@(\w*)$/);
+      if (!m) {
+        close();
+        return;
+      }
+      at = p - m[2].length - 1;
+      hits = P.filter(([n]) => n.toLowerCase().includes(m[2].toLowerCase()));
+      k = 0;
+      draw();
+    };
+    a.onkeydown = (e) => {
+      if (l.hidden) return;
+      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+        e.preventDefault();
+        k = (k + (e.key == 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+        draw();
+      } else if (e.key == 'Enter' || e.key == 'Tab') {
+        e.preventDefault();
+        pick();
+      } else if (e.key == 'Escape') close();
+    };
+    a.onblur = () => later(100, close);
+  },
+});
+
+}
+UI.at(-1).n = 192;
+UI.at(-1).path = '../components/05-inputs/270-mention-autocomplete/demo.html';
+/* 193. Hashtag highlight */
+{
+UI.push({
+  id: 'hashtag-highlight',
+  title: 'Hashtag highlight',
+  desc: 'Hashtags and mentions get a soft coloured background as you type them, right inside a normal text box.',
+  html: `<div class="hashtag-highlight"><div class="bk" aria-hidden="true"></div><textarea aria-label="Post">Morning run done #fitness with @dev before work #monday</textarea></div>`,
+  init(r) {
+    const a = q(r, 'textarea'),
+      bk = q(r, '.bk');
+    const up = () => {
+      bk.innerHTML =
+        escH(a.value).replace(
+          /(^|\s)([#@][\w]+)/g,
+          (m, s, t) => `${s}<mark class="${t[0] == '@' ? 'at' : ''}">${t}</mark>`,
+        ) + '\n';
+      bk.scrollTop = a.scrollTop;
+    };
+    a.oninput = up;
+    a.onscroll = () => (bk.scrollTop = a.scrollTop);
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 193;
+UI.at(-1).path = '../components/05-inputs/280-hashtag-highlight/demo.html';
+/* 194. Focus spotlight */
+{
+UI.push({
+  id: 'focus-spotlight-form',
+  title: 'Focus spotlight',
+  desc: 'The field you are in lifts slightly while every other field in the form fades back.',
+  html: `<div class="focus-spotlight-form"><label>Name<input autocomplete="off"></label><label>Email<input type="email" autocomplete="off"></label><label>Company<input autocomplete="off"></label></div>`,
+  init(r) {},
+});
+
+}
+UI.at(-1).n = 194;
+UI.at(-1).path = '../components/05-inputs/290-focus-spotlight-form/demo.html';
+/* 195. Linked fields */
+{
+UI.push({
+  id: 'unit-converter',
+  title: 'Linked fields',
+  desc: 'Two fields that convert each other: edit either one and the other updates with a quick flash.',
+  html: `<div class="unit-converter"><label>Celsius<input class="c" inputmode="decimal" value="21"></label><span aria-hidden="true">⇄</span><label>Fahrenheit<input class="f" inputmode="decimal" value="69.8"></label></div>`,
+  init(r) {
+    const c = q(r, '.c'),
+      f = q(r, '.f');
+    const put = (el, v) => {
+      el.value = isFinite(v) ? String(Math.round(v * 10) / 10) : '';
+      el.classList.add('flash');
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('flash')));
+    };
+    c.oninput = () => put(f, c.value === '' ? NaN : (c.value * 9) / 5 + 32);
+    f.oninput = () => put(c, f.value === '' ? NaN : ((f.value - 32) * 5) / 9);
+  },
+});
+
+}
+UI.at(-1).n = 195;
+UI.at(-1).path = '../components/05-inputs/300-unit-converter/demo.html';
+/* 196. Unit inside the field */
+{
+UI.push({
+  id: 'unit-toggle',
+  title: 'Unit inside the field',
+  desc: 'A tiny kg and lb switch sits inside the field; flipping it converts the number you already typed.',
+  html: `<div class="unit-toggle"><label for="unit-toggle-i">Weight</label><div class="f"><input id="unit-toggle-i" inputmode="decimal" value="64"><div class="sw" role="radiogroup" aria-label="Unit"><button role="radio" aria-checked="true" data-u="kg">kg</button><button role="radio" aria-checked="false" data-u="lb">lb</button></div></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      sw = q(r, '.sw'),
+      bs = qa(sw, 'button');
+    let u = 'kg';
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (b.dataset.u == u) return;
+          const v = parseFloat(i.value);
+          u = b.dataset.u;
+          if (isFinite(v))
+            i.value = String(Math.round((u == 'lb' ? v * 2.20462 : v / 2.20462) * 10) / 10);
+          sw.classList.toggle('lb', u == 'lb');
+          bs.forEach((x) => x.setAttribute('aria-checked', x == b));
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 196;
+UI.at(-1).path = '../components/05-inputs/310-unit-toggle/demo.html';
+/* 197. Field that fits its text */
+{
+UI.push({
+  id: 'auto-width',
+  title: 'Field that fits its text',
+  desc: 'An inline field inside a sentence that grows and shrinks to fit exactly what you type.',
+  html: `<div class="auto-width"><span>Hi, I’m</span><input aria-label="Your name" value="Priya"><span>and I build</span><input aria-label="What you build" value="tiny tools"><span class="m" aria-hidden="true"></span></div>`,
+  init(r) {
+    const m = q(r, '.m');
+    qa(r, 'input').forEach((i) => {
+      const fit = () => {
+        m.textContent = i.value || i.placeholder || ' ';
+        i.style.width = Math.max(m.offsetWidth + 8, 28) + 'px';
+      };
+      i.addEventListener('input', fit);
+      later(20, fit);
+    });
+  },
+});
+
+}
+UI.at(-1).n = 197;
+UI.at(-1).path = '../components/05-inputs/320-auto-width/demo.html';
+/* 198. Did you mean… */
+{
+UI.push({
+  id: 'email-typo-suggest',
+  title: 'Did you mean…',
+  desc: 'Catches common email typos like gmial.com and offers the fix as one tap.',
+  html: `<div class="email-typo-suggest"><label for="email-typo-suggest-i">Email</label><input id="email-typo-suggest-i" type="email" value="maya@gmial.con" autocomplete="off"><p aria-live="polite"></p></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      p = q(r, 'p'),
+      D = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];
+    const lev = (a, b) => {
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++)
+        for (let j = 1; j <= b.length; j++)
+          d[i][j] = Math.min(
+            d[i - 1][j] + 1,
+            d[i][j - 1] + 1,
+            d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1),
+          );
+      return d[a.length][b.length];
+    };
+    const chk = () => {
+      p.innerHTML = '';
+      const m = i.value.match(/^([^@\s]+)@([^@\s]+)$/);
+      if (!m) return;
+      const dom = m[2].toLowerCase();
+      if (D.includes(dom)) return;
+      const best = D.map((x) => [x, lev(dom, x)]).sort((a, b) => a[1] - b[1])[0];
+      if (best[1] <= 2) {
+        const fix = m[1] + '@' + best[0];
+        p.innerHTML = `Did you mean <button>${escH(fix)}</button>?`;
+        q(p, 'button').onclick = () => {
+          i.value = fix;
+          p.textContent = 'Fixed';
+          i.focus();
+        };
+      }
+    };
+    i.oninput = chk;
+    i.onblur = chk;
+    chk();
+  },
+});
+
+}
+UI.at(-1).n = 198;
+UI.at(-1).path = '../components/05-inputs/330-email-typo-suggest/demo.html';
+/* 199. Password generator */
+{
+UI.push({
+  id: 'password-generator',
+  title: 'Password generator',
+  desc: 'The dice button types a strong random password into the field, scrambling through characters first.',
+  html: `<div class="password-generator"><label for="password-generator-i">New password</label><div class="f"><input id="password-generator-i" autocomplete="new-password" spellcheck="false"><button aria-label="Suggest a strong password">${ic('refresh', 18, 2.2)}</button></div><small aria-live="polite">Tap the button for a strong one</small></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      b = q(r, 'button'),
+      s = q(r, 'small'),
+      C = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?';
+    const rnd = (n) => {
+      const a = new Uint32Array(n);
+      crypto.getRandomValues(a);
+      return [...a].map((x) => C[x % C.length]).join('');
+    };
+    b.onclick = () => {
+      b.classList.toggle('go');
+      const pw = rnd(16);
+      if (RM) {
+        i.value = pw;
+        s.textContent = 'Strong password filled in';
+        return;
+      }
+      let k = 0;
+      const t = setInterval(() => {
+        k++;
+        i.value = pw.slice(0, k) + rnd(Math.max(0, 16 - k)).slice(0, 16 - k);
+        if (k >= 16) {
+          clearInterval(t);
+          s.textContent = 'Strong password filled in';
+        }
+      }, 35);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 199;
+UI.at(-1).path = '../components/05-inputs/340-password-generator/demo.html';
+/* 200. Line numbers */
+{
+UI.push({
+  id: 'line-numbers',
+  title: 'Line numbers',
+  desc: 'A text area with a gutter of line numbers that scrolls with it and marks the line your caret is on.',
+  html: `<div class="line-numbers"><div class="g" aria-hidden="true"></div><textarea aria-label="Config" spellcheck="false">name: my-app
+port: 8080
+debug: false
+log_level: info
+retries: 3
+timeout: 30</textarea></div>`,
+  init(r) {
+    const a = q(r, 'textarea'),
+      g = q(r, '.g');
+    const up = () => {
+      const n = a.value.split('\n').length,
+        cur = a.value.slice(0, a.selectionStart ?? 0).split('\n').length;
+      g.innerHTML = Array.from(
+        { length: n },
+        (_, k) =>
+          `<span class="${k + 1 == cur && document.activeElement == a ? 'cur' : ''}">${k + 1}</span>`,
+      ).join('');
+      g.scrollTop = a.scrollTop;
+    };
+    ['input', 'click', 'keyup', 'focus', 'blur'].forEach((e) => a.addEventListener(e, up));
+    a.onscroll = () => (g.scrollTop = a.scrollTop);
+    up();
+  },
+});
+
+}
+UI.at(-1).n = 200;
+UI.at(-1).path = '../components/05-inputs/350-line-numbers/demo.html';
+/* 201. Wrap selection */
+{
+UI.push({
+  id: 'markdown-wrap',
+  title: 'Wrap selection',
+  desc: 'Select some text and press B, I or the code button to wrap it in Markdown, or press again to unwrap.',
+  html: `<div class="markdown-wrap"><div role="toolbar" aria-label="Formatting"><button data-m="**" aria-label="Bold">B</button><button data-m="_" aria-label="Italic"><i>I</i></button><button data-m="\`" aria-label="Code">&lt;/&gt;</button><button data-m="~~" aria-label="Strikethrough"><s>S</s></button></div><textarea aria-label="Message">Select a word in this sentence and make it bold.</textarea></div>`,
+  init(r) {
+    const a = q(r, 'textarea');
+    qa(r, '[role=toolbar] button').forEach((b) => {
+      b.onmousedown = (e) => e.preventDefault();
+      b.onclick = () => {
+        const m = b.dataset.m,
+          s = a.selectionStart ?? 0,
+          e = a.selectionEnd ?? 0,
+          v = a.value,
+          L = m.length;
+        let ns, ne;
+        if (v.slice(s - L, s) == m && v.slice(e, e + L) == m) {
+          a.value = v.slice(0, s - L) + v.slice(s, e) + v.slice(e + L);
+          ns = s - L;
+          ne = e - L;
+        } else {
+          a.value = v.slice(0, s) + m + v.slice(s, e) + m + v.slice(e);
+          ns = s + L;
+          ne = e + L;
+        }
+        a.focus();
+        a.setSelectionRange(ns, ne);
+      };
+    });
+  },
+});
+
+}
+UI.at(-1).n = 201;
+UI.at(-1).path = '../components/05-inputs/360-markdown-wrap/demo.html';
+/* 202. Letters pop in */
+{
+UI.push({
+  id: 'typing-pop',
+  title: 'Letters pop in',
+  desc: 'Each new letter you type springs up into place, while the real input sits underneath for accessibility.',
+  html: `<div class="typing-pop"><label for="typing-pop-i">Name your project</label><div class="f"><input id="typing-pop-i" autocomplete="off" spellcheck="false"><div class="v" aria-hidden="true"></div></div></div>`,
+  init(r) {
+    const i = q(r, 'input'),
+      v = q(r, '.v');
+    let prev = '';
+    i.oninput = () => {
+      const t = i.value;
+      let same = 0;
+      while (same < prev.length && same < t.length && prev[same] == t[same]) same++;
+      v.innerHTML = [...t]
+        .map((c, k) => `<span class="${k >= same ? 'n' : ''}">${escH(c)}</span>`)
+        .join('');
+      prev = t;
+    };
+  },
+});
+
+}
+UI.at(-1).n = 202;
+UI.at(-1).path = '../components/05-inputs/370-typing-pop/demo.html';
+/* 203. Jump to the first error */
+{
+UI.push({
+  id: 'jump-to-first-error',
+  title: 'Jump to the first error',
+  desc: 'Submitting a long form scrolls back to the first problem, focuses it and flashes a ring around it.',
+  html: `<form class="jump-to-first-error" novalidate>${['First name', 'Last name', 'Email', 'Phone', 'City'].map((t, k) => `<label>${t}<input name="f${k}" ${k == 0 ? 'value="Ana"' : ''} required autocomplete="off"><em hidden>Please fill this in</em></label>`).join('')}<button class="btn">Submit</button></form>`,
+  init(r) {
+    const f = q(r, 'form');
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      let first = null;
+      qa(f, 'input').forEach((i) => {
+        const bad = !i.value.trim();
+        i.setAttribute('aria-invalid', bad);
+        i.nextElementSibling.hidden = !bad;
+        if (bad && !first) first = i;
+      });
+      if (!first) return;
+      f.scrollTo?.({ top: first.parentNode.offsetTop - f.offsetTop - 8 });
+      first.focus({ preventScroll: true });
+      first.classList.remove('hl');
+      void first.offsetWidth;
+      first.classList.add('hl');
+    };
+    qa(f, 'input').forEach(
+      (i) =>
+        (i.oninput = () => {
+          if (i.value.trim()) {
+            i.setAttribute('aria-invalid', 'false');
+            i.nextElementSibling.hidden = true;
+          }
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 203;
+UI.at(-1).path = '../components/05-inputs/380-jump-to-first-error/demo.html';
+/* 204. Unsaved changes bar */
+{
+UI.push({
+  id: 'unsaved-bar',
+  title: 'Unsaved changes bar',
+  desc: 'Editing any field slides up a bar to save or discard; putting the value back by hand hides it again.',
+  html: `<div class="unsaved-bar"><label>Display name<input value="Maya" autocomplete="off"></label><label>Bio<input value="Making small things" autocomplete="off"></label><div class="bar" role="region" aria-label="Unsaved changes"><span aria-live="polite">Unsaved changes</span><button class="g">Discard</button><button class="s">Save</button></div></div>`,
+  init(r) {
+    const w = q(r, '.unsaved-bar'),
+      is = qa(w, 'input'),
+      sp = q(w, '.bar span');
+    let base = is.map((i) => i.value);
+    const up = () =>
+      w.classList.toggle(
+        'dirty',
+        is.some((i, k) => i.value != base[k]),
+      );
+    is.forEach(
+      (i) =>
+        (i.oninput = () => {
+          sp.textContent = 'Unsaved changes';
+          up();
+        }),
+    );
+    q(w, '.g').onclick = () => {
+      is.forEach((i, k) => (i.value = base[k]));
+      up();
+    };
+    q(w, '.s').onclick = () => {
+      base = is.map((i) => i.value);
+      sp.textContent = 'Saved';
+      later(500, up);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 204;
+UI.at(-1).path = '../components/05-inputs/390-unsaved-bar/demo.html';
+/* 205. Drag the label to scrub */
+{
+UI.push({
+  id: 'scrub-number',
+  title: 'Drag the label to scrub',
+  desc: 'Drag sideways on a field’s label to nudge its number up or down, as in design tools; arrow keys work too.',
+  html: `<div class="scrub-number">${[
+    ['Width', 320, 'px'],
+    ['Radius', 12, 'px'],
+    ['Opacity', 80, '%'],
+  ]
+    .map(
+      ([t, v, u]) =>
+        `<div class="f"><span class="lb" aria-hidden="true">${t} ⇔</span><input aria-label="${t} in ${u}" value="${v}" inputmode="numeric" data-u="${u}"></div>`,
+    )
+    .join('')}<small>Drag a label left or right</small></div>`,
+  init(r) {
+    qa(r, '.f').forEach((f) => {
+      const lb = q(f, '.lb'),
+        i = q(f, 'input'),
+        max = i.dataset.u == '%' ? 100 : 2000;
+      let x0, v0;
+      const set = (v) => (i.value = clamp(Math.round(v), 0, max));
+      drag(lb, {
+        down: (e) => {
+          x0 = e.clientX;
+          v0 = +i.value || 0;
+        },
+        move: (e) => set(v0 + (e.clientX - x0) * (e.shiftKey ? 5 : 1)),
+      });
+      i.addEventListener('keydown', (e) => {
+        const d = e.key == 'ArrowUp' ? 1 : e.key == 'ArrowDown' ? -1 : 0;
+        if (d) {
+          e.preventDefault();
+          set((+i.value || 0) + d * (e.shiftKey ? 10 : 1));
+        }
+      });
+    });
+  },
+});
+
+}
+UI.at(-1).n = 205;
+UI.at(-1).path = '../components/05-inputs/400-scrub-number/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

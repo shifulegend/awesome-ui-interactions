@@ -1,0 +1,32 @@
+.unit-converter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.unit-converter label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.unit-converter input {
+  width: 100px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: 600 17px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.4s;
+}
+.unit-converter input.flash {
+  background: rgb(10 92 255/0.12);
+  transition: none;
+}
+.unit-converter span {
+  margin-top: 18px;
+  font-size: 18px;
+}

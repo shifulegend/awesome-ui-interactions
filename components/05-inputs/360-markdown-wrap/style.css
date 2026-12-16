@@ -1,0 +1,40 @@
+.markdown-wrap {
+  width: 280px;
+}
+.markdown-wrap [role='toolbar'] {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1.5px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--s1);
+}
+.markdown-wrap [role='toolbar'] button {
+  width: 32px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font:
+    700 13px ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.markdown-wrap [role='toolbar'] button:hover {
+  background: var(--s2);
+}
+.markdown-wrap textarea {
+  display: block;
+  width: 100%;
+  height: 100px;
+  border: 1.5px solid var(--line);
+  border-radius: 0 0 12px 12px;
+  background: var(--card);
+  padding: 10px;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+  color: var(--ink);
+  resize: none;
+}

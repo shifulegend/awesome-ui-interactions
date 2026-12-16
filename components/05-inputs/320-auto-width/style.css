@@ -1,0 +1,29 @@
+.auto-width {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 290px;
+}
+.auto-width input {
+  width: 2ch;
+  min-width: 2ch;
+  max-width: 240px;
+  border: 0;
+  border-bottom: 2px dashed var(--blue);
+  background: none;
+  font: inherit;
+  color: var(--blue);
+  text-align: center;
+  padding: 0 2px;
+  transition: width 0.12s;
+}
+.auto-width .m {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  font: inherit;
+}
