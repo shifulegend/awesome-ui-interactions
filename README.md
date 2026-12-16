@@ -1,6 +1,6 @@
 # Awesome UI interactions
 
-A big collection of small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
+A growing collection of small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
 
 It's also a way to get the AI slop out of your UI. Ask a coding agent for an interface and you tend to get the same one every time: a gradient hero, a grid of identical rounded cards, buttons that do nothing when you press them. What separates that from something that feels made by a person who cared is mostly the small moments. How a switch moves. What a button does while it waits. How a list makes room for a new row. This repo is a pile of those moments, written plainly enough that you or your agent can lift them into a real project.
 
@@ -30,7 +30,7 @@ Paste this into Claude Code, Cursor, Copilot or whichever agent you use, and rep
 ```text
 I want to build: <describe what you want, for example "a settings page for my notes app">
 
-Use the awesome-ui-interactions repo as your reference for the small interactive details, so this doesn't end up looking like every other AI-generated interface.
+Use the GitHub repo shifulegend/awesome-ui-interactions (https://github.com/shifulegend/awesome-ui-interactions) as your reference for the small interactive details, so this doesn't end up looking like every other AI-generated interface.
 
 1. Read the catalogue at https://raw.githubusercontent.com/shifulegend/awesome-ui-interactions/main/CATALOG.md. It lists every interaction by category, with a one-line description and its folder. You can see them running at https://shifulegend.github.io/awesome-ui-interactions/
 2. For each control or moment in what I'm building (buttons, toggles, inputs, menus, loading, empty states and so on), pick the interaction that fits best. One or two good details per screen beat decorating everything.
@@ -123,7 +123,7 @@ You only need Node 20 or newer.
 ```sh
 npm install        # jsdom for the tests, prettier for formatting
 npm run build      # rebuilds index.html, the category pages and every demo.html
-npm test           # loads every page and pokes every interaction, failing on any script error
+npm test           # checks every component folder, then loads every page (with and without reduced motion) and pokes every interaction
 npm run format
 ```
 
