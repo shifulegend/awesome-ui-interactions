@@ -1,0 +1,54 @@
+.corner-brackets {
+  position: relative;
+  border: 0;
+  background: none;
+  height: 50px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+}
+.corner-brackets i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  transition:
+    translate 0.3s var(--spring),
+    width 0.3s,
+    height 0.3s;
+}
+.corner-brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  translate: -8px -8px;
+}
+.corner-brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+  translate: 8px -8px;
+}
+.corner-brackets i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+  translate: -8px 8px;
+}
+.corner-brackets i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+  translate: 8px 8px;
+}
+.corner-brackets:hover i,
+.corner-brackets:focus-visible i {
+  translate: 0 0;
+  width: 18px;
+  height: 18px;
+}

@@ -1,0 +1,45 @@
+.add-to-cart-fly {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.add-to-cart-fly .cart {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+}
+.add-to-cart-fly .cart b {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+}
+.add-to-cart-fly .cart.bump {
+  animation: add-to-cart-fly-b 0.4s var(--spring);
+}
+@keyframes add-to-cart-fly-b {
+  40% {
+    scale: 1.18 0.9;
+  }
+}
+.add-to-cart-fly .dot {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  pointer-events: none;
+  z-index: 40;
+}

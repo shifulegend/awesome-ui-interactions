@@ -1,0 +1,32 @@
+.wipe-fill {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: none;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 16px;
+  isolation: isolate;
+  transition: color 0.35s;
+}
+.wipe-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--out);
+  z-index: -1;
+}
+.wipe-fill:hover,
+.wipe-fill:focus-visible {
+  color: var(--bg);
+}
+.wipe-fill:hover::before,
+.wipe-fill:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}

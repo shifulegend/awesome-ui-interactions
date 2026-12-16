@@ -1,0 +1,32 @@
+.label-roll {
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 26px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  overflow: hidden;
+}
+.label-roll span {
+  display: grid;
+  height: 24px;
+  line-height: 24px;
+}
+.label-roll b {
+  grid-area: 1/1;
+  transition: translate 0.35s var(--out);
+  font-weight: 700;
+}
+.label-roll b + b {
+  translate: 0 120%;
+}
+.label-roll:hover b,
+.label-roll:focus-visible b {
+  translate: 0 -120%;
+}
+.label-roll:hover b + b,
+.label-roll:focus-visible b + b {
+  translate: 0 0;
+}

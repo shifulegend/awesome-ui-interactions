@@ -1,0 +1,41 @@
+.fab-to-pill {
+  border: 0;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 28px;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 0;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 6px 20px rgb(10 92 255/0.35);
+  transition:
+    gap 0.35s var(--out),
+    padding 0.35s var(--out);
+}
+.fab-to-pill span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s var(--out);
+}
+.fab-to-pill svg {
+  flex: none;
+  transition: rotate 0.35s var(--out);
+}
+.fab-to-pill:hover,
+.fab-to-pill:focus-visible {
+  gap: 8px;
+  padding: 0 22px 0 18px;
+}
+.fab-to-pill:hover span,
+.fab-to-pill:focus-visible span {
+  max-width: 120px;
+}
+.fab-to-pill:hover svg,
+.fab-to-pill:focus-visible svg {
+  rotate: 90deg;
+}

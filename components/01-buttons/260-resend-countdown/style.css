@@ -1,0 +1,35 @@
+.resend-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.resend-countdown button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  border-radius: 12px;
+  height: 46px;
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.resend-countdown button:disabled {
+  color: var(--mute);
+  cursor: default;
+}
+.resend-countdown button i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--blue);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+}

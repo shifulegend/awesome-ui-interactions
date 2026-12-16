@@ -1,0 +1,44 @@
+.gooey-button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 180px;
+  height: 56px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+.gooey-button .g {
+  position: absolute;
+  inset: 0;
+  filter: url(#gooey-button-f);
+}
+.gooey-button .g i {
+  position: absolute;
+  border-radius: 28px;
+  background: var(--red);
+}
+.gooey-button .g i:first-child {
+  inset: 0;
+}
+.gooey-button .g i:not(:first-child) {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  top: 15px;
+  left: var(--x);
+  transition: translate 0.6s var(--spring) var(--d);
+}
+.gooey-button:hover .g i:not(:first-child),
+.gooey-button:focus-visible .g i:not(:first-child) {
+  translate: 0 var(--y);
+}
+.gooey-button b {
+  position: relative;
+}
+.gooey-button svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}

@@ -6,7 +6,7 @@
     <title>Buttons · Awesome UI interactions</title>
     <meta
       name="description"
-      content="14 buttons interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="35 buttons interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1294,6 +1294,849 @@ main {
   top: 50%;
 }
 
+/* 15. Gradient drift */
+.gradient-drift {
+  border: 0;
+  border-radius: 14px;
+  height: 52px;
+  padding: 0 28px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  background: linear-gradient(110deg, #ff4d6d, #7b5cff, #00b4d8, #ff4d6d);
+  background-size: 300% 100%;
+  background-position: 0 0;
+  transition:
+    background-position 0.9s var(--out),
+    scale 0.2s;
+}
+.gradient-drift:hover,
+.gradient-drift:focus-visible {
+  background-position: 100% 0;
+}
+.gradient-drift:active {
+  scale: 0.97;
+}
+
+/* 16. Wipe fill */
+.wipe-fill {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: none;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 16px;
+  isolation: isolate;
+  transition: color 0.35s;
+}
+.wipe-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--out);
+  z-index: -1;
+}
+.wipe-fill:hover,
+.wipe-fill:focus-visible {
+  color: var(--bg);
+}
+.wipe-fill:hover::before,
+.wipe-fill:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 17. Direction-aware fill */
+.direction-aware-fill {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  background: none;
+  border-radius: 12px;
+  width: 200px;
+  height: 56px;
+  font-weight: 700;
+  font-size: 16px;
+  isolation: isolate;
+  transition: color 0.3s;
+}
+.direction-aware-fill i {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  z-index: -1;
+  transition: translate 0.3s var(--out);
+  translate: var(--fx, -100%) var(--fy, 0);
+}
+.direction-aware-fill.in {
+  color: #fff;
+}
+.direction-aware-fill.in i {
+  translate: 0 0;
+}
+
+/* 18. Outline to solid */
+.outline-to-solid {
+  border: 0;
+  border-radius: 99px;
+  height: 50px;
+  padding: 0 28px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--green);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--green);
+  transition:
+    box-shadow 0.4s var(--out),
+    color 0.3s;
+}
+.outline-to-solid:hover,
+.outline-to-solid:focus-visible {
+  box-shadow: inset 0 0 0 30px var(--green);
+  color: #fff;
+}
+
+/* 19. Breathing glow */
+.breathing-glow {
+  border: 0;
+  border-radius: 14px;
+  height: 52px;
+  padding: 0 28px;
+  background: #7b5cff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  animation: breathing-glow-b 2.4s ease-in-out infinite;
+}
+.breathing-glow:hover {
+  animation-play-state: paused;
+  box-shadow:
+    0 0 0 6px rgb(123 92 255/0.25),
+    0 8px 30px rgb(123 92 255/0.6);
+}
+@keyframes breathing-glow-b {
+  50% {
+    box-shadow:
+      0 0 0 8px rgb(123 92 255/0.15),
+      0 6px 28px rgb(123 92 255/0.55);
+  }
+}
+
+/* 20. Icon slide-in */
+.icon-slide-in {
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 22px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  transition:
+    gap 0.3s var(--out),
+    padding 0.3s var(--out);
+}
+.icon-slide-in svg {
+  width: 0;
+  opacity: 0;
+  translate: -8px 0;
+  transition:
+    width 0.3s var(--out),
+    opacity 0.25s,
+    translate 0.3s var(--out);
+}
+.icon-slide-in:hover,
+.icon-slide-in:focus-visible {
+  gap: 10px;
+}
+.icon-slide-in:hover svg,
+.icon-slide-in:focus-visible svg {
+  width: 20px;
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 21. Label roll */
+.label-roll {
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 26px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  overflow: hidden;
+}
+.label-roll span {
+  display: grid;
+  height: 24px;
+  line-height: 24px;
+}
+.label-roll b {
+  grid-area: 1/1;
+  transition: translate 0.35s var(--out);
+  font-weight: 700;
+}
+.label-roll b + b {
+  translate: 0 120%;
+}
+.label-roll:hover b,
+.label-roll:focus-visible b {
+  translate: 0 -120%;
+}
+.label-roll:hover b + b,
+.label-roll:focus-visible b + b {
+  translate: 0 0;
+}
+
+/* 22. Download drop */
+.download-drop {
+  position: relative;
+  border: 0;
+  border-radius: 99px;
+  height: 52px;
+  width: 190px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  transition:
+    width 0.4s var(--out),
+    background-color 0.3s;
+}
+.download-drop .ic {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+.download-drop .ar {
+  transition: translate 0.35s;
+}
+.download-drop .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 0;
+  background: var(--green);
+}
+.download-drop.go .ar {
+  animation: download-drop-a 0.7s ease-in infinite;
+}
+@keyframes download-drop-a {
+  0% {
+    translate: 0 -14px;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+.download-drop.ok {
+  background: var(--green);
+  color: #fff;
+  width: 150px;
+}
+
+/* 23. Add to cart fly */
+.add-to-cart-fly {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.add-to-cart-fly .cart {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+}
+.add-to-cart-fly .cart b {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+}
+.add-to-cart-fly .cart.bump {
+  animation: add-to-cart-fly-b 0.4s var(--spring);
+}
+@keyframes add-to-cart-fly-b {
+  40% {
+    scale: 1.18 0.9;
+  }
+}
+.add-to-cart-fly .dot {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* 24. Button dots */
+.button-dots {
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  width: 150px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.button-dots .d {
+  display: none;
+  gap: 6px;
+}
+.button-dots .d i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: button-dots-j 0.9s ease-in-out infinite;
+}
+.button-dots .d i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.button-dots .d i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes button-dots-j {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 0.5;
+  }
+  30% {
+    translate: 0 -6px;
+    opacity: 1;
+  }
+}
+.button-dots.busy .t {
+  display: none;
+}
+.button-dots.busy .d {
+  display: flex;
+}
+.button-dots.ok {
+  background: var(--green);
+  color: #fff;
+}
+
+/* 25. Refuse with a reason */
+.refuse-shake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.refuse-shake button {
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 26px;
+  background: var(--s3);
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: not-allowed;
+}
+.refuse-shake button.no {
+  animation: refuse-shake-s 0.4s;
+}
+@keyframes refuse-shake-s {
+  20%,
+  60% {
+    translate: -7px 0;
+  }
+  40%,
+  80% {
+    translate: 7px 0;
+  }
+}
+.refuse-shake p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--red);
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.refuse-shake p.on {
+  opacity: 1;
+  translate: 0 0;
+}
+.refuse-shake label {
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.refuse-shake button.ready {
+  background: var(--pri);
+  color: var(--onpri);
+  cursor: pointer;
+}
+
+/* 26. Resend countdown */
+.resend-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.resend-countdown button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  border-radius: 12px;
+  height: 46px;
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.resend-countdown button:disabled {
+  color: var(--mute);
+  cursor: default;
+}
+.resend-countdown button i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--blue);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* 27. Click again to confirm */
+.click-again-to-confirm {
+  position: relative;
+  border: 0;
+  border-radius: 12px;
+  height: 50px;
+  width: 170px;
+  background: var(--s2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  overflow: hidden;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.click-again-to-confirm span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.click-again-to-confirm.arm {
+  background: var(--red);
+  color: #fff;
+}
+.click-again-to-confirm i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: rgb(255 255 255/0.7);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.click-again-to-confirm.arm i {
+  animation: click-again-to-confirm-t 3s linear forwards;
+}
+@keyframes click-again-to-confirm-t {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* 28. Spinning border */
+@property --spinning-border-a {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.spinning-border {
+  position: relative;
+  border: 0;
+  border-radius: 14px;
+  height: 54px;
+  padding: 0 30px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  isolation: isolate;
+}
+.spinning-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  background: conic-gradient(
+    from var(--spinning-border-a),
+    #ff4d6d,
+    #ffb400,
+    #00a05a,
+    #0a5cff,
+    #7b5cff,
+    #ff4d6d
+  );
+  z-index: -2;
+  animation: spinning-border-r 3s linear infinite;
+}
+.spinning-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--bg);
+  z-index: -1;
+}
+.spinning-border:hover::before {
+  filter: blur(6px);
+}
+@keyframes spinning-border-r {
+  to {
+    --spinning-border-a: 360deg;
+  }
+}
+
+/* 29. Flip to confirm */
+.flip-to-confirm {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 180px;
+  height: 52px;
+  perspective: 600px;
+}
+.flip-to-confirm .in {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--spring);
+}
+.flip-to-confirm .f,
+.flip-to-confirm .k {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  backface-visibility: hidden;
+}
+.flip-to-confirm .f {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.flip-to-confirm .k {
+  background: var(--green);
+  color: #fff;
+  transform: rotateX(180deg);
+}
+.flip-to-confirm[aria-pressed='true'] .in {
+  transform: rotateX(180deg);
+}
+
+/* 30. Round button to pill */
+.fab-to-pill {
+  border: 0;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 28px;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 0;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 6px 20px rgb(10 92 255/0.35);
+  transition:
+    gap 0.35s var(--out),
+    padding 0.35s var(--out);
+}
+.fab-to-pill span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s var(--out);
+}
+.fab-to-pill svg {
+  flex: none;
+  transition: rotate 0.35s var(--out);
+}
+.fab-to-pill:hover,
+.fab-to-pill:focus-visible {
+  gap: 8px;
+  padding: 0 22px 0 18px;
+}
+.fab-to-pill:hover span,
+.fab-to-pill:focus-visible span {
+  max-width: 120px;
+}
+.fab-to-pill:hover svg,
+.fab-to-pill:focus-visible svg {
+  rotate: 90deg;
+}
+
+/* 31. Underline from the centre */
+.underline-from-centre {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 6px 2px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.underline-from-centre::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--out);
+}
+.underline-from-centre:hover::after,
+.underline-from-centre:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* 32. Corner brackets */
+.corner-brackets {
+  position: relative;
+  border: 0;
+  background: none;
+  height: 50px;
+  padding: 0 26px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+}
+.corner-brackets i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  transition:
+    translate 0.3s var(--spring),
+    width 0.3s,
+    height 0.3s;
+}
+.corner-brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  translate: -8px -8px;
+}
+.corner-brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+  translate: 8px -8px;
+}
+.corner-brackets i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+  translate: -8px 8px;
+}
+.corner-brackets i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+  translate: 8px 8px;
+}
+.corner-brackets:hover i,
+.corner-brackets:focus-visible i {
+  translate: 0 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* 33. Letter wave */
+.letter-wave {
+  border: 0;
+  border-radius: 12px;
+  height: 52px;
+  padding: 0 26px;
+  background: var(--amber);
+  color: #1b1400;
+  font-weight: 800;
+  font-size: 17px;
+}
+.letter-wave span {
+  display: inline-block;
+  white-space: pre;
+}
+.letter-wave:hover span,
+.letter-wave:focus-visible span {
+  animation: letter-wave-w 0.5s var(--out) calc(var(--i) * 35ms);
+}
+@keyframes letter-wave-w {
+  40% {
+    translate: 0 -7px;
+  }
+}
+
+/* 34. Gooey button */
+.gooey-button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 180px;
+  height: 56px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+.gooey-button .g {
+  position: absolute;
+  inset: 0;
+  filter: url(#gooey-button-f);
+}
+.gooey-button .g i {
+  position: absolute;
+  border-radius: 28px;
+  background: var(--red);
+}
+.gooey-button .g i:first-child {
+  inset: 0;
+}
+.gooey-button .g i:not(:first-child) {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  top: 15px;
+  left: var(--x);
+  transition: translate 0.6s var(--spring) var(--d);
+}
+.gooey-button:hover .g i:not(:first-child),
+.gooey-button:focus-visible .g i:not(:first-child) {
+  translate: 0 var(--y);
+}
+.gooey-button b {
+  position: relative;
+}
+.gooey-button svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* 35. Circle to fill */
+.circle-to-fill {
+  position: relative;
+  border: 0;
+  background: none;
+  height: 52px;
+  padding: 0 24px 0 62px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  isolation: isolate;
+}
+.circle-to-fill::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--green);
+  z-index: -1;
+  transition: width 0.45s var(--out);
+}
+.circle-to-fill svg {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  color: #fff;
+  transition: translate 0.45s var(--out);
+}
+.circle-to-fill:hover,
+.circle-to-fill:focus-visible {
+  color: #fff;
+}
+.circle-to-fill:hover::before,
+.circle-to-fill:focus-visible::before {
+  width: 100%;
+}
+.circle-to-fill:hover svg,
+.circle-to-fill:focus-visible svg {
+  translate: 4px 0;
+}
+
 </style>
   </head>
   <body style="--c:#e6261f">
@@ -1301,7 +2144,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Buttons</h1>
       <p class="lede">
-        Numbers 1 to 14. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 1 to 35. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1932,6 +2775,461 @@ UI.push({
 }
 UI.at(-1).n = 14;
 UI.at(-1).path = '../components/01-buttons/140-confetti-burst/demo.html';
+/* 15. Gradient drift */
+{
+UI.push({
+  id: 'gradient-drift',
+  title: 'Gradient drift',
+  desc: 'Hover and the colours inside the button slowly slide across to a new blend.',
+  html: `<button class="gradient-drift">Start free trial</button>`,
+});
+
+}
+UI.at(-1).n = 15;
+UI.at(-1).path = '../components/01-buttons/150-gradient-drift/demo.html';
+/* 16. Wipe fill */
+{
+UI.push({
+  id: 'wipe-fill',
+  title: 'Wipe fill',
+  desc: 'Colour wipes in from the left on hover and leaves to the right when you move away.',
+  html: `<button class="wipe-fill">View pricing</button>`,
+});
+
+}
+UI.at(-1).n = 16;
+UI.at(-1).path = '../components/01-buttons/160-wipe-fill/demo.html';
+/* 17. Direction-aware fill */
+{
+UI.push({
+  id: 'direction-aware-fill',
+  title: 'Direction-aware fill',
+  desc: 'The fill slides in from whichever side your pointer entered, and leaves the same way.',
+  html: `<button class="direction-aware-fill"><i></i>Enter from any side</button>`,
+  init(r) {
+    const b = q(r, '.direction-aware-fill'),
+      f = q(b, 'i');
+    const side = (e) => {
+      const o = b.getBoundingClientRect(),
+        x = (e.clientX - o.left) / o.width - 0.5,
+        y = (e.clientY - o.top) / o.height - 0.5;
+      return Math.abs(x) > Math.abs(y)
+        ? [x < 0 ? '-100%' : '100%', '0']
+        : ['0', y < 0 ? '-100%' : '100%'];
+    };
+    const put = ([x, y]) => {
+      b.style.setProperty('--fx', x);
+      b.style.setProperty('--fy', y);
+    };
+    b.addEventListener('pointerenter', (e) => {
+      f.style.transition = 'none';
+      put(side(e));
+      void f.offsetWidth;
+      f.style.transition = '';
+      b.classList.add('in');
+    });
+    b.addEventListener('pointerleave', (e) => {
+      put(side(e));
+      b.classList.remove('in');
+    });
+    b.addEventListener('focus', () => {
+      put(['-100%', '0']);
+      b.classList.add('in');
+    });
+    b.addEventListener('blur', () => b.classList.remove('in'));
+  },
+});
+
+}
+UI.at(-1).n = 17;
+UI.at(-1).path = '../components/01-buttons/170-direction-aware-fill/demo.html';
+/* 18. Outline to solid */
+{
+UI.push({
+  id: 'outline-to-solid',
+  title: 'Outline to solid',
+  desc: 'The thin outline thickens inwards until the whole button is filled.',
+  html: `<button class="outline-to-solid">Join the waitlist</button>`,
+});
+
+}
+UI.at(-1).n = 18;
+UI.at(-1).path = '../components/01-buttons/180-outline-to-solid/demo.html';
+/* 19. Breathing glow */
+{
+UI.push({
+  id: 'breathing-glow',
+  title: 'Breathing glow',
+  desc: 'A soft glow swells and fades around the main call to action, and holds still on hover.',
+  html: `<button class="breathing-glow">Upgrade now</button>`,
+});
+
+}
+UI.at(-1).n = 19;
+UI.at(-1).path = '../components/01-buttons/190-breathing-glow/demo.html';
+/* 20. Icon slide-in */
+{
+UI.push({
+  id: 'icon-slide-in',
+  title: 'Icon slide-in',
+  desc: 'The label makes room and an arrow slides in beside it on hover.',
+  html: `<button class="icon-slide-in">Continue${ic('arR', 20, 2.4)}</button>`,
+});
+
+}
+UI.at(-1).n = 20;
+UI.at(-1).path = '../components/01-buttons/200-icon-slide-in/demo.html';
+/* 21. Label roll */
+{
+UI.push({
+  id: 'label-roll',
+  title: 'Label roll',
+  desc: 'The label rolls up and a second line rolls in from below on hover.',
+  html: `<button class="label-roll"><span><b>Book a demo</b><b aria-hidden="true">Pick a time →</b></span></button>`,
+});
+
+}
+UI.at(-1).n = 21;
+UI.at(-1).path = '../components/01-buttons/210-label-roll/demo.html';
+/* 22. Download drop */
+{
+UI.push({
+  id: 'download-drop',
+  title: 'Download drop',
+  desc: 'The arrow keeps dropping while a bar fills along the bottom, then the button turns green.',
+  html: `<button class="download-drop"><span class="ic"><span class="ar">${ic('arD', 20, 2.4)}</span></span><span class="t">Download</span><span class="bar"></span></button>`,
+  init(r) {
+    const b = q(r, '.download-drop'),
+      t = q(b, '.t'),
+      bar = q(b, '.bar'),
+      ar = q(b, '.ar');
+    let busy = 0;
+    b.onclick = () => {
+      if (busy) return;
+      busy = 1;
+      b.classList.add('go');
+      t.textContent = '0%';
+      let p = 0;
+      const step = () => {
+        p = Math.min(100, p + Math.random() * 14 + 4);
+        bar.style.width = p + '%';
+        t.textContent = Math.round(p) + '%';
+        if (p < 100) return later(160, step);
+        b.classList.remove('go');
+        b.classList.add('ok');
+        ar.innerHTML = ic('check', 20, 2.6);
+        t.textContent = 'Saved';
+        bar.style.width = '0';
+        later(2000, () => {
+          b.classList.remove('ok');
+          ar.innerHTML = ic('arD', 20, 2.4);
+          t.textContent = 'Download';
+          busy = 0;
+        });
+      };
+      step();
+    };
+  },
+});
+
+}
+UI.at(-1).n = 22;
+UI.at(-1).path = '../components/01-buttons/220-download-drop/demo.html';
+/* 23. Add to cart fly */
+{
+UI.push({
+  id: 'add-to-cart-fly',
+  title: 'Add to cart fly',
+  desc: 'A dot arcs from the button into the cart, and the cart bounces as its count goes up.',
+  html: `<div class="add-to-cart-fly"><button class="btn">${ic('plus', 18, 2.4)} Add to cart</button><div class="cart" aria-live="polite">${ic('folder', 24)}<b>0</b></div></div>`,
+  init(r) {
+    const b = q(r, '.btn'),
+      c = q(r, '.cart'),
+      n = q(c, 'b');
+    let k = 0;
+    const land = () => {
+      n.textContent = ++k;
+      replay(c, 'bump');
+    };
+    b.onclick = () => {
+      if (RM) {
+        land();
+        return;
+      }
+      const a = b.getBoundingClientRect(),
+        z = c.getBoundingClientRect(),
+        d = document.createElement('i');
+      d.className = 'dot';
+      d.style.left = a.left + a.width / 2 - 8 + 'px';
+      d.style.top = a.top + a.height / 2 - 8 + 'px';
+      r.append(d);
+      const dx = z.left + z.width / 2 - (a.left + a.width / 2),
+        dy = z.top + z.height / 2 - (a.top + a.height / 2);
+      if (!d.animate) {
+        d.remove();
+        land();
+        return;
+      }
+      const an = d.animate(
+        [
+          { transform: 'translate(0,0) scale(1)' },
+          { transform: `translate(${dx * 0.5}px,${dy - 70}px) scale(1.2)`, offset: 0.5 },
+          { transform: `translate(${dx}px,${dy}px) scale(.5)` },
+        ],
+        { duration: 600, easing: 'cubic-bezier(.3,.6,.4,1)' },
+      );
+      an.onfinish = () => {
+        d.remove();
+        land();
+      };
+    };
+  },
+});
+
+}
+UI.at(-1).n = 23;
+UI.at(-1).path = '../components/01-buttons/230-add-to-cart-fly/demo.html';
+/* 24. Button dots */
+{
+UI.push({
+  id: 'button-dots',
+  title: 'Button dots',
+  desc: 'While saving, the label gives way to three hopping dots, then says Saved.',
+  html: `<button class="button-dots"><span class="t">Save changes</span><span class="d" aria-label="Saving"><i></i><i></i><i></i></span></button>`,
+  init(r) {
+    const b = q(r, '.button-dots'),
+      t = q(b, '.t');
+    b.onclick = () => {
+      if (b.classList.contains('busy')) return;
+      b.classList.add('busy');
+      b.setAttribute('aria-busy', 'true');
+      later(1400, () => {
+        b.classList.remove('busy');
+        b.removeAttribute('aria-busy');
+        b.classList.add('ok');
+        t.textContent = 'Saved';
+        later(1500, () => {
+          b.classList.remove('ok');
+          t.textContent = 'Save changes';
+        });
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 24;
+UI.at(-1).path = '../components/01-buttons/240-button-dots/demo.html';
+/* 25. Refuse with a reason */
+{
+UI.push({
+  id: 'refuse-shake',
+  title: 'Refuse with a reason',
+  desc: 'Clicking a button that is not ready shakes it and says what is missing.',
+  html: `<div class="refuse-shake"><label><input type="checkbox"> I have read the summary</label><button aria-disabled="true">Publish</button><p aria-live="polite">Tick the box first</p></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      c = q(r, 'input'),
+      p = q(r, 'p');
+    c.onchange = () => {
+      b.classList.toggle('ready', c.checked);
+      b.setAttribute('aria-disabled', !c.checked);
+      p.classList.remove('on');
+      b.textContent = 'Publish';
+    };
+    b.onclick = () => {
+      if (!c.checked) {
+        replay(b, 'no');
+        p.classList.add('on');
+        return;
+      }
+      b.textContent = 'Published';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 25;
+UI.at(-1).path = '../components/01-buttons/250-refuse-shake/demo.html';
+/* 26. Resend countdown */
+{
+UI.push({
+  id: 'resend-countdown',
+  title: 'Resend countdown',
+  desc: 'After sending a code, the button waits out a short timer before you can ask again.',
+  html: `<div class="resend-countdown"><span>We sent a code to your email</span><button><i></i><span>Resend code</span></button></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      s = q(b, 'span'),
+      i = q(b, 'i');
+    let t;
+    const run = () => {
+      let n = 10;
+      b.disabled = true;
+      i.style.transition = 'none';
+      i.style.transform = 'scaleX(1)';
+      void i.offsetWidth;
+      i.style.transition = 'transform 10s linear';
+      i.style.transform = 'scaleX(0)';
+      s.textContent = `Resend in ${n}s`;
+      clearInterval(t);
+      t = setInterval(() => {
+        n--;
+        if (n <= 0) {
+          clearInterval(t);
+          b.disabled = false;
+          s.textContent = 'Resend code';
+          return;
+        }
+        s.textContent = `Resend in ${n}s`;
+      }, 1000);
+    };
+    b.onclick = run;
+  },
+});
+
+}
+UI.at(-1).n = 26;
+UI.at(-1).path = '../components/01-buttons/260-resend-countdown/demo.html';
+/* 27. Click again to confirm */
+{
+UI.push({
+  id: 'click-again-to-confirm',
+  title: 'Click again to confirm',
+  desc: 'The first click turns the button red and asks again; it calms down if you wait.',
+  html: `<button class="click-again-to-confirm" aria-live="polite"><span>${ic('bin', 18)}<b>Remove</b></span><i></i></button>`,
+  init(r) {
+    const b = q(r, 'button'),
+      t = q(b, 'b');
+    let tm;
+    const reset = () => {
+      b.classList.remove('arm');
+      t.textContent = 'Remove';
+    };
+    b.onclick = () => {
+      clearTimeout(tm);
+      if (b.classList.contains('arm')) {
+        b.classList.remove('arm');
+        t.textContent = 'Removed';
+        tm = later(1500, reset);
+        return;
+      }
+      b.classList.add('arm');
+      t.textContent = 'Sure?';
+      tm = later(3000, reset);
+    };
+    b.addEventListener('blur', () => {
+      if (b.classList.contains('arm')) {
+        clearTimeout(tm);
+        reset();
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 27;
+UI.at(-1).path = '../components/01-buttons/270-click-again-to-confirm/demo.html';
+/* 28. Spinning border */
+{
+UI.push({
+  id: 'spinning-border',
+  title: 'Spinning border',
+  desc: 'A rainbow edge keeps turning around the button, and blooms into a glow on hover.',
+  html: `<button class="spinning-border">Try the new model</button>`,
+});
+
+}
+UI.at(-1).n = 28;
+UI.at(-1).path = '../components/01-buttons/280-spinning-border/demo.html';
+/* 29. Flip to confirm */
+{
+UI.push({
+  id: 'flip-to-confirm',
+  title: 'Flip to confirm',
+  desc: 'The button tips over like a sign to show its other face.',
+  html: `<button class="flip-to-confirm" aria-pressed="false"><span class="in"><span class="f">${ic('bell', 18)}Subscribe</span><span class="k">${ic('check', 18, 2.6)}Subscribed</span></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 29;
+UI.at(-1).path = '../components/01-buttons/290-flip-to-confirm/demo.html';
+/* 30. Round button to pill */
+{
+UI.push({
+  id: 'fab-to-pill',
+  title: 'Round button to pill',
+  desc: 'A round plus button stretches into a labelled pill when you point at it.',
+  html: `<button class="fab-to-pill" aria-label="New chat">${ic('plus', 24, 2.4)}<span>New chat</span></button>`,
+});
+
+}
+UI.at(-1).n = 30;
+UI.at(-1).path = '../components/01-buttons/300-fab-to-pill/demo.html';
+/* 31. Underline from the centre */
+{
+UI.push({
+  id: 'underline-from-centre',
+  title: 'Underline from the centre',
+  desc: 'A text button whose underline grows out from the middle on hover.',
+  html: `<div class="row"><button class="underline-from-centre">Read the docs</button><button class="underline-from-centre">Changelog</button></div>`,
+});
+
+}
+UI.at(-1).n = 31;
+UI.at(-1).path = '../components/01-buttons/310-underline-from-centre/demo.html';
+/* 32. Corner brackets */
+{
+UI.push({
+  id: 'corner-brackets',
+  title: 'Corner brackets',
+  desc: 'Four corner marks close in around the label like a camera finding focus.',
+  html: `<button class="corner-brackets"><i></i><i></i><i></i><i></i>Take a photo</button>`,
+});
+
+}
+UI.at(-1).n = 32;
+UI.at(-1).path = '../components/01-buttons/320-corner-brackets/demo.html';
+/* 33. Letter wave */
+{
+UI.push({
+  id: 'letter-wave',
+  title: 'Letter wave',
+  desc: 'Each letter of the label hops in turn, like a ripple running through the word.',
+  html: `<button class="letter-wave" aria-label="Let's go">${[..."Let's go!"].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('')}</button>`,
+});
+
+}
+UI.at(-1).n = 33;
+UI.at(-1).path = '../components/01-buttons/330-letter-wave/demo.html';
+/* 34. Gooey button */
+{
+UI.push({
+  id: 'gooey-button',
+  title: 'Gooey button',
+  desc: 'Blobs stretch out of the button and pull back like syrup on hover.',
+  html: `<button class="gooey-button"><span class="g"><i></i><i style="--x:24px;--y:-34px;--d:0s"></i><i style="--x:78px;--y:36px;--d:.06s"></i><i style="--x:130px;--y:-30px;--d:.12s"></i></span><b>Melt me</b><svg aria-hidden="true"><filter id="gooey-button-f"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg></button>`,
+});
+
+}
+UI.at(-1).n = 34;
+UI.at(-1).path = '../components/01-buttons/340-gooey-button/demo.html';
+/* 35. Circle to fill */
+{
+UI.push({
+  id: 'circle-to-fill',
+  title: 'Circle to fill',
+  desc: 'A round icon badge grows sideways until it covers the whole label.',
+  html: `<button class="circle-to-fill">${ic('arR', 24, 2.4)}Get started</button>`,
+});
+
+}
+UI.at(-1).n = 35;
+UI.at(-1).path = '../components/01-buttons/350-circle-to-fill/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */
