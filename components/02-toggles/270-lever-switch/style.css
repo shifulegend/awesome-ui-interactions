@@ -1,0 +1,59 @@
+.lever-switch {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lever-switch button {
+  position: relative;
+  width: 60px;
+  height: 96px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--s3);
+  padding: 0;
+  box-shadow: inset 0 2px 6px rgb(0 0 0/0.25);
+}
+.lever-switch button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.lever-switch .arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 44px;
+  margin-left: -5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #bbb, #eee, #999);
+  transform-origin: 50% 0;
+  rotate: 150deg;
+  transition: rotate 0.35s var(--spring);
+}
+.lever-switch .arm::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  bottom: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.lever-switch button[aria-checked='true'] .arm {
+  rotate: 30deg;
+}
+.lever-switch button[aria-checked='true'] .arm::after {
+  background: var(--green);
+}
+.lever-switch b {
+  font-size: 14px;
+  color: var(--mute);
+}

@@ -1,0 +1,53 @@
+.camera-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.camera-toggle .v {
+  width: 180px;
+  height: 110px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3a6ff7, #8a5cf6);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  transition:
+    filter 0.35s,
+    opacity 0.35s;
+}
+.camera-toggle .v i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(255 255 255/0.85);
+}
+.camera-toggle.off .v {
+  filter: grayscale(1) brightness(0.35);
+}
+.camera-toggle.off .v i {
+  opacity: 0;
+}
+.camera-toggle button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.camera-toggle .sl {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 0.3s;
+}
+.camera-toggle.off button {
+  background: var(--red);
+  color: #fff;
+}
+.camera-toggle.off .sl {
+  stroke-dashoffset: 0;
+}

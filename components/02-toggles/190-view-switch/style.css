@@ -1,0 +1,50 @@
+.view-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.view-switch button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.view-switch button i {
+  display: grid;
+  gap: 3px;
+  width: 22px;
+  height: 22px;
+  grid-template-columns: 1fr 1fr;
+  transition: grid-template-columns 0.35s var(--out);
+}
+.view-switch button i b {
+  background: currentColor;
+  border-radius: 2px;
+  transition: border-radius 0.35s;
+}
+.view-switch[data-v='list'] button i {
+  grid-template-columns: 1fr 0fr;
+  gap: 3px 0;
+}
+.view-switch .l {
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  gap: 8px;
+  transition: none;
+}
+.view-switch .l span {
+  height: 34px;
+  border-radius: 8px;
+  background: var(--s2);
+}
+.view-switch[data-v='list'] .l {
+  grid-template-columns: 128px;
+}
+.view-switch[data-v='list'] .l span {
+  height: 16px;
+}

@@ -1,0 +1,51 @@
+.master-toggle {
+  width: 240px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.master-toggle > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+.master-toggle > div:first-child {
+  border: 0;
+  font-weight: 700;
+}
+.master-toggle button {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: var(--s3);
+  transition: background-color 0.2s;
+}
+.master-toggle button::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.2s var(--out);
+}
+.master-toggle button[aria-checked='true'] {
+  background: var(--green);
+}
+.master-toggle button[aria-checked='true']::after {
+  translate: 16px 0;
+}
+.master-toggle button[aria-checked='mixed'] {
+  background: var(--amber);
+}
+.master-toggle button[aria-checked='mixed']::after {
+  translate: 8px 0;
+}

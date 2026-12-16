@@ -1,0 +1,47 @@
+.repeat-cycle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.repeat-cycle button {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  transition: color 0.2s;
+}
+.repeat-cycle button svg {
+  transition: rotate 0.4s var(--out);
+}
+.repeat-cycle button.spin svg {
+  rotate: 360deg;
+}
+.repeat-cycle[data-m='1'] button,
+.repeat-cycle[data-m='2'] button {
+  color: var(--green);
+}
+.repeat-cycle b {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.repeat-cycle[data-m='2'] b {
+  scale: 1;
+}

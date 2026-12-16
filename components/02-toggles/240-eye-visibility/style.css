@@ -1,0 +1,39 @@
+.eye-visibility {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font:
+    600 16px ui-monospace,
+    monospace;
+}
+.eye-visibility code {
+  min-width: 150px;
+  letter-spacing: 0.08em;
+  transition: filter 0.3s;
+}
+.eye-visibility.hid code {
+  filter: blur(6px);
+}
+.eye-visibility button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  padding: 6px;
+  border-radius: 8px;
+}
+.eye-visibility .lid {
+  transition: d 0.25s;
+}
+.eye-visibility.hid .lid {
+  d: path('M2 12c3 3 6.5 4.5 10 4.5s7-1.5 10-4.5');
+}
+.eye-visibility .pu {
+  transition: opacity 0.15s;
+}
+.eye-visibility.hid .pu {
+  opacity: 0;
+}

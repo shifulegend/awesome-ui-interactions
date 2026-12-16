@@ -1,0 +1,38 @@
+.rocker-switch {
+  width: 70px;
+  height: 96px;
+  border: 0;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--s3);
+  perspective: 300px;
+}
+.rocker-switch span {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(var(--s1) 50%, var(--s2) 50%);
+  transform: rotateX(14deg);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+  box-shadow: 0 2px 6px rgb(0 0 0/0.25);
+  font-size: 13px;
+  font-weight: 800;
+}
+.rocker-switch span b {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.rocker-switch span b:first-child {
+  color: var(--green);
+}
+.rocker-switch span b:last-child {
+  color: var(--mute);
+}
+.rocker-switch[aria-checked='true'] span {
+  transform: rotateX(-14deg);
+  background: linear-gradient(var(--s2) 50%, var(--s1) 50%);
+}

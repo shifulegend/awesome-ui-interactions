@@ -1,0 +1,49 @@
+.guarded-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.guarded-switch .base {
+  position: relative;
+  width: 80px;
+  height: 110px;
+  border-radius: 10px;
+  background: #333;
+  display: grid;
+  place-items: center;
+  perspective: 400px;
+}
+.guarded-switch .tg {
+  width: 16px;
+  height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #aaa, #eee, #999);
+  transform-origin: 50% 100%;
+  rotate: x 0deg;
+  transition: rotate 0.2s;
+  padding: 0;
+}
+.guarded-switch .tg[aria-checked='true'] {
+  rotate: x 40deg;
+  background: linear-gradient(90deg, #c22, #f66, #a11);
+}
+.guarded-switch .cov {
+  position: absolute;
+  inset: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(230 38 31/0.7);
+  transform-origin: 50% 0;
+  transition: rotate 0.4s var(--out);
+  font: 800 10px system-ui;
+  color: #fff;
+  padding: 0;
+  backdrop-filter: blur(1px);
+}
+.guarded-switch.open .cov {
+  rotate: x 120deg;
+}

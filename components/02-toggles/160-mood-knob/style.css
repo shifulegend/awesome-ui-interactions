@@ -1,0 +1,38 @@
+.mood-knob {
+  position: relative;
+  width: 100px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  background: #ffd2d2;
+  transition: background-color 0.35s;
+}
+.mood-knob .k {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  transition:
+    translate 0.4s var(--spring),
+    background-color 0.35s;
+}
+.mood-knob .k svg {
+  display: block;
+}
+.mood-knob .m {
+  transition: d 0.35s;
+}
+.mood-knob[aria-checked='true'] {
+  background: #c9f2d9;
+}
+.mood-knob[aria-checked='true'] .k {
+  translate: 52px 0;
+  background: #2bb673;
+}
+.mood-knob[aria-checked='true'] .m {
+  d: path('M14 23 Q20 29 26 23');
+}

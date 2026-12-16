@@ -1,0 +1,53 @@
+.pull-cord-lamp {
+  position: relative;
+  width: 200px;
+  height: 220px;
+}
+.pull-cord-lamp .shade {
+  position: absolute;
+  left: 50px;
+  top: 10px;
+  width: 100px;
+  height: 60px;
+  background: var(--s3);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  transition: background-color 0.3s;
+}
+.pull-cord-lamp .glow {
+  position: absolute;
+  left: 20px;
+  top: 68px;
+  width: 160px;
+  height: 130px;
+  background: radial-gradient(ellipse at top, rgb(255 200 60/0.55), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pull-cord-lamp.on .glow {
+  opacity: 1;
+}
+.pull-cord-lamp.on .shade {
+  background: var(--amber);
+}
+.pull-cord-lamp .cord {
+  position: absolute;
+  left: 132px;
+  top: 66px;
+  width: 2px;
+  height: 70px;
+  background: var(--mute);
+  transform-origin: top;
+  touch-action: none;
+}
+.pull-cord-lamp .cord button {
+  position: absolute;
+  left: -9px;
+  bottom: -18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}

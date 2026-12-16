@@ -1,0 +1,27 @@
+.light-bulb {
+  border: 0;
+  background: none;
+  padding: 10px;
+  color: var(--mute);
+  border-radius: 50%;
+}
+.light-bulb .gl {
+  fill: transparent;
+  transition: fill 0.3s;
+}
+.light-bulb[aria-pressed='true'] {
+  color: #b07a00;
+}
+.light-bulb[aria-pressed='true'] .gl {
+  fill: #ffd23f;
+}
+.light-bulb[aria-pressed='true'] svg {
+  filter: drop-shadow(0 0 14px rgb(255 200 40/0.9));
+}
+.light-bulb .r {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.light-bulb[aria-pressed='true'] .r {
+  opacity: 1;
+}

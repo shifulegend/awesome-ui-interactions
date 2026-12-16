@@ -1,0 +1,40 @@
+.fan-spin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.fan-spin svg {
+  color: var(--ink);
+}
+.fan-spin .bl {
+  transform-origin: 40px 40px;
+  animation: spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.fan-spin.s1 .bl {
+  animation-play-state: running;
+  animation-duration: 1.2s;
+}
+.fan-spin.s2 .bl {
+  animation-play-state: running;
+  animation-duration: 0.6s;
+}
+.fan-spin.s3 .bl {
+  animation-play-state: running;
+  animation-duration: 0.25s;
+}
+.fan-spin .row button {
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s1);
+  font-weight: 700;
+}
+.fan-spin .row button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}

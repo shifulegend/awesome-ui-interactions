@@ -6,7 +6,7 @@
     <title>Switches and toggles · Awesome UI interactions</title>
     <meta
       name="description"
-      content="6 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="35 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -995,6 +995,1395 @@ main {
   color: var(--mute);
 }
 
+/* 62. Worded switch */
+.worded-switch {
+  position: relative;
+  width: 86px;
+  height: 36px;
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  background: var(--s3);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transition: background-color 0.3s;
+}
+.worded-switch .k {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0/0.25);
+  transition: translate 0.3s var(--out);
+}
+.worded-switch .on,
+.worded-switch .of {
+  position: absolute;
+  top: 0;
+  line-height: 36px;
+  transition: opacity 0.2s;
+}
+.worded-switch .on {
+  left: 13px;
+  color: #fff;
+  opacity: 0;
+}
+.worded-switch .of {
+  right: 12px;
+  color: var(--mute);
+}
+.worded-switch[aria-checked='true'] {
+  background: var(--green);
+}
+.worded-switch[aria-checked='true'] .k {
+  translate: 50px 0;
+}
+.worded-switch[aria-checked='true'] .on {
+  opacity: 1;
+}
+.worded-switch[aria-checked='true'] .of {
+  opacity: 0;
+}
+
+/* 63. Pull-cord lamp */
+.pull-cord-lamp {
+  position: relative;
+  width: 200px;
+  height: 220px;
+}
+.pull-cord-lamp .shade {
+  position: absolute;
+  left: 50px;
+  top: 10px;
+  width: 100px;
+  height: 60px;
+  background: var(--s3);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  transition: background-color 0.3s;
+}
+.pull-cord-lamp .glow {
+  position: absolute;
+  left: 20px;
+  top: 68px;
+  width: 160px;
+  height: 130px;
+  background: radial-gradient(ellipse at top, rgb(255 200 60/0.55), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pull-cord-lamp.on .glow {
+  opacity: 1;
+}
+.pull-cord-lamp.on .shade {
+  background: var(--amber);
+}
+.pull-cord-lamp .cord {
+  position: absolute;
+  left: 132px;
+  top: 66px;
+  width: 2px;
+  height: 70px;
+  background: var(--mute);
+  transform-origin: top;
+  touch-action: none;
+}
+.pull-cord-lamp .cord button {
+  position: absolute;
+  left: -9px;
+  bottom: -18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+/* 64. Rocker switch */
+.rocker-switch {
+  width: 70px;
+  height: 96px;
+  border: 0;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--s3);
+  perspective: 300px;
+}
+.rocker-switch span {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(var(--s1) 50%, var(--s2) 50%);
+  transform: rotateX(14deg);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+  box-shadow: 0 2px 6px rgb(0 0 0/0.25);
+  font-size: 13px;
+  font-weight: 800;
+}
+.rocker-switch span b {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.rocker-switch span b:first-child {
+  color: var(--green);
+}
+.rocker-switch span b:last-child {
+  color: var(--mute);
+}
+.rocker-switch[aria-checked='true'] span {
+  transform: rotateX(-14deg);
+  background: linear-gradient(var(--s2) 50%, var(--s1) 50%);
+}
+
+/* 65. Power ring */
+.power-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  transition:
+    color 0.3s,
+    box-shadow 0.4s,
+    background-color 0.3s;
+}
+.power-ring svg {
+  transition: scale 0.2s;
+}
+.power-ring:active svg {
+  scale: 0.9;
+}
+.power-ring[aria-pressed='true'] {
+  color: #fff;
+  background: var(--green);
+  box-shadow:
+    0 0 0 6px rgb(0 160 90/0.18),
+    0 0 30px rgb(0 160 90/0.55);
+}
+
+/* 66. Padlock toggle */
+.padlock-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.padlock-toggle button {
+  width: 70px;
+  height: 70px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.padlock-toggle .sh {
+  transition:
+    translate 0.3s var(--spring),
+    rotate 0.3s var(--spring);
+  transform-origin: 16px 11px;
+}
+.padlock-toggle button[aria-pressed='false'] .sh {
+  translate: 0 -3px;
+  rotate: 30deg;
+}
+.padlock-toggle button[aria-pressed='false'] {
+  color: var(--amber);
+}
+.padlock-toggle button.no {
+  animation: refuse 0s;
+}
+
+/* 67. Signal arcs */
+.signal-arcs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+}
+.signal-arcs svg path {
+  transition:
+    opacity 0.25s calc(var(--i) * 90ms),
+    stroke 0.25s;
+}
+.signal-arcs svg path {
+  opacity: 0.18;
+}
+.signal-arcs.on svg path {
+  opacity: 1;
+  stroke: var(--blue);
+}
+.signal-arcs b {
+  display: block;
+  font-size: 15px;
+}
+.signal-arcs small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.signal-arcs button {
+  margin-left: 6px;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--s3);
+  position: relative;
+  padding: 0;
+  transition: background-color 0.25s;
+}
+.signal-arcs button::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.25s var(--out);
+}
+.signal-arcs.on button {
+  background: var(--blue);
+}
+.signal-arcs.on button::after {
+  translate: 20px 0;
+}
+
+/* 68. Flight mode */
+.flight-mode {
+  position: relative;
+  width: 110px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  background: var(--s3);
+  overflow: hidden;
+  transition: background-color 0.35s;
+}
+.flight-mode .k {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  transition:
+    translate 0.45s var(--out),
+    color 0.3s;
+}
+.flight-mode .k svg {
+  transition: rotate 0.45s var(--out);
+}
+.flight-mode i {
+  position: absolute;
+  top: 21px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(255 255 255/0.7);
+  width: 14px;
+  opacity: 0;
+}
+.flight-mode[aria-checked='true'] {
+  background: var(--amber);
+}
+.flight-mode[aria-checked='true'] .k {
+  translate: 66px 0;
+  color: var(--amber);
+}
+.flight-mode[aria-checked='true'] .k svg {
+  rotate: 90deg;
+}
+.flight-mode[aria-checked='true'] i {
+  animation: flight-mode-t 0.45s var(--out);
+}
+@keyframes flight-mode-t {
+  0% {
+    left: 10px;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    left: 70px;
+    opacity: 0;
+  }
+}
+
+/* 69. Gooey switch */
+.gooey-switch {
+  position: relative;
+  width: 96px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.gooey-switch .g {
+  position: absolute;
+  inset: 0;
+  filter: url(#gooey-switch-f);
+}
+.gooey-switch .g i {
+  position: absolute;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mute);
+  transition:
+    left 0.5s var(--out),
+    background-color 0.3s;
+}
+.gooey-switch .g i:first-child {
+  left: 4px;
+}
+.gooey-switch .g i:last-child {
+  left: 4px;
+  transition-delay: 0.08s;
+}
+.gooey-switch .tr {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 2px solid var(--s3);
+}
+.gooey-switch[aria-checked='true'] .g i {
+  left: 56px;
+  background: var(--blue);
+}
+.gooey-switch[aria-checked='true'] .g i:first-child {
+  transition-delay: 0.08s;
+}
+.gooey-switch[aria-checked='true'] .g i:last-child {
+  transition-delay: 0s;
+}
+.gooey-switch svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* 70. Soft switch */
+.soft-switch {
+  position: relative;
+  width: 96px;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  padding: 0;
+  background: var(--card);
+  box-shadow:
+    inset 4px 4px 8px light-dark(#d4d4dc, #080a0e),
+    inset -4px -4px 8px light-dark(#fff, #1f242d);
+}
+.soft-switch .k {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow:
+    4px 4px 8px light-dark(#cfcfd7, #06080b),
+    -3px -3px 6px light-dark(#fff, #232a34);
+  display: grid;
+  place-items: center;
+  transition: translate 0.35s var(--out);
+}
+.soft-switch .k i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--s3);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.soft-switch[aria-checked='true'] .k {
+  translate: 50px 0;
+}
+.soft-switch[aria-checked='true'] .k i {
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+/* 71. Mood knob */
+.mood-knob {
+  position: relative;
+  width: 100px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  background: #ffd2d2;
+  transition: background-color 0.35s;
+}
+.mood-knob .k {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  transition:
+    translate 0.4s var(--spring),
+    background-color 0.35s;
+}
+.mood-knob .k svg {
+  display: block;
+}
+.mood-knob .m {
+  transition: d 0.35s;
+}
+.mood-knob[aria-checked='true'] {
+  background: #c9f2d9;
+}
+.mood-knob[aria-checked='true'] .k {
+  translate: 52px 0;
+  background: #2bb673;
+}
+.mood-knob[aria-checked='true'] .m {
+  d: path('M14 23 Q20 29 26 23');
+}
+
+/* 72. Rotary switch */
+.rotary-switch {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mute);
+}
+.rotary-switch button {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 0;
+  background: radial-gradient(circle at 35% 30%, var(--s1), var(--s3));
+  box-shadow: 0 4px 12px rgb(0 0 0/0.2);
+  position: relative;
+  rotate: -45deg;
+  transition: rotate 0.35s var(--spring);
+}
+.rotary-switch button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 6px;
+  height: 26px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.rotary-switch button[aria-checked='true'] {
+  rotate: 45deg;
+}
+.rotary-switch b.on {
+  color: var(--green);
+}
+
+/* 73. Pending switch */
+.pending-switch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pending-switch button {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  background: var(--s3);
+  transition: background-color 0.25s;
+}
+.pending-switch .k {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  transition: translate 0.25s var(--out);
+}
+.pending-switch .k i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.pending-switch button[aria-checked='true'] {
+  background: var(--blue);
+}
+.pending-switch button[aria-checked='true'] .k {
+  translate: 24px 0;
+}
+.pending-switch button[aria-busy='true'] .k {
+  translate: 12px 0;
+}
+.pending-switch button[aria-busy='true'] .k i {
+  display: block;
+}
+.pending-switch button[aria-busy='true'] {
+  background: var(--s2);
+}
+.pending-switch small {
+  font-size: 13px;
+  color: var(--mute);
+  min-width: 96px;
+}
+
+/* 74. Grid and list switch */
+.view-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.view-switch button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.view-switch button i {
+  display: grid;
+  gap: 3px;
+  width: 22px;
+  height: 22px;
+  grid-template-columns: 1fr 1fr;
+  transition: grid-template-columns 0.35s var(--out);
+}
+.view-switch button i b {
+  background: currentColor;
+  border-radius: 2px;
+  transition: border-radius 0.35s;
+}
+.view-switch[data-v='list'] button i {
+  grid-template-columns: 1fr 0fr;
+  gap: 3px 0;
+}
+.view-switch .l {
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  gap: 8px;
+  transition: none;
+}
+.view-switch .l span {
+  height: 34px;
+  border-radius: 8px;
+  background: var(--s2);
+}
+.view-switch[data-v='list'] .l {
+  grid-template-columns: 128px;
+}
+.view-switch[data-v='list'] .l span {
+  height: 16px;
+}
+
+/* 75. Light bulb */
+.light-bulb {
+  border: 0;
+  background: none;
+  padding: 10px;
+  color: var(--mute);
+  border-radius: 50%;
+}
+.light-bulb .gl {
+  fill: transparent;
+  transition: fill 0.3s;
+}
+.light-bulb[aria-pressed='true'] {
+  color: #b07a00;
+}
+.light-bulb[aria-pressed='true'] .gl {
+  fill: #ffd23f;
+}
+.light-bulb[aria-pressed='true'] svg {
+  filter: drop-shadow(0 0 14px rgb(255 200 40/0.9));
+}
+.light-bulb .r {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.light-bulb[aria-pressed='true'] .r {
+  opacity: 1;
+}
+
+/* 76. Fan speed */
+.fan-spin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.fan-spin svg {
+  color: var(--ink);
+}
+.fan-spin .bl {
+  transform-origin: 40px 40px;
+  animation: spin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+.fan-spin.s1 .bl {
+  animation-play-state: running;
+  animation-duration: 1.2s;
+}
+.fan-spin.s2 .bl {
+  animation-play-state: running;
+  animation-duration: 0.6s;
+}
+.fan-spin.s3 .bl {
+  animation-play-state: running;
+  animation-duration: 0.25s;
+}
+.fan-spin .row button {
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s1);
+  font-weight: 700;
+}
+.fan-spin .row button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+/* 77. Mic mute */
+.mic-mute {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.mic-mute .sl {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+.mic-mute[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+}
+.mic-mute[aria-pressed='true'] .sl {
+  stroke-dashoffset: 0;
+}
+
+/* 78. Camera toggle */
+.camera-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.camera-toggle .v {
+  width: 180px;
+  height: 110px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3a6ff7, #8a5cf6);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  transition:
+    filter 0.35s,
+    opacity 0.35s;
+}
+.camera-toggle .v i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(255 255 255/0.85);
+}
+.camera-toggle.off .v {
+  filter: grayscale(1) brightness(0.35);
+}
+.camera-toggle.off .v i {
+  opacity: 0;
+}
+.camera-toggle button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.camera-toggle .sl {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  transition: stroke-dashoffset 0.3s;
+}
+.camera-toggle.off button {
+  background: var(--red);
+  color: #fff;
+}
+.camera-toggle.off .sl {
+  stroke-dashoffset: 0;
+}
+
+/* 79. Blinking eye */
+.eye-visibility {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font:
+    600 16px ui-monospace,
+    monospace;
+}
+.eye-visibility code {
+  min-width: 150px;
+  letter-spacing: 0.08em;
+  transition: filter 0.3s;
+}
+.eye-visibility.hid code {
+  filter: blur(6px);
+}
+.eye-visibility button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  padding: 6px;
+  border-radius: 8px;
+}
+.eye-visibility .lid {
+  transition: d 0.25s;
+}
+.eye-visibility.hid .lid {
+  d: path('M2 12c3 3 6.5 4.5 10 4.5s7-1.5 10-4.5');
+}
+.eye-visibility .pu {
+  transition: opacity 0.15s;
+}
+.eye-visibility.hid .pu {
+  opacity: 0;
+}
+
+/* 80. Format toggles */
+.format-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+.format-toolbar [role='toolbar'] {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--s2);
+}
+.format-toolbar button {
+  width: 38px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font:
+    700 16px Georgia,
+    serif;
+  color: var(--ink);
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
+}
+.format-toolbar button:active {
+  scale: 0.9;
+}
+.format-toolbar button[aria-pressed='true'] {
+  background: var(--card);
+  box-shadow: var(--sh);
+  color: var(--blue);
+}
+.format-toolbar p {
+  margin: 0;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+/* 81. Master toggle */
+.master-toggle {
+  width: 240px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.master-toggle > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+.master-toggle > div:first-child {
+  border: 0;
+  font-weight: 700;
+}
+.master-toggle button {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: var(--s3);
+  transition: background-color 0.2s;
+}
+.master-toggle button::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.2s var(--out);
+}
+.master-toggle button[aria-checked='true'] {
+  background: var(--green);
+}
+.master-toggle button[aria-checked='true']::after {
+  translate: 16px 0;
+}
+.master-toggle button[aria-checked='mixed'] {
+  background: var(--amber);
+}
+.master-toggle button[aria-checked='mixed']::after {
+  translate: 8px 0;
+}
+
+/* 82. Lever switch */
+.lever-switch {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lever-switch button {
+  position: relative;
+  width: 60px;
+  height: 96px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--s3);
+  padding: 0;
+  box-shadow: inset 0 2px 6px rgb(0 0 0/0.25);
+}
+.lever-switch button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.lever-switch .arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 44px;
+  margin-left: -5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #bbb, #eee, #999);
+  transform-origin: 50% 0;
+  rotate: 150deg;
+  transition: rotate 0.35s var(--spring);
+}
+.lever-switch .arm::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  bottom: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.lever-switch button[aria-checked='true'] .arm {
+  rotate: 30deg;
+}
+.lever-switch button[aria-checked='true'] .arm::after {
+  background: var(--green);
+}
+.lever-switch b {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* 83. Theme reveal */
+.theme-reveal {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.theme-reveal .pg {
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  background: #fff;
+  color: #111;
+}
+.theme-reveal .pg.dk {
+  background: #12141a;
+  color: #eee;
+  clip-path: circle(0 at 190px 26px);
+  transition: clip-path 0.6s var(--out);
+}
+.theme-reveal.dark .pg.dk {
+  clip-path: circle(300px at 190px 26px);
+}
+.theme-reveal .pg i {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: currentColor;
+  opacity: 0.2;
+  margin: 9px 0;
+}
+.theme-reveal .pg i:first-child {
+  width: 60%;
+  opacity: 0.6;
+  height: 12px;
+}
+.theme-reveal button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--amber);
+  color: #111;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+/* 84. Privacy blur */
+.blur-privacy {
+  width: 240px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.blur-privacy header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.blur-privacy dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+.blur-privacy dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    filter 0.35s,
+    opacity 0.35s;
+}
+.blur-privacy.priv dd {
+  filter: blur(7px);
+  opacity: 0.7;
+}
+.blur-privacy button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* 85. Liquid fill switch */
+.liquid-fill-switch {
+  position: relative;
+  width: 96px;
+  height: 44px;
+  border: 2px solid var(--blue);
+  border-radius: 22px;
+  padding: 0;
+  background: var(--card);
+  overflow: hidden;
+}
+.liquid-fill-switch .w {
+  position: absolute;
+  left: -10%;
+  bottom: -100%;
+  width: 220%;
+  height: 200%;
+  background: var(--blue);
+  border-radius: 42%;
+  transition: bottom 0.7s var(--out);
+  animation: spin 5s linear infinite;
+}
+.liquid-fill-switch[aria-checked='true'] .w {
+  bottom: -58%;
+}
+.liquid-fill-switch .k {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--card);
+  transition:
+    translate 0.4s var(--out),
+    background-color 0.3s;
+}
+.liquid-fill-switch[aria-checked='true'] .k {
+  translate: 52px 0;
+  background: #fff;
+}
+
+/* 86. DIP switches */
+.dip-switches {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.dip-switches .bank {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #c62828;
+}
+.dip-switches button {
+  width: 20px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: #efefef;
+  border-radius: 2px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.dip-switches button::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 18px;
+  bottom: 3px;
+  background: #444;
+  border-radius: 2px;
+  transition: bottom 0.12s;
+}
+.dip-switches button[aria-checked='true']::after {
+  bottom: 23px;
+}
+.dip-switches .n {
+  display: flex;
+  gap: 6px;
+  font:
+    700 10px ui-monospace,
+    monospace;
+  color: var(--mute);
+}
+.dip-switches .n span {
+  width: 20px;
+  text-align: center;
+}
+.dip-switches output {
+  font:
+    700 18px ui-monospace,
+    monospace;
+}
+
+/* 87. Repeat cycle */
+.repeat-cycle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.repeat-cycle button {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  transition: color 0.2s;
+}
+.repeat-cycle button svg {
+  transition: rotate 0.4s var(--out);
+}
+.repeat-cycle button.spin svg {
+  rotate: 360deg;
+}
+.repeat-cycle[data-m='1'] button,
+.repeat-cycle[data-m='2'] button {
+  color: var(--green);
+}
+.repeat-cycle b {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.repeat-cycle[data-m='2'] b {
+  scale: 1;
+}
+
+/* 88. Billing period */
+.billing-period {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.billing-period .sw {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--s2);
+}
+.billing-period .sw::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 96px;
+  bottom: 4px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  transition: translate 0.3s var(--out);
+}
+.billing-period.y .sw::before {
+  translate: 96px 0;
+}
+.billing-period .sw button {
+  position: relative;
+  width: 96px;
+  height: 34px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.billing-period em {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font: 800 10px system-ui;
+  font-style: normal;
+  rotate: 8deg;
+  scale: 0.6;
+  opacity: 0;
+  transition: 0.3s var(--spring);
+}
+.billing-period.y em {
+  scale: 1;
+  opacity: 1;
+}
+.billing-period .p {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.billing-period .p small {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* 89. Coin flip switch */
+.coin-flip-switch {
+  position: relative;
+  width: 100px;
+  height: 46px;
+  border: 0;
+  border-radius: 23px;
+  padding: 0;
+  background: var(--s3);
+  perspective: 200px;
+  transition: background-color 0.3s;
+}
+.coin-flip-switch .c {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 36px;
+  height: 36px;
+  transform-style: preserve-3d;
+  transition:
+    translate 0.5s var(--out),
+    rotate 0.5s var(--out);
+}
+.coin-flip-switch .c i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 13px system-ui;
+  font-style: normal;
+  backface-visibility: hidden;
+  background: #d9d9d9;
+  color: #555;
+}
+.coin-flip-switch .c i + i {
+  rotate: y 180deg;
+  background: #ffcd3c;
+  color: #8a5a00;
+}
+.coin-flip-switch[aria-checked='true'] {
+  background: #ffe9a8;
+}
+.coin-flip-switch[aria-checked='true'] .c {
+  translate: 54px 0;
+  rotate: y 180deg;
+}
+
+/* 90. Guarded switch */
+.guarded-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.guarded-switch .base {
+  position: relative;
+  width: 80px;
+  height: 110px;
+  border-radius: 10px;
+  background: #333;
+  display: grid;
+  place-items: center;
+  perspective: 400px;
+}
+.guarded-switch .tg {
+  width: 16px;
+  height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #aaa, #eee, #999);
+  transform-origin: 50% 100%;
+  rotate: x 0deg;
+  transition: rotate 0.2s;
+  padding: 0;
+}
+.guarded-switch .tg[aria-checked='true'] {
+  rotate: x 40deg;
+  background: linear-gradient(90deg, #c22, #f66, #a11);
+}
+.guarded-switch .cov {
+  position: absolute;
+  inset: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(230 38 31/0.7);
+  transform-origin: 50% 0;
+  transition: rotate 0.4s var(--out);
+  font: 800 10px system-ui;
+  color: #fff;
+  padding: 0;
+  backdrop-filter: blur(1px);
+}
+.guarded-switch.open .cov {
+  rotate: x 120deg;
+}
+
 </style>
   </head>
   <body style="--c:#0a5cff">
@@ -1002,7 +2391,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Switches and toggles</h1>
       <p class="lede">
-        Numbers 56 to 61. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 56 to 90. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1321,6 +2710,682 @@ UI.push({
 }
 UI.at(-1).n = 61;
 UI.at(-1).path = '../components/02-toggles/060-bell-mute/demo.html';
+/* 62. Worded switch */
+{
+UI.push({
+  id: 'worded-switch',
+  title: 'Worded switch',
+  desc: 'The track spells out ON or OFF on the side the knob leaves empty.',
+  html: `<div class="row"><span>Auto-save</span><button class="worded-switch" role="switch" aria-checked="false" aria-label="Auto-save"><span class="on" aria-hidden="true">ON</span><span class="of" aria-hidden="true">OFF</span><span class="k"></span></button></div>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 62;
+UI.at(-1).path = '../components/02-toggles/070-worded-switch/demo.html';
+/* 63. Pull-cord lamp */
+{
+UI.push({
+  id: 'pull-cord-lamp',
+  title: 'Pull-cord lamp',
+  desc: 'Tug the cord down and let go to switch the lamp on or off.',
+  html: `<div class="pull-cord-lamp"><div class="glow"></div><div class="shade"></div><div class="cord"><button role="switch" aria-checked="false" aria-label="Lamp"></button></div></div>`,
+  init(r) {
+    const w = q(r, '.pull-cord-lamp'),
+      c = q(w, '.cord'),
+      b = q(c, 'button');
+    let y0,
+      dy = 0;
+    const flip = () => {
+      const on = !w.classList.contains('on');
+      w.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on);
+    };
+    drag(b, {
+      down: (e) => {
+        y0 = e.clientY;
+        dy = 0;
+      },
+      move: (e) => {
+        dy = clamp(e.clientY - y0, 0, 50);
+        c.style.height = 70 + dy + 'px';
+      },
+      up: () => {
+        if (dy > 25 || dy == 0) flip();
+        c.style.transition = 'height .4s var(--spring)';
+        c.style.height = '70px';
+        later(400, () => (c.style.transition = ''));
+      },
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key == ' ' || e.key == 'Enter') {
+        e.preventDefault();
+        flip();
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 63;
+UI.at(-1).path = '../components/02-toggles/080-pull-cord-lamp/demo.html';
+/* 64. Rocker switch */
+{
+UI.push({
+  id: 'rocker-switch',
+  title: 'Rocker switch',
+  desc: 'A chunky wall-style switch that rocks between its top and bottom halves.',
+  html: `<button class="rocker-switch" role="switch" aria-checked="false" aria-label="Heater"><span><b aria-hidden="true">I</b><b aria-hidden="true">O</b></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 64;
+UI.at(-1).path = '../components/02-toggles/090-rocker-switch/demo.html';
+/* 65. Power ring */
+{
+UI.push({
+  id: 'power-ring',
+  title: 'Power ring',
+  desc: 'A round power button that lights up green with a halo when it is on.',
+  html: `<button class="power-ring" aria-pressed="false" aria-label="Power"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 65;
+UI.at(-1).path = '../components/02-toggles/100-power-ring/demo.html';
+/* 66. Padlock toggle */
+{
+UI.push({
+  id: 'padlock-toggle',
+  title: 'Padlock toggle',
+  desc: 'The shackle springs up and swings open when you unlock, and clicks shut again.',
+  html: `<div class="padlock-toggle"><button aria-pressed="true" aria-label="Locked"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span aria-live="polite">Editing locked</span></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      s = q(r, 'span');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') != 'true';
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', on ? 'Locked' : 'Unlocked');
+      s.textContent = on ? 'Editing locked' : 'Anyone can edit';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 66;
+UI.at(-1).path = '../components/02-toggles/110-padlock-toggle/demo.html';
+/* 67. Signal arcs */
+{
+UI.push({
+  id: 'signal-arcs',
+  title: 'Signal arcs',
+  desc: 'Turning Wi-Fi on lights the signal arcs one by one from the dot outwards.',
+  html: `<div class="signal-arcs"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path style="--i:0" d="M12 19h.01"/><path style="--i:1" d="M8.5 15.5a5 5 0 0 1 7 0"/><path style="--i:2" d="M5 12a10 10 0 0 1 14 0"/><path style="--i:3" d="M1.5 8.5a15 15 0 0 1 21 0"/></svg><div><b>Wi-Fi</b><small aria-live="polite">Off</small></div><button role="switch" aria-checked="false" aria-label="Wi-Fi"></button></div>`,
+  init(r) {
+    const w = q(r, '.signal-arcs'),
+      b = q(w, 'button'),
+      s = q(w, 'small');
+    b.onclick = () => {
+      const on = !w.classList.contains('on');
+      w.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on);
+      s.textContent = on ? 'Home network' : 'Off';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 67;
+UI.at(-1).path = '../components/02-toggles/120-signal-arcs/demo.html';
+/* 68. Flight mode */
+{
+UI.push({
+  id: 'flight-mode',
+  title: 'Flight mode',
+  desc: 'The knob carries a little plane across the track, which turns to face the way it flies.',
+  html: `<button class="flight-mode" role="switch" aria-checked="false" aria-label="Flight mode"><i style="top:14px"></i><i style="top:28px;animation-delay:.05s"></i><span class="k"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 68;
+UI.at(-1).path = '../components/02-toggles/130-flight-mode/demo.html';
+/* 69. Gooey switch */
+{
+UI.push({
+  id: 'gooey-switch',
+  title: 'Gooey switch',
+  desc: 'The knob stretches like a drop of liquid as it slides, then pulls itself back into a ball.',
+  html: `<button class="gooey-switch" role="switch" aria-checked="false" aria-label="Notifications"><span class="tr"></span><span class="g"><i></i><i></i></span><svg aria-hidden="true"><filter id="gooey-switch-f"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 69;
+UI.at(-1).path = '../components/02-toggles/140-gooey-switch/demo.html';
+/* 70. Soft switch */
+{
+UI.push({
+  id: 'soft-switch',
+  title: 'Soft switch',
+  desc: 'A pressed-in track and a raised knob, with a small light that glows when on.',
+  html: `<button class="soft-switch" role="switch" aria-checked="false" aria-label="Night light"><span class="k"><i></i></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 70;
+UI.at(-1).path = '../components/02-toggles/150-soft-switch/demo.html';
+/* 71. Mood knob */
+{
+UI.push({
+  id: 'mood-knob',
+  title: 'Mood knob',
+  desc: 'The knob has a face that frowns when off and smiles once you switch it on.',
+  html: `<button class="mood-knob" role="switch" aria-checked="false" aria-label="Happy mode"><span class="k"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 15v2M26 15v2"/><path class="m" d="M14 27 Q20 21 26 27"/></svg></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 71;
+UI.at(-1).path = '../components/02-toggles/160-mood-knob/demo.html';
+/* 72. Rotary switch */
+{
+UI.push({
+  id: 'rotary-switch',
+  title: 'Rotary switch',
+  desc: 'A round dial that clicks a quarter turn between two labelled positions.',
+  html: `<div class="rotary-switch"><b class="of on">OFF</b><button role="switch" aria-checked="false" aria-label="Oven"></button><b class="o">ON</b></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      o = q(r, '.o'),
+      f = q(r, '.of');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-checked') != 'true';
+      b.setAttribute('aria-checked', on);
+      o.classList.toggle('on', on);
+      f.classList.toggle('on', !on);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 72;
+UI.at(-1).path = '../components/02-toggles/170-rotary-switch/demo.html';
+/* 73. Pending switch */
+{
+UI.push({
+  id: 'pending-switch',
+  title: 'Pending switch',
+  desc: 'The knob waits halfway with a spinner until the change is saved, then finishes the slide.',
+  html: `<div class="pending-switch"><span>Public profile</span><button role="switch" aria-checked="false" aria-label="Public profile"><span class="k"><i></i></span></button><small aria-live="polite"></small></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      s = q(r, 'small');
+    b.onclick = () => {
+      if (b.getAttribute('aria-busy') == 'true') return;
+      const to = b.getAttribute('aria-checked') != 'true';
+      b.setAttribute('aria-busy', 'true');
+      s.textContent = 'Saving…';
+      later(1100, () => {
+        b.removeAttribute('aria-busy');
+        b.setAttribute('aria-checked', to);
+        s.textContent = to ? 'Visible to all' : 'Only you';
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 73;
+UI.at(-1).path = '../components/02-toggles/180-pending-switch/demo.html';
+/* 74. Grid and list switch */
+{
+UI.push({
+  id: 'view-switch',
+  title: 'Grid and list switch',
+  desc: 'The icon rearranges its own squares into rows as the content below switches layout.',
+  html: `<div class="view-switch" data-v="grid"><button aria-label="Show as list" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button><div class="l">${'<span></span>'.repeat(4)}</div></div>`,
+  init(r) {
+    const w = q(r, '.view-switch'),
+      b = q(w, 'button'),
+      l = q(w, '.l');
+    b.onclick = () => {
+      const list = w.dataset.v == 'grid';
+      const f = qa(l, 'span').map((s) => s.getBoundingClientRect());
+      w.dataset.v = list ? 'list' : 'grid';
+      b.setAttribute('aria-pressed', list);
+      b.setAttribute('aria-label', list ? 'Show as grid' : 'Show as list');
+      if (RM) return;
+      qa(l, 'span').forEach((s, i) => {
+        const t = s.getBoundingClientRect();
+        if (!s.animate) return;
+        s.animate(
+          [
+            {
+              transform: `translate(${f[i].left - t.left}px,${f[i].top - t.top}px) scale(${f[i].width / t.width},${f[i].height / t.height})`,
+              transformOrigin: '0 0',
+            },
+            { transform: 'none', transformOrigin: '0 0' },
+          ],
+          { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' },
+        );
+      });
+    };
+  },
+});
+
+}
+UI.at(-1).n = 74;
+UI.at(-1).path = '../components/02-toggles/190-view-switch/demo.html';
+/* 75. Light bulb */
+{
+UI.push({
+  id: 'light-bulb',
+  title: 'Light bulb',
+  desc: 'Click the bulb and it fills with warm light and sends out a few rays.',
+  html: `<button class="light-bulb" aria-pressed="false" aria-label="Light"><svg viewBox="0 0 48 48" width="96" height="96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="gl" d="M24 8a11 11 0 0 0-6 20.2c1.2.9 2 2.2 2 3.8v1h8v-1c0-1.6.8-2.9 2-3.8A11 11 0 0 0 24 8z"/><path d="M20 37h8M21 41h6"/><path class="r" d="M24 2v2M9 9l1.5 1.5M39 9l-1.5 1.5M4 22h2M42 22h2"/></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 75;
+UI.at(-1).path = '../components/02-toggles/200-light-bulb/demo.html';
+/* 76. Fan speed */
+{
+UI.push({
+  id: 'fan-spin',
+  title: 'Fan speed',
+  desc: 'Pick a speed and the blades spin up or slow down to match.',
+  html: `<div class="fan-spin"><svg viewBox="0 0 80 80" width="96" height="96" aria-hidden="true"><g class="bl" fill="currentColor">${[0, 120, 240].map((a) => `<path transform="rotate(${a} 40 40)" d="M40 40C36 26 38 12 46 10c6-1 7 8 3 16-2 5-6 10-9 14z"/>`).join('')}</g><circle cx="40" cy="40" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="3"/></svg><div class="row" role="group" aria-label="Fan speed">${['Off', '1', '2', '3'].map((t, i) => `<button aria-pressed="${i == 0}" data-s="${i}">${t}</button>`).join('')}</div></div>`,
+  init(r) {
+    const w = q(r, '.fan-spin'),
+      bs = qa(w, '.row button');
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          bs.forEach((x) => x.setAttribute('aria-pressed', x == b));
+          w.className = 'fan-spin' + (b.dataset.s > 0 ? ' s' + b.dataset.s : '');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 76;
+UI.at(-1).path = '../components/02-toggles/210-fan-spin/demo.html';
+/* 77. Mic mute */
+{
+UI.push({
+  id: 'mic-mute',
+  title: 'Mic mute',
+  desc: 'Muting draws a slash across the microphone and turns the button red.',
+  html: `<button class="mic-mute" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 3l17 18"/></svg></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 77;
+UI.at(-1).path = '../components/02-toggles/220-mic-mute/demo.html';
+/* 78. Camera toggle */
+{
+UI.push({
+  id: 'camera-toggle',
+  title: 'Camera toggle',
+  desc: 'Turning the camera off fades the preview to dark and strikes through the icon.',
+  html: `<div class="camera-toggle"><div class="v"><i></i></div><button aria-pressed="false" aria-label="Turn camera off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/><path class="sl" d="M2 3l20 18"/></svg></button></div>`,
+  init(r) {
+    const w = q(r, '.camera-toggle'),
+      b = q(w, 'button');
+    b.onclick = () => {
+      const off = !w.classList.contains('off');
+      w.classList.toggle('off', off);
+      b.setAttribute('aria-pressed', off);
+      b.setAttribute('aria-label', off ? 'Turn camera on' : 'Turn camera off');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 78;
+UI.at(-1).path = '../components/02-toggles/230-camera-toggle/demo.html';
+/* 79. Blinking eye */
+{
+UI.push({
+  id: 'eye-visibility',
+  title: 'Blinking eye',
+  desc: 'The eye closes its lid as it hides a secret, and opens again to show it.',
+  html: `<div class="eye-visibility hid"><code>sk_live_4f9a2c</code><button aria-pressed="false" aria-label="Show key"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="lid" d="M2 12c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5"/><path d="M2 12c3 3 6.5 4.5 10 4.5s7-1.5 10-4.5"/><circle class="pu" cx="12" cy="11.5" r="3"/></svg></button></div>`,
+  init(r) {
+    const w = q(r, '.eye-visibility'),
+      b = q(w, 'button');
+    b.onclick = () => {
+      const show = w.classList.contains('hid');
+      w.classList.toggle('hid', !show);
+      b.setAttribute('aria-pressed', show);
+      b.setAttribute('aria-label', show ? 'Hide key' : 'Show key');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 79;
+UI.at(-1).path = '../components/02-toggles/240-eye-visibility/demo.html';
+/* 80. Format toggles */
+{
+UI.push({
+  id: 'format-toolbar',
+  title: 'Format toggles',
+  desc: 'Bold, italic, underline and strike each switch on independently and restyle the sample text.',
+  html: `<div class="format-toolbar"><div role="toolbar" aria-label="Text format"><button aria-pressed="false" data-k="b" aria-label="Bold"><b>B</b></button><button aria-pressed="false" data-k="i" aria-label="Italic"><i>I</i></button><button aria-pressed="false" data-k="u" aria-label="Underline"><u>U</u></button><button aria-pressed="false" data-k="s" aria-label="Strikethrough"><s>S</s></button></div><p>The quick brown fox</p></div>`,
+  init(r) {
+    const p = q(r, 'p'),
+      st = { b: 'fontWeight:800', i: 'fontStyle:italic' };
+    qa(r, 'button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+          const on = (k) => q(r, `[data-k="${k}"]`).getAttribute('aria-pressed') == 'true';
+          p.style.fontWeight = on('b') ? '800' : '';
+          p.style.fontStyle = on('i') ? 'italic' : '';
+          p.style.textDecoration = [on('u') && 'underline', on('s') && 'line-through']
+            .filter(Boolean)
+            .join(' ');
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 80;
+UI.at(-1).path = '../components/02-toggles/250-format-toolbar/demo.html';
+/* 81. Master toggle */
+{
+UI.push({
+  id: 'master-toggle',
+  title: 'Master toggle',
+  desc: 'One switch flips every switch below it in a quick cascade, and shows a middle state when they differ.',
+  html: `<div class="master-toggle"><div><span>All alerts</span><button role="switch" aria-checked="false" aria-label="All alerts" class="m"></button></div>${['Mentions', 'Replies', 'Reminders', 'News'].map((t) => `<div><span>${t}</span><button role="switch" aria-checked="false" aria-label="${t}"></button></div>`).join('')}</div>`,
+  init(r) {
+    const m = q(r, '.m'),
+      cs = qa(r, 'button:not(.m)');
+    const sync = () => {
+      const n = cs.filter((c) => c.getAttribute('aria-checked') == 'true').length;
+      m.setAttribute('aria-checked', n == 0 ? 'false' : n == cs.length ? 'true' : 'mixed');
+    };
+    cs.forEach(
+      (c) =>
+        (c.onclick = () => {
+          c.setAttribute('aria-checked', c.getAttribute('aria-checked') != 'true');
+          sync();
+        }),
+    );
+    m.onclick = () => {
+      const to = m.getAttribute('aria-checked') != 'true';
+      m.setAttribute('aria-checked', to);
+      cs.forEach((c, i) => later(RM ? 0 : i * 70, () => c.setAttribute('aria-checked', to)));
+    };
+  },
+});
+
+}
+UI.at(-1).n = 81;
+UI.at(-1).path = '../components/02-toggles/260-master-toggle/demo.html';
+/* 82. Lever switch */
+{
+UI.push({
+  id: 'lever-switch',
+  title: 'Lever switch',
+  desc: 'A metal lever with a ball on the end that throws up or down with a springy overshoot.',
+  html: `<div class="lever-switch"><button role="switch" aria-checked="false" aria-label="Main power"><span class="arm"></span></button><b aria-live="polite">Power off</b></div>`,
+  init(r) {
+    const b = q(r, 'button'),
+      s = q(r, 'b');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-checked') != 'true';
+      b.setAttribute('aria-checked', on);
+      s.textContent = on ? 'Power on' : 'Power off';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 82;
+UI.at(-1).path = '../components/02-toggles/270-lever-switch/demo.html';
+/* 83. Theme reveal */
+{
+UI.push({
+  id: 'theme-reveal',
+  title: 'Theme reveal',
+  desc: 'Switching theme spreads the new colours out in a circle from the button you pressed.',
+  html: `<div class="theme-reveal"><div class="pg"><i></i><i></i><i></i><i style="width:70%"></i></div><div class="pg dk" aria-hidden="true"><i></i><i></i><i></i><i style="width:70%"></i></div><button aria-pressed="false" aria-label="Dark theme">${ic('moon', 16, 2)}</button></div>`,
+  init(r) {
+    const w = q(r, '.theme-reveal'),
+      b = q(w, 'button');
+    b.onclick = () => {
+      const d = !w.classList.contains('dark');
+      w.classList.toggle('dark', d);
+      b.setAttribute('aria-pressed', d);
+      b.innerHTML = ic(d ? 'sun' : 'moon', 16, 2);
+    };
+  },
+});
+
+}
+UI.at(-1).n = 83;
+UI.at(-1).path = '../components/02-toggles/280-theme-reveal/demo.html';
+/* 84. Privacy blur */
+{
+UI.push({
+  id: 'blur-privacy',
+  title: 'Privacy blur',
+  desc: 'A privacy switch blurs every amount on the card so you can show your screen safely.',
+  html: `<div class="blur-privacy"><header><span>Balances</span><button aria-pressed="false">${ic('eye', 14, 2)}<span>Hide</span></button></header><dl><dt>Savings</dt><dd>₹4,82,300</dd><dt>Current</dt><dd>₹61,045</dd><dt>Card due</dt><dd>₹12,980</dd></dl></div>`,
+  init(r) {
+    const w = q(r, '.blur-privacy'),
+      b = q(w, 'button'),
+      s = q(b, 'span');
+    b.onclick = () => {
+      const p = !w.classList.contains('priv');
+      w.classList.toggle('priv', p);
+      b.setAttribute('aria-pressed', p);
+      s.textContent = p ? 'Show' : 'Hide';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 84;
+UI.at(-1).path = '../components/02-toggles/290-blur-privacy/demo.html';
+/* 85. Liquid fill switch */
+{
+UI.push({
+  id: 'liquid-fill-switch',
+  title: 'Liquid fill switch',
+  desc: 'Switching on floods the track from below with a slowly turning wave of colour.',
+  html: `<button class="liquid-fill-switch" role="switch" aria-checked="false" aria-label="Sync"><span class="w"></span><span class="k"></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 85;
+UI.at(-1).path = '../components/02-toggles/300-liquid-fill-switch/demo.html';
+/* 86. DIP switches */
+{
+UI.push({
+  id: 'dip-switches',
+  title: 'DIP switches',
+  desc: 'A bank of tiny hardware switches that reads out the binary number they set.',
+  html: `<div class="dip-switches"><div class="bank" role="group" aria-label="Device address">${[128, 64, 32, 16, 8, 4, 2, 1].map((v) => `<button role="switch" aria-checked="false" aria-label="Bit ${v}" data-v="${v}"></button>`).join('')}</div><div class="n" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<span>${i}</span>`).join('')}</div><output aria-live="polite">00000000 = 0</output></div>`,
+  init(r) {
+    const o = q(r, 'output'),
+      bs = qa(r, 'button');
+    const up = () => {
+      const n = bs.reduce(
+        (a, b) => a + (b.getAttribute('aria-checked') == 'true' ? +b.dataset.v : 0),
+        0,
+      );
+      o.textContent = n.toString(2).padStart(8, '0') + ' = ' + n;
+    };
+    bs.forEach(
+      (b) =>
+        (b.onclick = () => {
+          b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+          up();
+        }),
+    );
+  },
+});
+
+}
+UI.at(-1).n = 86;
+UI.at(-1).path = '../components/02-toggles/310-dip-switches/demo.html';
+/* 87. Repeat cycle */
+{
+UI.push({
+  id: 'repeat-cycle',
+  title: 'Repeat cycle',
+  desc: 'One button steps through repeat off, repeat all and repeat one, with a small badge for the last.',
+  html: `<div class="repeat-cycle" data-m="0"><button aria-label="Repeat: off"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 0 1 4-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 0 1-4 4H4"/></svg><b aria-hidden="true">1</b></button><span aria-live="polite">Repeat off</span></div>`,
+  init(r) {
+    const w = q(r, '.repeat-cycle'),
+      b = q(w, 'button'),
+      s = q(w, 'span'),
+      L = ['Repeat off', 'Repeat all', 'Repeat one'];
+    b.onclick = () => {
+      const m = (+w.dataset.m + 1) % 3;
+      w.dataset.m = m;
+      s.textContent = L[m];
+      b.setAttribute('aria-label', 'Repeat: ' + L[m].slice(7));
+      b.classList.toggle('spin');
+    };
+  },
+});
+
+}
+UI.at(-1).n = 87;
+UI.at(-1).path = '../components/02-toggles/320-repeat-cycle/demo.html';
+/* 88. Billing period */
+{
+UI.push({
+  id: 'billing-period',
+  title: 'Billing period',
+  desc: 'Switch between monthly and yearly pricing and a savings badge pops in while the price counts down.',
+  html: `<div class="billing-period"><div class="sw" role="radiogroup" aria-label="Billing period"><button role="radio" aria-checked="true">Monthly</button><button role="radio" aria-checked="false">Yearly<em>−20%</em></button></div><div class="p" aria-live="polite">$<span>15</span><small> /month</small></div></div>`,
+  init(r) {
+    const w = q(r, '.billing-period'),
+      [m, y] = qa(w, '.sw button'),
+      n = q(w, '.p span');
+    let cur = 15,
+      raf;
+    const go = (to) => {
+      cancelAnimationFrame(raf);
+      const from = cur,
+        t0 = performance.now();
+      const f = (t) => {
+        const k = RM ? 1 : Math.min(1, (t - t0) / 400);
+        cur = Math.round(from + (to - from) * k);
+        n.textContent = cur;
+        if (k < 1) raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+    };
+    const set = (yr) => {
+      w.classList.toggle('y', yr);
+      m.setAttribute('aria-checked', !yr);
+      y.setAttribute('aria-checked', yr);
+      go(yr ? 12 : 15);
+    };
+    m.onclick = () => set(false);
+    y.onclick = () => set(true);
+  },
+});
+
+}
+UI.at(-1).n = 88;
+UI.at(-1).path = '../components/02-toggles/330-billing-period/demo.html';
+/* 89. Coin flip switch */
+{
+UI.push({
+  id: 'coin-flip-switch',
+  title: 'Coin flip switch',
+  desc: 'The knob is a coin that flips over as it rolls, from a grey face to a gold one.',
+  html: `<button class="coin-flip-switch" role="switch" aria-checked="false" aria-label="Rewards"><span class="c"><i>OFF</i><i>ON</i></span></button>`,
+  init(r) {
+    const b = q(r, 'button');
+    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
+  },
+});
+
+}
+UI.at(-1).n = 89;
+UI.at(-1).path = '../components/02-toggles/340-coin-flip-switch/demo.html';
+/* 90. Guarded switch */
+{
+UI.push({
+  id: 'guarded-switch',
+  title: 'Guarded switch',
+  desc: 'Lift the red safety cover first, then flip the switch underneath. Closing the cover turns it off.',
+  html: `<div class="guarded-switch"><div class="base"><button class="tg" role="switch" aria-checked="false" aria-label="Launch mode" tabindex="-1" disabled></button><button class="cov" aria-expanded="false" aria-label="Lift safety cover">COVER</button></div><span aria-live="polite">Cover closed</span></div>`,
+  init(r) {
+    const w = q(r, '.guarded-switch'),
+      c = q(w, '.cov'),
+      t = q(w, '.tg'),
+      s = q(w, 'span');
+    c.onclick = () => {
+      const o = !w.classList.contains('open');
+      w.classList.toggle('open', o);
+      c.setAttribute('aria-expanded', o);
+      c.setAttribute('aria-label', o ? 'Close safety cover' : 'Lift safety cover');
+      t.disabled = !o;
+      t.tabIndex = o ? 0 : -1;
+      if (!o) t.setAttribute('aria-checked', 'false');
+      s.textContent = o ? 'Cover open' : 'Cover closed';
+    };
+    t.onclick = () => {
+      const on = t.getAttribute('aria-checked') != 'true';
+      t.setAttribute('aria-checked', on);
+      s.textContent = on ? 'Armed' : 'Cover open';
+    };
+  },
+});
+
+}
+UI.at(-1).n = 90;
+UI.at(-1).path = '../components/02-toggles/350-guarded-switch/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

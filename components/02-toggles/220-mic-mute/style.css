@@ -1,0 +1,25 @@
+.mic-mute {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.mic-mute .sl {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.3s var(--out);
+}
+.mic-mute[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+}
+.mic-mute[aria-pressed='true'] .sl {
+  stroke-dashoffset: 0;
+}
