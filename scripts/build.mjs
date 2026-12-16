@@ -163,3 +163,18 @@ const readme = read('README.md')
   );
 writeFileSync(join(root, 'README.md'), readme);
 console.log(`Built index.html, ${cats.length} category pages and ${total} demo pages.`);
+
+// A plain list of every interaction, for people and coding agents to scan
+const catalog = [
+  '# Catalogue',
+  '',
+  `All ${total} interactions, grouped by category. Each folder holds a \`style.css\` and a \`script.js\`; the live demos are at ${site}.`,
+  '',
+  ...cats.flatMap((cat) => [
+    `## ${cat.name}`,
+    '',
+    ...cat.items.map((c) => `- **${c.n}. ${c.title}**: ${c.desc} \`components/${cat.dir}/${c.name}/\``),
+    '',
+  ]),
+].join('\n');
+writeFileSync(join(root, 'CATALOG.md'), catalog);

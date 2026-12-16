@@ -1,0 +1,282 @@
+# Catalogue
+
+All 219 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+
+## Buttons
+
+- **1. Ink ripple**: A circle of light spreads from exactly where you click. `components/01-buttons/010-ink-ripple/`
+- **2. Press depth**: A chunky button that sinks into its base while you press it. `components/01-buttons/020-press-depth/`
+- **3. Jelly press**: The button squashes and wobbles like jelly when clicked. `components/01-buttons/030-jelly-press/`
+- **4. Shine sweep**: Hover or focus and a streak of light crosses the button. `components/01-buttons/040-shine-sweep/`
+- **5. Border trace**: A blue line runs around the edge of the button on hover. `components/01-buttons/050-border-trace/`
+- **6. Arrow loop**: On hover the arrow shoots out of its circle and slides back in from the left. `components/01-buttons/060-arrow-loop/`
+- **7. Magnetic button**: Bring the cursor close and the button leans towards it, label first. `components/01-buttons/070-magnetic-button/`
+- **8. Submit with states**: Label, then spinner, then a green tick, all inside one button. `components/01-buttons/080-submit-with-states/`
+- **9. Button to progress**: The button flattens into a progress track, fills, then becomes the next action. `components/01-buttons/090-button-to-progress/`
+- **10. Hold to confirm**: Press and hold to fill the button; let go early and it drains back. `components/01-buttons/100-hold-to-confirm/`
+- **11. Copy feedback**: The copy icon flips to a tick and a Copied tag pops above it. `components/01-buttons/110-copy-feedback/`
+- **12. Follow state**: Follow rolls to Following, and hovering it offers Unfollow. `components/01-buttons/120-follow-state/`
+- **13. Split button**: A main action plus a caret that opens a menu to change it. `components/01-buttons/130-split-button/`
+- **14. Confetti burst**: A small burst of paper flies out of the button and falls away. `components/01-buttons/140-confetti-burst/`
+- **15. Gradient drift**: Hover and the colours inside the button slowly slide across to a new blend. `components/01-buttons/150-gradient-drift/`
+- **16. Wipe fill**: Colour wipes in from the left on hover and leaves to the right when you move away. `components/01-buttons/160-wipe-fill/`
+- **17. Direction-aware fill**: The fill slides in from whichever side your pointer entered, and leaves the same way. `components/01-buttons/170-direction-aware-fill/`
+- **18. Outline to solid**: The thin outline thickens inwards until the whole button is filled. `components/01-buttons/180-outline-to-solid/`
+- **19. Breathing glow**: A soft glow swells and fades around the main call to action, and holds still on hover. `components/01-buttons/190-breathing-glow/`
+- **20. Icon slide-in**: The label makes room and an arrow slides in beside it on hover. `components/01-buttons/200-icon-slide-in/`
+- **21. Label roll**: The label rolls up and a second line rolls in from below on hover. `components/01-buttons/210-label-roll/`
+- **22. Download drop**: The arrow keeps dropping while a bar fills along the bottom, then the button turns green. `components/01-buttons/220-download-drop/`
+- **23. Add to cart fly**: A dot arcs from the button into the cart, and the cart bounces as its count goes up. `components/01-buttons/230-add-to-cart-fly/`
+- **24. Button dots**: While saving, the label gives way to three hopping dots, then says Saved. `components/01-buttons/240-button-dots/`
+- **25. Refuse with a reason**: Clicking a button that is not ready shakes it and says what is missing. `components/01-buttons/250-refuse-shake/`
+- **26. Resend countdown**: After sending a code, the button waits out a short timer before you can ask again. `components/01-buttons/260-resend-countdown/`
+- **27. Click again to confirm**: The first click turns the button red and asks again; it calms down if you wait. `components/01-buttons/270-click-again-to-confirm/`
+- **28. Spinning border**: A rainbow edge keeps turning around the button, and blooms into a glow on hover. `components/01-buttons/280-spinning-border/`
+- **29. Flip to confirm**: The button tips over like a sign to show its other face. `components/01-buttons/290-flip-to-confirm/`
+- **30. Round button to pill**: A round plus button stretches into a labelled pill when you point at it. `components/01-buttons/300-fab-to-pill/`
+- **31. Underline from the centre**: A text button whose underline grows out from the middle on hover. `components/01-buttons/310-underline-from-centre/`
+- **32. Corner brackets**: Four corner marks close in around the label like a camera finding focus. `components/01-buttons/320-corner-brackets/`
+- **33. Letter wave**: Each letter of the label hops in turn, like a ripple running through the word. `components/01-buttons/330-letter-wave/`
+- **34. Gooey button**: Blobs stretch out of the button and pull back like syrup on hover. `components/01-buttons/340-gooey-button/`
+- **35. Circle to fill**: A round icon badge grows sideways until it covers the whole label. `components/01-buttons/350-circle-to-fill/`
+- **36. Share fan-out**: The share button opens into a row of places to send to, each popping in just after the last. `components/01-buttons/360-share-fan-out/`
+- **37. Spin to refresh**: The refresh icon makes one full turn, then the timestamp under it updates. `components/01-buttons/370-spin-refresh/`
+- **38. Calling rings**: Rings ripple out from a call button while it rings; answer and it turns into a red hang-up. `components/01-buttons/380-calling-rings/`
+- **39. Hard shadow press**: A flat button with a solid offset shadow that it slides into when pressed. `components/01-buttons/390-hard-shadow-press/`
+- **40. Keycap**: A button that looks like a keyboard key and presses down when you hit K or click it. `components/01-buttons/400-keycap/`
+- **41. Striped busy state**: Diagonal stripes march across the button while the work runs. `components/01-buttons/410-striped-busy/`
+- **42. Lock to tick**: A pay button: the padlock opens, spins while it charges, and lands on a tick. `components/01-buttons/420-lock-to-tick/`
+- **43. Star with count**: Starring spins the star gold and the number beside it slides to the new total. `components/01-buttons/430-star-with-count/`
+- **44. Rubber band**: Pull the button and it stretches after your pointer, then snaps back with a wobble. `components/01-buttons/440-rubber-band/`
+- **45. Echo shadow**: Coloured copies of the label slide out behind it, one after another. `components/01-buttons/450-echo-shadow/`
+- **46. Split reveal**: The button parts down the middle like doors to show an icon behind it. `components/01-buttons/460-split-reveal/`
+- **47. Button to field**: A Subscribe button widens into an email box with its own send button. `components/01-buttons/470-button-to-field/`
+- **48. Orbiting label**: Words circle a round button slowly, and speed up when you point at it. `components/01-buttons/480-orbiting-label/`
+- **49. Glitch label**: On hover the text tears into red and cyan slices that jitter out of line. `components/01-buttons/490-glitch-label/`
+- **50. Nudge wiggle**: An unfinished step wiggles every few seconds to catch your eye, and stops once you use it. `components/01-buttons/500-nudge-wiggle/`
+- **51. Wave fill**: Water with a rolling surface rises inside the outline until it covers the label. `components/01-buttons/510-wave-fill/`
+- **52. Dog-ear**: Hover and the bottom corner folds over like the page of a book. `components/01-buttons/520-dog-ear/`
+- **53. Press tilt**: The button dips towards the exact spot you press, like a soft panel. `components/01-buttons/530-press-tilt/`
+- **54. Spotlight group**: Point at one button in a group and the others blur and step back. `components/01-buttons/540-spotlight-group/`
+- **55. Busy icon button**: An icon-only button swaps its icon for a spinner while it works, then flashes green. `components/01-buttons/550-icon-busy/`
+
+## Switches and toggles
+
+- **56. Toggle squash**: The knob stretches into an oval mid-slide while the track fades to green. `components/02-toggles/010-toggle-squash/`
+- **57. Icon knob switch**: A cross on the knob spins away and a tick spins in as it slides. `components/02-toggles/020-icon-knob-switch/`
+- **58. Day and night switch**: The sun slides over and turns into a moon while stars come out. `components/02-toggles/030-day-and-night-switch/`
+- **59. Three-way switch**: Off, Auto and On on one track; the knob springs to each stop. `components/02-toggles/040-three-way-switch/`
+- **60. Pin chat**: The pin swings upright and drops in, and a Pinned tag slides beside the title. `components/02-toggles/050-pin-chat/`
+- **61. Bell mute**: Turning alerts on rings the bell; muting draws a slash through it. `components/02-toggles/060-bell-mute/`
+- **62. Worded switch**: The track spells out ON or OFF on the side the knob leaves empty. `components/02-toggles/070-worded-switch/`
+- **63. Pull-cord lamp**: Tug the cord down and let go to switch the lamp on or off. `components/02-toggles/080-pull-cord-lamp/`
+- **64. Rocker switch**: A chunky wall-style switch that rocks between its top and bottom halves. `components/02-toggles/090-rocker-switch/`
+- **65. Power ring**: A round power button that lights up green with a halo when it is on. `components/02-toggles/100-power-ring/`
+- **66. Padlock toggle**: The shackle springs up and swings open when you unlock, and clicks shut again. `components/02-toggles/110-padlock-toggle/`
+- **67. Signal arcs**: Turning Wi-Fi on lights the signal arcs one by one from the dot outwards. `components/02-toggles/120-signal-arcs/`
+- **68. Flight mode**: The knob carries a little plane across the track, which turns to face the way it flies. `components/02-toggles/130-flight-mode/`
+- **69. Gooey switch**: The knob stretches like a drop of liquid as it slides, then pulls itself back into a ball. `components/02-toggles/140-gooey-switch/`
+- **70. Soft switch**: A pressed-in track and a raised knob, with a small light that glows when on. `components/02-toggles/150-soft-switch/`
+- **71. Mood knob**: The knob has a face that frowns when off and smiles once you switch it on. `components/02-toggles/160-mood-knob/`
+- **72. Rotary switch**: A round dial that clicks a quarter turn between two labelled positions. `components/02-toggles/170-rotary-switch/`
+- **73. Pending switch**: The knob waits halfway with a spinner until the change is saved, then finishes the slide. `components/02-toggles/180-pending-switch/`
+- **74. Grid and list switch**: The icon rearranges its own squares into rows as the content below switches layout. `components/02-toggles/190-view-switch/`
+- **75. Light bulb**: Click the bulb and it fills with warm light and sends out a few rays. `components/02-toggles/200-light-bulb/`
+- **76. Fan speed**: Pick a speed and the blades spin up or slow down to match. `components/02-toggles/210-fan-spin/`
+- **77. Mic mute**: Muting draws a slash across the microphone and turns the button red. `components/02-toggles/220-mic-mute/`
+- **78. Camera toggle**: Turning the camera off fades the preview to dark and strikes through the icon. `components/02-toggles/230-camera-toggle/`
+- **79. Blinking eye**: The eye closes its lid as it hides a secret, and opens again to show it. `components/02-toggles/240-eye-visibility/`
+- **80. Format toggles**: Bold, italic, underline and strike each switch on independently and restyle the sample text. `components/02-toggles/250-format-toolbar/`
+- **81. Master toggle**: One switch flips every switch below it in a quick cascade, and shows a middle state when they differ. `components/02-toggles/260-master-toggle/`
+- **82. Lever switch**: A metal lever with a ball on the end that throws up or down with a springy overshoot. `components/02-toggles/270-lever-switch/`
+- **83. Theme reveal**: Switching theme spreads the new colours out in a circle from the button you pressed. `components/02-toggles/280-theme-reveal/`
+- **84. Privacy blur**: A privacy switch blurs every amount on the card so you can show your screen safely. `components/02-toggles/290-blur-privacy/`
+- **85. Liquid fill switch**: Switching on floods the track from below with a slowly turning wave of colour. `components/02-toggles/300-liquid-fill-switch/`
+- **86. DIP switches**: A bank of tiny hardware switches that reads out the binary number they set. `components/02-toggles/310-dip-switches/`
+- **87. Repeat cycle**: One button steps through repeat off, repeat all and repeat one, with a small badge for the last. `components/02-toggles/320-repeat-cycle/`
+- **88. Billing period**: Switch between monthly and yearly pricing and a savings badge pops in while the price counts down. `components/02-toggles/330-billing-period/`
+- **89. Coin flip switch**: The knob is a coin that flips over as it rolls, from a grey face to a gold one. `components/02-toggles/340-coin-flip-switch/`
+- **90. Guarded switch**: Lift the red safety cover first, then flip the switch underneath. Closing the cover turns it off. `components/02-toggles/350-guarded-switch/`
+
+## Checkboxes, radios and chips
+
+- **91. Drawn checkbox**: The tick draws itself in and a line strikes through the finished task. `components/03-selection/010-drawn-checkbox/`
+- **92. Ripple radio**: The chosen dot springs in and a ring pulses out from it. `components/03-selection/020-ripple-radio/`
+- **93. Bouncy check**: The box squashes in when pressed and springs back out with the tick. `components/03-selection/030-bouncy-check/`
+- **94. Strike-through to-do**: Ticking an item draws a line through its text from left to right and greys it out. `components/03-selection/040-strike-todo/`
+- **95. Tri-state tree**: Ticking some children puts the parent in a half state, and ticking the parent ticks them all. `components/03-selection/050-tri-state-tree/`
+- **96. Radio cards**: Each choice is a card that lifts, outlines and gets a tick badge when picked. `components/03-selection/060-radio-cards/`
+- **97. Filter chips**: Picking a chip slides a tick in from the left and tints it, nudging its neighbours along. `components/03-selection/070-filter-chips/`
+- **98. Shift-click range**: Tick one item, then shift-click another to tick everything in between at once. `components/03-selection/080-shift-range-select/`
+- **99. Burst check**: Completing the task fires a small ring of coloured sparks out of the checkbox. `components/03-selection/090-burst-check/`
+- **100. Travelling radio dot**: Instead of one dot vanishing and another appearing, a single dot slides to the new choice. `components/03-selection/100-travelling-radio-dot/`
+- **101. Size chips**: Pick a size; sold-out sizes are hatched and say so when you hover them. `components/03-selection/110-size-chips/`
+- **102. Selection bar**: As soon as one tile is picked, an action bar slides up with a live count and a clear button. `components/03-selection/120-selection-bar/`
+- **103. Pick up to three**: Once three are chosen, trying a fourth shakes the chip and flashes the limit. `components/03-selection/130-limit-chips/`
+- **104. Drag to tick**: Press on one box and drag down the list to tick or untick every box you pass. `components/03-selection/140-drag-to-check/`
+- **105. Photo select**: Picked photos shrink inside their frame and fill the round tick in the corner. `components/03-selection/150-photo-select/`
+- **106. Interest pills**: Each pill floods with its own colour from the exact point you tapped. `components/03-selection/160-interest-pills/`
+- **107. Accept or decline**: Each row takes a tick or a cross; picking one clears the other and styles the row to match. `components/03-selection/170-accept-decline/`
+- **108. Highlighted radio list**: A tinted band with an accent edge glides to whichever row you pick. `components/03-selection/180-plan-radio-list/`
+- **109. Expanding radio**: Choosing an option opens its details underneath and folds the previous one away. `components/03-selection/190-expanding-radio/`
+- **110. Circle then tick**: The ring redraws itself around the box in green, then the tick is drawn inside it. `components/03-selection/200-circle-draw-check/`
+- **111. Circle to square check**: An empty circle turns a quarter and becomes a filled rounded square when checked. `components/03-selection/210-shape-morph-check/`
+- **112. Agree to continue**: The button stays greyed out until the box is ticked, then wakes up with a little pop. `components/03-selection/220-agree-to-continue/`
+- **113. Select all rows**: The header box selects every row, shows a dash when only some are picked, and the caption keeps count. `components/03-selection/230-select-all-table/`
+- **114. People chips**: Picking a person swaps their initials for a tick and inverts the chip. `components/03-selection/240-people-chips/`
+- **115. Quiz answers**: Pick an answer and it shakes red if wrong, while the right one lights up green either way. `components/03-selection/250-quiz-answers/`
+- **116. Poll vote**: Voting reveals every option’s share as bars that grow behind the labels. `components/03-selection/260-poll-vote/`
+- **117. Ranked choice**: Tap options in order of preference to number them; tap a numbered one to remove it and renumber the rest. `components/03-selection/270-ranked-choice/`
+- **118. Yes, no, maybe**: A single box that cycles through yes, no, maybe and empty with each tap. `components/03-selection/280-yes-no-maybe/`
+- **119. Gooey radio**: The selection blob stretches like liquid from one option to the next. `components/03-selection/290-gooey-radio/`
+- **120. Fill from the tap**: Checking a row floods it with colour outwards from the spot you tapped. `components/03-selection/300-fill-from-click-check/`
+- **121. Checklist progress**: A bar above the list fills as items are ticked and turns green when all are done. `components/03-selection/310-checklist-progress/`
+- **122. Weekday picker**: Pick the days a habit repeats; the summary below says it in plain words, like Weekdays or Every day. `components/03-selection/320-weekday-picker/`
+- **123. Spinning border pick**: The chosen card gets a rainbow border that keeps circling around its edge. `components/03-selection/330-spin-border-card/`
+- **124. Emoji check**: Each item gets its own emoji instead of a tick, popping in with a bounce. `components/03-selection/340-emoji-check/`
+- **125. Permissions grid**: Tick roles against actions; giving Edit also gives View, and taking View away takes Edit too. `components/03-selection/350-permissions-grid/`
+
+## Likes, ratings and reactions
+
+- **126. Thumbs feedback**: Pick up or down: the icon gives a little nod and the other one steps back. `components/04-reactions/010-thumbs-feedback/`
+- **127. Star rating**: Hover previews the score; a click pops each star in turn. `components/04-reactions/020-star-rating/`
+- **128. Liquid heart**: Red liquid rises with a wavy surface, then the heart pops and turns glossy. `components/04-reactions/030-liquid-heart/`
+- **129. Counter roll**: Each digit of the like count rolls to its new number. `components/04-reactions/040-counter-roll/`
+- **130. Reaction picker**: Hover or tap React and the choices pop up in a row, growing under the pointer. `components/04-reactions/050-reaction-picker/`
+- **131. Bookmark fold**: The bookmark fills from the top and hops, and the label flips to Saved. `components/04-reactions/060-bookmark-fold/`
+- **132. Heart burst**: Liking pops the heart out of a fading ring with a scatter of coloured dots. `components/04-reactions/070-heart-burst/`
+- **133. Clap counter**: Tap or hold to clap repeatedly; a bubble floats up with your running total, capped at 50. `components/04-reactions/080-clap-counter/`
+- **134. Mood slider**: Drag the slider and the face changes its mouth, eyebrows and colour to match how you feel. `components/04-reactions/090-mood-slider/`
+- **135. Up and down votes**: Vote up or down; the arrow hops, takes its colour, and the score rolls to the new number. `components/04-reactions/100-vote-arrows/`
+- **136. Half-star rating**: Hover over the left or right half of a star to rate in half steps; arrow keys move by a half too. `components/04-reactions/110-half-star-rating/`
+- **137. Zero to ten scale**: A 0 to 10 scale where the picked number takes a colour from red to green and the label explains the group. `components/04-reactions/120-nps-scale/`
+- **138. Floating hearts**: Each tap during a live stream sends a heart drifting up the screen on its own wavy path. `components/04-reactions/130-floating-hearts/`
+- **139. Liked by avatars**: Liking slides your own avatar into the front of the stack and rewrites the sentence beside it. `components/04-reactions/140-liked-by-avatars/`
+- **140. Face rating**: Five grey faces; the one you pick comes to life in colour and grows. `components/04-reactions/150-face-rating/`
+- **141. Reaction tally**: Tap a reaction to add yours and bump its count; the plus button adds a new reaction to the row. `components/04-reactions/160-reaction-tally/`
+- **142. Heartbreak unlike**: Removing a like cracks the heart in two before it fades back to grey. `components/04-reactions/170-heart-break/`
+- **143. Save to a collection**: Saving opens a short list of collections; ticking one saves it there and the button remembers. `components/04-reactions/180-save-to-collection/`
+- **144. Charge-up super like**: Press and hold to fill the ring; let go early and it drains, hold to the end and it bursts into a super like. `components/04-reactions/190-charge-superlike/`
+- **145. Spinning favourite**: Favouriting spins the star most of a turn as it grows, settling on its points again. `components/04-reactions/200-spinning-star/`
+- **146. Emoji rain**: Pick an emoji and a short shower of it falls down the panel, each one at its own speed. `components/04-reactions/210-emoji-rain/`
+- **147. Was this helpful?**: A yes thanks you straight away; a no opens a small box asking what was missing. `components/04-reactions/220-helpful-feedback/`
+
+## Text fields and forms
+
+- **148. Floating label**: The label lifts and shrinks out of the way as you focus or type. `components/05-inputs/010-floating-label/`
+- **149. Error shake**: A wrong email makes the field shake and go red; a good one turns green. `components/05-inputs/020-error-shake/`
+- **150. Peek password**: The eye blinks and its slash wipes away as the password shows. `components/05-inputs/030-peek-password/`
+- **151. Strength meter**: Four bars fill and change colour as the password gets stronger. `components/05-inputs/040-strength-meter/`
+- **152. Code boxes**: Each digit jumps to the next box; paste fills all five; backspace walks back. `components/05-inputs/050-code-boxes/`
+- **153. Limit ring**: A ring fills as you type, then turns amber and red near the limit. `components/05-inputs/060-limit-ring/`
+- **154. Number stepper**: Plus and minus roll the number up or down, and stop at the limits. `components/05-inputs/070-number-stepper/`
+- **155. Tag chips**: Enter or comma turns text into a chip; backspace removes the last one. `components/05-inputs/080-tag-chips/`
+- **156. Auto-grow composer**: The message box grows with each line, and Send wakes up once there is text. `components/05-inputs/090-auto-grow-composer/`
+
+## Pickers and uploads
+
+- **157. Swatch picker**: A ring springs around the colour you choose and the preview follows. `components/06-pickers/010-swatch-picker/`
+- **158. Drop zone**: Drag a file over the box: it lifts and lights up, then names the file. `components/06-pickers/020-drop-zone/`
+
+## Menus and dropdowns
+
+- **159. Origin-aware menu**: The menu grows out of the corner nearest its button, with a gliding hover row. `components/07-menus/010-origin-aware-menu/`
+- **160. Right-click menu**: Right-click or long-press the area and a menu opens at the pointer. `components/07-menus/020-right-click-menu/`
+- **161. Custom select**: A dropdown with a sliding check, arrow keys and type to jump. `components/07-menus/030-custom-select/`
+- **162. Speed dial**: The plus turns into a cross and three actions fan up out of it. `components/07-menus/040-speed-dial/`
+
+## Search and commands
+
+- **163. Search expand**: A round search button widens into a field with a slight overshoot. `components/08-search/010-search-expand/`
+- **164. Live highlight search**: Matches light up as you type, other rows fade, and a clear button pops in. `components/08-search/020-live-highlight-search/`
+- **165. Command palette**: Type to filter commands, move with arrows, run with Enter. `components/08-search/030-command-palette/`
+
+## Navigation and tabs
+
+- **166. Burger morph**: Three lines fold into a cross: the middle fades, the others meet and rotate. `components/09-navigation/010-burger-morph/`
+- **167. Tab pill glide**: The pill stretches its front edge to the new tab, then the back edge catches up. `components/09-navigation/020-tab-pill-glide/`
+- **168. Underline tabs**: A single underline slides and resizes to fit the tab you pick. `components/09-navigation/030-underline-tabs/`
+- **169. Stretch dots**: The active page dot stretches into a pill as the slide changes. `components/09-navigation/040-stretch-dots/`
+- **170. Folding breadcrumbs**: Middle levels hide behind an ellipsis that unfolds on click. `components/09-navigation/050-folding-breadcrumbs/`
+- **171. Smooth accordion**: Panels open to their natural height and the chevron turns over. `components/09-navigation/060-smooth-accordion/`
+- **172. Collapsing rail**: The sidebar folds into an icon rail and the labels fade out. `components/09-navigation/070-collapsing-rail/`
+
+## Sliders, dials and steppers
+
+- **173. Snap slider**: The knob snaps to each step and gives a small bump as it lands. `components/10-sliders/010-snap-slider/`
+- **174. Price range**: Two knobs set a minimum and maximum and can never cross. `components/10-sliders/020-price-range/`
+- **175. Velocity tilt**: Drag fast and the value bubble swings the other way, then settles upright. `components/10-sliders/030-velocity-tilt/`
+- **176. Rotary knob**: Drag around the dial, or use arrow keys, and the arc follows. `components/10-sliders/040-rotary-knob/`
+- **177. Volume waves**: The speaker grows and loses sound waves with the level, and mutes at zero. `components/10-sliders/050-volume-waves/`
+- **178. Compare wipe**: Drag the handle to wipe between two versions of the same picture. `components/10-sliders/060-compare-wipe/`
+
+## Spinners and loaders
+
+- **179. Dot bounce**: Three dots hop in a wave, squashing as they land. `components/11-loaders/010-dot-bounce/`
+- **180. Orbit dots**: A comet of shrinking dots circles a common centre. `components/11-loaders/020-orbit-dots/`
+- **181. Morph spinner**: One shape turns while it shifts between square, circle and leaf, changing colour. `components/11-loaders/030-morph-spinner/`
+- **182. Skeleton handoff**: A light band sweeps the placeholders, and its last pass uncovers the real card. `components/11-loaders/040-skeleton-handoff/`
+- **183. Shimmer text**: A highlight runs through the words while the assistant is thinking. `components/11-loaders/050-shimmer-text/`
+
+## Progress and steps
+
+- **184. Running bar**: Two segments chase each other along the track when the wait has no known end. `components/12-progress/010-running-bar/`
+- **185. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
+- **186. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
+- **187. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
+
+## Toasts, alerts and badges
+
+- **188. Badge pop**: The unread badge pops each time the count rises and shrinks away at zero. `components/13-feedback/010-badge-pop/`
+- **189. Live dot**: A status dot sends out a soft ping while live; tap it to change status. `components/13-feedback/020-live-dot/`
+- **190. Stacking toasts**: New notices push older ones back into a neat stack; hover to fan them out. `components/13-feedback/030-stacking-toasts/`
+- **191. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
+- **192. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
+- **193. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
+
+## Dialogs, sheets and drawers
+
+- **194. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
+- **195. Bottom sheet**: A sheet slides up over a dim backdrop and can be dragged down to close. `components/14-overlays/020-bottom-sheet/`
+
+## Tooltips, hints and tours
+
+- **196. Smart tooltip**: Tips wait a beat before showing, then switch instantly between neighbours. `components/15-tooltips/010-smart-tooltip/`
+
+## Cards
+
+- **197. Tilt card**: The card leans towards the pointer in 3D and a glare follows it. `components/16-cards/010-tilt-card/`
+- **198. Cursor spotlight**: A soft light and a glowing edge follow the pointer across the card. `components/16-cards/020-cursor-spotlight/`
+- **199. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
+- **200. Expand card**: A small card grows to fill its space with more detail, then shrinks back. `components/16-cards/040-expand-card/`
+- **201. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
+
+## Lists and tables
+
+- **202. Drag reorder**: Drag a row by its grip and the others slide out of the way. `components/17-lists/010-drag-reorder/`
+- **203. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
+
+## Drag, swipe and gestures
+
+- **204. Swipe away**: Drag a row left past the red to delete it; a short drag springs back. `components/18-gestures/010-swipe-away/`
+- **205. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
+
+## Chat and AI
+
+- **206. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
+- **207. Send and land**: Your text lifts out of the box and flies into place as a new bubble. `components/19-chat/020-send-and-land/`
+- **208. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
+- **209. Send turns to stop**: While a reply is generating, the arrow becomes a stop square with a ring around it. `components/19-chat/040-send-turns-to-stop/`
+- **210. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
+- **211. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
+- **212. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
+- **213. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
+- **214. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
+- **215. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
+- **216. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
+- **217. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
+- **218. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
+
+## Text effects
+
+- **219. Scramble text**: Letters flicker through random symbols before settling on the next word. `components/20-text/010-scramble-text/`

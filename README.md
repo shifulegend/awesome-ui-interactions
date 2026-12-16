@@ -2,6 +2,8 @@
 
 A big collection of small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
 
+It's also a way to get the AI slop out of your UI. Ask a coding agent for an interface and you tend to get the same one every time: a gradient hero, a grid of identical rounded cards, buttons that do nothing when you press them. What separates that from something that feels made by a person who cared is mostly the small moments. How a switch moves. What a button does while it waits. How a list makes room for a new row. This repo is a pile of those moments, written plainly enough that you or your agent can lift them into a real project.
+
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
 <!-- count -->219 interactions in 20 categories so far.<!-- /count -->
@@ -19,7 +21,27 @@ You don't need to install anything to browse.
 
 The home page has a search box that looks through every interaction by name, idea or number. Each category has its own page, and each interaction has a standalone `demo.html` with nothing else on it.
 
-## Using one in your project
+## How to use
+
+### With a coding agent
+
+Paste this into Claude Code, Cursor, Copilot or whichever agent you use, and replace the first line with what you want built:
+
+```text
+I want to build: <describe what you want, for example "a settings page for my notes app">
+
+Use the awesome-ui-interactions repo as your reference for the small interactive details, so this doesn't end up looking like every other AI-generated interface.
+
+1. Read the catalogue at https://raw.githubusercontent.com/shifulegend/awesome-ui-interactions/main/CATALOG.md. It lists every interaction by category, with a one-line description and its folder. You can see them running at https://shifulegend.github.io/awesome-ui-interactions/
+2. For each control or moment in what I'm building (buttons, toggles, inputs, menus, loading, empty states and so on), pick the interaction that fits best. One or two good details per screen beat decorating everything.
+3. For each one you pick, read its style.css and script.js from https://raw.githubusercontent.com/shifulegend/awesome-ui-interactions/main/ followed by the folder from the catalogue. Port it to my stack. Keep the behaviour, the keyboard support, the ARIA attributes and the prefers-reduced-motion handling. Swap the shared helpers (q, drag, ic and the rest in src/core.js) and the colour tokens in src/core.css for my own.
+4. Avoid generic AI defaults: no purple-to-blue gradients everywhere, no glassy cards on every surface, no emoji standing in for icons, no wall of identical rounded cards, no bouncing on things that don't need attention. Use my existing colours, fonts and spacing.
+5. When you're done, list the interactions you used, by number and name, and where each one went.
+```
+
+[`CATALOG.md`](CATALOG.md) is rebuilt with everything else, so it always matches the site.
+
+### By hand
 
 Every interaction lives in its own folder:
 

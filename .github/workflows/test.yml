@@ -16,5 +16,5 @@ jobs:
       - run: npm ci
       - run: node scripts/build.mjs
       - name: Built files are up to date
-        run: git diff --exit-code -- index.html categories components README.md
+        run: git diff --exit-code -- index.html categories components README.md CATALOG.md
       - run: npm test

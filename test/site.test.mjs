@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { load, poke, sleep } from './dom.mjs';
 
@@ -10,7 +10,11 @@ const cats = JSON.parse(read('src', 'categories.json')).map((c) => ({
   ...c,
   key: c.dir.replace(/^\d+-/, ''),
 }));
-const count = (cat) => readdirSync(join(root, 'components', cat.dir)).length;
+const items = (cat) => {
+  const dir = join(root, 'components', cat.dir);
+  return existsSync(dir) ? readdirSync(dir) : []; // git keeps no empty folders
+};
+const count = (cat) => items(cat).length;
 const used = cats.filter(count);
 const total = cats.reduce((s, c) => s + count(c), 0);
 
@@ -66,7 +70,7 @@ test('home page lists every category and searches all components', async (t) => 
 test('every standalone demo page starts and responds with no script errors', async () => {
   const failures = [];
   for (const cat of cats) {
-    for (const name of readdirSync(join(root, 'components', cat.dir))) {
+    for (const name of items(cat)) {
       const { w, d, errors } = load(read('components', cat.dir, name, 'demo.html'));
       await sleep(30);
       poke(w, d.querySelector('.stage'));

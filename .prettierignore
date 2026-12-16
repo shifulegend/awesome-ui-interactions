@@ -2,3 +2,4 @@ src/**/*.html
 *.html
 categories/
 node_modules/
+CATALOG.md
