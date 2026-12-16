@@ -1,0 +1,57 @@
+.payment-method {
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.payment-method button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.payment-method button[aria-checked='true'] {
+  border-color: var(--blue);
+  background: rgb(10 92 255/0.05);
+}
+.payment-method .logo {
+  flex: none;
+  width: 42px;
+  height: 28px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font: 800 10px system-ui;
+  color: #fff;
+  background: var(--b);
+}
+.payment-method span {
+  flex: 1;
+}
+.payment-method small {
+  display: block;
+  color: var(--mute);
+}
+.payment-method .r {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--s3);
+  transition: border 0.2s;
+}
+.payment-method button[aria-checked='true'] .r {
+  border: 6px solid var(--blue);
+}
+.payment-method .warn {
+  color: var(--amber);
+}

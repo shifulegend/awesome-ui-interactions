@@ -1,0 +1,55 @@
+.aspect-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+.aspect-picker .st {
+  width: 200px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--s1);
+}
+.aspect-picker .fr {
+  height: var(--h);
+  aspect-ratio: var(--r);
+  max-width: 180px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffb36b, #ff5f8f 60%, #7a5cff);
+  box-shadow: var(--sh);
+  transition:
+    aspect-ratio 0.35s var(--out),
+    height 0.35s var(--out);
+}
+.aspect-picker .c {
+  display: flex;
+  gap: 6px;
+}
+.aspect-picker .c button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 44px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--mute);
+  font: 600 11px system-ui;
+}
+.aspect-picker .c button i {
+  display: block;
+  height: 20px;
+  aspect-ratio: var(--r);
+  max-width: 30px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+.aspect-picker .c button[aria-checked='true'] {
+  background: var(--s2);
+  color: var(--ink);
+}

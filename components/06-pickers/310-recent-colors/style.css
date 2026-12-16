@@ -1,0 +1,78 @@
+.recent-colors {
+  width: 230px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 12px;
+  color: var(--mute);
+}
+.recent-colors .g {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.recent-colors .g button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0/0.1);
+  transition: scale 0.2s var(--spring);
+}
+.recent-colors .g button.new {
+  animation: recent-colors-in 0.4s var(--spring);
+}
+.recent-colors .g button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--ink);
+}
+.recent-colors .add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recent-colors .add label {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--mute);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.recent-colors .add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.recent-colors .sel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+.recent-colors .sel i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--c);
+}
+@keyframes recent-colors-in {
+  from {
+    scale: 0;
+  }
+}

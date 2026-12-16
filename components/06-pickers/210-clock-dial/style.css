@@ -1,0 +1,77 @@
+.clock-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.clock-dial output {
+  font: 700 30px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.clock-dial .face {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--s1);
+  touch-action: none;
+  outline: none;
+}
+.clock-dial .face:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.clock-dial .face span {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--ink);
+  z-index: 1;
+  pointer-events: none;
+}
+.clock-dial .face span.on {
+  color: #fff;
+}
+.clock-dial .hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 66px;
+  margin-left: -1px;
+  background: var(--blue);
+  transform-origin: 50% 0;
+  rotate: calc(var(--a) * 1deg + 180deg);
+  transition: rotate 0.25s var(--out);
+}
+.clock-dial .hand::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: -13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.clock-dial .face::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.clock-dial.drag .hand {
+  transition: none;
+}

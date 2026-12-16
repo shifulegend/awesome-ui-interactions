@@ -1,0 +1,85 @@
+.plan-picker {
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-picker label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.plan-picker label:has(input:checked) {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(10 92 255/0.15);
+}
+.plan-picker label:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.plan-picker input {
+  position: absolute;
+  opacity: 0;
+}
+.plan-picker .dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--s3);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s;
+}
+.plan-picker .dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  scale: 0;
+  transition: scale 0.25s var(--spring);
+}
+.plan-picker label:has(input:checked) .dot {
+  border-color: var(--blue);
+}
+.plan-picker label:has(input:checked) .dot::after {
+  scale: 1;
+}
+.plan-picker b {
+  display: block;
+  font-size: 14px;
+}
+.plan-picker small {
+  color: var(--mute);
+  font-size: 12px;
+}
+.plan-picker em {
+  margin-left: auto;
+  font: 700 15px system-ui;
+  font-style: normal;
+  text-align: right;
+}
+.plan-picker em small {
+  display: block;
+  font-weight: 500;
+}
+.plan-picker .tag {
+  position: absolute;
+  top: -9px;
+  right: 12px;
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  font: 700 10px system-ui;
+}

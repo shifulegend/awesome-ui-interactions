@@ -1,0 +1,71 @@
+.theme-picker {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+}
+.theme-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--mute);
+  font: 600 12px system-ui;
+}
+.theme-picker .t {
+  width: 76px;
+  height: 56px;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 0 0 1.5px var(--line);
+  transition: box-shadow 0.2s;
+  overflow: hidden;
+  position: relative;
+}
+.theme-picker .t i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fg);
+}
+.theme-picker .t i:nth-child(2) {
+  width: 70%;
+  opacity: 0.5;
+}
+.theme-picker .t i:nth-child(3) {
+  width: 40%;
+  height: 12px;
+  margin-top: auto;
+  background: #0a5cff;
+}
+.theme-picker .l {
+  --fg: #222;
+  background: #fafafa;
+}
+.theme-picker .d {
+  --fg: #eee;
+  background: #1d1d1f;
+}
+.theme-picker .s {
+  --fg: #222;
+  background: linear-gradient(135deg, #fafafa 50%, #1d1d1f 50%);
+}
+.theme-picker button[aria-checked='true'] {
+  color: var(--ink);
+}
+.theme-picker button[aria-checked='true'] .t {
+  box-shadow: 0 0 0 2.5px var(--blue);
+}
+.theme-picker button:focus-visible {
+  outline: none;
+}
+.theme-picker button:focus-visible .t {
+  box-shadow:
+    0 0 0 2.5px var(--blue),
+    0 0 0 5px rgb(10 92 255/0.3);
+}

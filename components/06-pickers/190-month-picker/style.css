@@ -1,0 +1,74 @@
+.month-picker {
+  width: 240px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.month-picker header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.month-picker header button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.month-picker header button:hover {
+  background: var(--s1);
+}
+.month-picker .g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.month-picker .g button {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 0;
+}
+.month-picker .g button:hover {
+  background: var(--s1);
+}
+.month-picker .g button.now {
+  color: var(--blue);
+  font-weight: 700;
+}
+.month-picker .g button[aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.month-picker .g button:disabled {
+  color: var(--s3);
+}
+.month-picker header span {
+  display: inline-block;
+  animation: var(--a, none) 0.25s var(--out);
+}
+@keyframes month-picker-u {
+  from {
+    translate: 0 8px;
+    opacity: 0;
+  }
+}
+@keyframes month-picker-d {
+  from {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+}

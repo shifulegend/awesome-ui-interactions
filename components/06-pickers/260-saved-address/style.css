@@ -1,0 +1,91 @@
+.saved-address {
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+.saved-address button.a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.2s;
+}
+.saved-address button.a[aria-checked='true'] {
+  border-color: var(--ink);
+}
+.saved-address button.a i {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--s2);
+  display: grid;
+  place-items: center;
+}
+.saved-address button.a span {
+  flex: 1;
+}
+.saved-address button.a small {
+  display: block;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.saved-address button.a svg.ck {
+  opacity: 0;
+  color: var(--green);
+  transition: opacity 0.2s;
+}
+.saved-address button.a[aria-checked='true'] svg.ck {
+  opacity: 1;
+}
+.saved-address .add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  background: none;
+  color: var(--blue);
+  font: 600 13px system-ui;
+}
+.saved-address form {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--s1);
+  animation: saved-address-in 0.25s var(--out);
+}
+.saved-address form input {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+}
+.saved-address form button {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+}
+@keyframes saved-address-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
