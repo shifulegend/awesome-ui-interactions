@@ -4,7 +4,14 @@
 //   components/.../demo.html one standalone page per component
 // Usage: node scripts/build.mjs   (no dependencies)
 // Set NO_DEMO_LINKS=1 to build pages whose titles don't link to the demo pages.
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
+import {
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+  existsSync,
+  mkdirSync,
+  unlinkSync,
+} from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,8 +25,9 @@ let cats = JSON.parse(read('src', 'categories.json')).map((c) => ({
   ...c,
   key: c.dir.replace(/^\d+-/, ''),
 }));
-const coreCss = read('src', 'core.css');
-const coreJs = read('src', 'core.js');
+// tokens.css (the design system) comes first so core and every component can use it
+const coreCss = [read('src', 'tokens.css'), read('src', 'core.css')].join('\n');
+const coreJs = [read('src', 'icons.js'), read('src', 'core.js')].join('\n');
 const galleryCss = read('src', 'gallery', 'gallery.css');
 
 // Collect components in order and number them 1, 2, 3 ...
@@ -53,7 +61,8 @@ for (const c of all) {
 // Category pages
 mkdirSync(join(root, 'categories'), { recursive: true });
 // Start clean so a category that was emptied or renamed leaves no page behind
-for (const f of readdirSync(join(root, 'categories'))) if (f.endsWith('.html')) unlinkSync(join(root, 'categories', f));
+for (const f of readdirSync(join(root, 'categories')))
+  if (f.endsWith('.html')) unlinkSync(join(root, 'categories', f));
 const catTpl = read('src', 'pages', 'category.html');
 const galleryJs = read('src', 'gallery', 'gallery.js');
 cats.forEach((cat, ci) => {
@@ -175,7 +184,9 @@ const catalog = [
   ...cats.flatMap((cat) => [
     `## ${cat.name}`,
     '',
-    ...cat.items.map((c) => `- **${c.n}. ${c.title}**: ${c.desc} \`components/${cat.dir}/${c.name}/\``),
+    ...cat.items.map(
+      (c) => `- **${c.n}. ${c.title}**: ${c.desc} \`components/${cat.dir}/${c.name}/\``,
+    ),
     '',
   ]),
 ].join('\n');

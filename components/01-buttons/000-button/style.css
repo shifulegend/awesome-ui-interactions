@@ -1,0 +1,671 @@
+/* Button: one element through its whole lifecycle, with every look the collection has for
+   each state. Looks are chosen with data-hover, data-press, data-focus, data-loading,
+   data-success and data-error on .b; the state itself is data-state, set by life(). */
+.button {
+  position: relative;
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+}
+.button .note {
+  height: 18px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+}
+.button .b {
+  --accent: var(--c-accent);
+  --x: 50%;
+  --y: 50%;
+  --mx: 0px;
+  --my: 0px;
+  position: relative;
+  width: 184px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 600 var(--fs-5) / 1 var(--font);
+  overflow: hidden;
+  isolation: isolate;
+  translate: var(--mx) var(--my);
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-3) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
+}
+/* Layers: each state's content slides in from below as the last one leaves upward */
+.button .ly {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  z-index: 2;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    opacity var(--t-2) var(--ease-out);
+}
+.button .ly:not(.lb) {
+  translate: 0 100%;
+  opacity: 0;
+}
+.button .b[data-state='loading'] .lb,
+.button .b[data-state='success'] .lb,
+.button .b[data-state='error'] .lb {
+  translate: 0 -100%;
+  opacity: 0;
+}
+.button .b[data-state='loading'] .ld,
+.button .b[data-state='success'] .ok,
+.button .b[data-state='error'] .er {
+  translate: 0 0;
+  opacity: 1;
+}
+.button .fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.button .lb .ic,
+.button .lb .rl,
+.button .lb .lt {
+  display: none;
+}
+
+/* ---------- Hover looks ---------- */
+.button .b[data-hover='lift'][data-state='hover'] {
+  translate: var(--mx) calc(var(--my) - 3px);
+  box-shadow: var(--e-2);
+}
+.button .b[data-hover='shine'] .fx {
+  background: linear-gradient(
+      105deg,
+      transparent 35%,
+      color-mix(in srgb, var(--c-on-inverse) 35%, transparent) 50%,
+      transparent 65%
+    )
+    no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+}
+.button .b[data-hover='shine'][data-state='hover'] .fx {
+  animation: button-shine var(--t-5) var(--ease-out);
+}
+.button .b[data-hover='border'] {
+  background: var(--c-bg);
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1.5px var(--c-line);
+}
+.button .b[data-hover='border'] .fx {
+  background: conic-gradient(
+    from var(--button-a, 0deg),
+    var(--accent),
+    transparent 30%,
+    transparent 70%,
+    var(--accent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 2px;
+  opacity: 0;
+  transition: opacity var(--t-2);
+}
+.button .b[data-hover='border'][data-state='hover'] .fx {
+  opacity: 1;
+  animation: button-trace 1.4s linear infinite;
+}
+.button .b[data-hover='wipe'] .fx,
+.button .b[data-hover='direction'] .fx {
+  background: var(--accent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--t-3) var(--ease-out);
+}
+.button .b[data-hover='wipe'][data-state='hover'] .fx,
+.button .b[data-hover='direction'][data-state='hover'] .fx {
+  scale: 1 1;
+}
+.button .b[data-hover='direction'] .fx {
+  transform-origin: var(--from, left);
+}
+.button .b[data-hover='outline'] {
+  background: transparent;
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 2px var(--c-inverse);
+}
+.button .b[data-hover='outline'][data-state='hover'] {
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+.button .b[data-hover='gradient'] {
+  background: linear-gradient(
+      110deg,
+      var(--c-accent),
+      var(--c-danger),
+      var(--c-warning),
+      var(--c-accent)
+    )
+    0 0 / 300% 100%;
+  color: var(--c-on-accent);
+  transition:
+    background-position var(--t-5) var(--ease-in-out),
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring);
+}
+.button .b[data-hover='gradient'][data-state='hover'] {
+  background-position: 100% 0;
+}
+.button .b[data-hover='underline'] {
+  background: transparent;
+  color: var(--c-text);
+}
+.button .b[data-hover='underline'] .fx {
+  inset: auto 32px 10px;
+  height: 2px;
+  background: var(--accent);
+  scale: 0 1;
+  transition: scale var(--t-3) var(--ease-out);
+}
+.button .b[data-hover='underline'][data-state='hover'] .fx {
+  scale: 1 1;
+}
+.button .b[data-hover='brackets'] {
+  background: transparent;
+  color: var(--c-text);
+  overflow: visible;
+}
+.button .b[data-hover='brackets'] .fx {
+  inset: 0;
+  --c: var(--c-text);
+  background:
+    linear-gradient(var(--c) 0 0) top left / 12px 2px,
+    linear-gradient(var(--c) 0 0) top left / 2px 12px,
+    linear-gradient(var(--c) 0 0) bottom right / 12px 2px,
+    linear-gradient(var(--c) 0 0) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+  transition:
+    inset var(--t-3) var(--ease-spring),
+    background-size var(--t-3) var(--ease-spring);
+}
+.button .b[data-hover='brackets'][data-state='hover'] .fx {
+  inset: -6px;
+  background-size:
+    100% 2px,
+    2px 100%,
+    100% 2px,
+    2px 100%;
+}
+.button .b[data-hover='circle'] .fx {
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    var(--accent) 0 var(--button-r, 0%),
+    transparent calc(var(--button-r, 0%) + 0.5%)
+  );
+  transition: --button-r var(--t-4) var(--ease-out);
+}
+.button .b[data-hover='circle'][data-state='hover'] .fx {
+  --button-r: 150%;
+}
+.button .b[data-hover='wave'] .fx {
+  inset: auto -50% -300% -50%;
+  height: 400%;
+  border-radius: 42%;
+  background: var(--accent);
+  translate: 0 0;
+  transition: translate var(--t-5) var(--ease-out);
+  animation: spin 4s linear infinite;
+}
+.button .b[data-hover='wave'][data-state='hover'] .fx {
+  translate: 0 -78%;
+}
+.button .b[data-hover='magnetic'][data-state='hover'] {
+  box-shadow: var(--e-2);
+}
+.button .b[data-hover='echo'][data-state='hover'] {
+  box-shadow:
+    4px 4px 0 -1px var(--c-bg),
+    4px 4px 0 0 var(--accent),
+    8px 8px 0 -1px var(--c-bg),
+    8px 8px 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  translate: calc(var(--mx) - 2px) calc(var(--my) - 2px);
+  overflow: visible;
+}
+.button .b[data-hover='glow'] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.button .b[data-hover='glow'][data-state='hover'] {
+  animation: button-glow 1.6s var(--ease-in-out) infinite;
+}
+.button .b[data-hover='icon'] .lb .ic {
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  translate: -12px 0;
+  transition:
+    width var(--t-3) var(--ease-spring),
+    opacity var(--t-2),
+    translate var(--t-3) var(--ease-spring);
+}
+.button .b[data-hover='icon'][data-state='hover'] .lb .ic {
+  width: 18px;
+  opacity: 1;
+  translate: 0 0;
+}
+.button .b[data-hover='roll'] .lb {
+  flex-direction: column;
+  gap: 0;
+  justify-content: flex-start;
+  transition: translate var(--t-3) var(--ease-spring);
+}
+.button .b[data-hover='roll'] .lb .tx,
+.button .b[data-hover='roll'] .lb .rl {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  flex: none;
+}
+.button .b[data-hover='roll'][data-state='hover'] .lb {
+  translate: 0 -48px;
+}
+.button .b[data-hover='letters'] .lb .tx {
+  display: none;
+}
+.button .b[data-hover='letters'] .lb .lt {
+  display: inline-flex;
+}
+.button .b[data-hover='letters'] .lt i {
+  font-style: normal;
+  white-space: pre;
+}
+.button .b[data-hover='letters'][data-state='hover'] .lt i {
+  animation: button-hop var(--t-4) var(--ease-spring) backwards;
+  animation-delay: calc(var(--i) * 28ms);
+}
+.button .b[data-hover='split'] .fx {
+  background: var(--accent);
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path var(--t-3) var(--ease-out);
+}
+.button .b[data-hover='split'][data-state='hover'] .fx {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Press looks ---------- */
+.button .b[data-state='press'] {
+  transition-duration: var(--t-1);
+  transition-timing-function: var(--ease-out);
+}
+.button .b[data-press='squash'][data-state='press'] {
+  scale: 0.95;
+}
+.button .b[data-press='ripple'] .rp {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-on-inverse) 40%, transparent);
+  animation: button-ripple var(--t-5) var(--ease-out) forwards;
+  pointer-events: none;
+}
+.button .b[data-press='depth'] {
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c-inverse) 55%, var(--c-bg));
+}
+.button .b[data-press='depth'][data-state='press'] {
+  translate: var(--mx) calc(var(--my) + 4px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--c-inverse) 55%, var(--c-bg));
+}
+.button .b[data-press='jelly'][data-state='press'] {
+  scale: 1.08 0.88;
+}
+.button .b[data-press='jelly'][data-state='hover'],
+.button .b[data-press='jelly'][data-state='idle'] {
+  transition-timing-function: var(--ease-bounce);
+  transition-duration: var(--t-5);
+}
+.button .b[data-press='hard'] {
+  background: var(--c-warning);
+  color: var(--c-text);
+  box-shadow:
+    inset 0 0 0 2px var(--c-text),
+    5px 5px 0 var(--c-text);
+  overflow: visible;
+}
+.button .b[data-press='hard'][data-state='press'] {
+  translate: calc(var(--mx) + 5px) calc(var(--my) + 5px);
+  box-shadow:
+    inset 0 0 0 2px var(--c-text),
+    0 0 0 var(--c-text);
+}
+.button .b[data-press='keycap'] {
+  background: var(--c-raised);
+  color: var(--c-text);
+  box-shadow:
+    inset 0 -5px 0 var(--c-fill-2),
+    inset 0 0 0 1px var(--c-line),
+    0 2px 4px rgb(0 0 0 / 0.1);
+}
+.button .b[data-press='keycap'] .ly {
+  bottom: 5px;
+}
+.button .b[data-press='keycap'][data-state='press'] {
+  box-shadow:
+    inset 0 -1px 0 var(--c-fill-2),
+    inset 0 0 0 1px var(--c-line);
+  translate: var(--mx) calc(var(--my) + 2px);
+}
+.button .b[data-press='rubber'].rb {
+  animation: button-rubber var(--t-5) var(--ease-out);
+}
+.button .b[data-press='tilt'] {
+  transform: perspective(400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform var(--t-3) var(--ease-spring),
+    translate var(--t-3) var(--ease-spring);
+}
+.button .b[data-press='tilt'][data-state='press'] {
+  --rx: calc((var(--py, 0.5) - 0.5) * 24deg);
+  --ry: calc((var(--px, 0.5) - 0.5) * -24deg);
+}
+
+/* ---------- Focus looks ---------- */
+.button .b[data-state='focus'] {
+  outline: none;
+}
+.button .b:focus-visible {
+  outline: none;
+}
+.button .b[data-focus='ring'] {
+  box-shadow:
+    0 0 0 0 var(--c-bg),
+    0 0 0 0 var(--c-focus);
+}
+.button .b[data-focus='ring'][data-state='focus'] {
+  box-shadow:
+    0 0 0 3px var(--c-bg),
+    0 0 0 5px var(--c-focus);
+  overflow: visible;
+}
+.button .b[data-focus='halo'][data-state='focus'] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-focus) 30%, transparent);
+  animation: button-halo 1.6s var(--ease-in-out) infinite;
+}
+
+/* ---------- Loading looks ---------- */
+.button .b[data-state='loading'] {
+  cursor: progress;
+}
+.button .ld .dt,
+.button .ld .sp {
+  display: none;
+}
+.button .b[data-loading='dots'] .ld .dt {
+  display: flex;
+  gap: 5px;
+}
+.button .b[data-loading='dots'] .ld .dt i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: button-breathe 1s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i) * 140ms);
+}
+.button .b[data-loading='spinner'] .ld .sp {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: spin 0.7s linear infinite;
+}
+.button .b[data-loading='bar'][data-state='loading'] .fx {
+  background: color-mix(in srgb, var(--c-on-inverse) 22%, transparent);
+  transform-origin: left;
+  animation: button-fill 1.2s var(--ease-in-out) forwards;
+}
+.button .b[data-loading='bar'] .ld::after {
+  content: 'Saving…';
+}
+.button .b[data-loading='stripes'][data-state='loading'] .fx {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--c-on-inverse) 16%, transparent) 10px 20px
+  );
+  background-size: 28.28px 100%;
+  animation: button-stripes 0.6s linear infinite;
+}
+.button .b[data-loading='stripes'] .ld::after {
+  content: 'Working…';
+}
+.button .b[data-loading='ring'][data-state='loading'] {
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.button .b[data-loading='ring'][data-state='loading'] .fx {
+  background: conic-gradient(from var(--button-a, 0deg), var(--accent), transparent 40%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 2px;
+  animation: button-trace 0.9s linear infinite;
+}
+.button .b[data-loading='ring'] .ld::after {
+  content: 'Saving';
+}
+
+/* ---------- Success looks ---------- */
+.button .b[data-state='success'] {
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  animation: button-pop var(--t-5) var(--ease-spring);
+}
+.button .b[data-state='success'] .ok .ic {
+  stroke-dasharray: 1;
+  animation: button-draw var(--t-4) var(--ease-out) 80ms backwards;
+}
+.button .cf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.button .cf i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--k);
+  animation: button-burst 0.8s var(--ease-out) forwards;
+}
+
+/* ---------- Error looks ---------- */
+.button .b[data-state='error'] {
+  background: var(--c-danger);
+  color: var(--c-on-status);
+}
+.button .b[data-error='shake'][data-state='error'] {
+  animation: button-shake var(--t-5) var(--ease-out);
+}
+.button .b[data-error='wiggle'][data-state='error'] {
+  animation: button-wiggle var(--t-5) var(--ease-out);
+}
+
+/* ---------- Disabled, enter, leave ---------- */
+.button .b[data-state='disabled'] {
+  opacity: 0.42;
+  filter: saturate(0.2);
+  cursor: not-allowed;
+  scale: 0.98;
+}
+.button .b[data-state='enter'] {
+  animation: button-enter var(--t-4) var(--ease-spring) both;
+}
+.button .b[data-state='leave'] {
+  animation: button-leave var(--t-4) var(--ease-in) both;
+}
+
+@property --button-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --button-r {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes button-shine {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@keyframes button-trace {
+  to {
+    --button-a: 360deg;
+  }
+}
+@keyframes button-glow {
+  50% {
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--c-accent) 22%, transparent),
+      0 8px 28px color-mix(in srgb, var(--c-accent) 45%, transparent);
+  }
+}
+@keyframes button-hop {
+  40% {
+    translate: 0 -7px;
+  }
+}
+@keyframes button-ripple {
+  to {
+    scale: 24;
+    opacity: 0;
+  }
+}
+@keyframes button-rubber {
+  30% {
+    scale: 1.12 0.86;
+  }
+  45% {
+    scale: 0.9 1.1;
+  }
+  60% {
+    scale: 1.05 0.96;
+  }
+  75% {
+    scale: 0.98 1.02;
+  }
+}
+@keyframes button-halo {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--c-focus) 14%, transparent);
+  }
+}
+@keyframes button-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    scale: 0.75;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes button-fill {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes button-stripes {
+  to {
+    background-position: 28.28px 0;
+  }
+}
+@keyframes button-pop {
+  40% {
+    scale: 1.06;
+  }
+}
+@keyframes button-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes button-burst {
+  to {
+    translate: var(--tx) var(--ty);
+    rotate: var(--r);
+    opacity: 0;
+  }
+}
+@keyframes button-shake {
+  15% {
+    translate: -8px 0;
+  }
+  30% {
+    translate: 7px 0;
+  }
+  45% {
+    translate: -5px 0;
+  }
+  60% {
+    translate: 3px 0;
+  }
+  75% {
+    translate: -1px 0;
+  }
+}
+@keyframes button-wiggle {
+  20% {
+    rotate: -4deg;
+  }
+  40% {
+    rotate: 3deg;
+  }
+  60% {
+    rotate: -2deg;
+  }
+  80% {
+    rotate: 1deg;
+  }
+}
+@keyframes button-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.94;
+  }
+}
+@keyframes button-leave {
+  to {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.94;
+  }
+}

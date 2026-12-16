@@ -10,53 +10,34 @@ const replay = (el, c) => {
   el.classList.add(c);
 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const P = {
-  bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-  x: '<path d="M6 6l12 12M18 6 6 18"/>',
-  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
-  arR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  arU: '<path d="M12 19V5M6 11l6-6 6 6"/>',
-  arD: '<path d="M12 5v14M6 13l6 6 6-6"/>',
-  chD: '<path d="m6 9 6 6 6-6"/>',
-  chR: '<path d="m9 6 6 6-6 6"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  minus: '<path d="M5 12h14"/>',
-  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
-  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  send: '<path d="M5 12 20 4l-4 16-4-6z"/><path d="m12 14 8-10"/>',
-  refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 3.5v5h-5"/>',
-  pin: '<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',
-  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-  thumb:
-    '<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.6 6.5A2 2 0 0 1 17.4 20H7"/>',
-  book: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
-  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
-  clip: '<path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.9 4.9L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2"/>',
-  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
-  home: '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',
-  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
-  folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
-  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  spk: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/>',
-  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
-  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-  up: '<path d="M12 4v16M5 11l7-7 7 7"/>',
-  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
-  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
-  cloud: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-  warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
-  sparkle:
-    '<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/>',
-  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+// Icons come from src/icons.js (the P map). w is the stroke width; 1.75 suits most sizes.
+const ic = (k, s = 20, w = 1.75) =>
+  `<svg class="ic" data-ic="${k}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+// Swap an icon for another: the old strokes draw off, the new ones draw on.
+const icSwap = (svg, k) => {
+  if (!svg || svg.dataset.ic == k) return;
+  svg.dataset.ic = k;
+  if (RM) return void (svg.innerHTML = P[k]);
+  const old = [...svg.children];
+  old.forEach((p) => p.setAttribute('pathLength', 1));
+  old.forEach((p) =>
+    p.animate(
+      { strokeDashoffset: [0, 1], opacity: [1, 0] },
+      { duration: 140, easing: 'ease-in', fill: 'forwards' },
+    ),
+  );
+  later(130, () => {
+    svg.innerHTML = P[k];
+    [...svg.children].forEach((p, i) => {
+      p.setAttribute('pathLength', 1);
+      p.style.strokeDasharray = 1;
+      p.animate(
+        { strokeDashoffset: [1, 0] },
+        { duration: 260, delay: i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' },
+      );
+    });
+  });
 };
-const ic = (k, s = 20, w = 2) =>
-  `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 const drag = (el, { down, move, up }) => {
   el.addEventListener('pointerdown', (e) => {
     if (e.button > 0) return;
@@ -134,4 +115,143 @@ const escH = (s) =>
   String(s).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+
+// Scroll a list so an item is visible, moving only that list (never the stage or the page).
+const keepInView = (list, item) => {
+  if (!list || !item) return;
+  const l = list.getBoundingClientRect(),
+    r = item.getBoundingClientRect();
+  if (r.top < l.top) list.scrollTop -= l.top - r.top;
+  else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom;
+};
+
+/* The lifecycle. Every element moves through the same states:
+     idle, hover, focus, press              set by real pointer and keyboard use
+     loading, success, error, disabled      set by the design with set()
+     enter, leave                            played with enter() and leave()
+   The current one is written to data-state, so CSS styles each state once.
+   Held states (loading, success, error, disabled) outrank the passing ones.
+   force() lets the gallery's state chips show any state on demand. */
+const STATES = [
+  'idle',
+  'hover',
+  'focus',
+  'press',
+  'loading',
+  'success',
+  'error',
+  'disabled',
+  'enter',
+  'leave',
+];
+const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => {
+  let held = null,
+    passing = 'idle',
+    forced = null,
+    t;
+  const write = () => {
+    const s = forced || held || passing;
+    if (el.dataset.state == s) return;
+    const from = el.dataset.state || 'idle';
+    el.dataset.state = s;
+    el.toggleAttribute('aria-busy', s == 'loading');
+    if (el.matches('button, input, select, textarea')) el.disabled = s == 'disabled';
+    else el.toggleAttribute('aria-disabled', s == 'disabled');
+    onState && onState(s, from);
+  };
+  const pass = (s) => ((passing = s), write());
+  el.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && pass('hover'));
+  el.addEventListener('pointerleave', () =>
+    pass(el.matches(':focus-visible, :has(:focus-visible)') ? 'focus' : 'idle'),
+  );
+  el.addEventListener('pointerdown', (e) => e.button < 1 && pass('press'));
+  el.addEventListener('pointerup', (e) => pass(e.pointerType == 'mouse' ? 'hover' : 'idle'));
+  el.addEventListener('pointercancel', () => pass('idle'));
+  el.addEventListener(
+    'keydown',
+    (e) => (e.key == ' ' || e.key == 'Enter') && e.target == el && pass('press'),
+  );
+  el.addEventListener('keyup', () => passing == 'press' && pass('focus'));
+  el.addEventListener(
+    'focusin',
+    () => el.matches(':focus-visible, :has(:focus-visible)') && pass('focus'),
+  );
+  el.addEventListener('focusout', () => passing == 'focus' && pass('idle'));
+  const api = {
+    get state() {
+      return el.dataset.state;
+    },
+    set(s) {
+      clearTimeout(t);
+      held = s && s != 'idle' ? s : null;
+      write();
+      if (settle[s]) t = later(settle[s], () => held == s && api.set(null));
+    },
+    force(s) {
+      forced = s && s != 'live' ? s : null;
+      write();
+    },
+    enter(cb) {
+      el.dataset.state = 'enter';
+      later(RM ? 0 : 400, () => (write(), cb && cb()));
+    },
+    leave(cb) {
+      el.dataset.state = 'leave';
+      later(RM ? 0 : 320, () => cb && cb());
+    },
+  };
+  el.__life = api;
+  el.dataset.life = '';
+  write();
+  return api;
+};
+
+// The rows under a design. The first lists Live and each declared state; pressing one holds
+// every lifecycle element on the stage in that state. The second lists the looks a design
+// offers for the chosen state (for example several hover treatments); pressing one applies it.
+const lifeBar = (bar, stage, states, looks = {}) => {
+  bar.innerHTML = `<div class="st">${['live', ...states]
+    .map(
+      (s) => `<button type="button" data-force="${s}" aria-pressed="${s == 'live'}">${s}</button>`,
+    )
+    .join('')}</div><div class="lk" aria-live="polite"></div>`;
+  const st = q(bar, '.st'),
+    lk = q(bar, '.lk'),
+    els = () => qa(stage, '[data-life]');
+  const showLooks = (s) => {
+    const L = looks[s] || [];
+    const cur = els()[0]?.getAttribute('data-' + s) || L[0];
+    lk.innerHTML = L.length
+      ? `<span>${L.length} looks</span>` +
+        L.map(
+          (l) => `<button type="button" data-look="${l}" aria-pressed="${l == cur}">${l}</button>`,
+        ).join('')
+      : `<span>${s == 'live' ? 'Use it, or pick a state above' : 'One look for this state'}</span>`;
+  };
+  st.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-force]');
+    if (!b) return;
+    qa(st, 'button').forEach((x) => x.setAttribute('aria-pressed', x == b));
+    els().forEach((el) => el.__life && el.__life.force(b.dataset.force));
+    showLooks(b.dataset.force);
+  });
+  lk.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-look]'),
+      s = q(st, '[aria-pressed=true]').dataset.force;
+    if (!b) return;
+    qa(lk, 'button').forEach((x) => x.setAttribute('aria-pressed', x == b));
+    els().forEach((el) => {
+      el.setAttribute('data-' + s, b.dataset.look);
+      // Replay the state so the new look plays from the start
+      el.__life.force('idle');
+      requestAnimationFrame(() => requestAnimationFrame(() => el.__life.force(s)));
+    });
+  });
+  showLooks('live');
+};
+// Default look for every state that offers several
+const lookDefaults = (el, looks = {}) =>
+  Object.entries(looks).forEach(
+    ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );

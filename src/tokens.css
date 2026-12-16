@@ -1,0 +1,139 @@
+/* The design system. Every design takes its colour, space, shape, type and motion from
+   here, so the whole collection reads as one family. Components must not hard-code these.
+   Names: --c-* colour roles, --sp-* space, --r-* radius, --fs-* type, --e-* elevation,
+   --t-* durations, --ease-* curves, --frame-* the fixed demo frame. */
+:root {
+  color-scheme: light dark;
+
+  /* Colour roles, light and dark */
+  --c-bg: light-dark(#ffffff, #0d1015);
+  --c-panel: light-dark(#f5f5f7, #14181f);
+  --c-raised: light-dark(#ffffff, #1f2530);
+  --c-fill: light-dark(#eeeef2, #272d38);
+  --c-fill-2: light-dark(#dcdce4, #363d4a);
+  --c-line: light-dark(#e3e3ea, #2a303b);
+  --c-text: light-dark(#121419, #f0f1f4);
+  --c-text-2: light-dark(#5d6170, #9ba1ad);
+  --c-text-3: light-dark(#9a9eaa, #646b78);
+  --c-inverse: light-dark(#1b1a20, #f2f2f5);
+  --c-on-inverse: light-dark(#ffffff, #131218);
+  --c-accent: light-dark(#0b5cff, #4d8bff);
+  --c-accent-soft: light-dark(#e6efff, #16264a);
+  --c-on-accent: #ffffff;
+  --c-positive: light-dark(#00a05a, #2fc57f);
+  --c-positive-soft: light-dark(#e3f6ec, #12301f);
+  --c-warning: light-dark(#f0a500, #ffc23d);
+  --c-warning-soft: light-dark(#fff4d9, #3a2e0f);
+  --c-danger: light-dark(#e3261f, #ff5a52);
+  --c-danger-soft: light-dark(#fde8e7, #3f1716);
+  --c-on-status: #ffffff;
+  --c-scrim: rgb(10 12 16 / 0.45);
+  --c-focus: var(--c-accent);
+
+  /* Space on a 4px scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+
+  /* Corner radius */
+  --r-xs: 4px;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  /* Type */
+  --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-1: 11px;
+  --fs-2: 12px;
+  --fs-3: 13px;
+  --fs-4: 14px;
+  --fs-5: 16px;
+  --fs-6: 20px;
+  --fs-7: 28px;
+
+  /* Elevation */
+  --e-1: 0 1px 2px rgb(0 0 0 / 0.1), 0 4px 12px rgb(0 0 0 / 0.06);
+  --e-2: 0 2px 6px rgb(0 0 0 / 0.12), 0 16px 40px rgb(0 0 0 / 0.14);
+  --e-3: 0 8px 20px rgb(0 0 0 / 0.16), 0 32px 72px rgb(0 0 0 / 0.2);
+
+  /* Motion. Durations by the size of the change; curves by its character. */
+  --t-1: 90ms; /* instant feedback: press, colour */
+  --t-2: 160ms; /* small: hover, focus */
+  --t-3: 240ms; /* move: slide, resize */
+  --t-4: 380ms; /* enter and leave */
+  --t-5: 600ms; /* celebrate, settle */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.45, 0, 0.9, 0.4);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A damped spring: overshoots a little and settles, like a real object */
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.8, 0.45, 0.85);
+
+  /* The demo frame every design is built to fit */
+  --frame-w: 288px;
+  --frame-h: 220px;
+
+  /* Older names, kept so every design shares the same roles. New work uses the names above. */
+  --bg: var(--c-bg);
+  --ink: var(--c-text);
+  --mute: var(--c-text-2);
+  --line: var(--c-line);
+  --card: var(--c-panel);
+  --s1: var(--c-raised);
+  --s2: var(--c-fill);
+  --s3: var(--c-fill-2);
+  --pri: var(--c-inverse);
+  --onpri: var(--c-on-inverse);
+  --red: var(--c-danger);
+  --blue: var(--c-accent);
+  --amber: var(--c-warning);
+  --green: var(--c-positive);
+  --sh: var(--e-1);
+  --shl: var(--e-2);
+  --spring: var(--ease-spring);
+  --out: var(--ease-out);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.18 6%,
+      0.62 15%,
+      0.96 24%,
+      1.1 31%,
+      1.13 36%,
+      1.09 44%,
+      1.02 53%,
+      0.98 62%,
+      0.995 78%,
+      1
+    );
+    --ease-bounce: linear(
+      0,
+      0.25 5%,
+      0.9 13%,
+      1.22 21%,
+      1.24 25%,
+      1.1 33%,
+      0.96 41%,
+      0.94 47%,
+      1.01 61%,
+      1.005 74%,
+      1
+    );
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -8,7 +8,7 @@ const grid = document.getElementById('grid'),
 
 grid.innerHTML = UI.map(
   (x) =>
-    `<article class="card" id="i${x.n}" data-k="${escH([x.n, x.title, x.desc].join(' ').toLowerCase())}"><div class="stage"></div><div class="meta"><span class="num">${x.n}</span><div><h3>${x.path ? `<a href="${x.path}">${x.title}</a>` : x.title}</h3><p>${x.desc}</p></div></div></article>`,
+    `<article class="card" id="i${x.n}" data-k="${escH([x.n, x.title, x.desc].join(' ').toLowerCase())}"><div class="stage"></div>${x.states ? '<div class="states" role="group" aria-label="Show a state"></div>' : ''}<div class="meta"><span class="num">${x.n}</span><div><h3>${x.path ? `<a href="${x.path}">${x.title}</a>` : x.title}</h3><p>${x.desc}</p></div></div></article>`,
 ).join('');
 
 const start = (card) => {
@@ -20,6 +20,7 @@ const start = (card) => {
   } catch (e) {
     console.error(`${x.title} failed to start`, e);
   }
+  if (x.states) lifeBar(card.querySelector('.states'), st, x.states, x.looks);
   st.dispatchEvent(new Event('seen'));
 };
 

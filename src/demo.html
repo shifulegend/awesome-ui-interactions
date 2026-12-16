@@ -16,6 +16,7 @@
 <body>
 <main class="demo">
   <div class="stage"></div>
+  <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
     <h1>{{title}}</h1>
     <p>{{desc}}</p>
@@ -35,6 +36,7 @@
   const c = UI[0], stage = document.querySelector('.stage');
   stage.innerHTML = c.html;
   c.init && c.init(stage);
+  if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }
   stage.dispatchEvent(new Event('seen'));
 }
 </script>
