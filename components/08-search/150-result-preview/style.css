@@ -1,0 +1,67 @@
+.result-preview {
+  display: flex;
+  width: 300px;
+  height: 190px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  font-size: 13px;
+}
+.result-preview ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  width: 130px;
+  border-right: 1px solid var(--line);
+  outline: none;
+  overflow: auto;
+}
+.result-preview li {
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-preview li.a {
+  background: var(--blue);
+  color: #fff;
+}
+.result-preview .pv {
+  flex: 1;
+  padding: 12px;
+  overflow: hidden;
+}
+.result-preview .pv > div {
+  animation: result-preview-in 0.2s var(--out);
+}
+.result-preview .pv b {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.result-preview .pv small {
+  color: var(--mute);
+}
+.result-preview .pv p {
+  margin: 8px 0 0;
+  color: var(--mute);
+  line-height: 1.45;
+  font-size: 12px;
+}
+.result-preview .pv i {
+  display: block;
+  height: 44px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--g);
+}
+@keyframes result-preview-in {
+  from {
+    opacity: 0;
+    translate: 6px 0;
+  }
+}

@@ -1,0 +1,63 @@
+.find-in-page {
+  width: 290px;
+  font-size: 13px;
+}
+.find-in-page .bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 4px 0 10px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+}
+.find-in-page .bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.find-in-page .bar output {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.find-in-page .bar button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.find-in-page .bar button:hover {
+  background: var(--s1);
+}
+.find-in-page .txt {
+  height: 120px;
+  overflow: auto;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--s1);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.find-in-page mark {
+  background: rgb(255 180 0/0.35);
+  color: inherit;
+  border-radius: 2px;
+}
+.find-in-page mark.cur {
+  background: #ff9632;
+  box-shadow: 0 0 0 2px #ff9632;
+}

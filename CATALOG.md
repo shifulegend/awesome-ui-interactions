@@ -1,6 +1,6 @@
 # Catalogue
 
-All 357 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 371 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -328,93 +328,107 @@ All 357 interactions, grouped by category. Each folder holds a `style.css` and a
 - **301. Search expand**: A round search button widens into a field with a slight overshoot. `components/08-search/010-search-expand/`
 - **302. Live highlight search**: Matches light up as you type, other rows fade, and a clear button pops in. `components/08-search/020-live-highlight-search/`
 - **303. Command palette**: Type to filter commands, move with arrows, run with Enter. `components/08-search/030-command-palette/`
+- **304. Recent searches**: Focusing the empty box shows your last searches; each can be removed on its own, and new searches go to the top. `components/08-search/040-recent-searches/`
+- **305. Search inside a scope**: Pick where to search and the scope sits as a chip inside the box; Backspace on an empty box removes it. `components/08-search/050-scoped-search/`
+- **306. Ghost text completion**: The likely rest of your query appears faintly after the cursor; Tab or the right arrow accepts it. `components/08-search/060-ghost-complete/`
+- **307. Filters typed as tokens**: Type a filter like from:asha or is:unread and, after a space, it turns into a two-part token you can remove. `components/08-search/070-search-tokens/`
+- **308. Helpful no-results state**: When nothing matches, it says what was searched, offers a close spelling, and suggests nearby searches instead of a blank list. `components/08-search/080-no-results/`
+- **309. Grouped search results**: Results come back sorted into People, Pages and Files with a count for each; arrow keys run straight through all groups. `components/08-search/090-grouped-results/`
+- **310. Fuzzy file search**: Letters can be scattered, like “usrctl” for user_controller; matched letters are bolded and tighter matches rank higher. `components/08-search/100-fuzzy-search/`
+- **311. Search after a pause**: A thin line fills while you type and the search runs only once you pause; old results dim rather than vanish while new ones load. `components/08-search/110-debounced-search/`
+- **312. Voice search**: The mic opens a listening state with moving bars, shows the words as they’re heard, then drops the query into the box. Scripted here. `components/08-search/120-voice-search/`
+- **313. Find in page bar**: Every match is highlighted, the current one stands out and scrolls into view, and Enter or Shift+Enter steps through them. `components/08-search/130-find-in-page/`
+- **314. Trending searches**: Before you type, a ranked list of what others are searching shows which topics are rising, and a tap fills the box. `components/08-search/140-trending-searches/`
+- **315. Results with a preview pane**: Moving through results with the arrow keys or the pointer shows a preview on the right, so you can check before opening. `components/08-search/150-result-preview/`
+- **316. Clear button that spins in**: The clear button only appears once there’s text, spinning in; pressing it wipes the text away and puts the cursor back. Escape clears too. `components/08-search/160-clear-search/`
+- **317. Press / to search**: The box shows its shortcut; pressing / anywhere on the card jumps into it with a quick glow, and the hint hides while you type. `components/08-search/170-search-hotkey/`
 
 ## Navigation and tabs
 
-- **304. Burger morph**: Three lines fold into a cross: the middle fades, the others meet and rotate. `components/09-navigation/010-burger-morph/`
-- **305. Tab pill glide**: The pill stretches its front edge to the new tab, then the back edge catches up. `components/09-navigation/020-tab-pill-glide/`
-- **306. Underline tabs**: A single underline slides and resizes to fit the tab you pick. `components/09-navigation/030-underline-tabs/`
-- **307. Stretch dots**: The active page dot stretches into a pill as the slide changes. `components/09-navigation/040-stretch-dots/`
-- **308. Folding breadcrumbs**: Middle levels hide behind an ellipsis that unfolds on click. `components/09-navigation/050-folding-breadcrumbs/`
-- **309. Smooth accordion**: Panels open to their natural height and the chevron turns over. `components/09-navigation/060-smooth-accordion/`
-- **310. Collapsing rail**: The sidebar folds into an icon rail and the labels fade out. `components/09-navigation/070-collapsing-rail/`
+- **318. Burger morph**: Three lines fold into a cross: the middle fades, the others meet and rotate. `components/09-navigation/010-burger-morph/`
+- **319. Tab pill glide**: The pill stretches its front edge to the new tab, then the back edge catches up. `components/09-navigation/020-tab-pill-glide/`
+- **320. Underline tabs**: A single underline slides and resizes to fit the tab you pick. `components/09-navigation/030-underline-tabs/`
+- **321. Stretch dots**: The active page dot stretches into a pill as the slide changes. `components/09-navigation/040-stretch-dots/`
+- **322. Folding breadcrumbs**: Middle levels hide behind an ellipsis that unfolds on click. `components/09-navigation/050-folding-breadcrumbs/`
+- **323. Smooth accordion**: Panels open to their natural height and the chevron turns over. `components/09-navigation/060-smooth-accordion/`
+- **324. Collapsing rail**: The sidebar folds into an icon rail and the labels fade out. `components/09-navigation/070-collapsing-rail/`
 
 ## Sliders, dials and steppers
 
-- **311. Snap slider**: The knob snaps to each step and gives a small bump as it lands. `components/10-sliders/010-snap-slider/`
-- **312. Price range**: Two knobs set a minimum and maximum and can never cross. `components/10-sliders/020-price-range/`
-- **313. Velocity tilt**: Drag fast and the value bubble swings the other way, then settles upright. `components/10-sliders/030-velocity-tilt/`
-- **314. Rotary knob**: Drag around the dial, or use arrow keys, and the arc follows. `components/10-sliders/040-rotary-knob/`
-- **315. Volume waves**: The speaker grows and loses sound waves with the level, and mutes at zero. `components/10-sliders/050-volume-waves/`
-- **316. Compare wipe**: Drag the handle to wipe between two versions of the same picture. `components/10-sliders/060-compare-wipe/`
+- **325. Snap slider**: The knob snaps to each step and gives a small bump as it lands. `components/10-sliders/010-snap-slider/`
+- **326. Price range**: Two knobs set a minimum and maximum and can never cross. `components/10-sliders/020-price-range/`
+- **327. Velocity tilt**: Drag fast and the value bubble swings the other way, then settles upright. `components/10-sliders/030-velocity-tilt/`
+- **328. Rotary knob**: Drag around the dial, or use arrow keys, and the arc follows. `components/10-sliders/040-rotary-knob/`
+- **329. Volume waves**: The speaker grows and loses sound waves with the level, and mutes at zero. `components/10-sliders/050-volume-waves/`
+- **330. Compare wipe**: Drag the handle to wipe between two versions of the same picture. `components/10-sliders/060-compare-wipe/`
 
 ## Spinners and loaders
 
-- **317. Dot bounce**: Three dots hop in a wave, squashing as they land. `components/11-loaders/010-dot-bounce/`
-- **318. Orbit dots**: A comet of shrinking dots circles a common centre. `components/11-loaders/020-orbit-dots/`
-- **319. Morph spinner**: One shape turns while it shifts between square, circle and leaf, changing colour. `components/11-loaders/030-morph-spinner/`
-- **320. Skeleton handoff**: A light band sweeps the placeholders, and its last pass uncovers the real card. `components/11-loaders/040-skeleton-handoff/`
-- **321. Shimmer text**: A highlight runs through the words while the assistant is thinking. `components/11-loaders/050-shimmer-text/`
+- **331. Dot bounce**: Three dots hop in a wave, squashing as they land. `components/11-loaders/010-dot-bounce/`
+- **332. Orbit dots**: A comet of shrinking dots circles a common centre. `components/11-loaders/020-orbit-dots/`
+- **333. Morph spinner**: One shape turns while it shifts between square, circle and leaf, changing colour. `components/11-loaders/030-morph-spinner/`
+- **334. Skeleton handoff**: A light band sweeps the placeholders, and its last pass uncovers the real card. `components/11-loaders/040-skeleton-handoff/`
+- **335. Shimmer text**: A highlight runs through the words while the assistant is thinking. `components/11-loaders/050-shimmer-text/`
 
 ## Progress and steps
 
-- **322. Running bar**: Two segments chase each other along the track when the wait has no known end. `components/12-progress/010-running-bar/`
-- **323. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
-- **324. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
-- **325. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
+- **336. Running bar**: Two segments chase each other along the track when the wait has no known end. `components/12-progress/010-running-bar/`
+- **337. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
+- **338. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
+- **339. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
 
 ## Toasts, alerts and badges
 
-- **326. Badge pop**: The unread badge pops each time the count rises and shrinks away at zero. `components/13-feedback/010-badge-pop/`
-- **327. Live dot**: A status dot sends out a soft ping while live; tap it to change status. `components/13-feedback/020-live-dot/`
-- **328. Stacking toasts**: New notices push older ones back into a neat stack; hover to fan them out. `components/13-feedback/030-stacking-toasts/`
-- **329. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
-- **330. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
-- **331. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
+- **340. Badge pop**: The unread badge pops each time the count rises and shrinks away at zero. `components/13-feedback/010-badge-pop/`
+- **341. Live dot**: A status dot sends out a soft ping while live; tap it to change status. `components/13-feedback/020-live-dot/`
+- **342. Stacking toasts**: New notices push older ones back into a neat stack; hover to fan them out. `components/13-feedback/030-stacking-toasts/`
+- **343. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
+- **344. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
+- **345. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
 
 ## Dialogs, sheets and drawers
 
-- **332. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
-- **333. Bottom sheet**: A sheet slides up over a dim backdrop and can be dragged down to close. `components/14-overlays/020-bottom-sheet/`
+- **346. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
+- **347. Bottom sheet**: A sheet slides up over a dim backdrop and can be dragged down to close. `components/14-overlays/020-bottom-sheet/`
 
 ## Tooltips, hints and tours
 
-- **334. Smart tooltip**: Tips wait a beat before showing, then switch instantly between neighbours. `components/15-tooltips/010-smart-tooltip/`
+- **348. Smart tooltip**: Tips wait a beat before showing, then switch instantly between neighbours. `components/15-tooltips/010-smart-tooltip/`
 
 ## Cards
 
-- **335. Tilt card**: The card leans towards the pointer in 3D and a glare follows it. `components/16-cards/010-tilt-card/`
-- **336. Cursor spotlight**: A soft light and a glowing edge follow the pointer across the card. `components/16-cards/020-cursor-spotlight/`
-- **337. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
-- **338. Expand card**: A small card grows to fill its space with more detail, then shrinks back. `components/16-cards/040-expand-card/`
-- **339. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
+- **349. Tilt card**: The card leans towards the pointer in 3D and a glare follows it. `components/16-cards/010-tilt-card/`
+- **350. Cursor spotlight**: A soft light and a glowing edge follow the pointer across the card. `components/16-cards/020-cursor-spotlight/`
+- **351. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
+- **352. Expand card**: A small card grows to fill its space with more detail, then shrinks back. `components/16-cards/040-expand-card/`
+- **353. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
 
 ## Lists and tables
 
-- **340. Drag reorder**: Drag a row by its grip and the others slide out of the way. `components/17-lists/010-drag-reorder/`
-- **341. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
+- **354. Drag reorder**: Drag a row by its grip and the others slide out of the way. `components/17-lists/010-drag-reorder/`
+- **355. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
 
 ## Drag, swipe and gestures
 
-- **342. Swipe away**: Drag a row left past the red to delete it; a short drag springs back. `components/18-gestures/010-swipe-away/`
-- **343. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
+- **356. Swipe away**: Drag a row left past the red to delete it; a short drag springs back. `components/18-gestures/010-swipe-away/`
+- **357. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
 
 ## Chat and AI
 
-- **344. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
-- **345. Send and land**: Your text lifts out of the box and flies into place as a new bubble. `components/19-chat/020-send-and-land/`
-- **346. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
-- **347. Send turns to stop**: While a reply is generating, the arrow becomes a stop square with a ring around it. `components/19-chat/040-send-turns-to-stop/`
-- **348. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
-- **349. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
-- **350. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
-- **351. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
-- **352. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
-- **353. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
-- **354. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
-- **355. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
-- **356. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
+- **358. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
+- **359. Send and land**: Your text lifts out of the box and flies into place as a new bubble. `components/19-chat/020-send-and-land/`
+- **360. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
+- **361. Send turns to stop**: While a reply is generating, the arrow becomes a stop square with a ring around it. `components/19-chat/040-send-turns-to-stop/`
+- **362. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
+- **363. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
+- **364. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
+- **365. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
+- **366. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
+- **367. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
+- **368. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
+- **369. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
+- **370. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
 
 ## Text effects
 
-- **357. Scramble text**: Letters flicker through random symbols before settling on the next word. `components/20-text/010-scramble-text/`
+- **371. Scramble text**: Letters flicker through random symbols before settling on the next word. `components/20-text/010-scramble-text/`

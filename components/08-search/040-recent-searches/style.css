@@ -1,0 +1,110 @@
+.recent-searches {
+  position: relative;
+  width: 270px;
+  font-size: 13px;
+}
+.recent-searches .f {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 21px;
+  background: var(--s1);
+  color: var(--mute);
+}
+.recent-searches .f:focus-within {
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+.recent-searches input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.recent-searches .pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  animation: recent-searches-in 0.15s var(--out);
+}
+.recent-searches .pop[hidden] {
+  display: none;
+}
+.recent-searches header {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+  color: var(--mute);
+  font-size: 12px;
+}
+.recent-searches header button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  padding: 0;
+}
+.recent-searches li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 2px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  list-style: none;
+}
+.recent-searches ul {
+  margin: 0;
+  padding: 0;
+}
+.recent-searches li.a {
+  background: var(--s1);
+}
+.recent-searches li span {
+  flex: 1;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.recent-searches li button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.recent-searches li.out {
+  animation: recent-searches-o 0.2s var(--out) forwards;
+}
+.recent-searches p {
+  margin: 0;
+  padding: 8px;
+  color: var(--mute);
+}
+@keyframes recent-searches-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes recent-searches-o {
+  to {
+    opacity: 0;
+    translate: 20px 0;
+  }
+}

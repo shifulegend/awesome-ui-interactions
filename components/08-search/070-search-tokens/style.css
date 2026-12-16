@@ -1,0 +1,80 @@
+.search-tokens {
+  width: 290px;
+  font-size: 13px;
+}
+.search-tokens .f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.search-tokens .f:focus-within {
+  border-color: var(--blue);
+}
+.search-tokens .t {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  border-radius: 7px;
+  overflow: hidden;
+  font-size: 12px;
+  animation: search-tokens-in 0.25s var(--spring);
+}
+.search-tokens .t b {
+  padding: 0 6px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--s3);
+  color: var(--ink);
+}
+.search-tokens .t span {
+  padding: 0 6px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--ink);
+}
+.search-tokens .t button {
+  height: 100%;
+  width: 22px;
+  border: 0;
+  background: var(--s2);
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.search-tokens input {
+  flex: 1;
+  min-width: 90px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.search-tokens p {
+  margin: 8px 2px 0;
+  color: var(--mute);
+  font-size: 12px;
+}
+.search-tokens p code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--s1);
+  color: var(--ink);
+}
+@keyframes search-tokens-in {
+  from {
+    scale: 0.7;
+    opacity: 0;
+  }
+}

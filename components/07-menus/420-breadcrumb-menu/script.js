@@ -36,8 +36,6 @@ UI.push({
       if (pick) {
         const k = +pick.dataset.k;
         path = path.slice(0, k).concat(pick.textContent);
-        let n = pick.textContent;
-        while (T[n] && k >= 0 && false);
         draw();
         q(ol, 'li:last-child>button').focus();
         return;

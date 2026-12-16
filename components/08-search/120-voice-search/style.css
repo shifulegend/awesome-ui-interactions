@@ -1,0 +1,73 @@
+.voice-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 260px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.voice-search .f {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 6px 0 14px;
+  border-radius: 22px;
+  background: var(--s1);
+}
+.voice-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.voice-search .mic {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.voice-search .ov {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.voice-search .ov[hidden] {
+  display: none;
+}
+.voice-search .bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+.voice-search .bars i {
+  width: 5px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--blue);
+  animation: voice-search-b 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--k) * -0.15s);
+}
+.voice-search .ov b {
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 20px;
+}
+@keyframes voice-search-b {
+  50% {
+    height: 36px;
+  }
+}

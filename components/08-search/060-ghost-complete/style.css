@@ -1,0 +1,56 @@
+.ghost-complete {
+  width: 280px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.ghost-complete .f {
+  position: relative;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.ghost-complete .f:focus-within {
+  border-color: var(--blue);
+}
+.ghost-complete input,
+.ghost-complete .gh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0 12px;
+  font: 15px system-ui;
+  line-height: 41px;
+  white-space: pre;
+}
+.ghost-complete input {
+  color: var(--ink);
+  z-index: 1;
+}
+.ghost-complete .gh {
+  color: var(--s3);
+  pointer-events: none;
+}
+.ghost-complete .gh b {
+  visibility: hidden;
+  font-weight: inherit;
+}
+.ghost-complete kbd {
+  position: absolute;
+  right: 8px;
+  top: 11px;
+  z-index: 2;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font: 600 11px system-ui;
+  color: var(--mute);
+  background: var(--card);
+}
+.ghost-complete kbd[hidden] {
+  display: none;
+}

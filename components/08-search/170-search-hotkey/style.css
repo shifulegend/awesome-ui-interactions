@@ -1,0 +1,55 @@
+.search-hotkey {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.search-hotkey .f {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.search-hotkey .f:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgb(10 92 255/0.15);
+}
+.search-hotkey .f.flash {
+  animation: search-hotkey-f 0.5s var(--out);
+}
+.search-hotkey input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.search-hotkey kbd {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  font: 600 11px system-ui;
+  color: var(--mute);
+  transition: opacity 0.15s;
+}
+.search-hotkey .f:focus-within kbd {
+  opacity: 0;
+}
+.search-hotkey p {
+  margin: 10px 2px 0;
+}
+@keyframes search-hotkey-f {
+  30% {
+    box-shadow: 0 0 0 6px rgb(10 92 255/0.3);
+  }
+}

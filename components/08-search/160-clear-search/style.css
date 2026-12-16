@@ -1,0 +1,62 @@
+.clear-search {
+  width: 260px;
+}
+.clear-search .f {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 6px 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--mute);
+  gap: 8px;
+}
+.clear-search .f:focus-within {
+  border-color: var(--blue);
+}
+.clear-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.clear-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.clear-search .x {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--s2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  scale: 0;
+  rotate: -90deg;
+  transition:
+    scale 0.25s var(--spring),
+    rotate 0.25s var(--out);
+}
+.clear-search .f.has .x {
+  scale: 1;
+  rotate: 0deg;
+}
+.clear-search input.wipe {
+  animation: clear-search-w 0.25s var(--out);
+}
+@keyframes clear-search-w {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  50% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
