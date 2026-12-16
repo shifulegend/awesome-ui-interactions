@@ -1,0 +1,72 @@
+.number-scroller {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.number-scroller .w {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.number-scroller .ru {
+  position: relative;
+  width: 240px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+  mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+.number-scroller .ru:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.number-scroller .tk {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  translate: calc(var(--x) * -12px - 6px);
+}
+.number-scroller .tk i {
+  flex: none;
+  width: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 6px;
+}
+.number-scroller .tk i::before {
+  content: '';
+  width: 1.5px;
+  height: 12px;
+  background: var(--s3);
+}
+.number-scroller .tk i.m::before {
+  height: 22px;
+  background: var(--mute);
+}
+.number-scroller .ru::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--red);
+}
+.number-scroller output {
+  font: 700 28px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}

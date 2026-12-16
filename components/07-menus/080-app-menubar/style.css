@@ -1,0 +1,74 @@
+.app-menubar {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.app-menubar > div {
+  position: relative;
+}
+.app-menubar [role='menubar'] {
+  display: flex;
+  gap: 2px;
+}
+.app-menubar .top {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: 500 13px system-ui;
+}
+.app-menubar .top[aria-expanded='true'],
+.app-menubar .top:focus-visible {
+  background: var(--s2);
+  outline: none;
+}
+.app-menubar [role='menu'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  min-width: 190px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shl);
+}
+.app-menubar [role='menu'][hidden] {
+  display: none;
+}
+.app-menubar [role='menuitem'] {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.app-menubar [role='menuitem']:focus {
+  background: var(--blue);
+  color: #fff;
+  outline: none;
+}
+.app-menubar kbd {
+  font: 12px system-ui;
+  color: inherit;
+  opacity: 0.55;
+}
+.app-menubar output {
+  position: absolute;
+  left: 4px;
+  top: calc(100% + 8px);
+  color: var(--mute);
+  white-space: nowrap;
+}

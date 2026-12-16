@@ -1,0 +1,102 @@
+.account-menu {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: 250px;
+  font-size: 13px;
+}
+.account-menu > button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ff9a62, #e6436d);
+  color: #fff;
+  font: 700 14px system-ui;
+  transition: box-shadow 0.2s;
+}
+.account-menu > button[aria-expanded='true'] {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--blue);
+}
+.account-menu [role='menu'] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: 240px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  overflow: hidden;
+  transform-origin: top right;
+  animation: account-menu-in 0.2s var(--out);
+}
+.account-menu [role='menu'][hidden] {
+  display: none;
+}
+.account-menu header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--s1);
+}
+.account-menu header i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9a62, #e6436d);
+  color: #fff;
+  font: 700 14px system-ui;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+}
+.account-menu header small {
+  display: block;
+  color: var(--mute);
+}
+.account-menu .l {
+  padding: 4px;
+}
+.account-menu [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.account-menu [role='menuitem']:focus {
+  background: var(--s1);
+  outline: none;
+}
+.account-menu [role='menuitem'] em {
+  margin-left: auto;
+  font-style: normal;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: var(--amber);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+}
+.account-menu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 4px;
+}
+@keyframes account-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}

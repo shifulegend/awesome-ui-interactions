@@ -1,0 +1,39 @@
+.typeahead-menu {
+  width: 220px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+}
+.typeahead-menu [role='menuitem'] {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.typeahead-menu [role='menuitem']:focus {
+  background: var(--blue);
+  color: #fff;
+  outline: none;
+}
+.typeahead-menu [role='menuitem'] u {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+.typeahead-menu kbd {
+  font: 12px system-ui;
+  opacity: 0.55;
+}
+.typeahead-menu small {
+  display: block;
+  padding: 6px 10px 2px;
+  color: var(--mute);
+  min-height: 20px;
+}

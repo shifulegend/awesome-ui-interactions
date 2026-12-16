@@ -6,7 +6,7 @@
     <title>Pickers and uploads · Awesome UI interactions</title>
     <meta
       name="description"
-      content="32 pickers and uploads interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="35 pickers and uploads interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2720,6 +2720,208 @@ main {
   color: var(--amber);
 }
 
+/* 253. Ruler scroller */
+.number-scroller {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.number-scroller .w {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.number-scroller .ru {
+  position: relative;
+  width: 240px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+  mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+.number-scroller .ru:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.number-scroller .tk {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  translate: calc(var(--x) * -12px - 6px);
+}
+.number-scroller .tk i {
+  flex: none;
+  width: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 6px;
+}
+.number-scroller .tk i::before {
+  content: '';
+  width: 1.5px;
+  height: 12px;
+  background: var(--s3);
+}
+.number-scroller .tk i.m::before {
+  height: 22px;
+  background: var(--mute);
+}
+.number-scroller .ru::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--red);
+}
+.number-scroller output {
+  font: 700 28px system-ui;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 254. File chooser with list */
+.file-picker {
+  width: 270px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.file-picker .b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+}
+.file-picker .b:focus-within {
+  border-color: var(--blue);
+}
+.file-picker .b input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.file-picker .b em {
+  font-style: normal;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+}
+.file-picker ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.file-picker li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--s1);
+  color: var(--ink);
+  animation: file-picker-in 0.25s var(--out);
+}
+.file-picker li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-picker li small {
+  color: var(--mute);
+}
+.file-picker li.bad {
+  background: rgb(230 38 31/0.1);
+}
+.file-picker li.bad small {
+  color: var(--red);
+}
+.file-picker li button {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  padding: 2px;
+  display: grid;
+}
+.file-picker .ex {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+}
+@keyframes file-picker-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 255. Paint your availability */
+.availability-grid {
+  font-size: 11px;
+  color: var(--mute);
+}
+.availability-grid .g {
+  display: grid;
+  grid-template-columns: 28px repeat(5, 30px);
+  gap: 3px;
+  margin-top: 6px;
+  touch-action: none;
+  user-select: none;
+}
+.availability-grid .g b {
+  font-weight: 600;
+  text-align: center;
+}
+.availability-grid .g span {
+  text-align: right;
+  padding-right: 4px;
+  line-height: 22px;
+}
+.availability-grid .g button {
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--s2);
+  padding: 0;
+  transition: background-color 0.1s;
+}
+.availability-grid .g button[aria-pressed='true'] {
+  background: var(--green);
+}
+.availability-grid p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 </style>
   </head>
   <body style="--c:#0a5cff">
@@ -2727,7 +2929,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Pickers and uploads</h1>
       <p class="lede">
-        Numbers 221 to 252. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 221 to 255. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -4596,6 +4798,156 @@ UI.push({
 }
 UI.at(-1).n = 252;
 UI.at(-1).path = '../components/06-pickers/320-payment-method/demo.html';
+/* 253. Ruler scroller */
+{
+UI.push({
+  id: 'number-scroller',
+  title: 'Ruler scroller',
+  desc: 'Drag the ruler sideways under a fixed needle to pick a value, the way weight and height pickers work on phones.',
+  html: `<div class="number-scroller"><output aria-live="polite">68 kg</output><div class="ru" tabindex="0" role="slider" aria-label="Weight in kilograms" aria-valuemin="30" aria-valuemax="150"><div class="tk"></div></div><span>Drag or use arrow keys</span></div>`,
+  init(r) {
+    const ru = q(r, '.ru'),
+      tk = q(r, '.tk'),
+      o = q(r, 'output'),
+      MIN = 30,
+      MAX = 150;
+    tk.innerHTML = [...Array(MAX - MIN + 1)]
+      .map((_, k) => `<i class="${(k + MIN) % 5 == 0 ? 'm' : ''}"></i>`)
+      .join('');
+    let v = 68,
+      sx = 0,
+      sv = 0;
+    const set = (n) => {
+      v = clamp(Math.round(n), MIN, MAX);
+      tk.style.setProperty('--x', v - MIN);
+      o.textContent = v + ' kg';
+      ru.setAttribute('aria-valuenow', v);
+    };
+    drag(ru, {
+      down: (e) => {
+        sx = e.clientX;
+        sv = v;
+      },
+      move: (e) => set(sv - (e.clientX - sx) / 12),
+    });
+    ru.onkeydown = (e) => {
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        set(v + d);
+      }
+    };
+    set(68);
+  },
+});
+
+}
+UI.at(-1).n = 253;
+UI.at(-1).path = '../components/06-pickers/340-number-scroller/demo.html';
+/* 254. File chooser with list */
+{
+UI.push({
+  id: 'file-picker',
+  title: 'File chooser with list',
+  desc: 'Chosen files appear as a list with readable sizes, and files over the size limit are flagged rather than silently dropped.',
+  html: `<div class="file-picker"><label class="b"><input type="file" multiple><em>Choose files</em><span>Up to 5 MB each</span></label><ul aria-live="polite"></ul><button class="ex">Add example files</button></div>`,
+  init(r) {
+    const ul = q(r, 'ul'),
+      inp = q(r, 'input');
+    const size = (n) =>
+      n < 1024
+        ? n + ' B'
+        : n < 1048576
+          ? (n / 1024).toFixed(0) + ' KB'
+          : (n / 1048576).toFixed(1) + ' MB';
+    const add = (fs) =>
+      fs.forEach((f) => {
+        const li = document.createElement('li');
+        const bad = f.size > 5 * 1048576;
+        if (bad) li.className = 'bad';
+        li.innerHTML = `${ic('file', 14, 2)}<span>${escH(f.name)}</span><small>${bad ? 'Too big · ' : ''}${size(f.size)}</small><button aria-label="Remove ${escH(f.name)}">${ic('x', 12, 2.5)}</button>`;
+        q(li, 'button').onclick = () => li.remove();
+        ul.appendChild(li);
+      });
+    inp.onchange = () => {
+      add([...inp.files]);
+      inp.value = '';
+    };
+    q(r, '.ex').onclick = () =>
+      add([
+        { name: 'brief.pdf', size: 482133 },
+        { name: 'moodboard.png', size: 2310221 },
+        { name: 'site-recording.mov', size: 9812331 },
+      ]);
+  },
+});
+
+}
+UI.at(-1).n = 254;
+UI.at(-1).path = '../components/06-pickers/350-file-picker/demo.html';
+/* 255. Paint your availability */
+{
+UI.push({
+  id: 'availability-grid',
+  title: 'Paint your availability',
+  desc: 'Press and drag across the week grid to paint free hours; starting on a free cell clears instead.',
+  html: `<div class="availability-grid"><span>When are you free?</span><div class="g" role="group" aria-label="Availability"></div><p aria-live="polite">0 hours free</p></div>`,
+  init(r) {
+    const g = q(r, '.g'),
+      p = q(r, 'p'),
+      D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      H = [9, 10, 11, 12, 13, 14, 15, 16];
+    let h = '<i></i>' + D.map((d) => `<b>${d[0]}</b>`).join('');
+    H.forEach((x) => {
+      h +=
+        `<span>${x > 12 ? x - 12 : x}${x >= 12 ? 'p' : 'a'}</span>` +
+        D.map(
+          (d) =>
+            `<button aria-pressed="false" aria-label="${d} ${x > 12 ? x - 12 : x}${x >= 12 ? 'pm' : 'am'}"></button>`,
+        ).join('');
+    });
+    g.innerHTML = h;
+    let mode = null;
+    const count = () => {
+      const n = qa(g, '[aria-pressed="true"]').length;
+      p.textContent = `${n} hour${n == 1 ? '' : 's'} free`;
+    };
+    const paint = (b) => {
+      if (b && mode != null) b.setAttribute('aria-pressed', mode);
+    };
+    g.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      e.preventDefault();
+      mode = b.getAttribute('aria-pressed') != 'true';
+      paint(b);
+      count();
+      g.setPointerCapture?.(e.pointerId);
+    });
+    g.addEventListener('pointermove', (e) => {
+      if (mode == null) return;
+      const el = document.elementFromPoint?.(e.clientX, e.clientY);
+      paint(el && g.contains(el) ? el.closest('button') : null);
+      count();
+    });
+    const end = () => {
+      mode = null;
+    };
+    g.addEventListener('pointerup', end);
+    g.addEventListener('pointercancel', end);
+    g.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b && e.detail === 0) {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
+        count();
+      }
+    });
+  },
+});
+
+}
+UI.at(-1).n = 255;
+UI.at(-1).path = '../components/06-pickers/360-availability-grid/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
    time their card scrolls near the screen, so a long page stays quick. */

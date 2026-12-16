@@ -1,0 +1,91 @@
+.hamburger-morph {
+  position: relative;
+  width: 260px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  overflow: hidden;
+  font-size: 14px;
+}
+.hamburger-morph header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 0 6px 0 14px;
+  font-weight: 800;
+}
+.hamburger-morph header button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  padding: 0;
+  position: relative;
+}
+.hamburger-morph header button i {
+  position: absolute;
+  left: 11px;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  transition:
+    translate 0.3s var(--out),
+    rotate 0.3s var(--out),
+    opacity 0.2s;
+}
+.hamburger-morph header button i:nth-child(1) {
+  top: 14px;
+}
+.hamburger-morph header button i:nth-child(2) {
+  top: 19px;
+}
+.hamburger-morph header button i:nth-child(3) {
+  top: 24px;
+}
+.hamburger-morph header button[aria-expanded='true'] i:nth-child(1) {
+  translate: 0 5px;
+  rotate: 45deg;
+}
+.hamburger-morph header button[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-morph header button[aria-expanded='true'] i:nth-child(3) {
+  translate: 0 -5px;
+  rotate: -45deg;
+}
+.hamburger-morph nav {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--out);
+}
+.hamburger-morph nav.open {
+  grid-template-rows: 1fr;
+}
+.hamburger-morph nav > div {
+  overflow: hidden;
+}
+.hamburger-morph nav a {
+  display: block;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.25s,
+    translate 0.25s var(--out);
+}
+.hamburger-morph nav.open a {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--k) * 40ms + 80ms);
+}
+.hamburger-morph nav a:hover,
+.hamburger-morph nav a:focus-visible {
+  background: var(--s1);
+  outline: none;
+}

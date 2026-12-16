@@ -1,0 +1,59 @@
+.nested-submenu {
+  position: relative;
+  width: 180px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  font-size: 13px;
+}
+.nested-submenu [role='menuitem'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.nested-submenu [role='menuitem']:hover,
+.nested-submenu [role='menuitem']:focus,
+.nested-submenu [role='menuitem'][aria-expanded='true'] {
+  background: var(--s1);
+  outline: none;
+}
+.nested-submenu .sub {
+  position: absolute;
+  left: calc(100% - 4px);
+  top: var(--top, 0);
+  width: 160px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  z-index: 5;
+  animation: nested-submenu-in 0.15s var(--out);
+}
+.nested-submenu .sub[hidden] {
+  display: none;
+}
+.nested-submenu i {
+  font-style: normal;
+  margin-right: 8px;
+}
+.nested-submenu small {
+  display: block;
+  padding: 6px 10px 0;
+  color: var(--mute);
+}
+@keyframes nested-submenu-in {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}

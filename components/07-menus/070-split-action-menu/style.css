@@ -1,0 +1,78 @@
+.split-action-menu {
+  position: relative;
+  display: inline-flex;
+  font-size: 13px;
+}
+.split-action-menu > button {
+  height: 38px;
+  border: 0;
+  background: var(--pri);
+  color: var(--onpri);
+  font: 700 13px system-ui;
+  padding: 0 14px;
+}
+.split-action-menu > button.main {
+  border-radius: 10px 0 0 10px;
+}
+.split-action-menu > button.more {
+  border-radius: 0 10px 10px 0;
+  padding: 0 10px;
+  border-left: 1px solid rgb(255 255 255/0.25);
+}
+.split-action-menu > button.more svg {
+  transition: rotate 0.2s var(--out);
+}
+.split-action-menu > button.more[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+.split-action-menu [role='menu'] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: 220px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: top right;
+  animation: split-action-menu-in 0.18s var(--out);
+}
+.split-action-menu [role='menu'][hidden] {
+  display: none;
+}
+.split-action-menu [role='menuitemradio'] {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.split-action-menu [role='menuitemradio'] small {
+  display: block;
+  color: var(--mute);
+}
+.split-action-menu [role='menuitemradio']:focus {
+  background: var(--s1);
+  outline: none;
+}
+.split-action-menu [role='menuitemradio'][aria-checked='true'] {
+  font-weight: 700;
+}
+.split-action-menu output {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  white-space: nowrap;
+  color: var(--mute);
+}
+@keyframes split-action-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}

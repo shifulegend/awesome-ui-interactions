@@ -1,0 +1,85 @@
+.kebab-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--sh);
+  font-size: 13px;
+}
+.kebab-menu .t {
+  flex: 1;
+}
+.kebab-menu .t small {
+  display: block;
+  color: var(--mute);
+}
+.kebab-menu > button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.kebab-menu > button:hover,
+.kebab-menu > button[aria-expanded='true'] {
+  background: var(--s1);
+}
+.kebab-menu [role='menu'] {
+  position: absolute;
+  right: 8px;
+  top: calc(100% - 4px);
+  z-index: 5;
+  min-width: 170px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shl);
+  transform-origin: top right;
+  animation: kebab-menu-in 0.18s var(--out);
+}
+.kebab-menu [role='menu'][hidden] {
+  display: none;
+}
+.kebab-menu [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.kebab-menu [role='menuitem']:focus {
+  background: var(--s1);
+  outline: none;
+}
+.kebab-menu [role='menuitem'].d {
+  color: var(--red);
+}
+.kebab-menu [role='menuitem'].d.sure {
+  background: var(--red);
+  color: #fff;
+}
+.kebab-menu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 4px;
+}
+@keyframes kebab-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
