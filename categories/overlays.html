@@ -805,7 +805,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 254. Dialog */
+/* 255. Dialog */
 /* Dialog: one element through its whole lifecycle. The state is data-state on .k (the layer
    that holds the scrim and the dialog), set by life(); each state's look is data-<state> on .k.
    The layer shows while the state is open, scrim, busy or nudge, and plays its exit in close.
@@ -1160,7 +1160,7 @@ main {
   }
 }
 
-/* 255. Bottom sheet */
+/* 256. Bottom sheet */
 /* Bottom sheet: a share sheet through its whole lifecycle, inside a phone-sized frame. The
    state is data-state on .k, set by life() and the script; each state's look is data-<state>
    on .k. data-at says where it rests (closed, half, full); the sheet moves by --y with
@@ -1496,7 +1496,7 @@ main {
   }
 }
 
-/* 256. Inline confirm */
+/* 257. Inline confirm */
 .inline-confirm {
   position: relative;
 }
@@ -1560,7 +1560,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Dialogs, sheets and drawers</h1>
       <p class="lede">
-        Numbers 254 to 256. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 255 to 257. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1990,7 +1990,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 254. Dialog */
+/* 255. Dialog */
 {
 UI.push({
   id: 'dialog',
@@ -2057,9 +2057,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 254;
+UI.at(-1).n = 255;
 UI.at(-1).path = '../components/14-overlays/000-dialog/demo.html';
-/* 255. Bottom sheet */
+/* 256. Bottom sheet */
 {
 UI.push({
   id: 'sheet',
@@ -2202,9 +2202,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 255;
+UI.at(-1).n = 256;
 UI.at(-1).path = '../components/14-overlays/001-sheet/demo.html';
-/* 256. Inline confirm */
+/* 257. Inline confirm */
 {
 UI.push({
   id: 'inline-confirm',
@@ -2243,7 +2243,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 256;
+UI.at(-1).n = 257;
 UI.at(-1).path = '../components/14-overlays/010-inline-confirm/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
