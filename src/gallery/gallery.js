@@ -8,8 +8,20 @@ const grid = document.getElementById('grid'),
 
 grid.innerHTML = UI.map(
   (x) =>
-    `<article class="card" id="i${x.n}" data-k="${escH([x.n, x.title, x.desc].join(' ').toLowerCase())}"><div class="stage"></div>${x.states ? '<div class="states" role="group" aria-label="Show a state"></div>' : ''}<div class="meta"><span class="num">${x.n}</span><div><h3>${x.path ? `<a href="${x.path}">${x.title}</a>` : x.title}</h3><p>${x.desc}</p></div></div></article>`,
+    `<article class="card" id="i${x.n}" data-k="${escH([x.n, x.title, x.desc].join(' ').toLowerCase())}"><div class="stage${x.frame === 'tall' ? ' tall' : ''}"></div>${x.states ? '<div class="states" role="group" aria-label="Show a state"></div>' : ''}<div class="meta"><span class="num">${x.n}</span><div><h3>${x.path ? `<a href="${x.path}">${x.title}</a>` : x.title}</h3><p>${x.desc}</p></div></div></article>`,
 ).join('');
+// Fill every state bar now, before its card starts, so a card never grows when it starts
+// and pushes the cards below it down the page.
+UI.forEach(
+  (x) =>
+    x.states &&
+    lifeBar(
+      document.querySelector(`#i${x.n} .states`),
+      document.querySelector(`#i${x.n} .stage`),
+      x.states,
+      x.looks,
+    ),
+);
 
 const start = (card) => {
   const x = UI.find((u) => 'i' + u.n == card.id),
@@ -20,7 +32,6 @@ const start = (card) => {
   } catch (e) {
     console.error(`${x.title} failed to start`, e);
   }
-  if (x.states) lifeBar(card.querySelector('.states'), st, x.states, x.looks);
   st.dispatchEvent(new Event('seen'));
 };
 

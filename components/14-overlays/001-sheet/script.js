@@ -1,5 +1,6 @@
 UI.push({
   id: 'sheet',
+  frame: 'tall',
   title: 'Bottom sheet',
   desc: 'A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look.',
   states: ['open', 'rest', 'drag', 'snap', 'expand', 'flick', 'close'],

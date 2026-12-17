@@ -1,5 +1,6 @@
 UI.push({
   id: 'date-picker',
+  frame: 'tall',
   title: 'Date picker',
   desc: 'A date field and its calendar through their whole life: hover, focus, opening, changing month, picking a day, trying a day that is taken, and closing. Click the field or press Enter or the down arrow on it; in the calendar the arrow keys move by day and week, Page Up and Page Down by month, and Escape closes it. Then pick a state above to try each look.',
   states: ['hover', 'focus', 'open', 'month', 'pick', 'blocked', 'close'],

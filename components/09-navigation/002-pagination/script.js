@@ -1,5 +1,6 @@
 UI.push({
   id: 'pagination',
+  frame: 'tall',
   title: 'Pagination',
   desc: 'Page numbers under a list through their whole life: hover, focus, press, moving to a new page, the page loading, its results arriving, and pushing past the first or last page. Click a number, an arrow or the dots, or Tab to them; then pick a state above to try each look.',
   states: ['hover', 'focus', 'press', 'change', 'loading', 'results', 'edge'],

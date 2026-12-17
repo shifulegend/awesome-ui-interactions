@@ -82,6 +82,8 @@
   /* The demo frame every design is built to fit */
   --frame-w: 288px;
   --frame-h: 220px;
+  /* A design that opens a calendar or a sheet inside its frame declares frame: 'tall' */
+  --frame-h-tall: 420px;
 
   /* Older names, kept so every design shares the same roles. New work uses the names above. */
   --bg: var(--c-bg);

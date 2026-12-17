@@ -125,11 +125,14 @@ const auditPage = async ([w, h], path) => {
         const s = st.getBoundingClientRect(),
           r = el.getBoundingClientRect(),
           cs = getComputedStyle(st),
-          pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+          pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight),
+          padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
         return {
           x: r.left - s.left,
           w: r.width,
+          h: r.height,
           room: s.width - pad,
+          roomH: s.height - padY,
           sx: st.scrollLeft,
           sy: st.scrollTop,
         };
@@ -149,6 +152,9 @@ const auditPage = async ([w, h], path) => {
         room: Math.round(a.room),
       });
     }
+    // The frame clips anything taller than its content box, so a design that grows past it
+    // in any state is cut off. A design that needs more room declares frame: 'tall'.
+    let tallest = a.h;
     const url = page.url();
     const steps = [];
     const box = await card.$('.stage').then((s) => s.boundingBox());
@@ -196,6 +202,7 @@ const auditPage = async ([w, h], path) => {
       }
       const b = await measure().catch(() => null);
       if (!b) break;
+      tallest = Math.max(tallest, b.h);
       const dx = Math.abs(b.x - a.x),
         dw = Math.abs(b.w - a.w);
       if (dx > TOL || dw > TOL || b.sx || b.sy) {
@@ -217,6 +224,15 @@ const auditPage = async ([w, h], path) => {
         break;
       }
     }
+    if (tallest > a.roomH + TOL)
+      problem({
+        width: w,
+        page: path,
+        card: id,
+        kind: 'taller-than-stage',
+        h: Math.round(tallest),
+        room: Math.round(a.roomH),
+      });
     await page.keyboard.press('Escape').catch(() => {});
   }
   const shifts = await page.evaluate(() => window.__shifts);

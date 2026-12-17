@@ -64,7 +64,16 @@ for (const cat of cats) {
       throw new Error(`components/${cat.dir}/${name}/script.js must call UI.push once`);
     const meta = (k) =>
       (js.match(new RegExp(`\\b${k}:\\s*'((?:[^'\\\\]|\\\\.)*)'`)) || [])[1]?.replace(/\\'/g, "'");
-    const c = { cat, name, css, js, title: meta('title'), desc: meta('desc'), n: all.length + 1 };
+    const c = {
+      cat,
+      name,
+      css,
+      js,
+      title: meta('title'),
+      desc: meta('desc'),
+      frame: meta('frame'),
+      n: all.length + 1,
+    };
     c.k = interactions(js);
     if (!c.title || !c.desc)
       throw new Error(`components/${cat.dir}/${name}: missing title or desc`);
@@ -148,11 +157,13 @@ const href = (c) => `categories/${c.cat.key}.html#i${c.n}`;
 const heroParts = [...new Set([...homeTpl.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]))].map(
   part,
 );
-const tileParts = cats.map((k) => k.items[0]);
+// A home tile has a short frame, so it shows the first design that fits one.
+const tileOf = (k) => k.items.find((c) => c.frame !== 'tall') || k.items[0];
+const tileParts = cats.map(tileOf);
 const homeParts = [...new Set([...heroParts, ...tileParts])];
 const tiles = cats
   .map((k) => {
-    const c = k.items[0];
+    const c = tileOf(k);
     return `<article class="tile" data-tile="${c.cat.dir}/${c.name}"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/${k.key}.html"><b>${esc(k.name)}</b><span>${sum(k.items)} to try</span></a></article>`;
   })
   .join('');

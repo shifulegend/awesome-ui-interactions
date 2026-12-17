@@ -34,6 +34,7 @@
 // Put the component on the stage and start it.
 {
   const c = UI[0], stage = document.querySelector('.stage');
+  stage.classList.toggle('tall', c.frame === 'tall');
   stage.innerHTML = c.html;
   c.init && c.init(stage);
   if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }

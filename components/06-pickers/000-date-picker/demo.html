@@ -89,6 +89,8 @@
   /* The demo frame every design is built to fit */
   --frame-w: 288px;
   --frame-h: 220px;
+  /* A design that opens a calendar or a sheet inside its frame declares frame: 'tall' */
+  --frame-h-tall: 420px;
 
   /* Older names, kept so every design shares the same roles. New work uses the names above. */
   --bg: var(--c-bg);
@@ -195,6 +197,9 @@ button {
   contain: layout paint;
   user-select: none;
   -webkit-user-select: none;
+}
+.stage.tall {
+  height: calc(var(--frame-h-tall) + 2 * var(--sp-5));
 }
 .stage > * {
   max-width: var(--frame-w);
@@ -1300,6 +1305,7 @@ const lookDefaults = (el, looks = {}) =>
 /* Date picker */
 UI.push({
   id: 'date-picker',
+  frame: 'tall',
   title: 'Date picker',
   desc: 'A date field and its calendar through their whole life: hover, focus, opening, changing month, picking a day, trying a day that is taken, and closing. Click the field or press Enter or the down arrow on it; in the calendar the arrow keys move by day and week, Page Up and Page Down by month, and Escape closes it. Then pick a state above to try each look.',
   states: ['hover', 'focus', 'open', 'month', 'pick', 'blocked', 'close'],
@@ -1524,6 +1530,7 @@ UI.push({
 // Put the component on the stage and start it.
 {
   const c = UI[0], stage = document.querySelector('.stage');
+  stage.classList.toggle('tall', c.frame === 'tall');
   stage.innerHTML = c.html;
   c.init && c.init(stage);
   if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }
