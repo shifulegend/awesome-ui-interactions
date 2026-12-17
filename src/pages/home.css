@@ -123,8 +123,7 @@
   font-size: var(--fs-4);
   font-variant-numeric: tabular-nums;
 }
-.quiet .nf,
-.quiet number-flow {
+.quiet .nf {
   color: var(--c-text);
   font-weight: 650;
 }
@@ -256,8 +255,10 @@
   border: 1px solid var(--c-line);
   border-radius: var(--r-m);
 }
-/* Its demo label has a fixed width for the demo frame, which made it wrap above the toggle */
-.app .switch .lbl {
+/* Its demo label has a fixed width for the demo frame, which made it wrap above the toggle
+   in the setup and sit off centre in its tile */
+.app .switch .lbl,
+.tile .switch .lbl {
   width: auto;
   text-align: left;
 }
@@ -412,7 +413,7 @@
   opacity: 0;
 }
 
-/* ---------- phone: the setup becomes a swipe row of live pieces ---------- */
+/* ---------- phone: one column, every step in view ---------- */
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -425,41 +426,13 @@
   .home .srch.big {
     margin-top: var(--sp-5);
   }
+  /* One column on a phone: every step stays on the page, in order, and the room menu
+     opens over the steps below it. A swipe row hid four of the five steps and, being a
+     scroll box, cut the open menu off. */
   .app {
-    display: flex;
-    gap: var(--sp-3);
-    margin-inline: calc(-1 * max(5vw, 16px));
-    padding: var(--sp-1) max(5vw, 16px) var(--sp-4);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: max(5vw, 16px);
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    scrollbar-width: none;
-  }
-  .app::-webkit-scrollbar {
-    display: none;
-  }
-  .app .part {
-    flex: 0 0 min(86%, 360px);
-    min-height: 232px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
     padding: var(--sp-5);
-    border: 1px solid var(--c-line);
     border-radius: var(--r-xl);
-    background: var(--c-raised);
-    scroll-snap-align: start;
-  }
-  /* The swipe row opens on the code entry, the piece to play with first; the panel's title
-     card would only push it off screen */
-  .app .head {
-    display: none;
-  }
-  .app .lab:first-child {
-    margin-bottom: var(--sp-4);
   }
 }
