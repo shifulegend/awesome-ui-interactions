@@ -1,6 +1,6 @@
 # Catalogue
 
-All 714 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 736 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -317,7 +317,7 @@ All 714 interactions, grouped by category. Each folder holds a `style.css` and a
 
 ## Lists and tables
 
-- **266. Drag reorder**: Drag a row by its grip and the others slide out of the way. `components/17-lists/010-drag-reorder/`
+- **266. List row**: A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look. `components/17-lists/000-list-row/`
 - **267. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
 
 ## Drag, swipe and gestures

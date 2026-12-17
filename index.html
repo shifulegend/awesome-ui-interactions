@@ -8301,59 +8301,449 @@ main {
   }
 }
 
-/* 266. Drag reorder */
-.drag-reorder {
-  list-style: none;
+/* 266. List row */
+/* List row: a to-do row through its whole lifecycle. Each row (.r) is a lifecycle element:
+   data-state on the row, set by life() and the script; each state's look is data-<state> on
+   the row. Done is also kept as data-ticked, so a ticked row stays struck through after its
+   moment passes. Dragging moves rows with translate only, so nothing reflows mid-drag. */
+.list-row {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+  gap: var(--sp-2);
+}
+.list-row .ls {
+  display: grid;
+  gap: 4px;
   margin: 0;
-  padding: 0;
-  width: min(250px, 100%);
-  position: relative;
+  padding: var(--sp-1);
+  list-style: none;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
 }
-.drag-reorder li {
+.list-row .r {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 32px 32px 1fr auto;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  margin-bottom: 6px;
-  background: var(--s1);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0 6px 0 4px;
-  font-size: 14px;
-  font-weight: 600;
+  min-height: 48px;
+  padding-right: var(--sp-1);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
   transition:
-    translate 0.25s var(--out),
-    box-shadow 0.2s,
-    scale 0.2s;
+    translate var(--t-3) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
 }
-.drag-reorder li .gp {
-  width: 32px;
-  height: 36px;
+.list-row .nt .r {
+  transition: none;
+}
+.list-row .r::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+  scale: 1 0;
+  transition: scale var(--t-2) var(--ease-out);
+}
+.list-row .r button {
   display: grid;
   place-items: center;
-  color: var(--mute);
-  cursor: grab;
-  touch-action: none;
-  border-radius: 8px;
+  padding: 0;
   border: 0;
   background: none;
-  padding: 0;
+  color: var(--c-text-2);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
 }
-.drag-reorder li.dr {
+.list-row .r button:active {
+  scale: 0.97;
+}
+.list-row .r button:focus-visible,
+.list-row .ed:focus-visible,
+.list-row .nw:focus-visible,
+.list-row .ab:focus-visible,
+.list-row .rs:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 1px;
+}
+.list-row .gp {
+  width: 32px;
+  height: 44px;
+  border-radius: var(--r-s);
+  color: var(--c-text-3);
+  cursor: grab;
+  touch-action: none;
+}
+.list-row .r .cb {
+  width: 22px;
+  height: 22px;
+  margin: 0 5px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-s);
+  color: var(--c-on-accent);
+}
+/* The tick box's hit area reaches 44px */
+.list-row .cb::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+.list-row .cb {
+  position: relative;
+}
+.list-row .cb svg {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.list-row .tx {
+  position: relative;
+  min-width: 0;
+  padding: 0 var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 var(--fs-4) / 1.4 var(--font);
+  transition:
+    color var(--t-3) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+/* The line that strikes a done row through */
+.list-row .tx::after {
+  content: '';
+  position: absolute;
+  left: var(--sp-2);
+  right: var(--sp-2);
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--t-3) var(--ease-out);
+}
+.list-row .ed {
+  position: absolute;
+  left: 64px;
+  right: 84px;
+  top: 6px;
+  bottom: 6px;
+  min-width: 0;
+  padding: 0 var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1.4 var(--font);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    visibility 0s var(--t-2);
+}
+.list-row .ac {
+  display: flex;
+}
+.list-row .ac button {
+  width: 40px;
+  height: 44px;
+  border-radius: var(--r-s);
+  opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .list-row .r button:hover {
+    color: var(--c-text);
+  }
+  .list-row .ac button:hover {
+    opacity: 1;
+    background: var(--c-fill);
+  }
+  .list-row .ab:hover,
+  .list-row .rs:hover {
+    background: var(--c-fill);
+  }
+}
+
+/* The add row and the empty message */
+.list-row .ad {
+  display: flex;
+  gap: var(--sp-2);
+}
+.list-row .nw {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1 var(--font);
+}
+.list-row .ab,
+.list-row .rs {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.list-row .ab:active,
+.list-row .rs:active {
+  scale: 0.97;
+}
+.list-row .em {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-l);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+}
+.list-row[data-empty] .ls {
+  display: none;
+}
+.list-row[data-empty] .em {
+  display: flex;
+  animation: list-row-in var(--t-3) var(--ease-out);
+}
+
+/* ---------- Enter ---------- */
+.list-row .r[data-state='enter'][data-enter='slide'] {
+  animation: list-row-slide-in var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='fade'] {
+  animation: list-row-in var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='pop'] {
+  animation: list-row-pop var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='flash'] {
+  animation: list-row-flash var(--t-5) var(--ease-out) both;
+}
+
+/* ---------- Hover (lifecycle states; life() sets hover only for a mouse) ---------- */
+.list-row .r[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.list-row .r[data-state='hover'][data-hover='actions'] .ac button {
+  opacity: 1;
+}
+.list-row .r[data-state='hover'][data-hover='actions'] .gp {
+  color: var(--c-text-2);
+}
+.list-row .r[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: 0 4px 12px -6px var(--c-scrim);
+}
+.list-row .r[data-state='hover'][data-hover='bar']::before {
+  scale: 1;
+}
+
+/* ---------- Focus ---------- */
+.list-row .r[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.list-row .r[data-state='focus'][data-focus='bar']::before {
+  scale: 1;
+  background: var(--c-focus);
+}
+.list-row .r[data-state='focus'][data-focus='tint'] {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Drag ---------- */
+.list-row .r[data-state='drag'] {
   z-index: 2;
   transition:
-    box-shadow 0.2s,
-    scale 0.2s;
-  box-shadow: var(--shl);
-  scale: 1.03;
-  cursor: grabbing;
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out);
 }
-.drag-reorder li .nb {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--mute);
-  font-weight: 700;
+.list-row .r[data-state='drag'] .gp {
+  cursor: grabbing;
+  color: var(--c-text);
+}
+.list-row .r[data-state='drag'][data-drag='lift'] {
+  scale: 1.02;
+  box-shadow: 0 12px 24px -8px var(--c-scrim);
+}
+.list-row .r[data-state='drag'][data-drag='tilt'] {
+  rotate: -1.5deg;
+  box-shadow: 0 10px 20px -8px var(--c-scrim);
+}
+.list-row .r[data-state='drag'][data-drag='outline'] {
+  background: var(--c-accent-soft);
+  outline: 2px dashed var(--c-accent);
+}
+
+/* ---------- Done (the moment, and data-ticked after it) ---------- */
+.list-row .r:is([data-state='done'], [data-ticked]) .cb {
+  border-color: var(--c-positive);
+  background: var(--c-positive);
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .cb svg {
+  opacity: 1;
+  scale: 1;
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .tx {
+  color: var(--c-text-3);
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .tx::after {
+  clip-path: inset(0 0 0 0);
+}
+/* Only the strike look draws the line; the others set it at once */
+.list-row .r:not([data-done='strike']) .tx::after {
+  transition: none;
+}
+.list-row .r[data-state='done'][data-done='sweep'] {
+  animation: list-row-sweep var(--t-5) var(--ease-out);
+}
+.list-row .r[data-state='done'][data-done='pop'] .cb {
+  animation: list-row-tick var(--t-3) var(--ease-out);
+}
+
+/* ---------- Edit ---------- */
+.list-row .r[data-state='edit'] .ed {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.list-row .r[data-state='edit'] .tx {
+  opacity: 0;
+}
+.list-row .r[data-state='edit'][data-edit='field'] .ed {
+  border-color: var(--c-line);
+}
+.list-row .r[data-state='edit'][data-edit='underline'] .ed {
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--c-accent);
+}
+.list-row .r[data-state='edit'][data-edit='glow'] .ed {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+/* ---------- Leave ---------- */
+.list-row .r[data-state='leave'][data-leave='slide'] {
+  animation: list-row-slide-out var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='leave'][data-leave='shrink'] {
+  animation: list-row-shrink var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='leave'][data-leave='fade'] {
+  animation: list-row-out var(--t-3) var(--ease-out) both;
+}
+
+@keyframes list-row-slide-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes list-row-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes list-row-pop {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes list-row-flash {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes list-row-sweep {
+  from {
+    background-color: var(--c-positive-soft);
+  }
+}
+@keyframes list-row-tick {
+  50% {
+    scale: 1.15;
+  }
+}
+@keyframes list-row-slide-out {
+  to {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes list-row-shrink {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes list-row-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-row .r,
+  .list-row .r .cb,
+  .list-row .em {
+    animation-name: list-row-in !important;
+    scale: 1 !important;
+    rotate: 0deg !important;
+  }
+  .list-row .r[data-state='leave'] {
+    animation-name: list-row-out !important;
+  }
+  .list-row .r {
+    transition:
+      opacity var(--t-2) linear,
+      background-color var(--t-2) linear,
+      box-shadow var(--t-2) linear;
+  }
+  .list-row .r[data-state='done'] {
+    animation: none !important;
+  }
+  .list-row .tx::after {
+    transition: none;
+  }
 }
 
 /* 268. Swipe away */
@@ -8532,7 +8922,7 @@ main {
             aria-label="Search every interaction"
         /></label>
         <p class="quiet">
-          <span class="nf" data-n="714">714</span> interactions on
+          <span class="nf" data-n="736">736</span> interactions on
           <span class="nf" data-n="283">283</span> cards in 20 categories. MIT
           licensed.
         </p>
@@ -8575,7 +8965,7 @@ main {
           <h2 id="ch">Browse by category</h2>
           <p>Each tile plays its category's main piece. Open one to try every state and look.</p>
         </div>
-        <div class="tiles"><article class="tile" data-tile="01-buttons/000-button"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/buttons.html"><b>Buttons</b><span>64 to try</span></a></article><article class="tile" data-tile="02-toggles/000-switch"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/toggles.html"><b>Switches and toggles</b><span>55 to try</span></a></article><article class="tile" data-tile="03-selection/000-checkbox"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/selection.html"><b>Checkboxes, radios and chips</b><span>74 to try</span></a></article><article class="tile" data-tile="04-reactions/000-like"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/reactions.html"><b>Likes, ratings and reactions</b><span>71 to try</span></a></article><article class="tile" data-tile="05-inputs/000-text-field"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/inputs.html"><b>Text fields and forms</b><span>93 to try</span></a></article><article class="tile" data-tile="06-pickers/010-swatch-picker"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/pickers.html"><b>Pickers and uploads</b><span>35 to try</span></a></article><article class="tile" data-tile="07-menus/000-menu"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/menus.html"><b>Menus and dropdowns</b><span>75 to try</span></a></article><article class="tile" data-tile="08-search/000-search"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/search.html"><b>Search and commands</b><span>40 to try</span></a></article><article class="tile" data-tile="09-navigation/000-tabs"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/navigation.html"><b>Navigation and tabs</b><span>26 to try</span></a></article><article class="tile" data-tile="10-sliders/000-slider"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/sliders.html"><b>Sliders, dials and steppers</b><span>25 to try</span></a></article><article class="tile" data-tile="11-loaders/000-loader"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/loaders.html"><b>Spinners and loaders</b><span>24 to try</span></a></article><article class="tile" data-tile="12-progress/000-progress"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/progress.html"><b>Progress and steps</b><span>22 to try</span></a></article><article class="tile" data-tile="13-feedback/000-toast"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/feedback.html"><b>Toasts, alerts and badges</b><span>27 to try</span></a></article><article class="tile" data-tile="14-overlays/000-dialog"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/overlays.html"><b>Dialogs, sheets and drawers</b><span>19 to try</span></a></article><article class="tile" data-tile="15-tooltips/000-tooltip"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/tooltips.html"><b>Tooltips, hints and tours</b><span>19 to try</span></a></article><article class="tile" data-tile="16-cards/000-content-card"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/cards.html"><b>Cards</b><span>27 to try</span></a></article><article class="tile" data-tile="17-lists/010-drag-reorder"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/lists.html"><b>Lists and tables</b><span>2 to try</span></a></article><article class="tile" data-tile="18-gestures/010-swipe-away"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/gestures.html"><b>Drag, swipe and gestures</b><span>2 to try</span></a></article><article class="tile" data-tile="19-chat/010-typing-bubble"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/chat.html"><b>Chat and AI</b><span>13 to try</span></a></article><article class="tile" data-tile="20-text/010-scramble-text"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/text.html"><b>Text effects</b><span>1 to try</span></a></article></div>
+        <div class="tiles"><article class="tile" data-tile="01-buttons/000-button"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/buttons.html"><b>Buttons</b><span>64 to try</span></a></article><article class="tile" data-tile="02-toggles/000-switch"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/toggles.html"><b>Switches and toggles</b><span>55 to try</span></a></article><article class="tile" data-tile="03-selection/000-checkbox"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/selection.html"><b>Checkboxes, radios and chips</b><span>74 to try</span></a></article><article class="tile" data-tile="04-reactions/000-like"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/reactions.html"><b>Likes, ratings and reactions</b><span>71 to try</span></a></article><article class="tile" data-tile="05-inputs/000-text-field"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/inputs.html"><b>Text fields and forms</b><span>93 to try</span></a></article><article class="tile" data-tile="06-pickers/010-swatch-picker"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/pickers.html"><b>Pickers and uploads</b><span>35 to try</span></a></article><article class="tile" data-tile="07-menus/000-menu"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/menus.html"><b>Menus and dropdowns</b><span>75 to try</span></a></article><article class="tile" data-tile="08-search/000-search"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/search.html"><b>Search and commands</b><span>40 to try</span></a></article><article class="tile" data-tile="09-navigation/000-tabs"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/navigation.html"><b>Navigation and tabs</b><span>26 to try</span></a></article><article class="tile" data-tile="10-sliders/000-slider"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/sliders.html"><b>Sliders, dials and steppers</b><span>25 to try</span></a></article><article class="tile" data-tile="11-loaders/000-loader"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/loaders.html"><b>Spinners and loaders</b><span>24 to try</span></a></article><article class="tile" data-tile="12-progress/000-progress"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/progress.html"><b>Progress and steps</b><span>22 to try</span></a></article><article class="tile" data-tile="13-feedback/000-toast"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/feedback.html"><b>Toasts, alerts and badges</b><span>27 to try</span></a></article><article class="tile" data-tile="14-overlays/000-dialog"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/overlays.html"><b>Dialogs, sheets and drawers</b><span>19 to try</span></a></article><article class="tile" data-tile="15-tooltips/000-tooltip"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/tooltips.html"><b>Tooltips, hints and tours</b><span>19 to try</span></a></article><article class="tile" data-tile="16-cards/000-content-card"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/cards.html"><b>Cards</b><span>27 to try</span></a></article><article class="tile" data-tile="17-lists/000-list-row"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/lists.html"><b>Lists and tables</b><span>24 to try</span></a></article><article class="tile" data-tile="18-gestures/010-swipe-away"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/gestures.html"><b>Drag, swipe and gestures</b><span>2 to try</span></a></article><article class="tile" data-tile="19-chat/010-typing-bubble"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/chat.html"><b>Chat and AI</b><span>13 to try</span></a></article><article class="tile" data-tile="20-text/010-scramble-text"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/text.html"><b>Text effects</b><span>1 to try</span></a></article></div>
       </section>
     </main>
     <footer class="band foot">
@@ -8587,7 +8977,7 @@ main {
     </footer>
     <script>
 const CATS = [{"key":"buttons","name":"Buttons"},{"key":"toggles","name":"Switches and toggles"},{"key":"selection","name":"Checkboxes, radios and chips"},{"key":"reactions","name":"Likes, ratings and reactions"},{"key":"inputs","name":"Text fields and forms"},{"key":"pickers","name":"Pickers and uploads"},{"key":"menus","name":"Menus and dropdowns"},{"key":"search","name":"Search and commands"},{"key":"navigation","name":"Navigation and tabs"},{"key":"sliders","name":"Sliders, dials and steppers"},{"key":"loaders","name":"Spinners and loaders"},{"key":"progress","name":"Progress and steps"},{"key":"feedback","name":"Toasts, alerts and badges"},{"key":"overlays","name":"Dialogs, sheets and drawers"},{"key":"tooltips","name":"Tooltips, hints and tours"},{"key":"cards","name":"Cards"},{"key":"lists","name":"Lists and tables"},{"key":"gestures","name":"Drag, swipe and gestures"},{"key":"chat","name":"Chat and AI"},{"key":"text","name":"Text effects"}];
-const SEARCH = [[1,"Button","One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state above it, then try each of its looks.",0],[2,"Arrow loop","On hover the arrow shoots out of its circle and slides back in from the left.",0],[3,"Hold to confirm","Press and hold to fill the button; let go early and it drains back.",0],[4,"Copy feedback","The copy icon flips to a tick and a Copied tag pops above it.",0],[5,"Follow state","Follow rolls to Following, and hovering it offers Unfollow.",0],[6,"Split button","A main action plus a caret that opens a menu to change it.",0],[7,"Download drop","The arrow keeps dropping while a bar fills along the bottom, then the button turns green.",0],[8,"Add to cart fly","A dot arcs from the button into the cart, and the cart bounces as its count goes up.",0],[9,"Resend countdown","After sending a code, the button waits out a short timer before you can ask again.",0],[10,"Click again to confirm","The first click turns the button red and asks again; it calms down if you wait.",0],[11,"Spinning border","A rainbow edge keeps turning around the button, and blooms into a glow on hover.",0],[12,"Flip to confirm","The button tips over like a sign to show its other face.",0],[13,"Round button to pill","A round plus button stretches into a labelled pill when you point at it.",0],[14,"Gooey button","Blobs stretch out of the button and pull back like syrup on hover.",0],[15,"Share fan-out","The share button opens into a row of places to send to, each popping in just after the last.",0],[16,"Spin to refresh","The refresh icon makes one full turn, then the timestamp under it updates.",0],[17,"Calling rings","Rings ripple out from a call button while it rings; answer and it turns into a red hang-up.",0],[18,"Lock to tick","A pay button: the padlock opens, spins while it charges, and lands on a tick.",0],[19,"Star with count","Starring spins the star gold and the number beside it slides to the new total.",0],[20,"Button to field","A Subscribe button widens into an email box with its own send button.",0],[21,"Orbiting label","Words circle a round button slowly, and speed up when you point at it.",0],[22,"Glitch label","On hover the text tears into red and cyan slices that jitter out of line.",0],[23,"Dog-ear","Hover and the bottom corner folds over like the page of a book.",0],[24,"Spotlight group","Point at one button in a group and the others blur and step back.",0],[25,"Busy icon button","An icon-only button swaps its icon for a spinner while it works, then flashes green.",0],[26,"Switch","One on and off switch through its whole life. Pick a state above it, then try each look; the on looks restyle the whole switch.",1],[27,"Three-way switch","Off, Auto and On on one track; the knob springs to each stop.",1],[28,"Pin chat","The pin swings upright and drops in, and a Pinned tag slides beside the title.",1],[29,"Pull-cord lamp","Tug the cord down and let go to switch the lamp on or off.",1],[30,"Rocker switch","A chunky wall-style switch that rocks between its top and bottom halves.",1],[31,"Rotary switch","A round dial that clicks a quarter turn between two labelled positions.",1],[32,"Grid and list switch","The icon rearranges its own squares into rows as the content below switches layout.",1],[33,"Light bulb","Click the bulb and it fills with warm light and sends out a few rays.",1],[34,"Fan speed","Pick a speed and the blades spin up or slow down to match.",1],[35,"Format toggles","Bold, italic, underline and strike each switch on independently and restyle the sample text.",1],[36,"Master toggle","One switch flips every switch below it in a quick cascade, and shows a middle state when they differ.",1],[37,"Lever switch","A metal lever with a ball on the end that throws up or down with a springy overshoot.",1],[38,"Theme reveal","Switching theme spreads the new colours out in a circle from the button you pressed.",1],[39,"Privacy blur","A privacy switch blurs every amount on the card so you can show your screen safely.",1],[40,"DIP switches","A bank of tiny hardware switches that reads out the binary number they set.",1],[41,"Repeat cycle","One button steps through repeat off, repeat all and repeat one, with a small badge for the last.",1],[42,"Billing period","Switch between monthly and yearly pricing and a savings badge pops in while the price counts down.",1],[43,"Guarded switch","Lift the red safety cover first, then flip the switch underneath. Closing the cover turns it off.",1],[44,"Checkbox","One checkbox through its whole life, including the half-ticked mixed state. Pick a state above it, then try each look for how it ticks.",2],[45,"Radio group","One set of radio buttons through its whole life. Pick a state above it, then try each look for how the choice moves.",2],[46,"Tri-state tree","Ticking some children puts the parent in a half state, and ticking the parent ticks them all.",2],[47,"Filter chips","Picking a chip slides a tick in from the left and tints it, nudging its neighbours along.",2],[48,"Shift-click range","Tick one item, then shift-click another to tick everything in between at once.",2],[49,"Size chips","Pick a size; sold-out sizes are hatched and say so when you hover them.",2],[50,"Selection bar","As soon as one tile is picked, an action bar slides up with a live count and a clear button.",2],[51,"Pick up to three","Once three are chosen, trying a fourth shakes the chip and flashes the limit.",2],[52,"Drag to tick","Press on one box and drag down the list to tick or untick every box you pass.",2],[53,"Photo select","Picked photos shrink inside their frame and fill the round tick in the corner.",2],[54,"Interest pills","Each pill floods with its own colour from the exact point you tapped.",2],[55,"Accept or decline","Each row takes a tick or a cross; picking one clears the other and styles the row to match.",2],[56,"Agree to continue","The button stays greyed out until the box is ticked, then wakes up with a little pop.",2],[57,"Select all rows","The header box selects every row, shows a dash when only some are picked, and the caption keeps count.",2],[58,"People chips","Picking a person swaps their initials for a tick and inverts the chip.",2],[59,"Quiz answers","Pick an answer and it shakes red if wrong, while the right one lights up green either way.",2],[60,"Poll vote","Voting reveals every option’s share as bars that grow behind the labels.",2],[61,"Ranked choice","Tap options in order of preference to number them; tap a numbered one to remove it and renumber the rest.",2],[62,"Yes, no, maybe","A single box that cycles through yes, no, maybe and empty with each tap.",2],[63,"Checklist progress","A bar above the list fills as items are ticked and turns green when all are done.",2],[64,"Weekday picker","Pick the days a habit repeats; the summary below says it in plain words, like Weekdays or Every day.",2],[65,"Spinning border pick","The chosen card gets a rainbow border that keeps circling around its edge.",2],[66,"Permissions grid","Tick roles against actions; giving Edit also gives View, and taking View away takes Edit too.",2],[67,"Like button","One like button and its count through their whole life. Pick a state above it, then try each look for liking, unliking and the number changing.",3],[68,"Thumbs feedback","Pick up or down: the icon gives a little nod and the other one steps back.",3],[69,"Star rating","Hover previews the score; a click pops each star in turn.",3],[70,"Reaction picker","Hover or tap React and the choices pop up in a row, growing under the pointer.",3],[71,"Mood slider","Drag the slider and the face changes its mouth, eyebrows and colour to match how you feel.",3],[72,"Up and down votes","Vote up or down; the arrow hops, takes its colour, and the score rolls to the new number.",3],[73,"Half-star rating","Hover over the left or right half of a star to rate in half steps; arrow keys move by a half too.",3],[74,"Zero to ten scale","A 0 to 10 scale where the picked number takes a colour from red to green and the label explains the group.",3],[75,"Liked by avatars","Liking slides your own avatar into the front of the stack and rewrites the sentence beside it.",3],[76,"Face rating","Five grey faces; the one you pick comes to life in colour and grows.",3],[77,"Reaction tally","Tap a reaction to add yours and bump its count; the plus button adds a new reaction to the row.",3],[78,"Save to a collection","Saving opens a short list of collections; ticking one saves it there and the button remembers.",3],[79,"Emoji rain","Pick an emoji and a short shower of it falls down the panel, each one at its own speed.",3],[80,"Was this helpful?","A yes thanks you straight away; a no opens a small box asking what was missing.",3],[81,"Five-star confetti","Any rating fills the stars, and a full five bursts a little confetti over them.",3],[82,"Fly to wishlist","Hearting an item sends a small heart arcing up to the wishlist icon, which bumps its count.",3],[83,"Double-tap like","Double-tap the photo and a big heart pops over it while the like button below fills in.",3],[84,"Approval stamp","Approving or rejecting slams a rubber stamp onto the document at a slight angle.",3],[85,"Spice level","Pick how hot you want it; the chillies light up and the label goes from mild to fiery.",3],[86,"Thumb scale","Five thumbs that rotate from straight down to straight up, so the angle itself shows the answer.",3],[87,"Agree or disagree","Circles grow toward each end of the scale, so the strong answers look strong before you read a word.",3],[88,"Sticker slap","Pick a sticker and tap anywhere on the board to slap it down at a random tilt.",3],[89,"Rocket boost","Boosting a post shakes the rocket on the launch pad, then fires it off the top of the screen.",3],[90,"Rating with words","As you hover the stars, a word slides in under them saying what that number means.",3],[91,"Reaction wheel","Press and hold to fan reactions out in a circle, slide onto one and let go to pick it.",3],[92,"Kudos levels","Every few kudos the badge levels up from bronze to silver to gold, with a bar showing the way to the next.",3],[93,"Streak flame","Each day you check in, the flame grows and gets brighter; missing a day puts it back to a spark.",3],[94,"Reaction summary","A compact pill shows the top three reactions; open it to see the breakdown as little bars.",3],[95,"Love meter","Each tap pours more red into the heart outline until it is full, then it empties and starts again.",3],[96,"Bar rating","Ten rising bars like a signal meter; drag or use the arrow keys to set a score from 1 to 10.",3],[97,"Tap to like, hold to love","A quick tap gives a thumbs up; keep holding and it swells into a heart.",3],[98,"Thumbs down with reasons","A thumbs down opens a row of quick reasons that fade in one after another, so the feedback is useful.",3],[99,"Text field","One text field through its whole life: hover, focus, typing, checking, valid, error, disabled, enter and leave. Pick a state above it, then try each look.",4],[100,"Code entry","A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it.",4],[101,"Peek password","The eye blinks and its slash wipes away as the password shows.",4],[102,"Number stepper","Plus and minus roll the number up or down, and stop at the limits.",4],[103,"Tag chips","Enter or comma turns text into a chip; backspace removes the last one.",4],[104,"Auto-grow composer","The message box grows with each line, and Send wakes up once there is text.",4],[105,"Amount formatting","Commas appear as you type an amount, the caret stays where it was, and the amount is spelled out underneath.",4],[106,"Phone mask","Type only digits; spaces slot in for you, and the rest of the pattern waits faintly ahead of the caret.",4],[107,"Card number field","Groups the digits in fours as you type and recognises the card type from the first digits. A demo only: nothing is stored or sent.",4],[108,"Date mask","Slashes appear between day, month and year as you type, and impossible dates are caught straight away.",4],[109,"Rotating placeholder","The hint text cycles through example searches, sliding up one after another until you type.",4],[110,"Password rules","Each rule under the field ticks itself off, in green, the moment your password meets it.",4],[111,"Caps Lock warning","While you type a password with Caps Lock on, a small warning slides out under the field.",4],[112,"Copy field","A read-only link with a copy button; copying highlights the text and the button rolls over to Copied.",4],[113,"Autosave status","Shows Editing while you type, Saving a moment after you pause, then Saved with the time.",4],[114,"Username check","Pauses in typing trigger a check; taken names turn red and offer free alternatives you can tap.",4],[115,"Link preview from title","As you type a title, the web address underneath is built from it live, lower-case and hyphenated.",4],[116,"Mention autocomplete","Typing @ opens a list of people that narrows as you type; arrows and Enter pick one into the text.",4],[117,"Hashtag highlight","Hashtags and mentions get a soft coloured background as you type them, right inside a normal text box.",4],[118,"Linked fields","Two fields that convert each other: edit either one and the other updates with a quick flash.",4],[119,"Unit inside the field","A tiny kg and lb switch sits inside the field; flipping it converts the number you already typed.",4],[120,"Field that fits its text","An inline field inside a sentence that grows and shrinks to fit exactly what you type.",4],[121,"Did you mean…","Catches common email typos like gmial.com and offers the fix as one tap.",4],[122,"Password generator","The dice button types a strong random password into the field, scrambling through characters first.",4],[123,"Line numbers","A text area with a gutter of line numbers that scrolls with it and marks the line your caret is on.",4],[124,"Wrap selection","Select some text and press B, I or the code button to wrap it in Markdown, or press again to unwrap.",4],[125,"Letters pop in","Each new letter you type springs up into place, while the real input sits underneath for accessibility.",4],[126,"Jump to the first error","Submitting a long form scrolls back to the first problem, focuses it and flashes a ring around it.",4],[127,"Unsaved changes bar","Editing any field slides up a bar to save or discard; putting the value back by hand hides it again.",4],[128,"Drag the label to scrub","Drag sideways on a field’s label to nudge its number up or down, as in design tools; arrow keys work too.",4],[129,"Colour code field","Type a hex colour and the swatch beside it updates; short codes like f80 are expanded for you.",4],[130,"Drawing pad","Draw with a mouse, finger or pen; strokes get thinner when you move fast, like real ink.",4],[131,"Dictation button","The mic pulses while listening and words appear in the box one at a time. This demo plays a scripted sentence.",4],[132,"Arrow-up history","Like a terminal: press up and down in the field to step back through what you entered before.",4],[133,"Grows when focused","A slim one-line comment box that opens into a full text area with buttons once you click into it.",4],[134,"Bump at the limit","Pushing past the minimum or maximum nudges the number against the wall and says what the limit is.",4],[135,"Paste a list","Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged.",4],[136,"Confirm password match","While you retype the password, a row of segments shows character by character whether it still matches.",4],[137,"Day, month, year boxes","Three small boxes that hop to the next one as each fills and step back on Backspace; arrows nudge the value.",4],[138,"Fill-in-the-blanks form","The form reads as a sentence; each blank is a real dropdown or field, and a summary updates underneath.",4],[139,"Revert one field","Changing a saved value shows a Revert button inside that field, which puts the original back.",4],[140,"Inline help","A small question mark beside the label opens an explanation in place, pushing the field down rather than covering it.",4],[141,"Swap from and to","The round button between two fields swaps their values, spinning as the two texts pass each other.",4],[142,"PIN pad","An on-screen keypad fills four dots; a wrong code shakes them red, the right one (2580 here) turns them green.",4],[143,"Swatch picker","A ring springs around the colour you choose and the preview follows.",5],[144,"Drop zone","Drag a file over the box: it lifts and lights up, then names the file.",5],[145,"Month calendar","A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker.",5],[146,"Date range picker","Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates.",5],[147,"Time wheel","Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place.",5],[148,"Emoji picker","Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it.",5],[149,"Colour picker","Drag in the square for shade and along the bar for hue, or use the arrow keys on either handle.",5],[150,"Quick date choices","Common choices like Tomorrow or Next Monday show the real date underneath, so nobody has to count days.",5],[151,"Size picker","Sold-out sizes stay visible but crossed through; tapping one says so and offers to notify you instead of doing nothing.",5],[152,"Seat map","Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose.",5],[153,"Repeat on days","Tap the days a habit repeats; the sentence below turns the choice into plain words like “Every weekday”.",5],[154,"Phone country code","The flag and code sit inside the phone field; the list is searchable by country name or code.",5],[155,"Duration picker","Hours and minutes step up and down with a rolling digit, and minutes carry over into hours past 55.",5],[156,"Font picker","Each option is written in its own typeface, and hovering previews it on the sample text before you choose.",5],[157,"Avatar picker","Pick a face and a background colour; the large preview pops each time it changes.",5],[158,"Gradient builder","Set two colour stops and an angle; the preview and the CSS line update together so you can copy the result.",5],[159,"Time zone picker","Each city shows its current local time with a sun or moon, so you see at a glance who is awake before you choose.",5],[160,"Icon picker","A searchable grid of icons; matching is by name and by related words, so “trash” finds the bin.",5],[161,"Month and year picker","For things like card expiry: a grid of months with the year above, where past months are greyed out.",5],[162,"Appointment slots","Pick a day and the free times for it slide in; booked times stay visible but struck through.",5],[163,"Clock dial","Drag the hand round the clock face, or click a number, to choose the hour; arrow keys work too.",5],[164,"Mood check-in","Five faces start grey; the one you pick fills with colour and grows, and a word names the mood.",5],[165,"Aspect ratio picker","Each choice draws its own shape, and the frame above reshapes smoothly to the one you pick.",5],[166,"Plan cards","Radio buttons styled as whole cards; the chosen card gets a ring and its dot springs in.",5],[167,"Delivery options","Each option shows the actual arrival date, and the order total rolls to the new amount when you switch.",5],[168,"Saved addresses","Pick from saved places, or add a new one in place; the new address joins the list already chosen.",5],[169,"Language picker","Each language is written in its own script with the English name beside it, and search matches either one.",5],[170,"Theme preview tiles","Light, dark and system shown as tiny screens instead of words, with arrow keys moving between them.",5],[171,"People picker","Type a name to see matching teammates with their avatars; picked people become chips and drop out of the suggestions.",5],[172,"Type a date in words","Write “next fri” or “in 3 days” and the field shows the real date it understood, before you commit to it.",5],[173,"Recent colours row","Colours you add from the custom picker slide into the front of a short recent row; the oldest drops off the end.",5],[174,"Payment method list","Saved methods as tappable rows with a brand chip; a card that expires soon says so before you pick it.",5],[175,"Ruler scroller","Drag the ruler sideways under a fixed needle to pick a value, the way weight and height pickers work on phones.",5],[176,"File chooser with list","Chosen files appear as a list with readable sizes, and files over the size limit are flagged rather than silently dropped.",5],[177,"Paint your availability","Press and drag across the week grid to paint free hours; starting on a free cell clears instead.",5],[178,"Dropdown menu","One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look.",6],[179,"Right-click menu","Right-click or long-press the area and a menu opens at the pointer.",6],[180,"Speed dial","The plus turns into a cross and three actions fan up out of it.",6],[181,"More actions menu","The three-dot menu: arrow keys move through items, and Delete asks “Click again to delete” before it acts.",6],[182,"Submenu that forgives","Moving diagonally toward an open submenu doesn’t snap it shut: it waits a moment while your pointer heads that way.",6],[183,"Split button with options","The main half does the action; the arrow half picks a different action, which then becomes the main button’s label.",6],[184,"Desktop menu bar","Like a desktop app: once one menu is open, hovering or pressing left and right moves straight to the next menu.",6],[185,"Radial menu","Press and hold the button, slide toward an option and let go to choose it; a simple click opens it for normal tapping.",6],[186,"Menu with checkboxes","Choosing a column keeps the menu open so you can tick several; the button shows how many are on.",6],[187,"Account menu","The avatar opens a menu with who you’re signed in as at the top and sign-out kept apart at the bottom.",6],[188,"Type to jump in a menu","With the menu focused, typing letters jumps to the first matching item, and shortcut keys are shown on the right.",6],[189,"Menu icon that becomes a close icon","The three lines fold into an X while the menu below opens and its links fade in one after another.",6],[190,"Select with groups","A dropdown whose options are grouped under headings and carry a short description; arrow keys skip the headings.",6],[191,"Share menu","A copy-link row whose button turns green and says Copied, with quick share targets underneath.",6],[192,"Dropdown with a filter","A long dropdown that opens with its own filter box focused; typing narrows the list and Enter picks the highlighted item.",6],[193,"Move to folder","Browse into folders inside the menu, sliding in each level, and move the file to whichever folder you end up in.",6],[194,"Slash command menu","Typing / in the editor opens a list of blocks to insert; keep typing to filter it and press Enter to add one.",6],[195,"Status dropdown","A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast.",6],[196,"Assign to someone","A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has.",6],[197,"Menu of switches","A dropdown whose items are switches, so you can change several settings without it closing; the subtitle says what each one is doing now.",6],[198,"Filter with counts","A filter chip that opens checkboxes showing how many results each choice has; the chip then names what’s on.",6],[199,"Date range presets","Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it.",6],[200,"Text style dropdown","Each style is shown at its real size and weight in the list, and the sample paragraph takes it on as you move through.",6],[201,"Notifications dropdown","Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go.",6],[202,"Bulk action bar","Ticking any row raises a dark bar with the count and actions that apply to all of them at once.",6],[203,"Linked dropdowns","Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick.",6],[204,"Tag menu with create","Tick existing tags or type a new name: when nothing matches, the last row offers to create it with a fresh colour.",6],[205,"Zoom control","Minus and plus step through sensible zoom levels, and clicking the percentage opens presets like Fit and 100%.",6],[206,"Action sheet","The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels.",6],[207,"Undo history","The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.",6],[208,"Export menu with progress","Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready.",6],[209,"Hover menu that waits","Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them.",6],[210,"Links that tuck into More","When the bar gets narrow, links from the end move into a More menu instead of wrapping; drag the slider to squeeze it.",6],[211,"Recently used first","The dropdown remembers your last picks and lists them at the top, above the full list.",6],[212,"Press and hold for actions","Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too.",6],[213,"Wide menu with columns","A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom.",6],[214,"Workspace switcher","Switch between teams from the sidebar header; each has a number shortcut, and the logo flips in when it changes.",6],[215,"Currency switcher","Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one.",6],[216,"Breadcrumbs with sibling menus","Each part of the path opens a menu of its neighbours, so you can jump sideways to another folder without going back up.",6],[217,"Actions on row hover","Row actions stay out of sight until you hover or tab into a row, then slide in over the date so lists stay calm.",6],[218,"Pin items to the top","Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list.",6],[219,"Keyboard shortcut list","Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps.",6],[220,"Search field","One search field through its whole life: hover, focus, waiting for you to stop typing, results arriving, moving through them, matches marked, clearing and no results. Pick a state above it, then try each look.",7],[221,"Command palette","Type to filter commands, move with arrows, run with Enter.",7],[222,"Recent searches","Focusing the empty box shows your last searches; each can be removed on its own, and new searches go to the top.",7],[223,"Search inside a scope","Pick where to search and the scope sits as a chip inside the box; Backspace on an empty box removes it.",7],[224,"Ghost text completion","The likely rest of your query appears faintly after the cursor; Tab or the right arrow accepts it.",7],[225,"Filters typed as tokens","Type a filter like from:asha or is:unread and, after a space, it turns into a two-part token you can remove.",7],[226,"Grouped search results","Results come back sorted into People, Pages and Files with a count for each; arrow keys run straight through all groups.",7],[227,"Fuzzy file search","Letters can be scattered, like “usrctl” for user_controller; matched letters are bolded and tighter matches rank higher.",7],[228,"Voice search","The mic opens a listening state with moving bars, shows the words as they’re heard, then drops the query into the box. Scripted here.",7],[229,"Find in page bar","Every match is highlighted, the current one stands out and scrolls into view, and Enter or Shift+Enter steps through them.",7],[230,"Trending searches","Before you type, a ranked list of what others are searching shows which topics are rising, and a tap fills the box.",7],[231,"Results with a preview pane","Moving through results with the arrow keys or the pointer shows a preview on the right, so you can check before opening.",7],[232,"Press / to search","The box shows its shortcut; pressing / anywhere on the card jumps into it with a quick glow, and the hint hides while you type.",7],[233,"Tabs","One set of tabs through its whole life: hovering a tab, focus, pressing, the marker moving to the new tab and the panel changing. Pick a state above it, then try each look.",8],[234,"Burger morph","Three lines fold into a cross: the middle fades, the others meet and rotate.",8],[235,"Stretch dots","The active page dot stretches into a pill as the slide changes.",8],[236,"Folding breadcrumbs","Middle levels hide behind an ellipsis that unfolds on click.",8],[237,"Smooth accordion","Panels open to their natural height and the chevron turns over.",8],[238,"Collapsing rail","The sidebar folds into an icon rail and the labels fade out.",8],[239,"Slider","One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look.",9],[240,"Price range","Two knobs set a minimum and maximum and can never cross.",9],[241,"Velocity tilt","Drag fast and the value bubble swings the other way, then settles upright.",9],[242,"Rotary knob","Drag around the dial, or use arrow keys, and the arc follows.",9],[243,"Volume waves","The speaker grows and loses sound waves with the level, and mutes at zero.",9],[244,"Compare wipe","Drag the handle to wipe between two versions of the same picture.",9],[245,"Loader","One loader through its whole life: appearing, spinning, taking longer than usual, finishing, failing and leaving. Press Sync now, or pick a state above it and try each look.",10],[246,"Morph spinner","One shape turns while it shifts between square, circle and leaf, changing colour.",10],[247,"Skeleton handoff","A light band sweeps the placeholders, and its last pass uncovers the real card.",10],[248,"Shimmer text","A highlight runs through the words while the assistant is thinking.",10],[249,"Progress bar","An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry.",11],[250,"Ring progress","A ring fills as the number counts up, then turns green at 100.",11],[251,"Step tracker","The line fills between steps and each finished circle swaps its number for a tick.",11],[252,"Reading progress","A thin bar at the top tracks how far you have scrolled the text.",11],[253,"Toast","One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look.",12],[254,"Badge pop","The unread badge pops each time the count rises and shrinks away at zero.",12],[255,"Live dot","A status dot sends out a soft ping while live; tap it to change status.",12],[256,"Timed banner","A banner drops in, a line shows its time running out, and hover pauses it.",12],[257,"Delete with undo","A deleted row slides away and a bar with a shrinking timer offers Undo.",12],[258,"Success morph","The form folds away and a green circle draws its tick in its place.",12],[259,"Dialog","One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look.",13],[260,"Inline confirm","A small question pops right above the button instead of a full dialog.",13],[261,"Bottom sheet","A sheet slides up over a dim backdrop and can be dragged down to close.",13],[262,"Tooltip","One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it.",14],[263,"Content card","A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look.",15],[264,"Flip card","Click and the card turns over in 3D to show its back.",15],[265,"Card deck","Fling the top card left or right and the next one rises to take its place.",15],[266,"Drag reorder","Drag a row by its grip and the others slide out of the way.",16],[267,"Done sinks","Ticking a task slides it to the bottom while the rest glide up.",16],[268,"Swipe away","Drag a row left past the red to delete it; a short drag springs back.",17],[269,"Pull to refresh","Pull the list down against growing resistance and let go to reload.",17],[270,"Typing bubble","Three dots breathe in a bubble while the reply is on its way, then the message pops in.",18],[271,"Send and land","Your text lifts out of the box and flies into place as a new bubble.",18],[272,"Streamed reply","Words arrive in small bursts behind a blinking caret, and you can stop at any time.",18],[273,"Send turns to stop","While a reply is generating, the arrow becomes a stop square with a ring around it.",18],[274,"Copy code","The code block header has a Copy button that answers with a green tick.",18],[275,"Answer versions","Regenerate spins up a new answer, and arrows flip between the versions.",18],[276,"Edit in place","Your sent message turns into an editable box, and saving flashes it green.",18],[277,"Attachment chip","Each file becomes a chip with an upload ring that turns into its size.",18],[278,"Read ticks","A message shows a clock, then one tick, two ticks, and finally turns blue when read.",18],[279,"Voice bars","Tap record and the bars dance like a live voice level; tap again to stop.",18],[280,"Model picker","A model menu that shows each model’s context size at a glance.",18],[281,"Context meter","A bar shows how full the model’s memory is, and compacts the history when it nears the limit.",18],[282,"Jump to latest","Scroll up and a pill appears; new messages count on it, and a tap takes you down.",18],[283,"Scramble text","Letters flicker through random symbols before settling on the next word.",19]];
+const SEARCH = [[1,"Button","One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state above it, then try each of its looks.",0],[2,"Arrow loop","On hover the arrow shoots out of its circle and slides back in from the left.",0],[3,"Hold to confirm","Press and hold to fill the button; let go early and it drains back.",0],[4,"Copy feedback","The copy icon flips to a tick and a Copied tag pops above it.",0],[5,"Follow state","Follow rolls to Following, and hovering it offers Unfollow.",0],[6,"Split button","A main action plus a caret that opens a menu to change it.",0],[7,"Download drop","The arrow keeps dropping while a bar fills along the bottom, then the button turns green.",0],[8,"Add to cart fly","A dot arcs from the button into the cart, and the cart bounces as its count goes up.",0],[9,"Resend countdown","After sending a code, the button waits out a short timer before you can ask again.",0],[10,"Click again to confirm","The first click turns the button red and asks again; it calms down if you wait.",0],[11,"Spinning border","A rainbow edge keeps turning around the button, and blooms into a glow on hover.",0],[12,"Flip to confirm","The button tips over like a sign to show its other face.",0],[13,"Round button to pill","A round plus button stretches into a labelled pill when you point at it.",0],[14,"Gooey button","Blobs stretch out of the button and pull back like syrup on hover.",0],[15,"Share fan-out","The share button opens into a row of places to send to, each popping in just after the last.",0],[16,"Spin to refresh","The refresh icon makes one full turn, then the timestamp under it updates.",0],[17,"Calling rings","Rings ripple out from a call button while it rings; answer and it turns into a red hang-up.",0],[18,"Lock to tick","A pay button: the padlock opens, spins while it charges, and lands on a tick.",0],[19,"Star with count","Starring spins the star gold and the number beside it slides to the new total.",0],[20,"Button to field","A Subscribe button widens into an email box with its own send button.",0],[21,"Orbiting label","Words circle a round button slowly, and speed up when you point at it.",0],[22,"Glitch label","On hover the text tears into red and cyan slices that jitter out of line.",0],[23,"Dog-ear","Hover and the bottom corner folds over like the page of a book.",0],[24,"Spotlight group","Point at one button in a group and the others blur and step back.",0],[25,"Busy icon button","An icon-only button swaps its icon for a spinner while it works, then flashes green.",0],[26,"Switch","One on and off switch through its whole life. Pick a state above it, then try each look; the on looks restyle the whole switch.",1],[27,"Three-way switch","Off, Auto and On on one track; the knob springs to each stop.",1],[28,"Pin chat","The pin swings upright and drops in, and a Pinned tag slides beside the title.",1],[29,"Pull-cord lamp","Tug the cord down and let go to switch the lamp on or off.",1],[30,"Rocker switch","A chunky wall-style switch that rocks between its top and bottom halves.",1],[31,"Rotary switch","A round dial that clicks a quarter turn between two labelled positions.",1],[32,"Grid and list switch","The icon rearranges its own squares into rows as the content below switches layout.",1],[33,"Light bulb","Click the bulb and it fills with warm light and sends out a few rays.",1],[34,"Fan speed","Pick a speed and the blades spin up or slow down to match.",1],[35,"Format toggles","Bold, italic, underline and strike each switch on independently and restyle the sample text.",1],[36,"Master toggle","One switch flips every switch below it in a quick cascade, and shows a middle state when they differ.",1],[37,"Lever switch","A metal lever with a ball on the end that throws up or down with a springy overshoot.",1],[38,"Theme reveal","Switching theme spreads the new colours out in a circle from the button you pressed.",1],[39,"Privacy blur","A privacy switch blurs every amount on the card so you can show your screen safely.",1],[40,"DIP switches","A bank of tiny hardware switches that reads out the binary number they set.",1],[41,"Repeat cycle","One button steps through repeat off, repeat all and repeat one, with a small badge for the last.",1],[42,"Billing period","Switch between monthly and yearly pricing and a savings badge pops in while the price counts down.",1],[43,"Guarded switch","Lift the red safety cover first, then flip the switch underneath. Closing the cover turns it off.",1],[44,"Checkbox","One checkbox through its whole life, including the half-ticked mixed state. Pick a state above it, then try each look for how it ticks.",2],[45,"Radio group","One set of radio buttons through its whole life. Pick a state above it, then try each look for how the choice moves.",2],[46,"Tri-state tree","Ticking some children puts the parent in a half state, and ticking the parent ticks them all.",2],[47,"Filter chips","Picking a chip slides a tick in from the left and tints it, nudging its neighbours along.",2],[48,"Shift-click range","Tick one item, then shift-click another to tick everything in between at once.",2],[49,"Size chips","Pick a size; sold-out sizes are hatched and say so when you hover them.",2],[50,"Selection bar","As soon as one tile is picked, an action bar slides up with a live count and a clear button.",2],[51,"Pick up to three","Once three are chosen, trying a fourth shakes the chip and flashes the limit.",2],[52,"Drag to tick","Press on one box and drag down the list to tick or untick every box you pass.",2],[53,"Photo select","Picked photos shrink inside their frame and fill the round tick in the corner.",2],[54,"Interest pills","Each pill floods with its own colour from the exact point you tapped.",2],[55,"Accept or decline","Each row takes a tick or a cross; picking one clears the other and styles the row to match.",2],[56,"Agree to continue","The button stays greyed out until the box is ticked, then wakes up with a little pop.",2],[57,"Select all rows","The header box selects every row, shows a dash when only some are picked, and the caption keeps count.",2],[58,"People chips","Picking a person swaps their initials for a tick and inverts the chip.",2],[59,"Quiz answers","Pick an answer and it shakes red if wrong, while the right one lights up green either way.",2],[60,"Poll vote","Voting reveals every option’s share as bars that grow behind the labels.",2],[61,"Ranked choice","Tap options in order of preference to number them; tap a numbered one to remove it and renumber the rest.",2],[62,"Yes, no, maybe","A single box that cycles through yes, no, maybe and empty with each tap.",2],[63,"Checklist progress","A bar above the list fills as items are ticked and turns green when all are done.",2],[64,"Weekday picker","Pick the days a habit repeats; the summary below says it in plain words, like Weekdays or Every day.",2],[65,"Spinning border pick","The chosen card gets a rainbow border that keeps circling around its edge.",2],[66,"Permissions grid","Tick roles against actions; giving Edit also gives View, and taking View away takes Edit too.",2],[67,"Like button","One like button and its count through their whole life. Pick a state above it, then try each look for liking, unliking and the number changing.",3],[68,"Thumbs feedback","Pick up or down: the icon gives a little nod and the other one steps back.",3],[69,"Star rating","Hover previews the score; a click pops each star in turn.",3],[70,"Reaction picker","Hover or tap React and the choices pop up in a row, growing under the pointer.",3],[71,"Mood slider","Drag the slider and the face changes its mouth, eyebrows and colour to match how you feel.",3],[72,"Up and down votes","Vote up or down; the arrow hops, takes its colour, and the score rolls to the new number.",3],[73,"Half-star rating","Hover over the left or right half of a star to rate in half steps; arrow keys move by a half too.",3],[74,"Zero to ten scale","A 0 to 10 scale where the picked number takes a colour from red to green and the label explains the group.",3],[75,"Liked by avatars","Liking slides your own avatar into the front of the stack and rewrites the sentence beside it.",3],[76,"Face rating","Five grey faces; the one you pick comes to life in colour and grows.",3],[77,"Reaction tally","Tap a reaction to add yours and bump its count; the plus button adds a new reaction to the row.",3],[78,"Save to a collection","Saving opens a short list of collections; ticking one saves it there and the button remembers.",3],[79,"Emoji rain","Pick an emoji and a short shower of it falls down the panel, each one at its own speed.",3],[80,"Was this helpful?","A yes thanks you straight away; a no opens a small box asking what was missing.",3],[81,"Five-star confetti","Any rating fills the stars, and a full five bursts a little confetti over them.",3],[82,"Fly to wishlist","Hearting an item sends a small heart arcing up to the wishlist icon, which bumps its count.",3],[83,"Double-tap like","Double-tap the photo and a big heart pops over it while the like button below fills in.",3],[84,"Approval stamp","Approving or rejecting slams a rubber stamp onto the document at a slight angle.",3],[85,"Spice level","Pick how hot you want it; the chillies light up and the label goes from mild to fiery.",3],[86,"Thumb scale","Five thumbs that rotate from straight down to straight up, so the angle itself shows the answer.",3],[87,"Agree or disagree","Circles grow toward each end of the scale, so the strong answers look strong before you read a word.",3],[88,"Sticker slap","Pick a sticker and tap anywhere on the board to slap it down at a random tilt.",3],[89,"Rocket boost","Boosting a post shakes the rocket on the launch pad, then fires it off the top of the screen.",3],[90,"Rating with words","As you hover the stars, a word slides in under them saying what that number means.",3],[91,"Reaction wheel","Press and hold to fan reactions out in a circle, slide onto one and let go to pick it.",3],[92,"Kudos levels","Every few kudos the badge levels up from bronze to silver to gold, with a bar showing the way to the next.",3],[93,"Streak flame","Each day you check in, the flame grows and gets brighter; missing a day puts it back to a spark.",3],[94,"Reaction summary","A compact pill shows the top three reactions; open it to see the breakdown as little bars.",3],[95,"Love meter","Each tap pours more red into the heart outline until it is full, then it empties and starts again.",3],[96,"Bar rating","Ten rising bars like a signal meter; drag or use the arrow keys to set a score from 1 to 10.",3],[97,"Tap to like, hold to love","A quick tap gives a thumbs up; keep holding and it swells into a heart.",3],[98,"Thumbs down with reasons","A thumbs down opens a row of quick reasons that fade in one after another, so the feedback is useful.",3],[99,"Text field","One text field through its whole life: hover, focus, typing, checking, valid, error, disabled, enter and leave. Pick a state above it, then try each look.",4],[100,"Code entry","A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it.",4],[101,"Peek password","The eye blinks and its slash wipes away as the password shows.",4],[102,"Number stepper","Plus and minus roll the number up or down, and stop at the limits.",4],[103,"Tag chips","Enter or comma turns text into a chip; backspace removes the last one.",4],[104,"Auto-grow composer","The message box grows with each line, and Send wakes up once there is text.",4],[105,"Amount formatting","Commas appear as you type an amount, the caret stays where it was, and the amount is spelled out underneath.",4],[106,"Phone mask","Type only digits; spaces slot in for you, and the rest of the pattern waits faintly ahead of the caret.",4],[107,"Card number field","Groups the digits in fours as you type and recognises the card type from the first digits. A demo only: nothing is stored or sent.",4],[108,"Date mask","Slashes appear between day, month and year as you type, and impossible dates are caught straight away.",4],[109,"Rotating placeholder","The hint text cycles through example searches, sliding up one after another until you type.",4],[110,"Password rules","Each rule under the field ticks itself off, in green, the moment your password meets it.",4],[111,"Caps Lock warning","While you type a password with Caps Lock on, a small warning slides out under the field.",4],[112,"Copy field","A read-only link with a copy button; copying highlights the text and the button rolls over to Copied.",4],[113,"Autosave status","Shows Editing while you type, Saving a moment after you pause, then Saved with the time.",4],[114,"Username check","Pauses in typing trigger a check; taken names turn red and offer free alternatives you can tap.",4],[115,"Link preview from title","As you type a title, the web address underneath is built from it live, lower-case and hyphenated.",4],[116,"Mention autocomplete","Typing @ opens a list of people that narrows as you type; arrows and Enter pick one into the text.",4],[117,"Hashtag highlight","Hashtags and mentions get a soft coloured background as you type them, right inside a normal text box.",4],[118,"Linked fields","Two fields that convert each other: edit either one and the other updates with a quick flash.",4],[119,"Unit inside the field","A tiny kg and lb switch sits inside the field; flipping it converts the number you already typed.",4],[120,"Field that fits its text","An inline field inside a sentence that grows and shrinks to fit exactly what you type.",4],[121,"Did you mean…","Catches common email typos like gmial.com and offers the fix as one tap.",4],[122,"Password generator","The dice button types a strong random password into the field, scrambling through characters first.",4],[123,"Line numbers","A text area with a gutter of line numbers that scrolls with it and marks the line your caret is on.",4],[124,"Wrap selection","Select some text and press B, I or the code button to wrap it in Markdown, or press again to unwrap.",4],[125,"Letters pop in","Each new letter you type springs up into place, while the real input sits underneath for accessibility.",4],[126,"Jump to the first error","Submitting a long form scrolls back to the first problem, focuses it and flashes a ring around it.",4],[127,"Unsaved changes bar","Editing any field slides up a bar to save or discard; putting the value back by hand hides it again.",4],[128,"Drag the label to scrub","Drag sideways on a field’s label to nudge its number up or down, as in design tools; arrow keys work too.",4],[129,"Colour code field","Type a hex colour and the swatch beside it updates; short codes like f80 are expanded for you.",4],[130,"Drawing pad","Draw with a mouse, finger or pen; strokes get thinner when you move fast, like real ink.",4],[131,"Dictation button","The mic pulses while listening and words appear in the box one at a time. This demo plays a scripted sentence.",4],[132,"Arrow-up history","Like a terminal: press up and down in the field to step back through what you entered before.",4],[133,"Grows when focused","A slim one-line comment box that opens into a full text area with buttons once you click into it.",4],[134,"Bump at the limit","Pushing past the minimum or maximum nudges the number against the wall and says what the limit is.",4],[135,"Paste a list","Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged.",4],[136,"Confirm password match","While you retype the password, a row of segments shows character by character whether it still matches.",4],[137,"Day, month, year boxes","Three small boxes that hop to the next one as each fills and step back on Backspace; arrows nudge the value.",4],[138,"Fill-in-the-blanks form","The form reads as a sentence; each blank is a real dropdown or field, and a summary updates underneath.",4],[139,"Revert one field","Changing a saved value shows a Revert button inside that field, which puts the original back.",4],[140,"Inline help","A small question mark beside the label opens an explanation in place, pushing the field down rather than covering it.",4],[141,"Swap from and to","The round button between two fields swaps their values, spinning as the two texts pass each other.",4],[142,"PIN pad","An on-screen keypad fills four dots; a wrong code shakes them red, the right one (2580 here) turns them green.",4],[143,"Swatch picker","A ring springs around the colour you choose and the preview follows.",5],[144,"Drop zone","Drag a file over the box: it lifts and lights up, then names the file.",5],[145,"Month calendar","A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker.",5],[146,"Date range picker","Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates.",5],[147,"Time wheel","Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place.",5],[148,"Emoji picker","Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it.",5],[149,"Colour picker","Drag in the square for shade and along the bar for hue, or use the arrow keys on either handle.",5],[150,"Quick date choices","Common choices like Tomorrow or Next Monday show the real date underneath, so nobody has to count days.",5],[151,"Size picker","Sold-out sizes stay visible but crossed through; tapping one says so and offers to notify you instead of doing nothing.",5],[152,"Seat map","Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose.",5],[153,"Repeat on days","Tap the days a habit repeats; the sentence below turns the choice into plain words like “Every weekday”.",5],[154,"Phone country code","The flag and code sit inside the phone field; the list is searchable by country name or code.",5],[155,"Duration picker","Hours and minutes step up and down with a rolling digit, and minutes carry over into hours past 55.",5],[156,"Font picker","Each option is written in its own typeface, and hovering previews it on the sample text before you choose.",5],[157,"Avatar picker","Pick a face and a background colour; the large preview pops each time it changes.",5],[158,"Gradient builder","Set two colour stops and an angle; the preview and the CSS line update together so you can copy the result.",5],[159,"Time zone picker","Each city shows its current local time with a sun or moon, so you see at a glance who is awake before you choose.",5],[160,"Icon picker","A searchable grid of icons; matching is by name and by related words, so “trash” finds the bin.",5],[161,"Month and year picker","For things like card expiry: a grid of months with the year above, where past months are greyed out.",5],[162,"Appointment slots","Pick a day and the free times for it slide in; booked times stay visible but struck through.",5],[163,"Clock dial","Drag the hand round the clock face, or click a number, to choose the hour; arrow keys work too.",5],[164,"Mood check-in","Five faces start grey; the one you pick fills with colour and grows, and a word names the mood.",5],[165,"Aspect ratio picker","Each choice draws its own shape, and the frame above reshapes smoothly to the one you pick.",5],[166,"Plan cards","Radio buttons styled as whole cards; the chosen card gets a ring and its dot springs in.",5],[167,"Delivery options","Each option shows the actual arrival date, and the order total rolls to the new amount when you switch.",5],[168,"Saved addresses","Pick from saved places, or add a new one in place; the new address joins the list already chosen.",5],[169,"Language picker","Each language is written in its own script with the English name beside it, and search matches either one.",5],[170,"Theme preview tiles","Light, dark and system shown as tiny screens instead of words, with arrow keys moving between them.",5],[171,"People picker","Type a name to see matching teammates with their avatars; picked people become chips and drop out of the suggestions.",5],[172,"Type a date in words","Write “next fri” or “in 3 days” and the field shows the real date it understood, before you commit to it.",5],[173,"Recent colours row","Colours you add from the custom picker slide into the front of a short recent row; the oldest drops off the end.",5],[174,"Payment method list","Saved methods as tappable rows with a brand chip; a card that expires soon says so before you pick it.",5],[175,"Ruler scroller","Drag the ruler sideways under a fixed needle to pick a value, the way weight and height pickers work on phones.",5],[176,"File chooser with list","Chosen files appear as a list with readable sizes, and files over the size limit are flagged rather than silently dropped.",5],[177,"Paint your availability","Press and drag across the week grid to paint free hours; starting on a free cell clears instead.",5],[178,"Dropdown menu","One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look.",6],[179,"Right-click menu","Right-click or long-press the area and a menu opens at the pointer.",6],[180,"Speed dial","The plus turns into a cross and three actions fan up out of it.",6],[181,"More actions menu","The three-dot menu: arrow keys move through items, and Delete asks “Click again to delete” before it acts.",6],[182,"Submenu that forgives","Moving diagonally toward an open submenu doesn’t snap it shut: it waits a moment while your pointer heads that way.",6],[183,"Split button with options","The main half does the action; the arrow half picks a different action, which then becomes the main button’s label.",6],[184,"Desktop menu bar","Like a desktop app: once one menu is open, hovering or pressing left and right moves straight to the next menu.",6],[185,"Radial menu","Press and hold the button, slide toward an option and let go to choose it; a simple click opens it for normal tapping.",6],[186,"Menu with checkboxes","Choosing a column keeps the menu open so you can tick several; the button shows how many are on.",6],[187,"Account menu","The avatar opens a menu with who you’re signed in as at the top and sign-out kept apart at the bottom.",6],[188,"Type to jump in a menu","With the menu focused, typing letters jumps to the first matching item, and shortcut keys are shown on the right.",6],[189,"Menu icon that becomes a close icon","The three lines fold into an X while the menu below opens and its links fade in one after another.",6],[190,"Select with groups","A dropdown whose options are grouped under headings and carry a short description; arrow keys skip the headings.",6],[191,"Share menu","A copy-link row whose button turns green and says Copied, with quick share targets underneath.",6],[192,"Dropdown with a filter","A long dropdown that opens with its own filter box focused; typing narrows the list and Enter picks the highlighted item.",6],[193,"Move to folder","Browse into folders inside the menu, sliding in each level, and move the file to whichever folder you end up in.",6],[194,"Slash command menu","Typing / in the editor opens a list of blocks to insert; keep typing to filter it and press Enter to add one.",6],[195,"Status dropdown","A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast.",6],[196,"Assign to someone","A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has.",6],[197,"Menu of switches","A dropdown whose items are switches, so you can change several settings without it closing; the subtitle says what each one is doing now.",6],[198,"Filter with counts","A filter chip that opens checkboxes showing how many results each choice has; the chip then names what’s on.",6],[199,"Date range presets","Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it.",6],[200,"Text style dropdown","Each style is shown at its real size and weight in the list, and the sample paragraph takes it on as you move through.",6],[201,"Notifications dropdown","Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go.",6],[202,"Bulk action bar","Ticking any row raises a dark bar with the count and actions that apply to all of them at once.",6],[203,"Linked dropdowns","Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick.",6],[204,"Tag menu with create","Tick existing tags or type a new name: when nothing matches, the last row offers to create it with a fresh colour.",6],[205,"Zoom control","Minus and plus step through sensible zoom levels, and clicking the percentage opens presets like Fit and 100%.",6],[206,"Action sheet","The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels.",6],[207,"Undo history","The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.",6],[208,"Export menu with progress","Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready.",6],[209,"Hover menu that waits","Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them.",6],[210,"Links that tuck into More","When the bar gets narrow, links from the end move into a More menu instead of wrapping; drag the slider to squeeze it.",6],[211,"Recently used first","The dropdown remembers your last picks and lists them at the top, above the full list.",6],[212,"Press and hold for actions","Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too.",6],[213,"Wide menu with columns","A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom.",6],[214,"Workspace switcher","Switch between teams from the sidebar header; each has a number shortcut, and the logo flips in when it changes.",6],[215,"Currency switcher","Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one.",6],[216,"Breadcrumbs with sibling menus","Each part of the path opens a menu of its neighbours, so you can jump sideways to another folder without going back up.",6],[217,"Actions on row hover","Row actions stay out of sight until you hover or tab into a row, then slide in over the date so lists stay calm.",6],[218,"Pin items to the top","Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list.",6],[219,"Keyboard shortcut list","Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps.",6],[220,"Search field","One search field through its whole life: hover, focus, waiting for you to stop typing, results arriving, moving through them, matches marked, clearing and no results. Pick a state above it, then try each look.",7],[221,"Command palette","Type to filter commands, move with arrows, run with Enter.",7],[222,"Recent searches","Focusing the empty box shows your last searches; each can be removed on its own, and new searches go to the top.",7],[223,"Search inside a scope","Pick where to search and the scope sits as a chip inside the box; Backspace on an empty box removes it.",7],[224,"Ghost text completion","The likely rest of your query appears faintly after the cursor; Tab or the right arrow accepts it.",7],[225,"Filters typed as tokens","Type a filter like from:asha or is:unread and, after a space, it turns into a two-part token you can remove.",7],[226,"Grouped search results","Results come back sorted into People, Pages and Files with a count for each; arrow keys run straight through all groups.",7],[227,"Fuzzy file search","Letters can be scattered, like “usrctl” for user_controller; matched letters are bolded and tighter matches rank higher.",7],[228,"Voice search","The mic opens a listening state with moving bars, shows the words as they’re heard, then drops the query into the box. Scripted here.",7],[229,"Find in page bar","Every match is highlighted, the current one stands out and scrolls into view, and Enter or Shift+Enter steps through them.",7],[230,"Trending searches","Before you type, a ranked list of what others are searching shows which topics are rising, and a tap fills the box.",7],[231,"Results with a preview pane","Moving through results with the arrow keys or the pointer shows a preview on the right, so you can check before opening.",7],[232,"Press / to search","The box shows its shortcut; pressing / anywhere on the card jumps into it with a quick glow, and the hint hides while you type.",7],[233,"Tabs","One set of tabs through its whole life: hovering a tab, focus, pressing, the marker moving to the new tab and the panel changing. Pick a state above it, then try each look.",8],[234,"Burger morph","Three lines fold into a cross: the middle fades, the others meet and rotate.",8],[235,"Stretch dots","The active page dot stretches into a pill as the slide changes.",8],[236,"Folding breadcrumbs","Middle levels hide behind an ellipsis that unfolds on click.",8],[237,"Smooth accordion","Panels open to their natural height and the chevron turns over.",8],[238,"Collapsing rail","The sidebar folds into an icon rail and the labels fade out.",8],[239,"Slider","One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look.",9],[240,"Price range","Two knobs set a minimum and maximum and can never cross.",9],[241,"Velocity tilt","Drag fast and the value bubble swings the other way, then settles upright.",9],[242,"Rotary knob","Drag around the dial, or use arrow keys, and the arc follows.",9],[243,"Volume waves","The speaker grows and loses sound waves with the level, and mutes at zero.",9],[244,"Compare wipe","Drag the handle to wipe between two versions of the same picture.",9],[245,"Loader","One loader through its whole life: appearing, spinning, taking longer than usual, finishing, failing and leaving. Press Sync now, or pick a state above it and try each look.",10],[246,"Morph spinner","One shape turns while it shifts between square, circle and leaf, changing colour.",10],[247,"Skeleton handoff","A light band sweeps the placeholders, and its last pass uncovers the real card.",10],[248,"Shimmer text","A highlight runs through the words while the assistant is thinking.",10],[249,"Progress bar","An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry.",11],[250,"Ring progress","A ring fills as the number counts up, then turns green at 100.",11],[251,"Step tracker","The line fills between steps and each finished circle swaps its number for a tick.",11],[252,"Reading progress","A thin bar at the top tracks how far you have scrolled the text.",11],[253,"Toast","One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look.",12],[254,"Badge pop","The unread badge pops each time the count rises and shrinks away at zero.",12],[255,"Live dot","A status dot sends out a soft ping while live; tap it to change status.",12],[256,"Timed banner","A banner drops in, a line shows its time running out, and hover pauses it.",12],[257,"Delete with undo","A deleted row slides away and a bar with a shrinking timer offers Undo.",12],[258,"Success morph","The form folds away and a green circle draws its tick in its place.",12],[259,"Dialog","One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look.",13],[260,"Inline confirm","A small question pops right above the button instead of a full dialog.",13],[261,"Bottom sheet","A sheet slides up over a dim backdrop and can be dragged down to close.",13],[262,"Tooltip","One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it.",14],[263,"Content card","A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look.",15],[264,"Flip card","Click and the card turns over in 3D to show its back.",15],[265,"Card deck","Fling the top card left or right and the next one rises to take its place.",15],[266,"List row","A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look.",16],[267,"Done sinks","Ticking a task slides it to the bottom while the rest glide up.",16],[268,"Swipe away","Drag a row left past the red to delete it; a short drag springs back.",17],[269,"Pull to refresh","Pull the list down against growing resistance and let go to reload.",17],[270,"Typing bubble","Three dots breathe in a bubble while the reply is on its way, then the message pops in.",18],[271,"Send and land","Your text lifts out of the box and flies into place as a new bubble.",18],[272,"Streamed reply","Words arrive in small bursts behind a blinking caret, and you can stop at any time.",18],[273,"Send turns to stop","While a reply is generating, the arrow becomes a stop square with a ring around it.",18],[274,"Copy code","The code block header has a Copy button that answers with a green tick.",18],[275,"Answer versions","Regenerate spins up a new answer, and arrows flip between the versions.",18],[276,"Edit in place","Your sent message turns into an editable box, and saving flashes it green.",18],[277,"Attachment chip","Each file becomes a chip with an upload ring that turns into its size.",18],[278,"Read ticks","A message shows a clock, then one tick, two ticks, and finally turns blue when read.",18],[279,"Voice bars","Tap record and the bars dance like a live voice level; tap again to stop.",18],[280,"Model picker","A model menu that shows each model’s context size at a glance.",18],[281,"Context meter","A bar shows how full the model’s memory is, and compacts the history when it nears the limit.",18],[282,"Jump to latest","Scroll up and a pill appears; new messages count on it, and a tap takes you down.",18],[283,"Scramble text","Letters flicker through random symbols before settling on the next word.",19]];
 /* The icon set: drawn for this collection on a 24px grid with a 3px safe margin,
    round caps and joins, 2.5px corner radius, and no fills, so it matches the type.
    Every path is written so it can be drawn on and off (see icSwap in core.js). */
@@ -10617,79 +11007,189 @@ UI.push({
 }
 UI.at(-1).n = 263;
 UI.at(-1).key = '16-cards/000-content-card';
-/* 266. Drag reorder */
+/* 266. List row */
 {
 UI.push({
-  id: 'drag-reorder',
-  title: 'Drag reorder',
-  desc: 'Drag a row by its grip and the others slide out of the way.',
-  html: `<ul class="drag-reorder" aria-label="Priority order">${['Fix login bug', 'Write changelog', 'Update docs', 'Plan sprint'].map((t) => `<li><button class="gp" aria-label="Move ${t}. Use arrow keys">${ic('grip', 18)}</button><span class="t">${t}</span><span class="nb"></span></li>`).join('')}</ul><p class="hint" aria-live="polite">Drag the grip, or focus it and press the arrow keys</p>`,
+  id: 'list-row',
+  title: 'List row',
+  desc: 'A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look.',
+  states: ['enter', 'hover', 'focus', 'drag', 'done', 'edit', 'leave'],
+  looks: {
+    enter: ['slide', 'fade', 'pop', 'flash'],
+    hover: ['tint', 'actions', 'lift', 'bar'],
+    focus: ['ring', 'bar', 'tint'],
+    drag: ['lift', 'tilt', 'outline'],
+    done: ['strike', 'sweep', 'pop'],
+    edit: ['field', 'underline', 'glow'],
+    leave: ['slide', 'shrink', 'fade'],
+  },
+  html: `<div class="list-row"><ul class="ls" aria-label="Trip to-dos"></ul><p class="em">All clear. <button class="rs" type="button">Bring the list back</button></p><form class="ad"><input class="nw" type="text" placeholder="Add a task" aria-label="New task" maxlength="60"><button class="ab" type="submit" aria-label="Add task">${ic('plus', 18)}</button></form><span class="sr" role="status"></span></div>`,
   init(r) {
-    const ul = q(r, '.drag-reorder'),
-      h = q(r, '.hint');
-    const num = () => qa(ul, 'li').forEach((l, i) => (q(l, '.nb').textContent = i + 1));
-    num();
-    const H = 50;
-    qa(ul, 'li').forEach((li) => {
-      const g = q(li, '.gp');
-      let y0 = 0,
-        from = 0,
-        to = 0,
-        items;
-      drag(g, {
+    const w = q(r, '.list-row'),
+      ls = q(r, '.ls'),
+      nw = q(r, '.nw'),
+      sr = q(r, '.sr'),
+      looks = this.looks,
+      START = [
+        'Book the train to Sintra',
+        'Pack the phone charger',
+        'Reply to Maya about Saturday',
+      ],
+      ENTER = 420,
+      DONE = 900,
+      LEAVE = 300,
+      GAP = 4;
+    const say = (t) => (sr.textContent = t);
+    const rows = () => qa(ls, '.r');
+    const looksFrom = () => {
+      const f = rows()[0],
+        o = {};
+      Object.keys(looks).forEach((s) => (o[s] = (f && f.getAttribute('data-' + s)) || looks[s][0]));
+      return o;
+    };
+    const add = (text, enter = true) => {
+      const li = document.createElement('li'),
+        cur = looksFrom();
+      li.className = 'r';
+      li.innerHTML = `<button class="gp" type="button">${ic('grip', 16)}</button><button class="cb" type="button" role="checkbox" aria-checked="false">${ic('check', 14)}</button><span class="tx"></span><input class="ed" type="text" maxlength="60" tabindex="-1"><span class="ac"><button class="eb" type="button">${ic('edit', 16)}</button><button class="db" type="button">${ic('bin', 16)}</button></span>`;
+      Object.entries(cur).forEach(([s, l]) => li.setAttribute('data-' + s, l));
+      ls.append(li);
+      wire(li, text);
+      w.removeAttribute('data-empty');
+      if (enter) li.__set('enter');
+      return li;
+    };
+    const name = (li, t) => {
+      q(li, '.tx').textContent = t;
+      q(li, '.ed').setAttribute('aria-label', 'Edit ' + t);
+      q(li, '.gp').setAttribute('aria-label', `Move ${t}. Use the up and down arrow keys.`);
+      q(li, '.cb').setAttribute('aria-label', 'Done: ' + t);
+      q(li, '.eb').setAttribute('aria-label', 'Edit ' + t);
+      q(li, '.db').setAttribute('aria-label', 'Delete ' + t);
+    };
+    const wire = (li, text) => {
+      const tx = q(li, '.tx'),
+        ed = q(li, '.ed'),
+        cb = q(li, '.cb'),
+        gp = q(li, '.gp');
+      let real = 0;
+      name(li, text);
+      const L0 = life(li, {
+        settle: { enter: ENTER, done: DONE },
+        onState: (s) => {
+          ed.tabIndex = s == 'edit' ? 0 : -1;
+          if (real) return;
+          // A forced state shows the row as it would be
+          if (s == 'edit') ed.value = tx.textContent;
+          if (s != 'drag') li.style.removeProperty('translate');
+        },
+      });
+      const set = (x) => ((real = 1), L0.set(x), (real = 0));
+      li.__set = set;
+      cb.addEventListener('click', () => {
+        const on = cb.getAttribute('aria-checked') != 'true';
+        cb.setAttribute('aria-checked', on);
+        li.toggleAttribute('data-ticked', on);
+        if (on) set('done');
+        else set(null);
+        say(`${tx.textContent} ${on ? 'done' : 'not done'}`);
+      });
+      const edit = () => {
+        ed.value = tx.textContent;
+        set('edit');
+        ed.focus({ preventScroll: true });
+        ed.select();
+      };
+      const stop = (keep) => {
+        if (li.dataset.state != 'edit') return;
+        const v = ed.value.trim();
+        if (keep && v && v != tx.textContent) (name(li, v), say('Renamed to ' + v));
+        set(null);
+      };
+      q(li, '.eb').addEventListener('click', edit);
+      tx.addEventListener('dblclick', edit);
+      ed.addEventListener('keydown', (e) => {
+        if (e.key == 'Enter') (e.preventDefault(), stop(true), q(li, '.eb').focus());
+        if (e.key == 'Escape') (stop(false), q(li, '.eb').focus());
+      });
+      ed.addEventListener('blur', () => stop(true));
+      q(li, '.db').addEventListener('click', () => {
+        set('leave');
+        say(tx.textContent + ' deleted');
+        later(RM ? 0 : LEAVE, () => {
+          const n = li.nextElementSibling || li.previousElementSibling;
+          li.remove();
+          if (n) q(n, '.db').focus({ preventScroll: true });
+          else ((w.dataset.empty = ''), q(w, '.rs').focus({ preventScroll: true }));
+        });
+      });
+      // Dragging by the grip; the rows it passes step aside
+      let y0, i0, to, h, all;
+      drag(gp, {
         down: (e) => {
-          items = qa(ul, 'li');
-          from = to = items.indexOf(li);
+          if (li.dataset.state == 'edit') return false;
+          all = rows();
+          i0 = to = all.indexOf(li);
+          h = li.offsetHeight + GAP;
           y0 = e.clientY;
-          li.classList.add('dr');
+          set('drag');
         },
         move: (e) => {
           const dy = e.clientY - y0;
           li.style.translate = `0 ${dy}px`;
-          to = clamp(from + Math.round(dy / H), 0, items.length - 1);
-          items.forEach((o, i) => {
+          if (!h) return;
+          to = Math.max(0, Math.min(all.length - 1, i0 + Math.round(dy / h)));
+          all.forEach((o, j) => {
             if (o == li) return;
-            let s = 0;
-            if (from < to && i > from && i <= to) s = -H;
-            if (from > to && i < from && i >= to) s = H;
-            o.style.translate = `0 ${s}px`;
+            const s = j > i0 && j <= to ? -h : j < i0 && j >= to ? h : 0;
+            o.style.translate = s ? `0 ${s}px` : '';
           });
         },
         up: () => {
-          li.classList.remove('dr');
-          items.forEach((o) => {
-            o.style.transition = 'none';
-            o.style.translate = '';
-          });
-          const ref = items[to];
-          if (to != from) ul.insertBefore(li, to > from ? ref.nextSibling : ref);
-          void ul.offsetWidth;
-          items.forEach((o) => (o.style.transition = ''));
-          num();
-          h.textContent = `${q(li, '.t').textContent} moved to ${to + 1}`;
-          g.focus({ preventScroll: true });
+          const dy = parseFloat((li.style.translate || '0 0').split(' ')[1]) || 0;
+          ls.classList.add('nt');
+          all.forEach((o) => o != li && o.style.removeProperty('translate'));
+          if (to != i0) ls.insertBefore(li, to > i0 ? all[to].nextSibling : all[to]);
+          li.style.translate = `0 ${dy - (to - i0) * h}px`;
+          void li.offsetWidth;
+          ls.classList.remove('nt');
+          set(null);
+          li.style.removeProperty('translate');
+          if (to != i0) say(`${tx.textContent} moved to position ${to + 1} of ${all.length}`);
         },
       });
-      g.addEventListener('keydown', (e) => {
-        const d = e.key == 'ArrowUp' ? -1 : e.key == 'ArrowDown' ? 1 : 0;
-        if (!d) return;
+      gp.addEventListener('keydown', (e) => {
+        const all = rows(),
+          i = all.indexOf(li),
+          j = e.key == 'ArrowUp' ? i - 1 : e.key == 'ArrowDown' ? i + 1 : -1;
+        if (j < 0 || j >= all.length || (e.key != 'ArrowUp' && e.key != 'ArrowDown')) return;
         e.preventDefault();
-        const L = qa(ul, 'li'),
-          i = L.indexOf(li),
-          j = i + d;
-        if (j < 0 || j >= L.length) return;
-        ul.insertBefore(li, d > 0 ? L[j].nextSibling : L[j]);
-        num();
-        g.focus();
-        h.textContent = `${q(li, '.t').textContent} moved to ${j + 1}`;
+        ls.insertBefore(li, j > i ? all[j].nextSibling : all[j]);
+        gp.focus({ preventScroll: true });
+        say(`${tx.textContent} moved to position ${j + 1} of ${all.length}`);
       });
+    };
+    q(w, '.ad').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = nw.value.trim();
+      if (!v) return nw.focus();
+      add(v);
+      nw.value = '';
+      say(v + ' added');
     });
+    q(w, '.rs').addEventListener('click', () => {
+      START.forEach((t, i) => later(RM ? 0 : i * 90, () => add(t)));
+      later(RM ? 0 : 60, () => nw.focus({ preventScroll: true }));
+      say('List restored');
+    });
+    START.forEach((t) => add(t, false));
+    lookDefaults(rows()[0], looks);
   },
 });
 
 }
 UI.at(-1).n = 266;
-UI.at(-1).key = '17-lists/010-drag-reorder';
+UI.at(-1).key = '17-lists/000-list-row';
 /* 268. Swipe away */
 {
 UI.push({

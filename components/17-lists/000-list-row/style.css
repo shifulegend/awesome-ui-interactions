@@ -1,0 +1,443 @@
+/* List row: a to-do row through its whole lifecycle. Each row (.r) is a lifecycle element:
+   data-state on the row, set by life() and the script; each state's look is data-<state> on
+   the row. Done is also kept as data-ticked, so a ticked row stays struck through after its
+   moment passes. Dragging moves rows with translate only, so nothing reflows mid-drag. */
+.list-row {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+  gap: var(--sp-2);
+}
+.list-row .ls {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: var(--sp-1);
+  list-style: none;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+}
+.list-row .r {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 32px 1fr auto;
+  align-items: center;
+  min-height: 48px;
+  padding-right: var(--sp-1);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  transition:
+    translate var(--t-3) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+.list-row .nt .r {
+  transition: none;
+}
+.list-row .r::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+  scale: 1 0;
+  transition: scale var(--t-2) var(--ease-out);
+}
+.list-row .r button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text-2);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.list-row .r button:active {
+  scale: 0.97;
+}
+.list-row .r button:focus-visible,
+.list-row .ed:focus-visible,
+.list-row .nw:focus-visible,
+.list-row .ab:focus-visible,
+.list-row .rs:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 1px;
+}
+.list-row .gp {
+  width: 32px;
+  height: 44px;
+  border-radius: var(--r-s);
+  color: var(--c-text-3);
+  cursor: grab;
+  touch-action: none;
+}
+.list-row .r .cb {
+  width: 22px;
+  height: 22px;
+  margin: 0 5px;
+  border: 2px solid var(--c-line);
+  border-radius: var(--r-s);
+  color: var(--c-on-accent);
+}
+/* The tick box's hit area reaches 44px */
+.list-row .cb::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+.list-row .cb {
+  position: relative;
+}
+.list-row .cb svg {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.list-row .tx {
+  position: relative;
+  min-width: 0;
+  padding: 0 var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 var(--fs-4) / 1.4 var(--font);
+  transition:
+    color var(--t-3) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+/* The line that strikes a done row through */
+.list-row .tx::after {
+  content: '';
+  position: absolute;
+  left: var(--sp-2);
+  right: var(--sp-2);
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--t-3) var(--ease-out);
+}
+.list-row .ed {
+  position: absolute;
+  left: 64px;
+  right: 84px;
+  top: 6px;
+  bottom: 6px;
+  min-width: 0;
+  padding: 0 var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1.4 var(--font);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    visibility 0s var(--t-2);
+}
+.list-row .ac {
+  display: flex;
+}
+.list-row .ac button {
+  width: 40px;
+  height: 44px;
+  border-radius: var(--r-s);
+  opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .list-row .r button:hover {
+    color: var(--c-text);
+  }
+  .list-row .ac button:hover {
+    opacity: 1;
+    background: var(--c-fill);
+  }
+  .list-row .ab:hover,
+  .list-row .rs:hover {
+    background: var(--c-fill);
+  }
+}
+
+/* The add row and the empty message */
+.list-row .ad {
+  display: flex;
+  gap: var(--sp-2);
+}
+.list-row .nw {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1 var(--font);
+}
+.list-row .ab,
+.list-row .rs {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.list-row .ab:active,
+.list-row .rs:active {
+  scale: 0.97;
+}
+.list-row .em {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-l);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+}
+.list-row[data-empty] .ls {
+  display: none;
+}
+.list-row[data-empty] .em {
+  display: flex;
+  animation: list-row-in var(--t-3) var(--ease-out);
+}
+
+/* ---------- Enter ---------- */
+.list-row .r[data-state='enter'][data-enter='slide'] {
+  animation: list-row-slide-in var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='fade'] {
+  animation: list-row-in var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='pop'] {
+  animation: list-row-pop var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='enter'][data-enter='flash'] {
+  animation: list-row-flash var(--t-5) var(--ease-out) both;
+}
+
+/* ---------- Hover (lifecycle states; life() sets hover only for a mouse) ---------- */
+.list-row .r[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.list-row .r[data-state='hover'][data-hover='actions'] .ac button {
+  opacity: 1;
+}
+.list-row .r[data-state='hover'][data-hover='actions'] .gp {
+  color: var(--c-text-2);
+}
+.list-row .r[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: 0 4px 12px -6px var(--c-scrim);
+}
+.list-row .r[data-state='hover'][data-hover='bar']::before {
+  scale: 1;
+}
+
+/* ---------- Focus ---------- */
+.list-row .r[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.list-row .r[data-state='focus'][data-focus='bar']::before {
+  scale: 1;
+  background: var(--c-focus);
+}
+.list-row .r[data-state='focus'][data-focus='tint'] {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Drag ---------- */
+.list-row .r[data-state='drag'] {
+  z-index: 2;
+  transition:
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out);
+}
+.list-row .r[data-state='drag'] .gp {
+  cursor: grabbing;
+  color: var(--c-text);
+}
+.list-row .r[data-state='drag'][data-drag='lift'] {
+  scale: 1.02;
+  box-shadow: 0 12px 24px -8px var(--c-scrim);
+}
+.list-row .r[data-state='drag'][data-drag='tilt'] {
+  rotate: -1.5deg;
+  box-shadow: 0 10px 20px -8px var(--c-scrim);
+}
+.list-row .r[data-state='drag'][data-drag='outline'] {
+  background: var(--c-accent-soft);
+  outline: 2px dashed var(--c-accent);
+}
+
+/* ---------- Done (the moment, and data-ticked after it) ---------- */
+.list-row .r:is([data-state='done'], [data-ticked]) .cb {
+  border-color: var(--c-positive);
+  background: var(--c-positive);
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .cb svg {
+  opacity: 1;
+  scale: 1;
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .tx {
+  color: var(--c-text-3);
+}
+.list-row .r:is([data-state='done'], [data-ticked]) .tx::after {
+  clip-path: inset(0 0 0 0);
+}
+/* Only the strike look draws the line; the others set it at once */
+.list-row .r:not([data-done='strike']) .tx::after {
+  transition: none;
+}
+.list-row .r[data-state='done'][data-done='sweep'] {
+  animation: list-row-sweep var(--t-5) var(--ease-out);
+}
+.list-row .r[data-state='done'][data-done='pop'] .cb {
+  animation: list-row-tick var(--t-3) var(--ease-out);
+}
+
+/* ---------- Edit ---------- */
+.list-row .r[data-state='edit'] .ed {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.list-row .r[data-state='edit'] .tx {
+  opacity: 0;
+}
+.list-row .r[data-state='edit'][data-edit='field'] .ed {
+  border-color: var(--c-line);
+}
+.list-row .r[data-state='edit'][data-edit='underline'] .ed {
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--c-accent);
+}
+.list-row .r[data-state='edit'][data-edit='glow'] .ed {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+/* ---------- Leave ---------- */
+.list-row .r[data-state='leave'][data-leave='slide'] {
+  animation: list-row-slide-out var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='leave'][data-leave='shrink'] {
+  animation: list-row-shrink var(--t-3) var(--ease-out) both;
+}
+.list-row .r[data-state='leave'][data-leave='fade'] {
+  animation: list-row-out var(--t-3) var(--ease-out) both;
+}
+
+@keyframes list-row-slide-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes list-row-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes list-row-pop {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes list-row-flash {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes list-row-sweep {
+  from {
+    background-color: var(--c-positive-soft);
+  }
+}
+@keyframes list-row-tick {
+  50% {
+    scale: 1.15;
+  }
+}
+@keyframes list-row-slide-out {
+  to {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes list-row-shrink {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes list-row-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-row .r,
+  .list-row .r .cb,
+  .list-row .em {
+    animation-name: list-row-in !important;
+    scale: 1 !important;
+    rotate: 0deg !important;
+  }
+  .list-row .r[data-state='leave'] {
+    animation-name: list-row-out !important;
+  }
+  .list-row .r {
+    transition:
+      opacity var(--t-2) linear,
+      background-color var(--t-2) linear,
+      box-shadow var(--t-2) linear;
+  }
+  .list-row .r[data-state='done'] {
+    animation: none !important;
+  }
+  .list-row .tx::after {
+    transition: none;
+  }
+}
