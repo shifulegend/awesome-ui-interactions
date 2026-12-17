@@ -79,5 +79,7 @@ UI.push({
       if (!pop.hidden) open(false);
     });
     set();
+    // Fill the list now, not on first open, so the frame can keep room for it.
+    draw();
   },
 });

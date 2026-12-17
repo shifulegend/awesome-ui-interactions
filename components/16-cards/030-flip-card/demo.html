@@ -900,8 +900,11 @@ const isPlaced = (n) => /absolute|fixed/.test(getComputedStyle(n).position);
 const reach = (el) => {
   const top = el.getBoundingClientRect().top,
     shut = [...el.querySelectorAll('[hidden]')].filter(isPlaced),
-    vis = shut.map((n) => n.style.visibility);
-  shut.forEach((n) => ((n.hidden = false), (n.style.visibility = 'hidden')));
+    css = shut.map((n) => n.style.cssText);
+  // Unseen, and at full size: an entrance animation would measure it mid-scale.
+  shut.forEach(
+    (n) => ((n.hidden = false), (n.style.visibility = 'hidden'), (n.style.animation = 'none')),
+  );
   const clipped = (n) => {
     for (let p = n.parentElement; p; p = p.parentElement) {
       if (getComputedStyle(p).overflow != 'visible') return true;
@@ -918,7 +921,7 @@ const reach = (el) => {
     up = Math.max(up, top - r.top);
     down = Math.max(down, r.bottom - top);
   }
-  shut.forEach((n, i) => ((n.hidden = true), (n.style.visibility = vis[i])));
+  shut.forEach((n, i) => ((n.hidden = true), (n.style.cssText = css[i])));
   return { up, down };
 };
 // Keep a design's top edge where it started. The frame centres a design, with room kept for its popovers, when it starts; after

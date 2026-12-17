@@ -69,5 +69,7 @@ UI.push({
       if (!lb.hidden) open(false);
     });
     show(0);
+    // Fill the list now, not on first open, so the frame can keep room for it.
+    draw();
   },
 });

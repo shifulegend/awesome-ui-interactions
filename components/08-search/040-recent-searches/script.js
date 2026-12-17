@@ -78,5 +78,7 @@ UI.push({
       pop.hidden = true;
       i.setAttribute('aria-expanded', 'false');
     });
+    // Fill the list now, not on first open, so the frame can keep room for it.
+    draw();
   },
 });
