@@ -2,7 +2,7 @@ UI.push({
   id: 'delete-with-undo',
   title: 'Delete with undo',
   desc: 'A deleted row slides away and a bar with a shrinking timer offers Undo.',
-  html: `<div class="delete-with-undo"><ul>${['Trip ideas', 'Quarterly notes', 'Recipe tweaks'].map((t) => `<li><span>${t}</span><button aria-label="Delete ${t}">${ic('bin', 18)}</button></li>`).join('')}</ul></div><div class="delete-with-undo" style="display:contents"><div class="sb" role="status"><span>Chat deleted</span><button>Undo</button><i></i></div></div>`,
+  html: `<div class="delete-with-undo"><ul>${['Trip ideas', 'Quarterly notes', 'Recipe tweaks'].map((t) => `<li><span>${t}</span><button aria-label="Delete ${t}">${ic('bin', 18)}</button></li>`).join('')}</ul><div class="sb" role="status"><span>Chat deleted</span><button>Undo</button><i></i></div></div>`,
   init(r) {
     const ul = q(r, 'ul'),
       sb = q(r, '.sb');

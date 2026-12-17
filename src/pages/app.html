@@ -4,8 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Weekend in Lisbon: a working screen built from Awesome UI interactions</title>
-    <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      /* Preload the fonts over http only: over file:// the preload is a CORS request and is blocked
+         (the @font-face rules below still load them from disk). */
+      if (/^https?:$/.test(location.protocol))
+        for (const f of ['bricolage-grotesque/bricolage-grotesque', 'instrument-sans/instrument-sans']) {
+          const l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'font';
+          l.type = 'font/woff2';
+          l.crossOrigin = '';
+          l.href = `fonts/${f}-latin-wght-normal.woff2`;
+          document.head.append(l);
+        }
+    </script>
     <meta
       name="description"
       content="A small trip workspace built only from pieces in the collection: to-dos, a chat, a packing search, settings, toasts, a share sheet and a booking button, all working together."

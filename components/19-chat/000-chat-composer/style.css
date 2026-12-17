@@ -1,24 +1,35 @@
 /* Chat composer: a message box through a whole exchange. The state is data-state on .k, set by
    life() and the script; each state's look is data-<state> on .k. data-has says the box holds
-   text. The log has a fixed height and keeps its newest bubbles at the bottom, so sending and
-   streaming never change the size of the frame. */
+   text. The whole box has a fixed height: the log takes what the composer leaves (a file chip or
+   an error line shrinks it, as in a real chat), and keeps its newest bubble in view at the
+   bottom. Sending and streaming never change the size of the frame. */
 .chat-composer {
   width: min(var(--frame-w), 380px);
   display: grid;
 }
 .chat-composer .k {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--sp-3);
+  height: 304px;
 }
 .chat-composer .lg {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   gap: var(--sp-2);
-  height: 176px;
-  overflow: hidden;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   margin: 0;
-  mask-image: linear-gradient(transparent, black 24px);
+  mask-image: linear-gradient(transparent, black 40px);
+}
+.chat-composer .lg::-webkit-scrollbar {
+  display: none;
+}
+/* margin-top:auto keeps few bubbles at the bottom and still lets many scroll */
+.chat-composer .lg > :first-child {
+  margin-top: auto;
 }
 .chat-composer .b {
   position: relative;

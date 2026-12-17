@@ -1,5 +1,6 @@
 UI.push({
   id: 'saved-address',
+  frame: 'tall',
   title: 'Saved addresses',
   desc: 'Pick from saved places, or add a new one in place; the new address joins the list already chosen.',
   html: `<div class="saved-address"><div role="radiogroup" aria-label="Deliver to" style="display:contents"></div><button class="add">${ic('plus', 14, 2.5)} Add an address</button></div>`,

@@ -43,6 +43,7 @@ UI.push({
       li.innerHTML = `<button class="gp" type="button">${ic('grip', 16)}</button><button class="cb" type="button" role="checkbox" aria-checked="false">${ic('check', 14)}</button><span class="tx"></span><input class="ed" type="text" maxlength="60" tabindex="-1"><span class="ac"><button class="eb" type="button">${ic('edit', 16)}</button><button class="db" type="button">${ic('bin', 16)}</button></span>`;
       Object.entries(cur).forEach(([s, l]) => li.setAttribute('data-' + s, l));
       ls.append(li);
+      if (enter) ls.scrollTop = ls.scrollHeight;
       wire(li, text);
       w.removeAttribute('data-empty');
       if (enter) li.__set('enter');

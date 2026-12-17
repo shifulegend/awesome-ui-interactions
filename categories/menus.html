@@ -453,6 +453,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of the gallery page only. Components never depend on this file. */
 html {
   scroll-padding-top: 150px;
@@ -3535,7 +3552,11 @@ main {
   flex-direction: column;
   gap: 8px;
   translate: 0 110%;
-  transition: translate 0.35s var(--spring);
+  /* shut, it is out of sight and out of the tab order (focusing it would scroll the frame) */
+  visibility: hidden;
+  transition:
+    translate 0.35s var(--spring),
+    visibility 0s 0.35s;
 }
 .action-sheet.open .dim {
   opacity: 1;
@@ -3543,6 +3564,8 @@ main {
 }
 .action-sheet.open .sh {
   translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
 }
 .action-sheet .g {
   border-radius: 14px;
@@ -3592,6 +3615,8 @@ main {
 /* 203. Undo history */
 .undo-history-menu {
   position: relative;
+  /* as wide as its list, so the status line changing never resizes (and re-centres) it */
+  width: min(220px, 100%);
   font-size: 13px;
 }
 .undo-history-menu .bar {
@@ -3669,6 +3694,8 @@ main {
 /* 204. Export menu with progress */
 .export-menu {
   position: relative;
+  /* as wide as its menu, so the menu opens inside the frame at any width */
+  width: min(240px, 100%);
   font-size: 13px;
 }
 .export-menu > button {
@@ -3757,7 +3784,7 @@ main {
 /* 205. Hover menu that waits */
 .hover-intent-nav {
   position: relative;
-  width: 290px;
+  width: min(290px, 100%);
   font-size: 13px;
 }
 .hover-intent-nav nav {
@@ -3803,6 +3830,10 @@ main {
   background: var(--card);
   box-shadow: var(--shl);
   animation: hover-intent-nav-in 0.18s var(--out);
+}
+.hover-intent-nav nav > div:last-child .dd {
+  left: auto;
+  right: 0;
 }
 .hover-intent-nav .dd::before {
   content: '';
@@ -7098,6 +7129,7 @@ UI.at(-1).path = '../components/07-menus/320-action-sheet/demo.html';
 {
 UI.push({
   id: 'undo-history-menu',
+  frame: 'tall',
   title: 'Undo history',
   desc: 'The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.',
   html: `<div class="undo-history-menu"><div class="bar"><button class="u" aria-label="Undo">${ic('refresh', 15, 2).replace('<svg', '<svg style="scale:-1 1"')}</button><button class="h" aria-haspopup="true" aria-expanded="false" aria-label="Undo history">${ic('chD', 12, 2.5)}</button><button class="r" aria-label="Redo" disabled>${ic('refresh', 15, 2)}</button></div><ol hidden></ol><p aria-live="polite"></p></div>`,

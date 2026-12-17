@@ -37,16 +37,19 @@ UI.push({
     const s = q(r, '.s'),
       svg = q(r, '.ki svg'),
       lbl = q(r, '.lbl'),
-      note = q(r, '.note');
+      note = q(r, '.note'),
+      // The label as written in the markup (or re-worded by the page before this starts); a look
+      // that has its own label overrides it, any other look puts it back
+      own = lbl.textContent;
     lookDefaults(s, this.looks);
-    // Icon and label for each on look: [off icon, on icon, label]
+    // Icon and label for each on look: [off icon, on icon, label]; a null label keeps the own one
     const K = {
-      icon: ['x', 'check', 'Wi-Fi'],
+      icon: ['x', 'check', null],
       day: ['sun', 'moon', 'Dark mode'],
       plane: ['plane', 'plane', 'Flight mode'],
       lock: ['unlock', 'lock', 'Lock'],
       bell: ['bellOff', 'bell', 'Alerts'],
-      wifi: ['wifi', 'wifi', 'Wi-Fi'],
+      wifi: ['wifi', 'wifi', null],
       eye: ['eyeOff', 'eye', 'Show balance'],
       mic: ['micOff', 'mic', 'Microphone'],
       camera: ['cameraOff', 'camera', 'Camera'],
@@ -55,10 +58,10 @@ UI.push({
     };
     const on = () => s.getAttribute('aria-checked') == 'true';
     const sync = () => {
-      const k = K[s.dataset.on] || ['x', 'check', 'Wi-Fi'];
+      const k = K[s.dataset.on] || ['x', 'check', null];
       icSwap(svg, k[+on()]);
-      lbl.textContent = k[2];
-      s.setAttribute('aria-label', k[2]);
+      lbl.textContent = k[2] || own;
+      s.setAttribute('aria-label', k[2] || own);
     };
     new MutationObserver(sync).observe(s, { attributeFilter: ['aria-checked', 'data-on'] });
     sync();

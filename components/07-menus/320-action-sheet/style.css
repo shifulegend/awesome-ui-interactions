@@ -36,7 +36,11 @@
   flex-direction: column;
   gap: 8px;
   translate: 0 110%;
-  transition: translate 0.35s var(--spring);
+  /* shut, it is out of sight and out of the tab order (focusing it would scroll the frame) */
+  visibility: hidden;
+  transition:
+    translate 0.35s var(--spring),
+    visibility 0s 0.35s;
 }
 .action-sheet.open .dim {
   opacity: 1;
@@ -44,6 +48,8 @@
 }
 .action-sheet.open .sh {
   translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
 }
 .action-sheet .g {
   border-radius: 14px;

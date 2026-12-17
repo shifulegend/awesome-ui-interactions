@@ -1,5 +1,7 @@
 .undo-history-menu {
   position: relative;
+  /* as wide as its list, so the status line changing never resizes (and re-centres) it */
+  width: min(220px, 100%);
   font-size: 13px;
 }
 .undo-history-menu .bar {

@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -489,7 +506,7 @@ body {
 /* Hover menu that waits */
 .hover-intent-nav {
   position: relative;
-  width: 290px;
+  width: min(290px, 100%);
   font-size: 13px;
 }
 .hover-intent-nav nav {
@@ -535,6 +552,10 @@ body {
   background: var(--card);
   box-shadow: var(--shl);
   animation: hover-intent-nav-in 0.18s var(--out);
+}
+.hover-intent-nav nav > div:last-child .dd {
+  left: auto;
+  right: 0;
 }
 .hover-intent-nav .dd::before {
   content: '';

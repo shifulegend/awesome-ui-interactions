@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -491,7 +508,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  max-width: 260px;
+  /* a fixed width: adding a reaction wraps inside it instead of resizing (and re-centring) the row */
+  width: min(260px, 100%);
+  align-content: flex-start;
 }
 .reaction-tally button {
   display: flex;

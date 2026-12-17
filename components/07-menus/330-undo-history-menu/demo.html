@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -489,6 +506,8 @@ body {
 /* Undo history */
 .undo-history-menu {
   position: relative;
+  /* as wide as its list, so the status line changing never resizes (and re-centres) it */
+  width: min(220px, 100%);
   font-size: 13px;
 }
 .undo-history-menu .bar {
@@ -1013,6 +1032,7 @@ const lookDefaults = (el, looks = {}) =>
 /* Undo history */
 UI.push({
   id: 'undo-history-menu',
+  frame: 'tall',
   title: 'Undo history',
   desc: 'The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.',
   html: `<div class="undo-history-menu"><div class="bar"><button class="u" aria-label="Undo">${ic('refresh', 15, 2).replace('<svg', '<svg style="scale:-1 1"')}</button><button class="h" aria-haspopup="true" aria-expanded="false" aria-label="Undo history">${ic('chD', 12, 2.5)}</button><button class="r" aria-label="Redo" disabled>${ic('refresh', 15, 2)}</button></div><ol hidden></ol><p aria-live="polite"></p></div>`,

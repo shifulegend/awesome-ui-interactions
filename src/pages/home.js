@@ -47,7 +47,7 @@ const TWEAK = {
     },
   },
   '02-toggles/000-switch': {
-    post(el) {
+    pre(el) {
       q(el, '.lbl').textContent = 'Wake word';
       q(el, '.s').setAttribute('aria-label', 'Wake word');
     },

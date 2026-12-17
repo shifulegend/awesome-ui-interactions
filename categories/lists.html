@@ -453,6 +453,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of the gallery page only. Components never depend on this file. */
 html {
   scroll-padding-top: 150px;
@@ -819,12 +836,20 @@ main {
    the row. Done is also kept as data-ticked, so a ticked row stays struck through after its
    moment passes. Dragging moves rows with translate only, so nothing reflows mid-drag. */
 .list-row {
+  position: relative;
   width: min(var(--frame-w), 340px);
   display: grid;
   gap: var(--sp-2);
 }
+/* The list is a fixed window onto three rows (3 x 48, gaps, padding, border): deleting, adding
+   or emptying it never changes the size of the design; a longer list scrolls inside. */
 .list-row .ls {
   display: grid;
+  align-content: start;
+  height: 162px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   gap: 4px;
   margin: 0;
   padding: var(--sp-1);
@@ -1044,10 +1069,12 @@ main {
   font: 400 var(--fs-3) / 1.3 var(--font);
 }
 .list-row[data-empty] .ls {
-  display: none;
+  visibility: hidden;
 }
 .list-row[data-empty] .em {
   display: flex;
+  position: absolute;
+  inset: 0 0 auto;
   animation: list-row-in var(--t-3) var(--ease-out);
 }
 
@@ -1823,6 +1850,7 @@ UI.push({
       li.innerHTML = `<button class="gp" type="button">${ic('grip', 16)}</button><button class="cb" type="button" role="checkbox" aria-checked="false">${ic('check', 14)}</button><span class="tx"></span><input class="ed" type="text" maxlength="60" tabindex="-1"><span class="ac"><button class="eb" type="button">${ic('edit', 16)}</button><button class="db" type="button">${ic('bin', 16)}</button></span>`;
       Object.entries(cur).forEach(([s, l]) => li.setAttribute('data-' + s, l));
       ls.append(li);
+      if (enter) ls.scrollTop = ls.scrollHeight;
       wire(li, text);
       w.removeAttribute('data-empty');
       if (enter) li.__set('enter');

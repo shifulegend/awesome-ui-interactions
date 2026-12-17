@@ -1,5 +1,7 @@
 .export-menu {
   position: relative;
+  /* as wide as its menu, so the menu opens inside the frame at any width */
+  width: min(240px, 100%);
   font-size: 13px;
 }
 .export-menu > button {

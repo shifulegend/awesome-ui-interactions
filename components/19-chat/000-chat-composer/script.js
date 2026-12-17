@@ -23,6 +23,11 @@ UI.push({
       sd = q(r, '.sd'),
       sr = q(r, '.sr');
     lookDefaults(k, this.looks);
+    // Keep the newest bubble in view when bubbles arrive, grow, or the log gets shorter
+    const pin = () => (lg.scrollTop = lg.scrollHeight);
+    new MutationObserver(pin).observe(lg, { childList: true, subtree: true, characterData: true });
+    typeof ResizeObserver == 'function' && new ResizeObserver(pin).observe(lg);
+    pin();
     const MAX = 280,
       KEEP = 4,
       SEND = 420,

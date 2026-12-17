@@ -67,6 +67,9 @@
 .number .vw {
   position: relative;
   display: grid;
+  /* One track the width of the field. Without it the track grew to the ghost's text and the
+     outgoing number slid from far off centre. */
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
 }
 .number .in,

@@ -1,6 +1,6 @@
 .hover-intent-nav {
   position: relative;
-  width: 290px;
+  width: min(290px, 100%);
   font-size: 13px;
 }
 .hover-intent-nav nav {
@@ -46,6 +46,10 @@
   background: var(--card);
   box-shadow: var(--shl);
   animation: hover-intent-nav-in 0.18s var(--out);
+}
+.hover-intent-nav nav > div:last-child .dd {
+  left: auto;
+  right: 0;
 }
 .hover-intent-nav .dd::before {
   content: '';

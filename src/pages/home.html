@@ -4,8 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Awesome UI interactions: try them, then copy the code</title>
-    <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      /* Preload the fonts over http only: over file:// the preload is a CORS request and is blocked
+         (the @font-face rules below still load them from disk). */
+      if (/^https?:$/.test(location.protocol))
+        for (const f of ['bricolage-grotesque/bricolage-grotesque', 'instrument-sans/instrument-sans']) {
+          const l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'font';
+          l.type = 'font/woff2';
+          l.crossOrigin = '';
+          l.href = `fonts/${f}-latin-wght-normal.woff2`;
+          document.head.append(l);
+        }
+    </script>
     <meta
       name="description"
       content="Buttons, switches, menus and fields built through their whole life: hover, press, loading, success and error. Plain HTML, CSS and JavaScript, MIT licensed."
@@ -83,7 +95,7 @@
           <p class="lab"><span>3. Listen for</span><a class="src" href="#part:02-toggles/000-switch">{{title:02-toggles/000-switch}}</a></p>
           <div class="slot"></div>
         </div>
-        <div class="part wide" data-part="10-sliders/000-slider">
+        <div class="part" data-part="10-sliders/000-slider">
           <p class="lab"><span>4. Volume</span><a class="src" href="#part:10-sliders/000-slider">{{title:10-sliders/000-slider}}</a></p>
           <div class="slot"></div>
         </div>

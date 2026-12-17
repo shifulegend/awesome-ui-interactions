@@ -19,7 +19,9 @@ Most component libraries give you the finished widget and hide how the motion wo
 You don't need to install anything to browse.
 
 - Open the live site above, or
-- clone the repo and open `index.html` in your browser. Everything is inlined, so it works straight from your disk.
+- clone the repo and open `index.html` in your browser. It works straight from your disk, with no server and no console errors.
+
+**About dependencies.** The interactions themselves (everything under `components/`, and `app.html`) use no libraries at all. Only the *home page's own shell* loads two small MIT-licensed libraries from [`vendor/`](vendor/README.md): Motion for its opening, and AutoAnimate for sliding search results. The home page works without them, and nothing you would copy into your project needs them.
 
 The home page has a search box that looks through every interaction by name, idea or number. Each category has its own page, and each interaction has a standalone `demo.html` with nothing else on it. `app.html` puts several of them together on one working screen.
 

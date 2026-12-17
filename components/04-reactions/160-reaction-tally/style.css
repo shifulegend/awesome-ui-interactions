@@ -2,7 +2,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  max-width: 260px;
+  /* a fixed width: adding a reaction wraps inside it instead of resizing (and re-centring) the row */
+  width: min(260px, 100%);
+  align-content: flex-start;
 }
 .reaction-tally button {
   display: flex;

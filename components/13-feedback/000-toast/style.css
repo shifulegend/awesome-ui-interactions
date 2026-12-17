@@ -57,7 +57,7 @@
   left: 50%;
   bottom: 0;
   z-index: calc(10 - var(--i));
-  width: 272px;
+  width: min(calc(var(--frame-w) - 16px), 320px);
   height: 52px;
   display: flex;
   align-items: center;

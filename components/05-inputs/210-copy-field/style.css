@@ -34,14 +34,14 @@
   overflow: hidden;
 }
 .copy-field button span {
-  display: block;
-  transition: translate 0.3s var(--out);
-}
-.copy-field button span + span {
+  /* both words fill the button, so the one rolling out leaves it completely */
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  transition: translate 0.3s var(--out);
+}
+.copy-field button span + span {
   color: var(--green);
   translate: 0 100%;
 }

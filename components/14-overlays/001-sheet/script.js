@@ -32,7 +32,7 @@ UI.push({
       hd = q(r, '.hd'),
       sr = q(r, '.sr'),
       // Where the sheet rests, as a share of its own height pushed down
-      AT = { full: 0, half: 0.42, closed: 1.06 },
+      AT = { full: 0, mid: 0.22, half: 0.42, closed: 1.06 },
       MOVE = 420,
       OUT = 340,
       FLICK = 0.9,
@@ -44,7 +44,22 @@ UI.push({
       tm;
     const say = (t) => (sr.textContent = t);
     const y = (v) => k.style.setProperty('--y', v * 100 + '%');
+    // The half position shows the header and a whole number of rows, never a row cut through
+    const fit = () => {
+      const rows = qa(sh, 'li');
+      if (!sh.offsetHeight || rows.length < 4) return;
+      const showing = (n) => {
+        const last = rows[n - 1];
+        return Math.min(
+          0.6,
+          Math.max(0.05, 1 - (last.offsetTop + last.offsetHeight - 1) / sh.offsetHeight),
+        );
+      };
+      AT.half = showing(3);
+      AT.mid = showing(4); // a pose partway up, still on a row edge
+    };
     const place = (a) => {
+      if (a == 'half') fit();
       at = a;
       k.dataset.at = a;
       y(AT[a]);
@@ -68,10 +83,10 @@ UI.push({
         k.dataset.at = s == 'expand' ? 'full' : s == 'flick' || s == 'close' ? 'closed' : 'half';
         sh.inert = false;
         if (s == 'open') glide(AT.closed, AT.half);
-        else if (s == 'snap') glide(0.22, AT.half);
+        else if (s == 'snap') glide(AT.mid, AT.half);
         else if (s == 'expand') glide(AT.half, AT.full);
         else if (s == 'flick' || s == 'close') glide(AT.half, AT.closed);
-        else y(s == 'drag' ? 0.25 : AT.half);
+        else y(s == 'drag' ? AT.mid : AT.half);
       },
     });
     const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
@@ -100,16 +115,19 @@ UI.push({
     op.addEventListener('click', open);
     q(r, '.x').addEventListener('click', () => close());
     q(r, '.sc').addEventListener('click', () => close());
-    hd.addEventListener('click', () => go(at == 'full' ? 'half' : 'full'));
+    // A pointer tap on the handle is read by the drag below (it holds the pointer, so no click
+    // reaches the handle); the keyboard's click (detail 0) comes here.
+    hd.addEventListener('click', (e) => e.detail || go(at == 'full' ? 'half' : 'full'));
     k.addEventListener('keydown', (e) => e.key == 'Escape' && at != 'closed' && close());
     qa(sh, 'li button').forEach((b) =>
       b.addEventListener('click', () => (say(q(b, 'b').textContent + ': done'), close())),
     );
     // Dragging by the top of the sheet
-    let y0, t0, base, h, last, lt;
+    let y0, t0, base, h, last, lt, onHd;
     drag(q(r, '.gr'), {
       down: (e) => {
         if (at == 'closed' || e.target.closest('.x')) return false;
+        onHd = !!e.target.closest('.hd');
         y0 = last = e.clientY;
         t0 = lt = performance.now();
         base = AT[at];
@@ -131,10 +149,12 @@ UI.push({
         delete k.dataset.v;
         if (speed > FLICK && e.clientY - y0 > 10) return close('flick');
         if (v > CLOSE_PAST) return close();
-        if (Math.abs(e.clientY - y0) < 4 && performance.now() - t0 < 300) return rest();
+        if (Math.abs(e.clientY - y0) < 4 && performance.now() - t0 < 300)
+          return onHd ? go(base ? 'full' : 'half') : rest();
         go(v < AT.half / 2 ? 'full' : 'half');
       },
     });
+    fit();
     place('closed');
   },
 });

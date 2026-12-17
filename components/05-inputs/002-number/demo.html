@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -556,6 +573,9 @@ body {
 .number .vw {
   position: relative;
   display: grid;
+  /* One track the width of the field. Without it the track grew to the ghost's text and the
+     outgoing number slid from far off centre. */
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
 }
 .number .in,

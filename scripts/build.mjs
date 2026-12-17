@@ -177,6 +177,20 @@ const homeJs = [
   ),
   read('src', 'pages', 'home.js'),
 ].join('\n');
+// AutoAnimate ships as an ES module. A page opened from disk (file://) cannot import() one, so
+// the build inlines it: the vendored file stays unchanged, only its final export is swapped
+// for a value.
+const autoAnimateInline = (() => {
+  const src = read('vendor', 'auto-animate', 'index.mjs');
+  const m = src.match(/export\{([^}]*)\};?\s*$/);
+  if (!m) throw new Error('vendor/auto-animate/index.mjs: its export line has changed');
+  const name = m[1]
+    .split(',')
+    .map((x) => x.trim())
+    .find((x) => /\bas default$/.test(x))
+    .split(' ')[0];
+  return `const autoAnimate = (() => {\n${src.slice(0, m.index)}\nreturn ${name};\n})();`;
+})();
 const repo = JSON.parse(read('package.json')).repository.url;
 writeFileSync(
   join(root, 'index.html'),
@@ -197,7 +211,7 @@ writeFileSync(
         ...homeParts.map((c) => `/* ${c.n}. ${c.title} */\n${c.css}`),
       ].join('\n'),
       js: homeJs,
-      module: read('src', 'pages', 'home.mjs'),
+      module: autoAnimateInline + '\n' + read('src', 'pages', 'home.mjs'),
     },
   ),
 );

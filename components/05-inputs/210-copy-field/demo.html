@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -523,14 +540,14 @@ body {
   overflow: hidden;
 }
 .copy-field button span {
-  display: block;
-  transition: translate 0.3s var(--out);
-}
-.copy-field button span + span {
+  /* both words fill the button, so the one rolling out leaves it completely */
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  transition: translate 0.3s var(--out);
+}
+.copy-field button span + span {
   color: var(--green);
   translate: 0 100%;
 }

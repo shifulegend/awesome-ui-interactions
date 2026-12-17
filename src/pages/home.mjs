@@ -1,4 +1,4 @@
-/* Runs after vendor/motion/motion.js. Motion plays the opening;
+/* Runs after vendor/motion/motion.js and the inlined AutoAnimate. Motion plays the opening;
    AutoAnimate slides search results into place. The page works the same without any of them. */
 const root = document.documentElement;
 const M = window.Motion;
@@ -15,7 +15,8 @@ if (M && root.classList.contains('pre')) {
 }
 root.classList.remove('pre');
 
+// autoAnimate comes from vendor/auto-animate/index.mjs, which the build inlines just above this
+// file, because a script loaded by import() is blocked when the page is opened from disk.
 try {
-  const { default: autoAnimate } = await import('./vendor/auto-animate/index.mjs');
   autoAnimate(document.getElementById('hits'), { duration: 220 });
 } catch (e) {}

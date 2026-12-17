@@ -1,5 +1,8 @@
 .delete-with-undo {
+  position: relative;
   width: min(260px, 100%);
+  /* three rows, a gap, and the bar's slot: fixed, so deleting a row never resizes the design */
+  height: 208px;
 }
 .delete-with-undo ul {
   list-style: none;
@@ -39,9 +42,9 @@
 }
 .delete-with-undo .sb {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: var(--pri);
   color: var(--onpri);
   border-radius: 12px;
@@ -51,12 +54,21 @@
   padding: 0 6px 0 14px;
   height: 48px;
   font-size: 14px;
-  translate: 0 80px;
-  transition: translate 0.35s var(--spring);
+  /* parked inside the design, out of sight and out of the tab order */
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    translate 0.35s var(--spring),
+    opacity 0.2s,
+    visibility 0s 0.35s;
   overflow: hidden;
 }
 .delete-with-undo .sb.op {
+  visibility: visible;
+  opacity: 1;
   translate: 0 0;
+  transition-delay: 0s;
 }
 .delete-with-undo .sb button {
   margin-left: auto;

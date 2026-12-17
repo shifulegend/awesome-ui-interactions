@@ -1,7 +1,7 @@
 # Third-party code
 
 Copied unchanged from npm, each with its own licence file beside it. Both are MIT licensed.
-Only the home page loads them, and it works without them: they add motion on top.
+Only the home page's own shell loads them (not the interactions in `components/`, and not `app.html`), and it works without them: they add motion on top. AutoAnimate is an ES module, which browsers refuse to import from `file://`, so the build inlines its code into `index.html` (the file here stays untouched). Motion is a plain script and loads from here.
 
 | Folder | Package | Version | Used for |
 |---|---|---|---|

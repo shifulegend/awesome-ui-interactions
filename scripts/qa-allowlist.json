@@ -1,0 +1,31 @@
+{
+  "_readme": "Intentional motion the QA gate (scripts/qa-audit.mjs) should not fail on. Key is the component folder; the value says why. Anything not listed here must hold still.",
+  "jump": {
+    "02-toggles/350-guarded-switch": "The confirmation panel opens in place, so the control it replaces moves up",
+    "03-selection/002-chip": "A selected chip gains a tick, so it is a few pixels wider by design",
+    "03-selection/250-quiz-answers": "The chosen answer gains a mark, so it widens a few pixels by design",
+    "05-inputs/380-jump-to-first-error": "The trigger is the demo's own jump: the view scrolls to the first error",
+    "05-inputs/390-unsaved-bar": "The bar slides up from the bottom edge as the demo's subject",
+    "05-inputs/450-expand-to-textarea": "The field grows into a textarea as the demo's subject",
+    "05-inputs/470-paste-to-rows": "Pasted lines become rows as the demo's subject",
+    "06-pickers/260-saved-address": "The new-address form opens in place as the demo's subject",
+    "06-pickers/350-file-picker": "Picked files list in as the demo's subject",
+    "07-menus/320-action-sheet": "The sheet rises from the bottom edge as the demo's subject",
+    "09-navigation/001-accordion": "Panels expand in place as the demo's subject",
+    "09-navigation/040-stretch-dots": "The active dot stretches, which moves its neighbours as the demo's subject",
+    "09-navigation/070-collapsing-rail": "The rail collapses as the demo's subject",
+    "12-progress/000-progress": "The control lifts under the pointer on hover by design",
+    "14-overlays/001-sheet": "The page behind the sheet recedes (scales back) as it opens, by design",
+    "16-cards/000-content-card": "The card lifts under the pointer on hover by design",
+    "04-reactions/350-streak-flame": "The button lifts under the pointer on hover by design",
+    "19-chat/130-jump-to-latest": "The jump pill appears and leaves as the demo's subject",
+    "04-reactions/160-reaction-tally": "The add button follows the chips, so a new reaction pushes it along the row as the demo's subject"
+  },
+  "clip": {
+    "04-reactions/210-emoji-rain": "Confetti flies out of the frame as the demo's subject",
+    "16-cards/050-card-deck": "Cards in the deck peek out from behind the top card by design",
+    "18-gestures/000-swipe-row": "The action behind a swiped row is revealed by sliding the row away",
+    "13-feedback/000-toast": "A swiped toast slides out of the frame as the demo's subject"
+  },
+  "height": {}
+}

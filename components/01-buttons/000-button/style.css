@@ -10,6 +10,7 @@
 }
 .button .note {
   height: 18px;
+  text-align: center;
   font-size: var(--fs-2);
   color: var(--c-text-3);
 }

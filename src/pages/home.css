@@ -214,6 +214,14 @@
   position: relative;
   z-index: 3;
 }
+/* The room menu opens downwards. It gets a column of its own, as tall as the two steps beside
+   it, so its list opens into empty space and never over the next step. (On a phone there is
+   one column and it opens over the steps below, as any dropdown does.) */
+@media (min-width: 821px) {
+  .app .part:has(.menu) {
+    grid-row: span 2;
+  }
+}
 .app .lab {
   display: flex;
   justify-content: space-between;

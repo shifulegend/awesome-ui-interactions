@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -525,7 +542,11 @@ body {
   flex-direction: column;
   gap: 8px;
   translate: 0 110%;
-  transition: translate 0.35s var(--spring);
+  /* shut, it is out of sight and out of the tab order (focusing it would scroll the frame) */
+  visibility: hidden;
+  transition:
+    translate 0.35s var(--spring),
+    visibility 0s 0.35s;
 }
 .action-sheet.open .dim {
   opacity: 1;
@@ -533,6 +554,8 @@ body {
 }
 .action-sheet.open .sh {
   translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
 }
 .action-sheet .g {
   border-radius: 14px;

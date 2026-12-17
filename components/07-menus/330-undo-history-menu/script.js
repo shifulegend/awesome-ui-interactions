@@ -1,5 +1,6 @@
 UI.push({
   id: 'undo-history-menu',
+  frame: 'tall',
   title: 'Undo history',
   desc: 'The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point.',
   html: `<div class="undo-history-menu"><div class="bar"><button class="u" aria-label="Undo">${ic('refresh', 15, 2).replace('<svg', '<svg style="scale:-1 1"')}</button><button class="h" aria-haspopup="true" aria-expanded="false" aria-label="Undo history">${ic('chD', 12, 2.5)}</button><button class="r" aria-label="Redo" disabled>${ic('refresh', 15, 2)}</button></div><ol hidden></ol><p aria-live="polite"></p></div>`,

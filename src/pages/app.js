@@ -13,7 +13,7 @@ const WORDS = {
     },
   },
   '02-toggles/000-switch': {
-    post(el) {
+    pre(el) {
       q(el, '.lbl').textContent = 'Offline maps';
       q(el, '.s').setAttribute('aria-label', 'Offline maps');
     },

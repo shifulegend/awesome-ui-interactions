@@ -449,6 +449,23 @@ button {
   color: var(--c-on-inverse);
 }
 
+/* Reserve room for a label that changes ("Copy" to "Copied"). Put class rsv on the text's
+   own element and the longest wording in data-rsv: an invisible copy of it holds the width,
+   so the control never grows, shrinks or shifts its neighbours when the words change. */
+.rsv {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rsv::after {
+  content: attr(data-rsv);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Layout of a single component's demo page. */
 body {
   min-height: 100vh;
@@ -488,7 +505,10 @@ body {
 <style>
 /* Delete with undo */
 .delete-with-undo {
+  position: relative;
   width: min(260px, 100%);
+  /* three rows, a gap, and the bar's slot: fixed, so deleting a row never resizes the design */
+  height: 208px;
 }
 .delete-with-undo ul {
   list-style: none;
@@ -528,9 +548,9 @@ body {
 }
 .delete-with-undo .sb {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: var(--pri);
   color: var(--onpri);
   border-radius: 12px;
@@ -540,12 +560,21 @@ body {
   padding: 0 6px 0 14px;
   height: 48px;
   font-size: 14px;
-  translate: 0 80px;
-  transition: translate 0.35s var(--spring);
+  /* parked inside the design, out of sight and out of the tab order */
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    translate 0.35s var(--spring),
+    opacity 0.2s,
+    visibility 0s 0.35s;
   overflow: hidden;
 }
 .delete-with-undo .sb.op {
+  visibility: visible;
+  opacity: 1;
   translate: 0 0;
+  transition-delay: 0s;
 }
 .delete-with-undo .sb button {
   margin-left: auto;
@@ -1030,7 +1059,7 @@ UI.push({
   id: 'delete-with-undo',
   title: 'Delete with undo',
   desc: 'A deleted row slides away and a bar with a shrinking timer offers Undo.',
-  html: `<div class="delete-with-undo"><ul>${['Trip ideas', 'Quarterly notes', 'Recipe tweaks'].map((t) => `<li><span>${t}</span><button aria-label="Delete ${t}">${ic('bin', 18)}</button></li>`).join('')}</ul></div><div class="delete-with-undo" style="display:contents"><div class="sb" role="status"><span>Chat deleted</span><button>Undo</button><i></i></div></div>`,
+  html: `<div class="delete-with-undo"><ul>${['Trip ideas', 'Quarterly notes', 'Recipe tweaks'].map((t) => `<li><span>${t}</span><button aria-label="Delete ${t}">${ic('bin', 18)}</button></li>`).join('')}</ul><div class="sb" role="status"><span>Chat deleted</span><button>Undo</button><i></i></div></div>`,
   init(r) {
     const ul = q(r, 'ul'),
       sb = q(r, '.sb');
