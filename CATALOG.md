@@ -1,6 +1,6 @@
 # Catalogue
 
-All 856 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 877 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -299,8 +299,8 @@ All 856 interactions, grouped by category. Each folder holds a `style.css` and a
 ## Dialogs, sheets and drawers
 
 - **256. Dialog**: One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look. `components/14-overlays/000-dialog/`
-- **257. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
-- **258. Bottom sheet**: A sheet slides up over a dim backdrop and can be dragged down to close. `components/14-overlays/020-bottom-sheet/`
+- **257. Bottom sheet**: A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look. `components/14-overlays/001-sheet/`
+- **258. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
 
 ## Tooltips, hints and tours
 

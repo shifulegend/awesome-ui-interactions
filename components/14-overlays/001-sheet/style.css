@@ -1,0 +1,334 @@
+/* Bottom sheet: a share sheet through its whole lifecycle, inside a phone-sized frame. The
+   state is data-state on .k, set by life() and the script; each state's look is data-<state>
+   on .k. data-at says where it rests (closed, half, full); the sheet moves by --y with
+   translate only, so it never reflows the page under it. */
+.sheet {
+  width: min(var(--frame-w), 320px);
+  display: grid;
+}
+.sheet .k {
+  --y: 106%;
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xl);
+  background: var(--c-panel);
+  isolation: isolate;
+}
+.sheet .pg {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  justify-items: start;
+  height: 100%;
+  padding: var(--sp-5);
+  transition:
+    scale var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
+}
+.sheet .pg b {
+  color: var(--c-text);
+  font: 650 var(--fs-6) / 1.2 var(--font);
+}
+.sheet .pg p {
+  margin: 0 0 var(--sp-3);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.4 var(--font);
+}
+.sheet .op {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition: scale var(--t-1) var(--ease-out);
+}
+.sheet .op:active {
+  scale: 0.97;
+}
+.sheet :is(.op, .hd, .x, li button):focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.sheet .sc {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--c-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    backdrop-filter var(--t-3) var(--ease-out);
+}
+.sheet .k:not([data-at='closed']) .sc {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet .sh {
+  position: absolute;
+  inset: 6% 0 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--c-raised);
+  box-shadow: 0 -8px 24px -12px var(--c-scrim);
+  translate: 0 var(--y);
+  transition:
+    translate var(--t-4) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    scale var(--t-3) var(--ease-out),
+    border-radius var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.sheet .nt .sh {
+  transition: none;
+}
+.sheet .k[data-at='closed']:not([data-state]) .sh,
+.sheet .k[data-at='closed'][data-state='idle'] .sh {
+  visibility: hidden;
+}
+.sheet .gr {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: var(--sp-3) var(--sp-2) var(--sp-2);
+  text-align: center;
+  touch-action: none;
+  cursor: grab;
+}
+.sheet .gr b {
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.3 var(--font);
+}
+.sheet .hd {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  translate: -50% 0;
+  cursor: pointer;
+}
+.sheet .hd i {
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: var(--r-full);
+  background: var(--c-line);
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.sheet .x {
+  grid-column: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text-2);
+  cursor: pointer;
+}
+.sheet ul {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 0 var(--sp-2) var(--sp-4);
+  list-style: none;
+  overflow: hidden;
+}
+.sheet li button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.sheet li button:active {
+  scale: 0.98;
+}
+.sheet li span {
+  display: grid;
+  gap: 1px;
+}
+.sheet li b {
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1.3 var(--font);
+}
+.sheet li small {
+  color: var(--c-text-2);
+  font: 400 var(--fs-2) / 1.3 var(--font);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet li button:hover,
+  .sheet .x:hover {
+    background: var(--c-fill);
+  }
+  .sheet .hd:hover i {
+    background: var(--c-text-3);
+  }
+}
+
+/* ---------- Open: the sheet arrives ---------- */
+.sheet .k[data-state='open'][data-open='spring'] .sh {
+  transition-timing-function: var(--ease-spring);
+}
+.sheet .k[data-state='open'][data-open='fade'] .sh {
+  animation: sheet-fade var(--t-3) var(--ease-out);
+}
+.sheet .k[data-state='open'][data-open='rise'] .sh {
+  transition-duration: var(--t-5);
+}
+.sheet .k[data-state='open'][data-open='rise'] li {
+  animation: sheet-rise var(--t-4) var(--ease-out) both;
+}
+.sheet .k[data-state='open'][data-open='rise'] li:nth-child(2) {
+  animation-delay: 40ms;
+}
+.sheet .k[data-state='open'][data-open='rise'] li:nth-child(3) {
+  animation-delay: 80ms;
+}
+.sheet .k[data-state='open'][data-open='rise'] li:nth-child(4) {
+  animation-delay: 120ms;
+}
+.sheet .k[data-state='open'][data-open='rise'] li:nth-child(5) {
+  animation-delay: 160ms;
+}
+
+/* ---------- Rest: the page behind, while the sheet is open ---------- */
+.sheet .k:not([data-at='closed'])[data-rest='blur'] .sc {
+  background: transparent;
+  backdrop-filter: blur(3px);
+}
+.sheet .k:not([data-at='closed'])[data-rest='tint'] .sc {
+  background: var(--c-accent-soft);
+}
+.sheet .k:not([data-at='closed'])[data-rest='dim'] .pg {
+  scale: 0.97;
+}
+
+/* ---------- Drag: it follows the finger with no lag ---------- */
+.sheet .k[data-state='drag'] .sh {
+  transition:
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.sheet .k[data-state='drag'] .gr {
+  cursor: grabbing;
+}
+.sheet .k[data-state='drag'] .hd i {
+  background: var(--c-text-3);
+  scale: 1.15 1;
+}
+.sheet .k[data-state='drag'][data-drag='lift'] .sh {
+  box-shadow: 0 -14px 32px -10px var(--c-scrim);
+}
+.sheet .k[data-state='drag'][data-drag='resist'] .hd i {
+  background: var(--c-accent);
+}
+
+/* ---------- Snap: back to where it rests ---------- */
+.sheet .k[data-state='snap'][data-snap='spring'] .sh {
+  transition-timing-function: var(--ease-spring);
+}
+.sheet .k[data-state='snap'][data-snap='ease'] .sh {
+  transition-duration: var(--t-3);
+}
+.sheet .k[data-state='snap'][data-snap='bounce'] .sh {
+  transition-timing-function: cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+/* ---------- Expand: up to full height ---------- */
+.sheet .k[data-state='expand'][data-expand='grow'] .sh {
+  transition-timing-function: var(--ease-spring);
+}
+.sheet .k[data-state='expand'][data-expand='slide'] .sh {
+  transition-duration: var(--t-3);
+}
+.sheet .k[data-at='full'][data-expand='round'] .sh {
+  border-radius: var(--r-l) var(--r-l) 0 0;
+}
+.sheet .k[data-state='expand'][data-expand='round'] .hd i {
+  background: var(--c-accent);
+}
+
+/* ---------- Flick: thrown away by a fast drag ---------- */
+.sheet .k[data-state='flick'][data-flick='fly'] .sh {
+  transition-duration: var(--t-2);
+  transition-timing-function: linear;
+}
+.sheet .k[data-state='flick'][data-flick='fade'] .sh {
+  opacity: 0;
+}
+.sheet .k[data-state='flick'][data-flick='shrink'] .sh {
+  scale: 0.95;
+  opacity: 0;
+}
+
+/* ---------- Close ---------- */
+.sheet .k[data-state='close'][data-close='slide'] .sh {
+  transition-duration: var(--t-3);
+  transition-timing-function: var(--ease-in);
+}
+.sheet .k[data-state='close'][data-close='fade'] .sh {
+  opacity: 0;
+}
+.sheet .k[data-state='close'][data-close='sink'] .sh {
+  scale: 0.97;
+  transition-duration: var(--t-4);
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet .sh,
+  .sheet .pg,
+  .sheet .k[data-state] .sh {
+    transition:
+      opacity var(--t-2) linear,
+      visibility 0s;
+    scale: 1 !important;
+  }
+  .sheet .k[data-state] li {
+    animation: none !important;
+  }
+}
