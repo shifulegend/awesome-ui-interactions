@@ -1,0 +1,574 @@
+/* Text field: one element through its whole lifecycle. The state is data-state on .f, set by
+   life(); each state's look is data-<state> on .f. "Filled" is styled from the input itself
+   (:not(:placeholder-shown)), so it holds whatever the pointer or keyboard is doing. */
+.text-field {
+  width: var(--frame-w);
+  display: grid;
+  gap: var(--sp-2);
+  padding: 22px var(--sp-3) 0;
+}
+.text-field .f {
+  --ink: var(--c-accent);
+  --bd: var(--c-line);
+  --p: 0;
+  --s: 0;
+  position: relative;
+  height: 50px;
+  border: 1.5px solid var(--bd);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  isolation: isolate;
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out);
+}
+.text-field .in {
+  width: 100%;
+  height: 100%;
+  padding: 0 44px 0 40px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1 var(--font);
+  outline: none;
+  transition: padding var(--t-3) var(--ease-out);
+}
+.text-field .li {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--c-text-3);
+  transition: color var(--t-2) var(--ease-out);
+}
+.text-field .lb {
+  position: absolute;
+  left: 2px;
+  top: -22px;
+  font: 500 var(--fs-2) / 18px var(--font);
+  color: var(--c-text-2);
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    top var(--t-3) var(--ease-spring),
+    left var(--t-3) var(--ease-spring),
+    font-size var(--t-3) var(--ease-spring),
+    color var(--t-2) var(--ease-out),
+    translate var(--t-3) var(--ease-spring);
+}
+.text-field .nt {
+  position: absolute;
+  inset: -7px -1.5px -1.5px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1.5px solid var(--bd);
+  border-radius: var(--r-m);
+  pointer-events: none;
+  display: none;
+  transition: border-color var(--t-2) var(--ease-out);
+}
+.text-field .nt legend {
+  max-width: 0;
+  height: 11px;
+  padding: 0;
+  font-size: var(--fs-1);
+  visibility: hidden;
+  white-space: nowrap;
+  transition: max-width var(--t-3) var(--ease-out);
+}
+.text-field .nt legend span {
+  padding: 0 4px;
+}
+.text-field .cl,
+.text-field .sx > * {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-3) var(--ease-spring);
+}
+.text-field .cl {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  cursor: pointer;
+}
+.text-field .sp {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--ink);
+}
+.text-field .dt {
+  display: flex;
+  gap: 3px;
+}
+.text-field .dt i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.text-field .ok {
+  width: 22px;
+  height: 22px;
+  stroke: var(--c-positive);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.text-field .ok path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.text-field .wa {
+  color: var(--c-danger);
+  display: grid;
+}
+.text-field .rn {
+  width: 20px;
+  height: 20px;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 2.5;
+}
+.text-field .rn circle {
+  stroke: var(--c-fill);
+}
+.text-field .rn .rf {
+  stroke: var(--ink);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p));
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset var(--t-3) var(--ease-out),
+    stroke var(--t-2);
+}
+.text-field .f.near .rn .rf {
+  stroke: var(--c-warning);
+}
+.text-field .bd {
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  background: var(--c-positive-soft);
+  color: var(--c-positive);
+  font: 600 var(--fs-1) / 1.2 var(--font);
+  white-space: nowrap;
+}
+.text-field .ul,
+.text-field .ld {
+  position: absolute;
+  left: var(--r-m);
+  right: var(--r-m);
+  bottom: -1.5px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  scale: 0 1;
+  pointer-events: none;
+  transition:
+    scale var(--t-4) var(--ease-out),
+    background-color var(--t-2);
+}
+.text-field .ld {
+  scale: 1;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent) 0 0 / 40% 100% no-repeat;
+}
+.text-field .hp {
+  position: relative;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+  overflow: hidden;
+}
+.text-field .er {
+  position: absolute;
+  left: 2px;
+  color: var(--c-danger);
+  opacity: 0;
+  translate: 0 -100%;
+  transition:
+    opacity var(--t-2),
+    translate var(--t-3) var(--ease-spring);
+}
+.text-field .ht {
+  transition:
+    opacity var(--t-2),
+    translate var(--t-3) var(--ease-spring);
+}
+.text-field .cn {
+  margin-left: auto;
+  opacity: 0;
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--t-2);
+}
+.text-field .mt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  height: 4px;
+  opacity: 0;
+  transition: opacity var(--t-2);
+}
+.text-field .mt i {
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  transition: background-color var(--t-3) var(--ease-out);
+}
+
+/* Active means focused (by the pointer or the keyboard) or held in focus by the state row */
+/* ---------- focus ---------- */
+.text-field .f:is([data-state='focus'], :focus-within) .li {
+  color: var(--ink);
+}
+/* float: the label sits inside and lifts and shrinks as you focus or type */
+.text-field .f[data-focus='float'] .lb {
+  left: 40px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-4);
+  color: var(--c-text-3);
+}
+.text-field .f[data-focus='float'] .in {
+  padding-top: 14px;
+}
+.text-field
+  .f[data-focus='float']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  .lb {
+  top: 13px;
+  font-size: var(--fs-1);
+  color: var(--ink);
+}
+/* notch: the label rises into the border, which opens a gap around it */
+.text-field .f[data-focus='notch'] {
+  border-color: transparent;
+}
+.text-field .f[data-focus='notch'] .nt {
+  display: block;
+}
+.text-field .f[data-focus='notch'] .lb {
+  left: 40px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-4);
+  color: var(--c-text-3);
+}
+.text-field
+  .f[data-focus='notch']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  .lb {
+  left: 14px;
+  top: -1px;
+  font-size: var(--fs-1);
+  color: var(--ink);
+}
+.text-field
+  .f[data-focus='notch']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  legend {
+  max-width: 120px;
+}
+.text-field .f[data-focus='notch']:is([data-state='focus'], :focus-within) .nt {
+  border-color: var(--ink);
+}
+/* underline: a coloured line draws out from the centre of the bottom edge */
+.text-field .f[data-focus='underline']:is([data-state='focus'], :focus-within) .ul {
+  scale: 1;
+}
+.text-field .f[data-focus='ring']:is([data-state='focus'], :focus-within) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.text-field .f[data-focus='glow']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+/* gradient: a slowly circling multicolour border */
+.text-field .f::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--text-field-a),
+    var(--c-accent),
+    var(--c-positive),
+    var(--c-warning),
+    var(--c-danger),
+    var(--c-accent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--t-3);
+}
+@property --text-field-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.text-field .f[data-focus='gradient']:is([data-state='focus'], :focus-within) {
+  --bd: transparent;
+}
+.text-field .f[data-focus='gradient']:is([data-state='focus'], :focus-within)::before {
+  opacity: 1;
+  animation: text-field-turn 3s linear infinite;
+}
+@keyframes text-field-turn {
+  to {
+    --text-field-a: 360deg;
+  }
+}
+/* spotlight: the field you are in lifts towards you */
+.text-field .f[data-focus='spotlight']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  translate: 0 -3px;
+  box-shadow: var(--e-2);
+}
+.text-field .f[data-focus='halo']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* ---------- filled: while there is text ---------- */
+.text-field
+  .f[data-filled='clear']:has(.in:not(:placeholder-shown)):not(
+    [data-state='loading'],
+    [data-state='success'],
+    [data-state='error']
+  )
+  .cl {
+  opacity: 1;
+  pointer-events: auto;
+  animation: text-field-spin-in var(--t-4) var(--ease-spring);
+}
+@keyframes text-field-spin-in {
+  from {
+    rotate: -180deg;
+    scale: 0;
+  }
+}
+.text-field
+  .f[data-filled='ring']:not([data-state='loading'], [data-state='success'], [data-state='error'])
+  .rn {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='count']) .cn {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='count'].near) .cn {
+  color: var(--c-warning);
+}
+.text-field:has(.f[data-filled='meter']) .mt {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='meter']) .hp {
+  display: none;
+}
+.text-field .f[data-filled='meter'] ~ .mt i:nth-child(-n + 1) {
+  background: var(--fill-1, var(--c-fill));
+}
+.text-field .f[style*='--s: 1'] ~ .mt i:nth-child(-n + 1) {
+  background: var(--c-danger);
+}
+.text-field .f[style*='--s: 2'] ~ .mt i:nth-child(-n + 2) {
+  background: var(--c-warning);
+}
+.text-field .f[style*='--s: 3'] ~ .mt i:nth-child(-n + 3) {
+  background: var(--c-accent);
+}
+.text-field .f[style*='--s: 4'] ~ .mt i {
+  background: var(--c-positive);
+}
+
+/* ---------- loading: checking the address ---------- */
+.text-field .f[data-state='loading'][data-loading='spinner'] .sp {
+  opacity: 1;
+  animation: text-field-rot 0.7s linear infinite;
+}
+@keyframes text-field-rot {
+  to {
+    rotate: 1turn;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='dots'] .dt {
+  opacity: 1;
+}
+.text-field .f[data-state='loading'][data-loading='dots'] .dt i {
+  animation: text-field-hop 0.9s var(--ease-in-out) infinite;
+}
+.text-field .dt i:nth-child(2) {
+  animation-delay: 0.12s !important;
+}
+.text-field .dt i:nth-child(3) {
+  animation-delay: 0.24s !important;
+}
+@keyframes text-field-hop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 0.4;
+  }
+  30% {
+    translate: 0 -4px;
+    opacity: 1;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='bar'] .ld {
+  opacity: 1;
+  animation: text-field-run 1s var(--ease-in-out) infinite;
+}
+@keyframes text-field-run {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='pulse'] {
+  animation: text-field-pulse 1s var(--ease-in-out) infinite alternate;
+}
+@keyframes text-field-pulse {
+  to {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+}
+
+/* ---------- success ---------- */
+.text-field .f[data-state='success'] {
+  --bd: var(--c-positive);
+  --ink: var(--c-positive);
+}
+.text-field .f[data-state='success'][data-success='tick'] .ok {
+  opacity: 1;
+}
+.text-field .f[data-state='success'][data-success='tick'] .ok path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+.text-field .f[data-state='success'][data-success='glow'] {
+  box-shadow: 0 0 0 4px var(--c-positive-soft);
+}
+.text-field .f[data-state='success'][data-success='badge'] .bd {
+  opacity: 1;
+  animation: text-field-pop var(--t-4) var(--ease-bounce);
+}
+.text-field .f[data-state='success'][data-success='badge'] .in {
+  padding-right: 100px;
+}
+@keyframes text-field-pop {
+  from {
+    scale: 0.5;
+  }
+}
+.text-field .f[data-state='success'][data-success='line'] .ul {
+  scale: 1;
+}
+
+/* ---------- error ---------- */
+.text-field .f[data-state='error'] {
+  --bd: var(--c-danger);
+  --ink: var(--c-danger);
+}
+.text-field:has(.f[data-state='error']) .er {
+  opacity: 1;
+  translate: 0 0;
+}
+.text-field:has(.f[data-state='error']) .ht {
+  opacity: 0;
+  translate: 0 100%;
+}
+.text-field:has(.f[data-state='error']:not([data-error='helper'])) .er {
+  transition: none;
+}
+.text-field .f[data-state='error'][data-error='shake'] {
+  animation: text-field-shake 0.4s var(--ease-out);
+}
+@keyframes text-field-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.text-field .f[data-state='error'][data-error='flash'] {
+  animation: text-field-flash 0.9s var(--ease-out);
+}
+@keyframes text-field-flash {
+  30%,
+  70% {
+    background: var(--c-danger-soft);
+  }
+}
+.text-field .f[data-state='error'][data-error='icon'] .wa {
+  opacity: 1;
+  animation: text-field-pop var(--t-4) var(--ease-bounce);
+}
+.text-field .f[data-state='error'][data-error='line'] .ul {
+  scale: 1;
+}
+
+/* ---------- hover ---------- */
+.text-field .f[data-state='hover'][data-hover='border'] {
+  --bd: var(--c-text-3);
+}
+.text-field .f[data-state='hover'][data-hover='tint'] {
+  background: var(--c-panel);
+}
+.text-field .f[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: var(--e-1);
+}
+.text-field .f[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.text-field .f[data-state='disabled'] {
+  background: var(--c-fill);
+  opacity: 0.55;
+}
+.text-field .f[data-state='disabled'] .in {
+  cursor: not-allowed;
+}
+.text-field .f[data-state='enter'] {
+  animation: text-field-in var(--t-4) var(--ease-spring);
+}
+@keyframes text-field-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.text-field .f[data-state='leave'] {
+  opacity: 0;
+  scale: 0.96;
+}

@@ -6,7 +6,7 @@
     <title>Text fields and forms · Awesome UI interactions</title>
     <meta
       name="description"
-      content="55 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="75 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -813,103 +813,583 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 99. Floating label */
-.floating-label input {
+/* 99. Text field */
+/* Text field: one element through its whole lifecycle. The state is data-state on .f, set by
+   life(); each state's look is data-<state> on .f. "Filled" is styled from the input itself
+   (:not(:placeholder-shown)), so it holds whatever the pointer or keyboard is doing. */
+.text-field {
+  width: var(--frame-w);
+  display: grid;
+  gap: var(--sp-2);
+  padding: 22px var(--sp-3) 0;
+}
+.text-field .f {
+  --ink: var(--c-accent);
+  --bd: var(--c-line);
+  --p: 0;
+  --s: 0;
+  position: relative;
+  height: 50px;
+  border: 1.5px solid var(--bd);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  isolation: isolate;
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out);
+}
+.text-field .in {
   width: 100%;
-  height: 56px;
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  background: var(--s1);
-  padding: 20px 14px 6px;
-  font-size: 16px;
-  color: var(--ink);
-  outline: 0;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  height: 100%;
+  padding: 0 44px 0 40px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1 var(--font);
+  outline: none;
+  transition: padding var(--t-3) var(--ease-out);
 }
-.floating-label label {
+.text-field .li {
   position: absolute;
-  left: 15px;
-  top: 17px;
-  font-size: 16px;
-  color: var(--mute);
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--c-text-3);
+  transition: color var(--t-2) var(--ease-out);
+}
+.text-field .lb {
+  position: absolute;
+  left: 2px;
+  top: -22px;
+  font: 500 var(--fs-2) / 18px var(--font);
+  color: var(--c-text-2);
   pointer-events: none;
-  transform-origin: left top;
+  transform-origin: left center;
   transition:
-    translate 0.2s var(--out),
-    scale 0.2s var(--out),
-    color 0.2s;
+    top var(--t-3) var(--ease-spring),
+    left var(--t-3) var(--ease-spring),
+    font-size var(--t-3) var(--ease-spring),
+    color var(--t-2) var(--ease-out),
+    translate var(--t-3) var(--ease-spring);
 }
-.floating-label input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent);
-}
-.floating-label input:focus + label,
-.floating-label input:not(:placeholder-shown) + label {
-  translate: 0 -10px;
-  scale: 0.78;
-}
-.floating-label input:focus + label {
-  color: var(--blue);
-}
-
-/* 100. Error shake */
-.error-shake {
-  width: min(270px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.error-shake .r {
-  display: flex;
-  gap: 8px;
-}
-.error-shake input {
-  flex: 1;
-  height: 48px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--s1);
-  padding: 0 12px;
-  font-size: 16px;
-  color: var(--ink);
-  outline: 0;
-}
-.error-shake input:focus {
-  border-color: var(--blue);
-}
-.error-shake.er input {
-  border-color: var(--red);
-}
-.error-shake.sh .r {
-  animation: error-shake 0.4s linear;
-}
-@keyframes error-shake {
-  20% {
-    translate: -8px;
-  }
-  40% {
-    translate: 7px;
-  }
-  60% {
-    translate: -5px;
-  }
-  80% {
-    translate: 3px;
-  }
-}
-.error-shake p {
+.text-field .nt {
+  position: absolute;
+  inset: -7px -1.5px -1.5px;
   margin: 0;
-  font-size: 13px;
-  min-height: 20px;
-  color: var(--red);
+  padding: 0 8px;
+  border: 1.5px solid var(--bd);
+  border-radius: var(--r-m);
+  pointer-events: none;
+  display: none;
+  transition: border-color var(--t-2) var(--ease-out);
 }
-.error-shake p.g {
-  color: var(--green);
+.text-field .nt legend {
+  max-width: 0;
+  height: 11px;
+  padding: 0;
+  font-size: var(--fs-1);
+  visibility: hidden;
+  white-space: nowrap;
+  transition: max-width var(--t-3) var(--ease-out);
+}
+.text-field .nt legend span {
+  padding: 0 4px;
+}
+.text-field .cl,
+.text-field .sx > * {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-3) var(--ease-spring);
+}
+.text-field .cl {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  cursor: pointer;
+}
+.text-field .sp {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--ink);
+}
+.text-field .dt {
+  display: flex;
+  gap: 3px;
+}
+.text-field .dt i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.text-field .ok {
+  width: 22px;
+  height: 22px;
+  stroke: var(--c-positive);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.text-field .ok path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.text-field .wa {
+  color: var(--c-danger);
+  display: grid;
+}
+.text-field .rn {
+  width: 20px;
+  height: 20px;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 2.5;
+}
+.text-field .rn circle {
+  stroke: var(--c-fill);
+}
+.text-field .rn .rf {
+  stroke: var(--ink);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p));
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset var(--t-3) var(--ease-out),
+    stroke var(--t-2);
+}
+.text-field .f.near .rn .rf {
+  stroke: var(--c-warning);
+}
+.text-field .bd {
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  background: var(--c-positive-soft);
+  color: var(--c-positive);
+  font: 600 var(--fs-1) / 1.2 var(--font);
+  white-space: nowrap;
+}
+.text-field .ul,
+.text-field .ld {
+  position: absolute;
+  left: var(--r-m);
+  right: var(--r-m);
+  bottom: -1.5px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  scale: 0 1;
+  pointer-events: none;
+  transition:
+    scale var(--t-4) var(--ease-out),
+    background-color var(--t-2);
+}
+.text-field .ld {
+  scale: 1;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent) 0 0 / 40% 100% no-repeat;
+}
+.text-field .hp {
+  position: relative;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+  overflow: hidden;
+}
+.text-field .er {
+  position: absolute;
+  left: 2px;
+  color: var(--c-danger);
+  opacity: 0;
+  translate: 0 -100%;
+  transition:
+    opacity var(--t-2),
+    translate var(--t-3) var(--ease-spring);
+}
+.text-field .ht {
+  transition:
+    opacity var(--t-2),
+    translate var(--t-3) var(--ease-spring);
+}
+.text-field .cn {
+  margin-left: auto;
+  opacity: 0;
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--t-2);
+}
+.text-field .mt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  height: 4px;
+  opacity: 0;
+  transition: opacity var(--t-2);
+}
+.text-field .mt i {
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  transition: background-color var(--t-3) var(--ease-out);
 }
 
-/* 101. Peek password */
+/* Active means focused (by the pointer or the keyboard) or held in focus by the state row */
+/* ---------- focus ---------- */
+.text-field .f:is([data-state='focus'], :focus-within) .li {
+  color: var(--ink);
+}
+/* float: the label sits inside and lifts and shrinks as you focus or type */
+.text-field .f[data-focus='float'] .lb {
+  left: 40px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-4);
+  color: var(--c-text-3);
+}
+.text-field .f[data-focus='float'] .in {
+  padding-top: 14px;
+}
+.text-field
+  .f[data-focus='float']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  .lb {
+  top: 13px;
+  font-size: var(--fs-1);
+  color: var(--ink);
+}
+/* notch: the label rises into the border, which opens a gap around it */
+.text-field .f[data-focus='notch'] {
+  border-color: transparent;
+}
+.text-field .f[data-focus='notch'] .nt {
+  display: block;
+}
+.text-field .f[data-focus='notch'] .lb {
+  left: 40px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-4);
+  color: var(--c-text-3);
+}
+.text-field
+  .f[data-focus='notch']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  .lb {
+  left: 14px;
+  top: -1px;
+  font-size: var(--fs-1);
+  color: var(--ink);
+}
+.text-field
+  .f[data-focus='notch']:is([data-state='focus'], :focus-within, :has(.in:not(:placeholder-shown)))
+  legend {
+  max-width: 120px;
+}
+.text-field .f[data-focus='notch']:is([data-state='focus'], :focus-within) .nt {
+  border-color: var(--ink);
+}
+/* underline: a coloured line draws out from the centre of the bottom edge */
+.text-field .f[data-focus='underline']:is([data-state='focus'], :focus-within) .ul {
+  scale: 1;
+}
+.text-field .f[data-focus='ring']:is([data-state='focus'], :focus-within) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.text-field .f[data-focus='glow']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+/* gradient: a slowly circling multicolour border */
+.text-field .f::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--text-field-a),
+    var(--c-accent),
+    var(--c-positive),
+    var(--c-warning),
+    var(--c-danger),
+    var(--c-accent)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--t-3);
+}
+@property --text-field-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.text-field .f[data-focus='gradient']:is([data-state='focus'], :focus-within) {
+  --bd: transparent;
+}
+.text-field .f[data-focus='gradient']:is([data-state='focus'], :focus-within)::before {
+  opacity: 1;
+  animation: text-field-turn 3s linear infinite;
+}
+@keyframes text-field-turn {
+  to {
+    --text-field-a: 360deg;
+  }
+}
+/* spotlight: the field you are in lifts towards you */
+.text-field .f[data-focus='spotlight']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  translate: 0 -3px;
+  box-shadow: var(--e-2);
+}
+.text-field .f[data-focus='halo']:is([data-state='focus'], :focus-within) {
+  --bd: var(--ink);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* ---------- filled: while there is text ---------- */
+.text-field
+  .f[data-filled='clear']:has(.in:not(:placeholder-shown)):not(
+    [data-state='loading'],
+    [data-state='success'],
+    [data-state='error']
+  )
+  .cl {
+  opacity: 1;
+  pointer-events: auto;
+  animation: text-field-spin-in var(--t-4) var(--ease-spring);
+}
+@keyframes text-field-spin-in {
+  from {
+    rotate: -180deg;
+    scale: 0;
+  }
+}
+.text-field
+  .f[data-filled='ring']:not([data-state='loading'], [data-state='success'], [data-state='error'])
+  .rn {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='count']) .cn {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='count'].near) .cn {
+  color: var(--c-warning);
+}
+.text-field:has(.f[data-filled='meter']) .mt {
+  opacity: 1;
+}
+.text-field:has(.f[data-filled='meter']) .hp {
+  display: none;
+}
+.text-field .f[data-filled='meter'] ~ .mt i:nth-child(-n + 1) {
+  background: var(--fill-1, var(--c-fill));
+}
+.text-field .f[style*='--s: 1'] ~ .mt i:nth-child(-n + 1) {
+  background: var(--c-danger);
+}
+.text-field .f[style*='--s: 2'] ~ .mt i:nth-child(-n + 2) {
+  background: var(--c-warning);
+}
+.text-field .f[style*='--s: 3'] ~ .mt i:nth-child(-n + 3) {
+  background: var(--c-accent);
+}
+.text-field .f[style*='--s: 4'] ~ .mt i {
+  background: var(--c-positive);
+}
+
+/* ---------- loading: checking the address ---------- */
+.text-field .f[data-state='loading'][data-loading='spinner'] .sp {
+  opacity: 1;
+  animation: text-field-rot 0.7s linear infinite;
+}
+@keyframes text-field-rot {
+  to {
+    rotate: 1turn;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='dots'] .dt {
+  opacity: 1;
+}
+.text-field .f[data-state='loading'][data-loading='dots'] .dt i {
+  animation: text-field-hop 0.9s var(--ease-in-out) infinite;
+}
+.text-field .dt i:nth-child(2) {
+  animation-delay: 0.12s !important;
+}
+.text-field .dt i:nth-child(3) {
+  animation-delay: 0.24s !important;
+}
+@keyframes text-field-hop {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 0.4;
+  }
+  30% {
+    translate: 0 -4px;
+    opacity: 1;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='bar'] .ld {
+  opacity: 1;
+  animation: text-field-run 1s var(--ease-in-out) infinite;
+}
+@keyframes text-field-run {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+.text-field .f[data-state='loading'][data-loading='pulse'] {
+  animation: text-field-pulse 1s var(--ease-in-out) infinite alternate;
+}
+@keyframes text-field-pulse {
+  to {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+}
+
+/* ---------- success ---------- */
+.text-field .f[data-state='success'] {
+  --bd: var(--c-positive);
+  --ink: var(--c-positive);
+}
+.text-field .f[data-state='success'][data-success='tick'] .ok {
+  opacity: 1;
+}
+.text-field .f[data-state='success'][data-success='tick'] .ok path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+.text-field .f[data-state='success'][data-success='glow'] {
+  box-shadow: 0 0 0 4px var(--c-positive-soft);
+}
+.text-field .f[data-state='success'][data-success='badge'] .bd {
+  opacity: 1;
+  animation: text-field-pop var(--t-4) var(--ease-bounce);
+}
+.text-field .f[data-state='success'][data-success='badge'] .in {
+  padding-right: 100px;
+}
+@keyframes text-field-pop {
+  from {
+    scale: 0.5;
+  }
+}
+.text-field .f[data-state='success'][data-success='line'] .ul {
+  scale: 1;
+}
+
+/* ---------- error ---------- */
+.text-field .f[data-state='error'] {
+  --bd: var(--c-danger);
+  --ink: var(--c-danger);
+}
+.text-field:has(.f[data-state='error']) .er {
+  opacity: 1;
+  translate: 0 0;
+}
+.text-field:has(.f[data-state='error']) .ht {
+  opacity: 0;
+  translate: 0 100%;
+}
+.text-field:has(.f[data-state='error']:not([data-error='helper'])) .er {
+  transition: none;
+}
+.text-field .f[data-state='error'][data-error='shake'] {
+  animation: text-field-shake 0.4s var(--ease-out);
+}
+@keyframes text-field-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.text-field .f[data-state='error'][data-error='flash'] {
+  animation: text-field-flash 0.9s var(--ease-out);
+}
+@keyframes text-field-flash {
+  30%,
+  70% {
+    background: var(--c-danger-soft);
+  }
+}
+.text-field .f[data-state='error'][data-error='icon'] .wa {
+  opacity: 1;
+  animation: text-field-pop var(--t-4) var(--ease-bounce);
+}
+.text-field .f[data-state='error'][data-error='line'] .ul {
+  scale: 1;
+}
+
+/* ---------- hover ---------- */
+.text-field .f[data-state='hover'][data-hover='border'] {
+  --bd: var(--c-text-3);
+}
+.text-field .f[data-state='hover'][data-hover='tint'] {
+  background: var(--c-panel);
+}
+.text-field .f[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: var(--e-1);
+}
+.text-field .f[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.text-field .f[data-state='disabled'] {
+  background: var(--c-fill);
+  opacity: 0.55;
+}
+.text-field .f[data-state='disabled'] .in {
+  cursor: not-allowed;
+}
+.text-field .f[data-state='enter'] {
+  animation: text-field-in var(--t-4) var(--ease-spring);
+}
+@keyframes text-field-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.text-field .f[data-state='leave'] {
+  opacity: 0;
+  scale: 0.96;
+}
+
+/* 100. Peek password */
 .peek-password input {
   width: 100%;
   height: 50px;
@@ -953,54 +1433,7 @@ main {
   scale: 1 0.1;
 }
 
-/* 102. Strength meter */
-.strength-meter input {
-  width: 100%;
-  height: 50px;
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  background: var(--s1);
-  padding: 0 14px;
-  font-size: 16px;
-  color: var(--ink);
-  outline: 0;
-}
-.strength-meter input:focus {
-  border-color: var(--blue);
-}
-.strength-meter .m {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-top: 10px;
-}
-.strength-meter .m i {
-  height: 5px;
-  border-radius: 3px;
-  background: var(--s3);
-  position: relative;
-  overflow: hidden;
-}
-.strength-meter .m i::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--c, transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--out);
-}
-.strength-meter .m i.on::after {
-  transform: scaleX(1);
-}
-.strength-meter p {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--mute);
-  min-height: 20px;
-}
-
-/* 103. Code boxes */
+/* 101. Code boxes */
 .code-boxes {
   display: flex;
   gap: 8px;
@@ -1051,68 +1484,7 @@ main {
   }
 }
 
-/* 104. Limit ring */
-.limit-ring {
-  position: relative;
-  width: min(270px, 100%);
-}
-.limit-ring textarea {
-  width: 100%;
-  height: 110px;
-  resize: none;
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  background: var(--s1);
-  padding: 12px 14px 30px;
-  font-size: 16px;
-  color: var(--ink);
-  outline: 0;
-}
-.limit-ring textarea:focus {
-  border-color: var(--blue);
-}
-.limit-ring .rg {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
-.limit-ring svg {
-  rotate: -90deg;
-}
-.limit-ring .bg {
-  stroke: var(--s3);
-}
-.limit-ring .fg {
-  stroke: var(--blue);
-  transition:
-    stroke-dashoffset 0.15s,
-    stroke 0.2s;
-}
-.limit-ring.w .fg {
-  stroke: var(--amber);
-}
-.limit-ring.o .fg {
-  stroke: var(--red);
-}
-.limit-ring.o .n {
-  color: var(--red);
-  font-weight: 700;
-}
-.limit-ring .n {
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.limit-ring.w .n {
-  opacity: 1;
-}
-
-/* 105. Number stepper */
+/* 102. Number stepper */
 .number-stepper {
   display: flex;
   align-items: center;
@@ -1184,7 +1556,7 @@ main {
   }
 }
 
-/* 106. Tag chips */
+/* 103. Tag chips */
 .tag-chips {
   width: min(270px, 100%);
   min-height: 52px;
@@ -1250,7 +1622,7 @@ main {
   }
 }
 
-/* 107. Auto-grow composer */
+/* 104. Auto-grow composer */
 .auto-grow-composer {
   width: min(280px, 100%);
   display: flex;
@@ -1298,141 +1670,7 @@ main {
   scale: 0.9;
 }
 
-/* 108. Growing underline */
-.underline-grow {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 240px;
-}
-.underline-grow label {
-  position: relative;
-  display: block;
-  font-size: 12px;
-  color: var(--mute);
-}
-.underline-grow input {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  padding: 6px 0;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  outline: none;
-}
-.underline-grow label::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--blue);
-  scale: 0 1;
-  transition: scale 0.3s var(--out);
-}
-.underline-grow label:focus-within::after {
-  scale: 1 1;
-}
-.underline-grow label:focus-within {
-  color: var(--blue);
-}
-
-/* 109. Valid tick */
-.valid-tick {
-  width: 250px;
-  font-size: 13px;
-}
-.valid-tick label {
-  display: block;
-  color: var(--mute);
-  margin-bottom: 6px;
-}
-.valid-tick .f {
-  position: relative;
-}
-.valid-tick input {
-  width: 100%;
-  height: 42px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  padding: 0 40px 0 12px;
-  font: inherit;
-  font-size: 15px;
-  background: var(--card);
-  color: var(--ink);
-  transition: border-color 0.2s;
-}
-.valid-tick .f.ok input {
-  border-color: var(--green);
-}
-.valid-tick svg {
-  position: absolute;
-  right: 12px;
-  top: 11px;
-  color: var(--green);
-}
-.valid-tick path {
-  stroke-dasharray: 20;
-  stroke-dashoffset: 20;
-  transition: stroke-dashoffset 0.3s var(--out);
-}
-.valid-tick .f.ok path {
-  stroke-dashoffset: 0;
-}
-
-/* 110. Clear button */
-.clearable-input {
-  position: relative;
-  width: 250px;
-}
-.clearable-input input {
-  width: 100%;
-  height: 42px;
-  border-radius: 21px;
-  border: 1.5px solid var(--line);
-  padding: 0 40px 0 16px;
-  font: inherit;
-  font-size: 15px;
-  background: var(--card);
-  color: var(--ink);
-}
-.clearable-input button {
-  position: absolute;
-  right: 8px;
-  top: 9px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--s3);
-  color: var(--ink);
-  padding: 0;
-  display: grid;
-  place-items: center;
-  scale: 0;
-  rotate: -90deg;
-  transition: 0.25s var(--spring);
-}
-.clearable-input.has button {
-  scale: 1;
-  rotate: 0deg;
-}
-.clearable-input input.out {
-  animation: clearable-input-o 0.25s;
-}
-@keyframes clearable-input-o {
-  50% {
-    color: transparent;
-    letter-spacing: 0.3em;
-  }
-}
-
-/* 111. Amount formatting */
+/* 105. Amount formatting */
 .currency-format {
   width: 250px;
   font-size: 13px;
@@ -1472,7 +1710,7 @@ main {
   min-height: 16px;
 }
 
-/* 112. Phone mask */
+/* 106. Phone mask */
 .phone-mask {
   width: 250px;
   font-size: 13px;
@@ -1518,7 +1756,7 @@ main {
   border-radius: 12px;
 }
 
-/* 113. Card number field */
+/* 107. Card number field */
 .card-number {
   width: 270px;
   font-size: 13px;
@@ -1567,7 +1805,7 @@ main {
   margin-top: 6px;
 }
 
-/* 114. Date mask */
+/* 108. Date mask */
 .date-mask {
   width: 220px;
   font-size: 13px;
@@ -1600,7 +1838,7 @@ main {
   color: var(--red);
 }
 
-/* 115. Rotating placeholder */
+/* 109. Rotating placeholder */
 .rotating-placeholder {
   position: relative;
   width: 260px;
@@ -1643,54 +1881,7 @@ main {
   }
 }
 
-/* 116. Notched outline */
-.notched-outline {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 240px;
-}
-.notched-outline label {
-  position: relative;
-  display: block;
-}
-.notched-outline input {
-  width: 100%;
-  height: 50px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  background: none;
-  padding: 0 14px;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.2s;
-}
-.notched-outline span {
-  position: absolute;
-  left: 10px;
-  top: 15px;
-  padding: 0 4px;
-  background: var(--card);
-  color: var(--mute);
-  font-size: 15px;
-  pointer-events: none;
-  transition: 0.2s var(--out);
-}
-.notched-outline input:focus {
-  border-color: var(--blue);
-}
-.notched-outline input:focus + span,
-.notched-outline input:not(:placeholder-shown) + span {
-  top: -9px;
-  font-size: 12px;
-}
-.notched-outline input:focus + span {
-  color: var(--blue);
-}
-
-/* 117. Password rules */
+/* 110. Password rules */
 .password-rules {
   width: 250px;
   font-size: 13px;
@@ -1745,7 +1936,7 @@ main {
   scale: 1;
 }
 
-/* 118. Caps Lock warning */
+/* 111. Caps Lock warning */
 .caps-lock-warning {
   width: 250px;
   font-size: 13px;
@@ -1783,7 +1974,7 @@ main {
   border-color: var(--amber);
 }
 
-/* 119. Copy field */
+/* 112. Copy field */
 .copy-field {
   width: 270px;
   font-size: 13px;
@@ -1841,45 +2032,7 @@ main {
   background: rgb(10 92 255/0.25);
 }
 
-/* 120. Words and reading time */
-.word-count-time {
-  width: 270px;
-  font-size: 13px;
-}
-.word-count-time textarea {
-  width: 100%;
-  height: 110px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  padding: 10px 12px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--ink);
-  resize: none;
-}
-.word-count-time footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 6px;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
-.word-count-time b {
-  font-weight: 600;
-  display: inline-block;
-}
-.word-count-time b.tick {
-  animation: word-count-time-t 0.25s;
-}
-@keyframes word-count-time-t {
-  50% {
-    color: var(--blue);
-    translate: 0 -2px;
-  }
-}
-
-/* 121. Autosave status */
+/* 113. Autosave status */
 .autosave-status {
   width: 270px;
   font-size: 13px;
@@ -1927,7 +2080,7 @@ main {
   }
 }
 
-/* 122. Username check */
+/* 114. Username check */
 .username-check {
   width: 260px;
   font-size: 13px;
@@ -2005,50 +2158,7 @@ main {
   font-size: 13px;
 }
 
-/* 123. Sliding error text */
-.helper-slide {
-  width: 250px;
-  font-size: 13px;
-  color: var(--mute);
-}
-.helper-slide input {
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin-top: 6px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  padding: 0 12px;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  transition: border-color 0.2s;
-}
-.helper-slide .h {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s var(--out);
-}
-.helper-slide .h > p {
-  overflow: hidden;
-  margin: 0;
-  color: var(--red);
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.helper-slide.bad .h {
-  grid-template-rows: 1fr;
-}
-.helper-slide.bad .h > p {
-  padding-top: 6px;
-}
-.helper-slide.bad input {
-  border-color: var(--red);
-}
-
-/* 124. Link preview from title */
+/* 115. Link preview from title */
 .slug-preview {
   width: 270px;
   font-size: 13px;
@@ -2083,7 +2193,7 @@ main {
   font-weight: 600;
 }
 
-/* 125. Mention autocomplete */
+/* 116. Mention autocomplete */
 .mention-autocomplete {
   position: relative;
   width: 270px;
@@ -2136,7 +2246,7 @@ main {
   font-style: normal;
 }
 
-/* 126. Hashtag highlight */
+/* 117. Hashtag highlight */
 .hashtag-highlight {
   position: relative;
   width: 270px;
@@ -2181,48 +2291,7 @@ main {
   border-radius: 12px;
 }
 
-/* 127. Focus spotlight */
-.focus-spotlight-form {
-  width: 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13px;
-}
-.focus-spotlight-form label {
-  display: block;
-  padding: 8px 10px;
-  border-radius: 12px;
-  color: var(--mute);
-  transition:
-    opacity 0.3s,
-    background-color 0.3s,
-    scale 0.3s var(--out);
-}
-.focus-spotlight-form input {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  padding: 0 10px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--ink);
-}
-.focus-spotlight-form:focus-within label {
-  opacity: 0.4;
-}
-.focus-spotlight-form label:focus-within {
-  opacity: 1;
-  background: var(--s1);
-  scale: 1.03;
-  color: var(--ink);
-}
-
-/* 128. Linked fields */
+/* 118. Linked fields */
 .unit-converter {
   display: flex;
   align-items: center;
@@ -2256,7 +2325,7 @@ main {
   font-size: 18px;
 }
 
-/* 129. Unit inside the field */
+/* 119. Unit inside the field */
 .unit-toggle {
   width: 220px;
   font-size: 13px;
@@ -2314,7 +2383,7 @@ main {
   padding: 0;
 }
 
-/* 130. Field that fits its text */
+/* 120. Field that fits its text */
 .auto-width {
   font-size: 22px;
   font-weight: 700;
@@ -2345,7 +2414,7 @@ main {
   font: inherit;
 }
 
-/* 131. Did you mean… */
+/* 121. Did you mean… */
 .email-typo-suggest {
   width: 260px;
   font-size: 13px;
@@ -2378,7 +2447,7 @@ main {
   text-decoration: underline;
 }
 
-/* 132. Password generator */
+/* 122. Password generator */
 .password-generator {
   width: 270px;
   font-size: 13px;
@@ -2424,7 +2493,7 @@ main {
   margin-top: 6px;
 }
 
-/* 133. Line numbers */
+/* 123. Line numbers */
 .line-numbers {
   display: flex;
   width: 280px;
@@ -2468,7 +2537,7 @@ main {
   overflow: auto;
 }
 
-/* 134. Wrap selection */
+/* 124. Wrap selection */
 .markdown-wrap {
   width: 280px;
 }
@@ -2510,7 +2579,7 @@ main {
   resize: none;
 }
 
-/* 135. Letters pop in */
+/* 125. Letters pop in */
 .typing-pop {
   width: 270px;
   font-size: 13px;
@@ -2565,7 +2634,7 @@ main {
   }
 }
 
-/* 136. Jump to the first error */
+/* 126. Jump to the first error */
 .jump-to-first-error {
   width: 260px;
   height: 230px;
@@ -2614,7 +2683,7 @@ main {
   }
 }
 
-/* 137. Unsaved changes bar */
+/* 127. Unsaved changes bar */
 .unsaved-bar {
   position: relative;
   width: 270px;
@@ -2676,7 +2745,7 @@ main {
   color: inherit;
 }
 
-/* 138. Drag the label to scrub */
+/* 128. Drag the label to scrub */
 .scrub-number {
   display: flex;
   flex-direction: column;
@@ -2724,7 +2793,7 @@ main {
   color: var(--mute);
 }
 
-/* 139. Colour code field */
+/* 129. Colour code field */
 .hex-field {
   width: 230px;
   font-size: 13px;
@@ -2765,14 +2834,14 @@ main {
   text-transform: uppercase;
 }
 
-/* 140. Drawing pad */
+/* 130. Drawing pad */
 .signature-pad{width:270px;font-size:13px;color:var(--mute)}
 .signature-pad svg{display:block;width:100%;height:120px;margin-top:6px;border-radius:12px;border:1.5px dashed var(--line);background:var(--card);touch-action:none;cursor:crosshair;color:var(--ink)}
 .signature-pad line{stroke:currentColor;stroke-linecap:round}
 .signature-pad footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .signature-pad footer button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;padding:4px}
 
-/* 141. Dictation button */
+/* 131. Dictation button */
 .voice-dictation {
   width: 270px;
   font-size: 13px;
@@ -2825,7 +2894,7 @@ main {
   }
 }
 
-/* 142. Arrow-up history */
+/* 132. Arrow-up history */
 .input-history {
   width: 270px;
   font-size: 13px;
@@ -2864,7 +2933,7 @@ main {
   }
 }
 
-/* 143. Grows when focused */
+/* 133. Grows when focused */
 .expand-to-textarea {
   width: 270px;
 }
@@ -2929,7 +2998,7 @@ main {
   color: var(--mute);
 }
 
-/* 144. Bump at the limit */
+/* 134. Bump at the limit */
 .limit-bounce-number {
   display: flex;
   flex-direction: column;
@@ -2985,7 +3054,7 @@ main {
   }
 }
 
-/* 145. Paste a list */
+/* 135. Paste a list */
 .paste-to-rows {
   width: 270px;
   font-size: 13px;
@@ -3055,7 +3124,7 @@ main {
   }
 }
 
-/* 146. Confirm password match */
+/* 136. Confirm password match */
 .confirm-match {
   width: 250px;
   display: flex;
@@ -3103,7 +3172,7 @@ main {
   border-color: var(--green);
 }
 
-/* 147. Day, month, year boxes */
+/* 137. Day, month, year boxes */
 .segmented-date {
   font-size: 13px;
   color: var(--mute);
@@ -3143,7 +3212,7 @@ main {
   color: var(--mute);
 }
 
-/* 148. Fill-in-the-blanks form */
+/* 138. Fill-in-the-blanks form */
 .mad-libs {
   width: 280px;
   font-size: 17px;
@@ -3185,7 +3254,7 @@ main {
   margin-top: 6px;
 }
 
-/* 149. Revert one field */
+/* 139. Revert one field */
 .field-undo {
   width: 260px;
   font-size: 13px;
@@ -3240,52 +3309,7 @@ main {
   min-height: 16px;
 }
 
-/* 150. Colour-ring focus */
-.gradient-focus-ring {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 250px;
-}
-.gradient-focus-ring label {
-  position: relative;
-  display: block;
-  border-radius: 12px;
-  padding: 2px;
-  background: var(--line);
-  isolation: isolate;
-  overflow: hidden;
-}
-.gradient-focus-ring label::before {
-  content: '';
-  position: absolute;
-  inset: -60%;
-  z-index: -1;
-  background: conic-gradient(from 0deg, #0a5cff, #8a5cf6, #e6261f, #ffb400, #0a5cff);
-  opacity: 0;
-  transition: opacity 0.3s;
-  animation: spin 2.5s linear infinite;
-  animation-play-state: paused;
-}
-.gradient-focus-ring label:focus-within::before {
-  opacity: 1;
-  animation-play-state: running;
-}
-.gradient-focus-ring input {
-  display: block;
-  width: 100%;
-  height: 42px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--card);
-  padding: 0 12px;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  outline: none;
-}
-
-/* 151. Inline help */
+/* 140. Inline help */
 .inline-help {
   width: 260px;
   font-size: 13px;
@@ -3347,7 +3371,7 @@ main {
   color: var(--ink);
 }
 
-/* 152. Swap from and to */
+/* 141. Swap from and to */
 .swap-fields {
   position: relative;
   width: 250px;
@@ -3415,7 +3439,7 @@ main {
   }
 }
 
-/* 153. PIN pad */
+/* 142. PIN pad */
 .pin-pad {
   display: flex;
   flex-direction: column;
@@ -3488,7 +3512,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Text fields and forms</h1>
       <p class="lede">
-        Numbers 99 to 153. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 99 to 142. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3914,49 +3938,73 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 99. Floating label */
+/* 99. Text field */
 {
 UI.push({
-  id: 'floating-label',
-  title: 'Floating label',
-  desc: 'The label lifts and shrinks out of the way as you focus or type.',
-  html: `<div class="fld floating-label"><input id="floating-label-i" type="text" placeholder=" " autocomplete="off"><label for="floating-label-i">Display name</label></div>`,
-});
-
-}
-UI.at(-1).n = 99;
-UI.at(-1).path = '../components/05-inputs/010-floating-label/demo.html';
-/* 100. Error shake */
-{
-UI.push({
-  id: 'error-shake',
-  title: 'Error shake',
-  desc: 'A wrong email makes the field shake and go red; a good one turns green.',
-  html: `<form class="error-shake" novalidate><div class="r"><input type="email" placeholder="you@example.com" aria-label="Email" aria-describedby="error-shake-p"><button class="btn">Join</button></div><p id="error-shake-p" aria-live="polite"></p></form>`,
+  id: 'text-field',
+  title: 'Text field',
+  desc: 'One text field through its whole life: hover, focus, typing, checking, valid, error, disabled, enter and leave. Pick a state above it, then try each look.',
+  states: ['hover', 'focus', 'filled', 'loading', 'success', 'error', 'disabled', 'enter', 'leave'],
+  looks: {
+    hover: ['border', 'tint', 'lift', 'glow'],
+    focus: ['float', 'notch', 'underline', 'ring', 'glow', 'gradient', 'spotlight', 'halo'],
+    filled: ['clear', 'ring', 'count', 'meter'],
+    loading: ['spinner', 'dots', 'bar', 'pulse'],
+    success: ['tick', 'glow', 'badge', 'line'],
+    error: ['shake', 'helper', 'flash', 'icon', 'line'],
+  },
+  html: `<div class="text-field"><div class="f"><fieldset class="nt" aria-hidden="true"><legend><span>Email</span></legend></fieldset><label class="lb" for="text-field-in">Email</label><span class="li">${ic('mail', 18)}</span><input class="in" id="text-field-in" type="email" placeholder=" " autocomplete="off" spellcheck="false" maxlength="40" /><button class="cl" type="button" aria-label="Clear">${ic('x', 14, 2.25)}</button><span class="sx" aria-hidden="true"><span class="sp"></span><span class="dt"><i></i><i></i><i></i></span><svg class="ok" viewBox="0 0 24 24" fill="none"><path d="M6 12.5l4 4 8-8.5" pathLength="1"/></svg><span class="wa">${ic('alert', 18, 2)}</span><svg class="rn" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="rf" cx="10" cy="10" r="8" pathLength="100"/></svg><b class="bd">Looks good</b></span><i class="ul" aria-hidden="true"></i><i class="ld" aria-hidden="true"></i></div><div class="hp" aria-live="polite"><span class="ht">We send the receipt here</span><span class="er">Enter an email like name@example.com</span><span class="cn">0/40</span></div><div class="mt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>`,
   init(r) {
-    const f = q(r, 'form'),
-      i = q(r, 'input'),
-      p = q(r, 'p');
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value);
-      f.classList.toggle('er', !ok);
-      p.className = ok ? 'g' : '';
-      p.textContent = ok ? 'You are on the list' : 'That email looks incomplete';
-      i.setAttribute('aria-invalid', !ok);
-      if (!ok) {
-        replay(f, 'sh');
-        i.focus();
-      }
+    const f = q(r, '.f'),
+      i = q(r, '.in'),
+      cn = q(r, '.cn');
+    lookDefaults(f, this.looks);
+    qa(f, '.ok path').forEach((p) => p.setAttribute('pathLength', 1));
+    const sync = () => {
+      const n = i.value.length;
+      f.style.setProperty('--p', Math.round((n / 40) * 100));
+      f.style.setProperty('--s', Math.min(4, Math.ceil(n / 4)));
+      f.classList.toggle('near', n > 30);
+      cn.textContent = `${n}/40`;
+    };
+    let t;
+    const L = life(f, {
+      onState: (s) => {
+        // Give the forced states something to show
+        if (['filled', 'loading', 'success'].includes(s) && !i.value) i.value = 'sam@example.com';
+        if (s == 'error') i.value = 'sam@example';
+        if (s == 'disabled') i.disabled = true;
+        else i.disabled = false;
+        sync();
+      },
     });
-    i.addEventListener('input', () => f.classList.remove('er'));
+    i.addEventListener('input', () => {
+      sync();
+      L.set(null);
+      clearTimeout(t);
+      if (!i.value) return;
+      // Check the address a moment after typing stops
+      t = later(700, () => {
+        L.set('loading');
+        later(RM ? 150 : 900, () =>
+          L.set(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(i.value) ? 'success' : 'error'),
+        );
+      });
+    });
+    q(r, '.cl').addEventListener('click', () => {
+      i.value = '';
+      sync();
+      L.set(null);
+      i.focus();
+    });
+    sync();
   },
 });
 
 }
-UI.at(-1).n = 100;
-UI.at(-1).path = '../components/05-inputs/020-error-shake/demo.html';
-/* 101. Peek password */
+UI.at(-1).n = 99;
+UI.at(-1).path = '../components/05-inputs/000-text-field/demo.html';
+/* 100. Peek password */
 {
 UI.push({
   id: 'peek-password',
@@ -3982,45 +4030,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 101;
+UI.at(-1).n = 100;
 UI.at(-1).path = '../components/05-inputs/030-peek-password/demo.html';
-/* 102. Strength meter */
-{
-UI.push({
-  id: 'strength-meter',
-  title: 'Strength meter',
-  desc: 'Four bars fill and change colour as the password gets stronger.',
-  html: `<div class="fld strength-meter"><input id="strength-meter-i" type="password" placeholder="Try a new passphrase" aria-label="New passphrase demo" aria-describedby="strength-meter-p"><div class="m">${'<i></i>'.repeat(4)}</div><p id="strength-meter-p" aria-live="polite">Use 12 or more characters</p></div>`,
-  init(r) {
-    const i = q(r, 'input'),
-      bs = qa(r, '.m i'),
-      p = q(r, 'p'),
-      C = ['#e6261f', '#ff8a00', '#ffb400', '#00a05a'],
-      T = ['Too weak', 'Getting there', 'Good', 'Strong'];
-    i.addEventListener('input', () => {
-      const v = i.value;
-      let s = 0;
-      if (v.length >= 6) s++;
-      if (v.length >= 12) s++;
-      if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
-      if (/\d/.test(v) && /[^\w]/.test(v)) s++;
-      if (v && !s) s = 1;
-      s = Math.min(s, 4);
-      bs.forEach((b, k) => {
-        b.classList.toggle('on', k < s);
-        b.style.setProperty('--c', C[s - 1] || 'transparent');
-        b.style.transitionDelay = '';
-      });
-      p.textContent = v ? T[s - 1] : 'Use 12 or more characters';
-      p.style.color = v ? C[s - 1] : '';
-    });
-  },
-});
-
-}
-UI.at(-1).n = 102;
-UI.at(-1).path = '../components/05-inputs/040-strength-meter/demo.html';
-/* 103. Code boxes */
+/* 101. Code boxes */
 {
 UI.push({
   id: 'code-boxes',
@@ -4076,36 +4088,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 103;
+UI.at(-1).n = 101;
 UI.at(-1).path = '../components/05-inputs/050-code-boxes/demo.html';
-/* 104. Limit ring */
-{
-UI.push({
-  id: 'limit-ring',
-  title: 'Limit ring',
-  desc: 'A ring fills as you type, then turns amber and red near the limit.',
-  html: `<div class="limit-ring"><textarea aria-label="Short bio" placeholder="Write a short bio"></textarea><span class="rg"><span class="n"></span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="bg" cx="11" cy="11" r="9" fill="none" stroke-width="2.5"/><circle class="fg" cx="11" cy="11" r="9" fill="none" stroke-width="2.5" stroke-dasharray="56.55" stroke-dashoffset="56.55" stroke-linecap="round"/></svg></span></div>`,
-  init(r) {
-    const w = q(r, '.limit-ring'),
-      t = q(r, 'textarea'),
-      fg = q(r, '.fg'),
-      n = q(r, '.n'),
-      M = 60;
-    t.addEventListener('input', () => {
-      const L = t.value.length,
-        p = Math.min(L / M, 1);
-      fg.style.strokeDashoffset = 56.55 * (1 - p);
-      n.textContent = M - L;
-      w.classList.toggle('w', L >= M - 15);
-      w.classList.toggle('o', L > M);
-    });
-  },
-});
-
-}
-UI.at(-1).n = 104;
-UI.at(-1).path = '../components/05-inputs/060-limit-ring/demo.html';
-/* 105. Number stepper */
+/* 102. Number stepper */
 {
 UI.push({
   id: 'number-stepper',
@@ -4139,9 +4124,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 105;
+UI.at(-1).n = 102;
 UI.at(-1).path = '../components/05-inputs/070-number-stepper/demo.html';
-/* 106. Tag chips */
+/* 103. Tag chips */
 {
 UI.push({
   id: 'tag-chips',
@@ -4188,9 +4173,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 106;
+UI.at(-1).n = 103;
 UI.at(-1).path = '../components/05-inputs/080-tag-chips/demo.html';
-/* 107. Auto-grow composer */
+/* 104. Auto-grow composer */
 {
 UI.push({
   id: 'auto-grow-composer',
@@ -4223,72 +4208,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 107;
+UI.at(-1).n = 104;
 UI.at(-1).path = '../components/05-inputs/090-auto-grow-composer/demo.html';
-/* 108. Growing underline */
-{
-UI.push({
-  id: 'underline-grow',
-  title: 'Growing underline',
-  desc: 'Focusing a field draws a coloured underline out from its centre and tints the label.',
-  html: `<div class="underline-grow"><label>Full name<input autocomplete="off"></label><label>City<input autocomplete="off"></label></div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 108;
-UI.at(-1).path = '../components/05-inputs/100-underline-grow/demo.html';
-/* 109. Valid tick */
-{
-UI.push({
-  id: 'valid-tick',
-  title: 'Valid tick',
-  desc: 'As soon as the email looks right, the border turns green and a tick draws itself inside the field.',
-  html: `<div class="valid-tick"><label for="valid-tick-i">Email</label><div class="f"><input id="valid-tick-i" type="email" placeholder="you@example.com" autocomplete="off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div></div>`,
-  init(r) {
-    const i = q(r, 'input'),
-      f = q(r, '.f');
-    i.oninput = () => {
-      const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(i.value);
-      f.classList.toggle('ok', ok);
-      i.setAttribute('aria-invalid', i.value && !ok ? 'true' : 'false');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 109;
-UI.at(-1).path = '../components/05-inputs/110-valid-tick/demo.html';
-/* 110. Clear button */
-{
-UI.push({
-  id: 'clearable-input',
-  title: 'Clear button',
-  desc: 'A clear button spins in once there is text, and clearing makes the text spread and vanish.',
-  html: `<div class="clearable-input"><input aria-label="Note title" value="Groceries for Sunday"><button aria-label="Clear">${ic('x', 12, 3)}</button></div>`,
-  init(r) {
-    const w = q(r, '.clearable-input'),
-      i = q(w, 'input'),
-      b = q(w, 'button');
-    const up = () => w.classList.toggle('has', !!i.value);
-    i.oninput = up;
-    up();
-    b.onclick = () => {
-      i.classList.add('out');
-      later(RM ? 0 : 200, () => {
-        i.value = '';
-        i.classList.remove('out');
-        up();
-        i.focus();
-      });
-    };
-  },
-});
-
-}
-UI.at(-1).n = 110;
-UI.at(-1).path = '../components/05-inputs/120-clearable-input/demo.html';
-/* 111. Amount formatting */
+/* 105. Amount formatting */
 {
 UI.push({
   id: 'currency-format',
@@ -4329,9 +4251,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 111;
+UI.at(-1).n = 105;
 UI.at(-1).path = '../components/05-inputs/130-currency-format/demo.html';
-/* 112. Phone mask */
+/* 106. Phone mask */
 {
 UI.push({
   id: 'phone-mask',
@@ -4358,9 +4280,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 112;
+UI.at(-1).n = 106;
 UI.at(-1).path = '../components/05-inputs/140-phone-mask/demo.html';
-/* 113. Card number field */
+/* 107. Card number field */
 {
 UI.push({
   id: 'card-number',
@@ -4392,9 +4314,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 113;
+UI.at(-1).n = 107;
 UI.at(-1).path = '../components/05-inputs/150-card-number/demo.html';
-/* 114. Date mask */
+/* 108. Date mask */
 {
 UI.push({
   id: 'date-mask',
@@ -4436,9 +4358,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 114;
+UI.at(-1).n = 108;
 UI.at(-1).path = '../components/05-inputs/160-date-mask/demo.html';
-/* 115. Rotating placeholder */
+/* 109. Rotating placeholder */
 {
 UI.push({
   id: 'rotating-placeholder',
@@ -4469,22 +4391,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 115;
+UI.at(-1).n = 109;
 UI.at(-1).path = '../components/05-inputs/170-rotating-placeholder/demo.html';
-/* 116. Notched outline */
-{
-UI.push({
-  id: 'notched-outline',
-  title: 'Notched outline',
-  desc: 'The label rises into the border and the outline opens a gap around it, like a cut in the frame.',
-  html: `<div class="notched-outline"><label><input placeholder=" " autocomplete="off"><span>Company</span></label><label><input placeholder=" " autocomplete="off" value="Product designer"><span>Job title</span></label></div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 116;
-UI.at(-1).path = '../components/05-inputs/180-notched-outline/demo.html';
-/* 117. Password rules */
+/* 110. Password rules */
 {
 UI.push({
   id: 'password-rules',
@@ -4522,9 +4431,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 117;
+UI.at(-1).n = 110;
 UI.at(-1).path = '../components/05-inputs/190-password-rules/demo.html';
-/* 118. Caps Lock warning */
+/* 111. Caps Lock warning */
 {
 UI.push({
   id: 'caps-lock-warning',
@@ -4544,9 +4453,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 118;
+UI.at(-1).n = 111;
 UI.at(-1).path = '../components/05-inputs/200-caps-lock-warning/demo.html';
-/* 119. Copy field */
+/* 112. Copy field */
 {
 UI.push({
   id: 'copy-field',
@@ -4573,41 +4482,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 119;
+UI.at(-1).n = 112;
 UI.at(-1).path = '../components/05-inputs/210-copy-field/demo.html';
-/* 120. Words and reading time */
-{
-UI.push({
-  id: 'word-count-time',
-  title: 'Words and reading time',
-  desc: 'Live counts under a text box: words, characters and roughly how long it takes to read.',
-  html: `<div class="word-count-time"><textarea aria-label="Your post" aria-describedby="word-count-time-f">Small details make an interface feel cared for.</textarea><footer id="word-count-time-f" aria-live="polite"><span><b class="w">0</b> words · <b class="c">0</b> characters</span><span class="t"></span></footer></div>`,
-  init(r) {
-    const a = q(r, 'textarea'),
-      w = q(r, '.w'),
-      c = q(r, '.c'),
-      t = q(r, '.t');
-    const up = () => {
-      const n = (a.value.trim().match(/\S+/g) || []).length;
-      if (+w.textContent != n) {
-        w.textContent = n;
-        w.classList.remove('tick');
-        void w.offsetWidth;
-        w.classList.add('tick');
-      }
-      c.textContent = a.value.length;
-      const m = n / 220;
-      t.textContent = n ? (m < 1 ? 'under 1 min read' : Math.round(m) + ' min read') : '';
-    };
-    a.oninput = up;
-    up();
-  },
-});
-
-}
-UI.at(-1).n = 120;
-UI.at(-1).path = '../components/05-inputs/220-word-count-time/demo.html';
-/* 121. Autosave status */
+/* 113. Autosave status */
 {
 UI.push({
   id: 'autosave-status',
@@ -4637,9 +4514,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 121;
+UI.at(-1).n = 113;
 UI.at(-1).path = '../components/05-inputs/230-autosave-status/demo.html';
-/* 122. Username check */
+/* 114. Username check */
 {
 UI.push({
   id: 'username-check',
@@ -4692,39 +4569,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 122;
+UI.at(-1).n = 114;
 UI.at(-1).path = '../components/05-inputs/240-username-check/demo.html';
-/* 123. Sliding error text */
-{
-UI.push({
-  id: 'helper-slide',
-  title: 'Sliding error text',
-  desc: 'Instead of shaking, the field opens a line of error text underneath it, pushing the form down gently.',
-  html: `<div class="helper-slide"><label for="helper-slide-i">Postcode</label><input id="helper-slide-i" inputmode="numeric" aria-describedby="helper-slide-e" autocomplete="off"><div class="h"><p id="helper-slide-e" aria-live="polite"></p></div></div>`,
-  init(r) {
-    const w = q(r, '.helper-slide'),
-      i = q(w, 'input'),
-      e = q(w, 'p');
-    const chk = () => {
-      const bad = i.value && !/^\d{6}$/.test(i.value);
-      w.classList.toggle('bad', !!bad);
-      i.setAttribute('aria-invalid', !!bad);
-      e.textContent = bad ? 'A PIN code has 6 digits, like 560001' : '';
-    };
-    i.onblur = chk;
-    i.oninput = () => {
-      if (w.classList.contains('bad')) chk();
-    };
-    i.onkeydown = (ev) => {
-      if (ev.key == 'Enter') chk();
-    };
-  },
-});
-
-}
-UI.at(-1).n = 123;
-UI.at(-1).path = '../components/05-inputs/250-helper-slide/demo.html';
-/* 124. Link preview from title */
+/* 115. Link preview from title */
 {
 UI.push({
   id: 'slug-preview',
@@ -4748,9 +4595,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 124;
+UI.at(-1).n = 115;
 UI.at(-1).path = '../components/05-inputs/260-slug-preview/demo.html';
-/* 125. Mention autocomplete */
+/* 116. Mention autocomplete */
 {
 UI.push({
   id: 'mention-autocomplete',
@@ -4830,9 +4677,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 125;
+UI.at(-1).n = 116;
 UI.at(-1).path = '../components/05-inputs/270-mention-autocomplete/demo.html';
-/* 126. Hashtag highlight */
+/* 117. Hashtag highlight */
 {
 UI.push({
   id: 'hashtag-highlight',
@@ -4857,22 +4704,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 126;
+UI.at(-1).n = 117;
 UI.at(-1).path = '../components/05-inputs/280-hashtag-highlight/demo.html';
-/* 127. Focus spotlight */
-{
-UI.push({
-  id: 'focus-spotlight-form',
-  title: 'Focus spotlight',
-  desc: 'The field you are in lifts slightly while every other field in the form fades back.',
-  html: `<div class="focus-spotlight-form"><label>Name<input autocomplete="off"></label><label>Email<input type="email" autocomplete="off"></label><label>Company<input autocomplete="off"></label></div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 127;
-UI.at(-1).path = '../components/05-inputs/290-focus-spotlight-form/demo.html';
-/* 128. Linked fields */
+/* 118. Linked fields */
 {
 UI.push({
   id: 'unit-converter',
@@ -4893,9 +4727,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 128;
+UI.at(-1).n = 118;
 UI.at(-1).path = '../components/05-inputs/300-unit-converter/demo.html';
-/* 129. Unit inside the field */
+/* 119. Unit inside the field */
 {
 UI.push({
   id: 'unit-toggle',
@@ -4923,9 +4757,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 129;
+UI.at(-1).n = 119;
 UI.at(-1).path = '../components/05-inputs/310-unit-toggle/demo.html';
-/* 130. Field that fits its text */
+/* 120. Field that fits its text */
 {
 UI.push({
   id: 'auto-width',
@@ -4946,9 +4780,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 130;
+UI.at(-1).n = 120;
 UI.at(-1).path = '../components/05-inputs/320-auto-width/demo.html';
-/* 131. Did you mean… */
+/* 121. Did you mean… */
 {
 UI.push({
   id: 'email-typo-suggest',
@@ -4995,9 +4829,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 131;
+UI.at(-1).n = 121;
 UI.at(-1).path = '../components/05-inputs/330-email-typo-suggest/demo.html';
-/* 132. Password generator */
+/* 122. Password generator */
 {
 UI.push({
   id: 'password-generator',
@@ -5036,9 +4870,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 132;
+UI.at(-1).n = 122;
 UI.at(-1).path = '../components/05-inputs/340-password-generator/demo.html';
-/* 133. Line numbers */
+/* 123. Line numbers */
 {
 UI.push({
   id: 'line-numbers',
@@ -5070,9 +4904,9 @@ timeout: 30</textarea></div>`,
 });
 
 }
-UI.at(-1).n = 133;
+UI.at(-1).n = 123;
 UI.at(-1).path = '../components/05-inputs/350-line-numbers/demo.html';
-/* 134. Wrap selection */
+/* 124. Wrap selection */
 {
 UI.push({
   id: 'markdown-wrap',
@@ -5107,9 +4941,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 134;
+UI.at(-1).n = 124;
 UI.at(-1).path = '../components/05-inputs/360-markdown-wrap/demo.html';
-/* 135. Letters pop in */
+/* 125. Letters pop in */
 {
 UI.push({
   id: 'typing-pop',
@@ -5133,9 +4967,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 135;
+UI.at(-1).n = 125;
 UI.at(-1).path = '../components/05-inputs/370-typing-pop/demo.html';
-/* 136. Jump to the first error */
+/* 126. Jump to the first error */
 {
 UI.push({
   id: 'jump-to-first-error',
@@ -5173,9 +5007,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 136;
+UI.at(-1).n = 126;
 UI.at(-1).path = '../components/05-inputs/380-jump-to-first-error/demo.html';
-/* 137. Unsaved changes bar */
+/* 127. Unsaved changes bar */
 {
 UI.push({
   id: 'unsaved-bar',
@@ -5212,9 +5046,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 137;
+UI.at(-1).n = 127;
 UI.at(-1).path = '../components/05-inputs/390-unsaved-bar/demo.html';
-/* 138. Drag the label to scrub */
+/* 128. Drag the label to scrub */
 {
 UI.push({
   id: 'scrub-number',
@@ -5256,9 +5090,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 138;
+UI.at(-1).n = 128;
 UI.at(-1).path = '../components/05-inputs/400-scrub-number/demo.html';
-/* 139. Colour code field */
+/* 129. Colour code field */
 {
 UI.push({
   id: 'hex-field',
@@ -5285,9 +5119,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 139;
+UI.at(-1).n = 129;
 UI.at(-1).path = '../components/05-inputs/410-hex-field/demo.html';
-/* 140. Drawing pad */
+/* 130. Drawing pad */
 {
 UI.push({id:'signature-pad',title:'Drawing pad',desc:'Draw with a mouse, finger or pen; strokes get thinner when you move fast, like real ink.',
 html:`<div class="signature-pad"><span id="signature-pad-l">Sketch here</span><svg role="img" aria-labelledby="signature-pad-l"></svg><footer><small aria-live="polite">Empty</small><button>Clear</button></footer></div>`,
@@ -5297,9 +5131,9 @@ drag(c,{down:e=>{last=pt(e)},move:e=>{if(!last)return;const p=pt(e),v=Math.hypot
 q(r,'button').onclick=()=>{c.replaceChildren();n=0;s.textContent='Empty'}}})
 
 }
-UI.at(-1).n = 140;
+UI.at(-1).n = 130;
 UI.at(-1).path = '../components/05-inputs/420-signature-pad/demo.html';
-/* 141. Dictation button */
+/* 131. Dictation button */
 {
 UI.push({
   id: 'voice-dictation',
@@ -5346,9 +5180,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 141;
+UI.at(-1).n = 131;
 UI.at(-1).path = '../components/05-inputs/430-voice-dictation/demo.html';
-/* 142. Arrow-up history */
+/* 132. Arrow-up history */
 {
 UI.push({
   id: 'input-history',
@@ -5390,9 +5224,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 142;
+UI.at(-1).n = 132;
 UI.at(-1).path = '../components/05-inputs/440-input-history/demo.html';
-/* 143. Grows when focused */
+/* 133. Grows when focused */
 {
 UI.push({
   id: 'expand-to-textarea',
@@ -5422,9 +5256,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 143;
+UI.at(-1).n = 133;
 UI.at(-1).path = '../components/05-inputs/450-expand-to-textarea/demo.html';
-/* 144. Bump at the limit */
+/* 134. Bump at the limit */
 {
 UI.push({
   id: 'limit-bounce-number',
@@ -5465,9 +5299,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 144;
+UI.at(-1).n = 134;
 UI.at(-1).path = '../components/05-inputs/460-limit-bounce-number/demo.html';
-/* 145. Paste a list */
+/* 135. Paste a list */
 {
 UI.push({
   id: 'paste-to-rows',
@@ -5517,9 +5351,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 145;
+UI.at(-1).n = 135;
 UI.at(-1).path = '../components/05-inputs/470-paste-to-rows/demo.html';
-/* 146. Confirm password match */
+/* 136. Confirm password match */
 {
 UI.push({
   id: 'confirm-match',
@@ -5556,9 +5390,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 146;
+UI.at(-1).n = 136;
 UI.at(-1).path = '../components/05-inputs/480-confirm-match/demo.html';
-/* 147. Day, month, year boxes */
+/* 137. Day, month, year boxes */
 {
 UI.push({
   id: 'segmented-date',
@@ -5597,9 +5431,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 147;
+UI.at(-1).n = 137;
 UI.at(-1).path = '../components/05-inputs/490-segmented-date/demo.html';
-/* 148. Fill-in-the-blanks form */
+/* 138. Fill-in-the-blanks form */
 {
 UI.push({
   id: 'mad-libs',
@@ -5621,9 +5455,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 148;
+UI.at(-1).n = 138;
 UI.at(-1).path = '../components/05-inputs/500-mad-libs/demo.html';
-/* 149. Revert one field */
+/* 139. Revert one field */
 {
 UI.push({
   id: 'field-undo',
@@ -5652,22 +5486,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 149;
+UI.at(-1).n = 139;
 UI.at(-1).path = '../components/05-inputs/510-field-undo/demo.html';
-/* 150. Colour-ring focus */
-{
-UI.push({
-  id: 'gradient-focus-ring',
-  title: 'Colour-ring focus',
-  desc: 'The focused field gets a slowly circling multicolour border instead of a flat outline.',
-  html: `<div class="gradient-focus-ring"><label><input aria-label="Prompt" placeholder="Describe your image…" autocomplete="off"></label><label><input aria-label="Style" placeholder="Style, e.g. watercolour" autocomplete="off"></label></div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 150;
-UI.at(-1).path = '../components/05-inputs/520-gradient-focus-ring/demo.html';
-/* 151. Inline help */
+/* 140. Inline help */
 {
 UI.push({
   id: 'inline-help',
@@ -5686,9 +5507,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 151;
+UI.at(-1).n = 140;
 UI.at(-1).path = '../components/05-inputs/530-inline-help/demo.html';
-/* 152. Swap from and to */
+/* 141. Swap from and to */
 {
 UI.push({
   id: 'swap-fields',
@@ -5711,9 +5532,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 152;
+UI.at(-1).n = 141;
 UI.at(-1).path = '../components/05-inputs/540-swap-fields/demo.html';
-/* 153. PIN pad */
+/* 142. PIN pad */
 {
 UI.push({
   id: 'pin-pad',
@@ -5766,7 +5587,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 153;
+UI.at(-1).n = 142;
 UI.at(-1).path = '../components/05-inputs/550-pin-pad/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
