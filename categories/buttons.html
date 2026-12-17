@@ -6,7 +6,7 @@
     <title>Buttons · Awesome UI interactions</title>
     <meta
       name="description"
-      content="56 buttons interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="64 buttons interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1486,176 +1486,7 @@ main {
   }
 }
 
-/* 2. Ink ripple */
-.ink-ripple {
-  position: relative;
-  overflow: hidden;
-  border: 0;
-  border-radius: 14px;
-  height: 52px;
-  padding: 0 28px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-}
-.ink-ripple i {
-  position: absolute;
-  border-radius: 50%;
-  background: rgb(255 255 255/0.45);
-  pointer-events: none;
-  translate: -50% -50%;
-  animation: ink-ripple 0.6s ease-out forwards;
-}
-@keyframes ink-ripple {
-  from {
-    width: 0;
-    height: 0;
-    opacity: 1;
-  }
-  to {
-    width: 360px;
-    height: 360px;
-    opacity: 0;
-  }
-}
-
-/* 3. Press depth */
-.press-depth {
-  border: 0;
-  padding: 0;
-  background: #b8160f;
-  border-radius: 16px;
-  padding-bottom: 6px;
-  transition:
-    padding 0.08s,
-    margin 0.08s;
-  margin-top: 0;
-}
-.press-depth span {
-  display: block;
-  background: var(--red);
-  color: #fff;
-  font-weight: 800;
-  font-size: 17px;
-  padding: 14px 30px;
-  border-radius: 16px;
-}
-.press-depth:active,
-.press-depth.pr {
-  padding-bottom: 1px;
-  margin-top: 5px;
-}
-
-/* 4. Jelly press */
-.jelly-press {
-  border: 0;
-  border-radius: 18px;
-  height: 56px;
-  padding: 0 32px;
-  background: var(--amber);
-  color: #1b1400;
-  font-weight: 800;
-  font-size: 17px;
-}
-.jelly-press.go {
-  animation: jelly-press 0.6s linear;
-}
-@keyframes jelly-press {
-  0% {
-    scale: 1 1;
-  }
-  25% {
-    scale: 1.18 0.82;
-  }
-  40% {
-    scale: 0.86 1.12;
-  }
-  55% {
-    scale: 1.08 0.94;
-  }
-  70% {
-    scale: 0.97 1.03;
-  }
-  85% {
-    scale: 1.01 0.99;
-  }
-  100% {
-    scale: 1 1;
-  }
-}
-
-/* 5. Shine sweep */
-.shine-sweep {
-  position: relative;
-  overflow: hidden;
-  border: 0;
-  border-radius: 14px;
-  height: 52px;
-  padding: 0 30px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 700;
-  font-size: 16px;
-}
-.shine-sweep::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  left: -70%;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255/0.45), transparent);
-  transform: skewX(-20deg);
-}
-.shine-sweep:hover::after,
-.shine-sweep:focus-visible::after {
-  left: 130%;
-  transition: left 0.7s ease;
-}
-
-/* 6. Border trace */
-.border-trace {
-  position: relative;
-  border: 0;
-  background: none;
-  height: 52px;
-  padding: 0 28px;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--ink);
-  border-radius: 12px;
-}
-.border-trace svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.border-trace rect {
-  fill: none;
-  stroke-width: 2;
-}
-.border-trace .b {
-  stroke: var(--line);
-}
-.border-trace .t {
-  stroke: var(--blue);
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.6s var(--out);
-}
-.border-trace:hover .t,
-.border-trace:focus-visible .t {
-  stroke-dashoffset: 0;
-}
-.border-trace:focus-visible {
-  outline: 0;
-}
-
-/* 7. Arrow loop */
+/* 2. Arrow loop */
 .arrow-loop {
   border: 0;
   border-radius: 99px;
@@ -1699,163 +1530,7 @@ main {
   }
 }
 
-/* 8. Magnetic button */
-.magnetic-button {
-  border: 0;
-  border-radius: 99px;
-  height: 52px;
-  padding: 0 26px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 600;
-  font-size: 16px;
-  box-shadow: 0 6px 18px rgb(0 0 0/0.22);
-  transition: transform 0.5s var(--spring);
-}
-.magnetic-button span {
-  display: inline-block;
-  transition: transform 0.5s var(--spring);
-}
-.magnetic-button.mv,
-.magnetic-button.mv span {
-  transition: transform 0.12s ease-out;
-}
-
-/* 9. Submit with states */
-.submit-with-states {
-  border: 0;
-  border-radius: 14px;
-  height: 50px;
-  min-width: 170px;
-  padding: 0 22px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 600;
-  font-size: 16px;
-  display: inline-grid;
-  place-items: center;
-  transition:
-    background-color 0.3s,
-    min-width 0.3s var(--out);
-}
-.submit-with-states > * {
-  grid-area: 1/1;
-  transition:
-    opacity 0.2s,
-    scale 0.3s var(--spring);
-}
-.submit-with-states .sp,
-.submit-with-states .ok {
-  opacity: 0;
-  scale: 0.5;
-}
-.submit-with-states .sp {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2.5px solid currentColor;
-  border-right-color: transparent;
-  animation: spin 0.7s linear infinite;
-}
-.submit-with-states.ld .t,
-.submit-with-states.dn .t {
-  opacity: 0;
-  scale: 0.8;
-}
-.submit-with-states.ld .sp {
-  opacity: 1;
-  scale: 1;
-}
-.submit-with-states.dn {
-  background: var(--green);
-  color: #fff;
-}
-.submit-with-states.dn .ok {
-  opacity: 1;
-  scale: 1;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-/* 10. Button to progress */
-.button-to-progress {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 60px;
-}
-.button-to-progress .b {
-  position: relative;
-  border: 0;
-  padding: 0;
-  width: 124px;
-  height: 48px;
-  border-radius: 24px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 600;
-  font-size: 16px;
-  overflow: hidden;
-  transition:
-    width 0.3s var(--out),
-    height 0.3s var(--out),
-    border-radius 0.3s,
-    background-color 0.25s;
-}
-.button-to-progress .b .t {
-  transition: opacity 0.15s;
-  white-space: nowrap;
-}
-.button-to-progress .b .fl {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  background: var(--pri);
-  border-radius: inherit;
-  transition: width 0.18s linear;
-}
-.button-to-progress.run .b {
-  width: 248px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--s3);
-  cursor: default;
-}
-.button-to-progress.run .b .t {
-  opacity: 0;
-}
-.button-to-progress .pc {
-  position: absolute;
-  right: 0;
-  top: 44px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mute);
-  opacity: 0;
-  transition: opacity 0.2s;
-  font-variant-numeric: tabular-nums;
-}
-.button-to-progress.run .pc {
-  opacity: 1;
-  right: calc(50% - 124px);
-}
-.button-to-progress.done .b {
-  width: 150px;
-}
-.button-to-progress.done .t {
-  animation: button-to-progress-f 0.35s ease;
-}
-@keyframes button-to-progress-f {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-/* 11. Hold to confirm */
+/* 3. Hold to confirm */
 .hold-to-confirm {
   position: relative;
   overflow: hidden;
@@ -1919,7 +1594,7 @@ main {
   }
 }
 
-/* 12. Copy feedback */
+/* 4. Copy feedback */
 .copy-feedback {
   position: relative;
 }
@@ -1992,7 +1667,7 @@ main {
   translate: 0 0;
 }
 
-/* 13. Follow state */
+/* 5. Follow state */
 .follow-state {
   border: 0;
   border-radius: 99px;
@@ -2050,7 +1725,7 @@ main {
   opacity: 1;
 }
 
-/* 14. Split button */
+/* 6. Split button */
 .split-button {
   position: relative;
   display: flex;
@@ -2128,235 +1803,7 @@ main {
   visibility: visible;
 }
 
-/* 15. Confetti burst */
-.confetti-burst {
-  position: relative;
-  border: 0;
-  border-radius: 14px;
-  height: 50px;
-  padding: 0 24px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 700;
-  font-size: 16px;
-}
-.confetti-burst-p {
-  position: absolute;
-  width: 8px;
-  height: 12px;
-  border-radius: 2px;
-  pointer-events: none;
-  left: 50%;
-  top: 50%;
-}
-
-/* 16. Gradient drift */
-.gradient-drift {
-  border: 0;
-  border-radius: 14px;
-  height: 52px;
-  padding: 0 28px;
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  background: linear-gradient(110deg, #ff4d6d, #7b5cff, #00b4d8, #ff4d6d);
-  background-size: 300% 100%;
-  background-position: 0 0;
-  transition:
-    background-position 0.9s var(--out),
-    scale 0.2s;
-}
-.gradient-drift:hover,
-.gradient-drift:focus-visible {
-  background-position: 100% 0;
-}
-.gradient-drift:active {
-  scale: 0.97;
-}
-
-/* 17. Wipe fill */
-.wipe-fill {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  background: none;
-  border-radius: 12px;
-  height: 50px;
-  padding: 0 26px;
-  font-weight: 700;
-  font-size: 16px;
-  isolation: isolate;
-  transition: color 0.35s;
-}
-.wipe-fill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--out);
-  z-index: -1;
-}
-.wipe-fill:hover,
-.wipe-fill:focus-visible {
-  color: var(--bg);
-}
-.wipe-fill:hover::before,
-.wipe-fill:focus-visible::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* 18. Direction-aware fill */
-.direction-aware-fill {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid var(--blue);
-  color: var(--blue);
-  background: none;
-  border-radius: 12px;
-  width: 200px;
-  height: 56px;
-  font-weight: 700;
-  font-size: 16px;
-  isolation: isolate;
-  transition: color 0.3s;
-}
-.direction-aware-fill i {
-  position: absolute;
-  inset: 0;
-  background: var(--blue);
-  z-index: -1;
-  transition: translate 0.3s var(--out);
-  translate: var(--fx, -100%) var(--fy, 0);
-}
-.direction-aware-fill.in {
-  color: #fff;
-}
-.direction-aware-fill.in i {
-  translate: 0 0;
-}
-
-/* 19. Outline to solid */
-.outline-to-solid {
-  border: 0;
-  border-radius: 99px;
-  height: 50px;
-  padding: 0 28px;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--green);
-  background: none;
-  box-shadow: inset 0 0 0 2px var(--green);
-  transition:
-    box-shadow 0.4s var(--out),
-    color 0.3s;
-}
-.outline-to-solid:hover,
-.outline-to-solid:focus-visible {
-  box-shadow: inset 0 0 0 30px var(--green);
-  color: #fff;
-}
-
-/* 20. Breathing glow */
-.breathing-glow {
-  border: 0;
-  border-radius: 14px;
-  height: 52px;
-  padding: 0 28px;
-  background: #7b5cff;
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  animation: breathing-glow-b 2.4s ease-in-out infinite;
-}
-.breathing-glow:hover {
-  animation-play-state: paused;
-  box-shadow:
-    0 0 0 6px rgb(123 92 255/0.25),
-    0 8px 30px rgb(123 92 255/0.6);
-}
-@keyframes breathing-glow-b {
-  50% {
-    box-shadow:
-      0 0 0 8px rgb(123 92 255/0.15),
-      0 6px 28px rgb(123 92 255/0.55);
-  }
-}
-
-/* 21. Icon slide-in */
-.icon-slide-in {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  padding: 0 22px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 700;
-  font-size: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  transition:
-    gap 0.3s var(--out),
-    padding 0.3s var(--out);
-}
-.icon-slide-in svg {
-  width: 0;
-  opacity: 0;
-  translate: -8px 0;
-  transition:
-    width 0.3s var(--out),
-    opacity 0.25s,
-    translate 0.3s var(--out);
-}
-.icon-slide-in:hover,
-.icon-slide-in:focus-visible {
-  gap: 10px;
-}
-.icon-slide-in:hover svg,
-.icon-slide-in:focus-visible svg {
-  width: 20px;
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* 22. Label roll */
-.label-roll {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  padding: 0 26px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  overflow: hidden;
-}
-.label-roll span {
-  display: grid;
-  height: 24px;
-  line-height: 24px;
-}
-.label-roll b {
-  grid-area: 1/1;
-  transition: translate 0.35s var(--out);
-  font-weight: 700;
-}
-.label-roll b + b {
-  translate: 0 120%;
-}
-.label-roll:hover b,
-.label-roll:focus-visible b {
-  translate: 0 -120%;
-}
-.label-roll:hover b + b,
-.label-roll:focus-visible b + b {
-  translate: 0 0;
-}
-
-/* 23. Download drop */
+/* 7. Download drop */
 .download-drop {
   position: relative;
   border: 0;
@@ -2416,7 +1863,7 @@ main {
   width: 150px;
 }
 
-/* 24. Add to cart fly */
+/* 8. Add to cart fly */
 .add-to-cart-fly {
   display: flex;
   align-items: center;
@@ -2463,117 +1910,7 @@ main {
   z-index: 40;
 }
 
-/* 25. Button dots */
-.button-dots {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  width: 150px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 700;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-}
-.button-dots .d {
-  display: none;
-  gap: 6px;
-}
-.button-dots .d i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: button-dots-j 0.9s ease-in-out infinite;
-}
-.button-dots .d i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.button-dots .d i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-@keyframes button-dots-j {
-  0%,
-  60%,
-  100% {
-    translate: 0 0;
-    opacity: 0.5;
-  }
-  30% {
-    translate: 0 -6px;
-    opacity: 1;
-  }
-}
-.button-dots.busy .t {
-  display: none;
-}
-.button-dots.busy .d {
-  display: flex;
-}
-.button-dots.ok {
-  background: var(--green);
-  color: #fff;
-}
-
-/* 26. Refuse with a reason */
-.refuse-shake {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.refuse-shake button {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  padding: 0 26px;
-  background: var(--s3);
-  color: var(--mute);
-  font-weight: 700;
-  font-size: 16px;
-  cursor: not-allowed;
-}
-.refuse-shake button.no {
-  animation: refuse-shake-s 0.4s;
-}
-@keyframes refuse-shake-s {
-  20%,
-  60% {
-    translate: -7px 0;
-  }
-  40%,
-  80% {
-    translate: 7px 0;
-  }
-}
-.refuse-shake p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--red);
-  opacity: 0;
-  translate: 0 -6px;
-  transition:
-    opacity 0.2s,
-    translate 0.2s;
-}
-.refuse-shake p.on {
-  opacity: 1;
-  translate: 0 0;
-}
-.refuse-shake label {
-  font-size: 14px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.refuse-shake button.ready {
-  background: var(--pri);
-  color: var(--onpri);
-  cursor: pointer;
-}
-
-/* 27. Resend countdown */
+/* 9. Resend countdown */
 .resend-countdown {
   display: flex;
   flex-direction: column;
@@ -2610,7 +1947,7 @@ main {
   transform: scaleX(0);
 }
 
-/* 28. Click again to confirm */
+/* 10. Click again to confirm */
 .click-again-to-confirm {
   position: relative;
   border: 0;
@@ -2657,7 +1994,7 @@ main {
   }
 }
 
-/* 29. Spinning border */
+/* 11. Spinning border */
 @property --spinning-border-a {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -2709,7 +2046,7 @@ main {
   }
 }
 
-/* 30. Flip to confirm */
+/* 12. Flip to confirm */
 .flip-to-confirm {
   border: 0;
   background: none;
@@ -2752,7 +2089,7 @@ main {
   transform: rotateX(180deg);
 }
 
-/* 31. Round button to pill */
+/* 13. Round button to pill */
 .fab-to-pill {
   border: 0;
   height: 56px;
@@ -2795,115 +2132,7 @@ main {
   rotate: 90deg;
 }
 
-/* 32. Underline from the centre */
-.underline-from-centre {
-  position: relative;
-  border: 0;
-  background: none;
-  padding: 6px 2px;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.underline-from-centre::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--red);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--out);
-}
-.underline-from-centre:hover::after,
-.underline-from-centre:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* 33. Corner brackets */
-.corner-brackets {
-  position: relative;
-  border: 0;
-  background: none;
-  height: 50px;
-  padding: 0 26px;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--ink);
-}
-.corner-brackets i {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--ink);
-  transition:
-    translate 0.3s var(--spring),
-    width 0.3s,
-    height 0.3s;
-}
-.corner-brackets i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-right: 0;
-  border-bottom: 0;
-  translate: -8px -8px;
-}
-.corner-brackets i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-left: 0;
-  border-bottom: 0;
-  translate: 8px -8px;
-}
-.corner-brackets i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-right: 0;
-  border-top: 0;
-  translate: -8px 8px;
-}
-.corner-brackets i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-left: 0;
-  border-top: 0;
-  translate: 8px 8px;
-}
-.corner-brackets:hover i,
-.corner-brackets:focus-visible i {
-  translate: 0 0;
-  width: 18px;
-  height: 18px;
-}
-
-/* 34. Letter wave */
-.letter-wave {
-  border: 0;
-  border-radius: 12px;
-  height: 52px;
-  padding: 0 26px;
-  background: var(--amber);
-  color: #1b1400;
-  font-weight: 800;
-  font-size: 17px;
-}
-.letter-wave span {
-  display: inline-block;
-  white-space: pre;
-}
-.letter-wave:hover span,
-.letter-wave:focus-visible span {
-  animation: letter-wave-w 0.5s var(--out) calc(var(--i) * 35ms);
-}
-@keyframes letter-wave-w {
-  40% {
-    translate: 0 -7px;
-  }
-}
-
-/* 35. Gooey button */
+/* 14. Gooey button */
 .gooey-button {
   position: relative;
   border: 0;
@@ -2949,51 +2178,7 @@ main {
   height: 0;
 }
 
-/* 36. Circle to fill */
-.circle-to-fill {
-  position: relative;
-  border: 0;
-  background: none;
-  height: 52px;
-  padding: 0 24px 0 62px;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--ink);
-  isolation: isolate;
-}
-.circle-to-fill::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 26px;
-  background: var(--green);
-  z-index: -1;
-  transition: width 0.45s var(--out);
-}
-.circle-to-fill svg {
-  position: absolute;
-  left: 14px;
-  top: 14px;
-  color: #fff;
-  transition: translate 0.45s var(--out);
-}
-.circle-to-fill:hover,
-.circle-to-fill:focus-visible {
-  color: #fff;
-}
-.circle-to-fill:hover::before,
-.circle-to-fill:focus-visible::before {
-  width: 100%;
-}
-.circle-to-fill:hover svg,
-.circle-to-fill:focus-visible svg {
-  translate: 4px 0;
-}
-
-/* 37. Share fan-out */
+/* 15. Share fan-out */
 .share-fan-out {
   display: flex;
   align-items: center;
@@ -3038,7 +2223,7 @@ main {
   color: var(--mute);
 }
 
-/* 38. Spin to refresh */
+/* 16. Spin to refresh */
 .spin-refresh {
   display: flex;
   flex-direction: column;
@@ -3057,7 +2242,7 @@ main {
   color: var(--blue);
 }
 
-/* 39. Calling rings */
+/* 17. Calling rings */
 .calling-rings {
   position: relative;
   width: 76px;
@@ -3106,91 +2291,7 @@ main {
   transition: rotate 0.3s;
 }
 
-/* 40. Hard shadow press */
-.hard-shadow-press {
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  height: 52px;
-  padding: 0 26px;
-  background: var(--amber);
-  color: #1b1400;
-  font-weight: 800;
-  font-size: 16px;
-  box-shadow: 5px 5px 0 var(--ink);
-  transition:
-    translate 0.1s,
-    box-shadow 0.1s;
-}
-.hard-shadow-press:hover {
-  translate: -2px -2px;
-  box-shadow: 7px 7px 0 var(--ink);
-}
-.hard-shadow-press:active {
-  translate: 5px 5px;
-  box-shadow: 0 0 0 var(--ink);
-}
-
-/* 41. Keycap */
-.keycap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  color: var(--mute);
-}
-.keycap button {
-  width: 64px;
-  height: 64px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: linear-gradient(var(--s1), var(--s2));
-  font-weight: 800;
-  font-size: 22px;
-  color: var(--ink);
-  box-shadow:
-    0 5px 0 var(--s3),
-    0 6px 10px rgb(0 0 0/0.15);
-  transition:
-    translate 0.08s,
-    box-shadow 0.08s;
-}
-.keycap button.dn {
-  translate: 0 4px;
-  box-shadow:
-    0 1px 0 var(--s3),
-    0 2px 4px rgb(0 0 0/0.15);
-}
-.keycap b {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 42. Striped busy state */
-.striped-busy {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  width: 190px;
-  font-weight: 700;
-  font-size: 16px;
-  color: #fff;
-  background: var(--blue);
-  transition: background-color 0.3s;
-}
-.striped-busy.busy {
-  background: repeating-linear-gradient(-45deg, var(--blue) 0 12px, #3d7dff 12px 24px);
-  background-size: 34px 34px;
-  animation: striped-busy-m 0.6s linear infinite;
-  cursor: progress;
-}
-@keyframes striped-busy-m {
-  to {
-    background-position: 34px 0;
-  }
-}
-
-/* 43. Lock to tick */
+/* 18. Lock to tick */
 .lock-to-tick {
   border: 0;
   border-radius: 14px;
@@ -3239,7 +2340,7 @@ main {
   width: 160px;
 }
 
-/* 44. Star with count */
+/* 19. Star with count */
 .star-with-count {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -3288,106 +2389,7 @@ main {
   }
 }
 
-/* 45. Rubber band */
-.rubber-band {
-  border: 0;
-  border-radius: 14px;
-  height: 52px;
-  padding: 0 26px;
-  background: var(--red);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  touch-action: none;
-  cursor: grab;
-  will-change: transform;
-}
-.rubber-band.dr {
-  cursor: grabbing;
-}
-
-/* 46. Echo shadow */
-.echo-shadow {
-  border: 0;
-  background: none;
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  padding: 6px 10px;
-  text-shadow:
-    0 0 0 var(--red),
-    0 0 0 var(--blue),
-    0 0 0 var(--amber);
-  transition: text-shadow 0.35s var(--out);
-}
-.echo-shadow:hover,
-.echo-shadow:focus-visible {
-  text-shadow:
-    3px 3px 0 var(--red),
-    6px 6px 0 var(--blue),
-    9px 9px 0 var(--amber);
-}
-
-/* 47. Split reveal */
-.split-reveal {
-  position: relative;
-  border: 0;
-  background: none;
-  padding: 0;
-  width: 180px;
-  height: 54px;
-  font-weight: 700;
-  font-size: 16px;
-  color: #fff;
-}
-.split-reveal .h {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: var(--pri);
-  color: var(--onpri);
-  overflow: hidden;
-  transition: translate 0.35s var(--out);
-}
-.split-reveal .h:first-child {
-  left: 0;
-  border-radius: 14px 0 0 14px;
-}
-.split-reveal .h:last-child {
-  right: 0;
-  border-radius: 0 14px 14px 0;
-}
-.split-reveal .h span {
-  position: absolute;
-  top: 0;
-  width: 180px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-}
-.split-reveal .h:last-child span {
-  right: 0;
-}
-.split-reveal .u {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  background: var(--green);
-  display: grid;
-  place-items: center;
-}
-.split-reveal:hover .h:first-child,
-.split-reveal:focus-visible .h:first-child {
-  translate: -30% 0;
-}
-.split-reveal:hover .h:last-child,
-.split-reveal:focus-visible .h:last-child {
-  translate: 30% 0;
-}
-
-/* 48. Button to field */
+/* 20. Button to field */
 .button-to-field {
   position: relative;
   height: 52px;
@@ -3455,7 +2457,7 @@ main {
   opacity: 0;
 }
 
-/* 49. Orbiting label */
+/* 21. Orbiting label */
 .orbiting-label {
   position: relative;
   width: 120px;
@@ -3493,7 +2495,7 @@ main {
   scale: 1.12;
 }
 
-/* 50. Glitch label */
+/* 22. Glitch label */
 .glitch-label {
   position: relative;
   border: 0;
@@ -3546,92 +2548,7 @@ main {
   }
 }
 
-/* 51. Nudge wiggle */
-.nudge-wiggle {
-  border: 0;
-  border-radius: 12px;
-  height: 50px;
-  padding: 0 24px;
-  background: var(--pri);
-  color: var(--onpri);
-  font-weight: 700;
-  font-size: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.nudge-wiggle.w {
-  animation: nudge-wiggle-w 0.7s;
-}
-@keyframes nudge-wiggle-w {
-  15% {
-    rotate: -6deg;
-  }
-  30% {
-    rotate: 5deg;
-  }
-  45% {
-    rotate: -4deg;
-  }
-  60% {
-    rotate: 2deg;
-  }
-  75% {
-    rotate: 0;
-  }
-}
-.nudge-wiggle.done {
-  background: var(--s2);
-  color: var(--ink);
-}
-
-/* 52. Wave fill */
-.wave-fill {
-  position: relative;
-  border: 2px solid var(--blue);
-  border-radius: 14px;
-  height: 54px;
-  width: 190px;
-  background: none;
-  color: var(--blue);
-  font-weight: 800;
-  font-size: 16px;
-  overflow: hidden;
-  isolation: isolate;
-  transition: color 0.3s 0.1s;
-}
-.wave-fill svg {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 200%;
-  height: 150%;
-  translate: 0 100%;
-  z-index: -1;
-  transition: translate 0.7s var(--out);
-}
-.wave-fill path {
-  fill: var(--blue);
-}
-.wave-fill:hover,
-.wave-fill:focus-visible {
-  color: #fff;
-}
-.wave-fill:hover svg,
-.wave-fill:focus-visible svg {
-  translate: 0 10%;
-  animation: wave-fill-m 1.4s linear infinite;
-}
-@keyframes wave-fill-m {
-  from {
-    left: 0;
-  }
-  to {
-    left: -100%;
-  }
-}
-
-/* 53. Dog-ear */
+/* 23. Dog-ear */
 .dog-ear {
   position: relative;
   border: 0;
@@ -3668,24 +2585,7 @@ main {
   height: 22px;
 }
 
-/* 54. Press tilt */
-.press-tilt {
-  border: 0;
-  border-radius: 16px;
-  width: 200px;
-  height: 64px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  transition: transform 0.35s var(--spring);
-  transform: perspective(500px);
-}
-.press-tilt.dn {
-  transition-duration: 0.1s;
-}
-
-/* 55. Spotlight group */
+/* 24. Spotlight group */
 .spotlight-group {
   display: flex;
   gap: 8px;
@@ -3715,7 +2615,7 @@ main {
   color: var(--onpri);
 }
 
-/* 56. Busy icon button */
+/* 25. Busy icon button */
 .icon-busy {
   display: flex;
   gap: 10px;
@@ -3749,7 +2649,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Buttons</h1>
       <p class="lede">
-        Numbers 1 to 56. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 1 to 25. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -4172,7 +3072,7 @@ const lookDefaults = (el, looks = {}) =>
 UI.push({
   id: 'button',
   title: 'Button',
-  desc: 'One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state below, then try each of its looks.',
+  desc: 'One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state above it, then try each of its looks.',
   states: ['hover', 'focus', 'press', 'loading', 'success', 'error', 'disabled', 'enter', 'leave'],
   looks: {
     hover: [
@@ -4274,103 +3174,7 @@ UI.push({
 }
 UI.at(-1).n = 1;
 UI.at(-1).path = '../components/01-buttons/000-button/demo.html';
-/* 2. Ink ripple */
-{
-UI.push({
-  id: 'ink-ripple',
-  title: 'Ink ripple',
-  desc: 'A circle of light spreads from exactly where you click.',
-  html: `<button class="ink-ripple">Click anywhere on me</button>`,
-  init(r) {
-    const b = q(r, '.ink-ripple');
-    b.addEventListener('pointerdown', (e) => {
-      const o = b.getBoundingClientRect(),
-        i = document.createElement('i');
-      i.style.left = e.clientX - o.left + 'px';
-      i.style.top = e.clientY - o.top + 'px';
-      b.append(i);
-      i.addEventListener('animationend', () => i.remove());
-      later(800, () => i.remove());
-    });
-  },
-});
-
-}
-UI.at(-1).n = 2;
-UI.at(-1).path = '../components/01-buttons/010-ink-ripple/demo.html';
-/* 3. Press depth */
-{
-UI.push({
-  id: 'press-depth',
-  title: 'Press depth',
-  desc: 'A chunky button that sinks into its base while you press it.',
-  html: `<button class="press-depth"><span>Press me</span></button>`,
-  init(r) {
-    const b = q(r, '.press-depth');
-    b.addEventListener('keydown', (e) => {
-      if (e.key == ' ' || e.key == 'Enter') b.classList.add('pr');
-    });
-    b.addEventListener('keyup', () => b.classList.remove('pr'));
-    b.addEventListener('blur', () => b.classList.remove('pr'));
-  },
-});
-
-}
-UI.at(-1).n = 3;
-UI.at(-1).path = '../components/01-buttons/020-press-depth/demo.html';
-/* 4. Jelly press */
-{
-UI.push({
-  id: 'jelly-press',
-  title: 'Jelly press',
-  desc: 'The button squashes and wobbles like jelly when clicked.',
-  html: `<button class="jelly-press">Boing</button>`,
-  init(r) {
-    const b = q(r, '.jelly-press');
-    b.onclick = () => replay(b, 'go');
-  },
-});
-
-}
-UI.at(-1).n = 4;
-UI.at(-1).path = '../components/01-buttons/030-jelly-press/demo.html';
-/* 5. Shine sweep */
-{
-UI.push({
-  id: 'shine-sweep',
-  title: 'Shine sweep',
-  desc: 'Hover or focus and a streak of light crosses the button.',
-  html: `<button class="shine-sweep">Upgrade plan</button>`,
-});
-
-}
-UI.at(-1).n = 5;
-UI.at(-1).path = '../components/01-buttons/040-shine-sweep/demo.html';
-/* 6. Border trace */
-{
-UI.push({
-  id: 'border-trace',
-  title: 'Border trace',
-  desc: 'A blue line runs around the edge of the button on hover.',
-  html: `<button class="border-trace"><svg aria-hidden="true"><rect class="b" x="1" y="1" rx="12"/><rect class="t" x="1" y="1" rx="12" pathLength="1"/></svg>View details</button>`,
-  init(r) {
-    const b = q(r, '.border-trace'),
-      rs = qa(r, 'rect');
-    const fit = () =>
-      rs.forEach((x) => {
-        x.setAttribute('width', Math.max(b.offsetWidth - 2, 0));
-        x.setAttribute('height', Math.max(b.offsetHeight - 2, 0));
-      });
-    const ro29 = new ResizeObserver(fit);
-    ro29.observe(b);
-    fit();
-  },
-});
-
-}
-UI.at(-1).n = 6;
-UI.at(-1).path = '../components/01-buttons/050-border-trace/demo.html';
-/* 7. Arrow loop */
+/* 2. Arrow loop */
 {
 UI.push({
   id: 'arrow-loop',
@@ -4380,126 +3184,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 7;
+UI.at(-1).n = 2;
 UI.at(-1).path = '../components/01-buttons/060-arrow-loop/demo.html';
-/* 8. Magnetic button */
-{
-UI.push({
-  id: 'magnetic-button',
-  title: 'Magnetic button',
-  desc: 'Bring the cursor close and the button leans towards it, label first.',
-  html: `<button class="magnetic-button"><span>Get started →</span></button>`,
-  init(r) {
-    const b = q(r, '.magnetic-button'),
-      s = q(r, 'span'),
-      R = 110;
-    r.addEventListener('pointermove', (e) => {
-      const o = b.getBoundingClientRect(),
-        dx = e.clientX - (o.left + o.width / 2),
-        dy = e.clientY - (o.top + o.height / 2),
-        d = Math.hypot(dx, dy);
-      if (d > R + o.width / 2) {
-        reset();
-        return;
-      }
-      b.classList.add('mv');
-      b.style.transform = `translate(${dx * 0.14}px,${dy * 0.18}px)`;
-      s.style.transform = `translate(${dx * 0.1}px,${dy * 0.12}px)`;
-    });
-    const reset = () => {
-      b.classList.remove('mv');
-      b.style.transform = '';
-      s.style.transform = '';
-    };
-    r.addEventListener('pointerleave', reset);
-  },
-});
-
-}
-UI.at(-1).n = 8;
-UI.at(-1).path = '../components/01-buttons/070-magnetic-button/demo.html';
-/* 9. Submit with states */
-{
-UI.push({
-  id: 'submit-with-states',
-  title: 'Submit with states',
-  desc: 'Label, then spinner, then a green tick, all inside one button.',
-  html: `<button class="submit-with-states"><span class="t">Save changes</span><span class="sp"></span><span class="ok">${ic('check', 18, 3)}Saved</span></button>`,
-  init(r) {
-    const b = q(r, '.submit-with-states');
-    let busy = 0;
-    b.onclick = () => {
-      if (busy) return;
-      busy = 1;
-      b.classList.add('ld');
-      b.setAttribute('aria-busy', 'true');
-      later(1200, () => {
-        b.classList.replace('ld', 'dn');
-        b.removeAttribute('aria-busy');
-        later(1500, () => {
-          b.classList.remove('dn');
-          busy = 0;
-        });
-      });
-    };
-  },
-});
-
-}
-UI.at(-1).n = 9;
-UI.at(-1).path = '../components/01-buttons/080-submit-with-states/demo.html';
-/* 10. Button to progress */
-{
-UI.push({
-  id: 'button-to-progress',
-  title: 'Button to progress',
-  desc: 'The button flattens into a progress track, fills, then becomes the next action.',
-  html: `<div class="button-to-progress"><button class="b"><span class="fl"></span><span class="t">Upload ↑</span></button><span class="pc">0%</span></div>`,
-  init(r) {
-    const w = q(r, '.button-to-progress'),
-      b = q(r, '.b'),
-      t = q(r, '.t'),
-      fl = q(r, '.fl'),
-      pc = q(r, '.pc');
-    let st = 0;
-    b.onclick = () => {
-      if (st == 1) return;
-      if (st == 2) {
-        st = 0;
-        w.className = 'button-to-progress';
-        t.textContent = 'Upload ↑';
-        return;
-      }
-      st = 1;
-      w.classList.add('run');
-      b.setAttribute('aria-label', 'Uploading');
-      let p = 0;
-      fl.style.width = '0';
-      pc.textContent = '0%';
-      const step = () => {
-        p = Math.min(100, p + (Math.random() * 22 + 4));
-        fl.style.width = p + '%';
-        pc.textContent = Math.round(p) + '%';
-        if (p < 100) later(Math.random() * 180 + 80, step);
-        else
-          later(300, () => {
-            st = 2;
-            w.classList.remove('run');
-            w.classList.add('done');
-            fl.style.width = '0';
-            t.textContent = 'Open file ↗';
-            b.removeAttribute('aria-label');
-          });
-      };
-      later(320, step);
-    };
-  },
-});
-
-}
-UI.at(-1).n = 10;
-UI.at(-1).path = '../components/01-buttons/090-button-to-progress/demo.html';
-/* 11. Hold to confirm */
+/* 3. Hold to confirm */
 {
 UI.push({
   id: 'hold-to-confirm',
@@ -4572,9 +3259,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 11;
+UI.at(-1).n = 3;
 UI.at(-1).path = '../components/01-buttons/100-hold-to-confirm/demo.html';
-/* 12. Copy feedback */
+/* 4. Copy feedback */
 {
 UI.push({
   id: 'copy-feedback',
@@ -4598,9 +3285,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 12;
+UI.at(-1).n = 4;
 UI.at(-1).path = '../components/01-buttons/110-copy-feedback/demo.html';
-/* 13. Follow state */
+/* 5. Follow state */
 {
 UI.push({
   id: 'follow-state',
@@ -4623,9 +3310,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 13;
+UI.at(-1).n = 5;
 UI.at(-1).path = '../components/01-buttons/120-follow-state/demo.html';
-/* 14. Split button */
+/* 6. Split button */
 {
 UI.push({
   id: 'split-button',
@@ -4675,174 +3362,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 14;
+UI.at(-1).n = 6;
 UI.at(-1).path = '../components/01-buttons/130-split-button/demo.html';
-/* 15. Confetti burst */
-{
-UI.push({
-  id: 'confetti-burst',
-  title: 'Confetti burst',
-  desc: 'A small burst of paper flies out of the button and falls away.',
-  html: `<button class="confetti-burst">Celebrate</button>`,
-  init(r) {
-    const b = q(r, '.confetti-burst'),
-      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a', '#ff5ca8'];
-    b.onclick = () => {
-      if (RM) return;
-      for (let k = 0; k < 26; k++) {
-        const p = document.createElement('i');
-        p.className = 'confetti-burst-p';
-        p.style.background = C[k % 5];
-        b.append(p);
-        const a = Math.random() * Math.PI * 2,
-          v = 60 + Math.random() * 80,
-          x = Math.cos(a) * v,
-          y = Math.sin(a) * v - 40;
-        if (!p.animate) {
-          p.remove();
-          continue;
-        }
-        const an = p.animate(
-          [
-            { transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 },
-            {
-              transform: `translate(${x}px,${y}px) rotate(${Math.random() * 540}deg)`,
-              opacity: 1,
-              offset: 0.55,
-            },
-            {
-              transform: `translate(${x * 1.2}px,${y + 90}px) rotate(${Math.random() * 720}deg)`,
-              opacity: 0,
-            },
-          ],
-          { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' },
-        );
-        an.onfinish = () => p.remove();
-      }
-    };
-  },
-});
-
-}
-UI.at(-1).n = 15;
-UI.at(-1).path = '../components/01-buttons/140-confetti-burst/demo.html';
-/* 16. Gradient drift */
-{
-UI.push({
-  id: 'gradient-drift',
-  title: 'Gradient drift',
-  desc: 'Hover and the colours inside the button slowly slide across to a new blend.',
-  html: `<button class="gradient-drift">Start free trial</button>`,
-});
-
-}
-UI.at(-1).n = 16;
-UI.at(-1).path = '../components/01-buttons/150-gradient-drift/demo.html';
-/* 17. Wipe fill */
-{
-UI.push({
-  id: 'wipe-fill',
-  title: 'Wipe fill',
-  desc: 'Colour wipes in from the left on hover and leaves to the right when you move away.',
-  html: `<button class="wipe-fill">View pricing</button>`,
-});
-
-}
-UI.at(-1).n = 17;
-UI.at(-1).path = '../components/01-buttons/160-wipe-fill/demo.html';
-/* 18. Direction-aware fill */
-{
-UI.push({
-  id: 'direction-aware-fill',
-  title: 'Direction-aware fill',
-  desc: 'The fill slides in from whichever side your pointer entered, and leaves the same way.',
-  html: `<button class="direction-aware-fill"><i></i>Enter from any side</button>`,
-  init(r) {
-    const b = q(r, '.direction-aware-fill'),
-      f = q(b, 'i');
-    const side = (e) => {
-      const o = b.getBoundingClientRect(),
-        x = (e.clientX - o.left) / o.width - 0.5,
-        y = (e.clientY - o.top) / o.height - 0.5;
-      return Math.abs(x) > Math.abs(y)
-        ? [x < 0 ? '-100%' : '100%', '0']
-        : ['0', y < 0 ? '-100%' : '100%'];
-    };
-    const put = ([x, y]) => {
-      b.style.setProperty('--fx', x);
-      b.style.setProperty('--fy', y);
-    };
-    b.addEventListener('pointerenter', (e) => {
-      f.style.transition = 'none';
-      put(side(e));
-      void f.offsetWidth;
-      f.style.transition = '';
-      b.classList.add('in');
-    });
-    b.addEventListener('pointerleave', (e) => {
-      put(side(e));
-      b.classList.remove('in');
-    });
-    b.addEventListener('focus', () => {
-      put(['-100%', '0']);
-      b.classList.add('in');
-    });
-    b.addEventListener('blur', () => b.classList.remove('in'));
-  },
-});
-
-}
-UI.at(-1).n = 18;
-UI.at(-1).path = '../components/01-buttons/170-direction-aware-fill/demo.html';
-/* 19. Outline to solid */
-{
-UI.push({
-  id: 'outline-to-solid',
-  title: 'Outline to solid',
-  desc: 'The thin outline thickens inwards until the whole button is filled.',
-  html: `<button class="outline-to-solid">Join the waitlist</button>`,
-});
-
-}
-UI.at(-1).n = 19;
-UI.at(-1).path = '../components/01-buttons/180-outline-to-solid/demo.html';
-/* 20. Breathing glow */
-{
-UI.push({
-  id: 'breathing-glow',
-  title: 'Breathing glow',
-  desc: 'A soft glow swells and fades around the main call to action, and holds still on hover.',
-  html: `<button class="breathing-glow">Upgrade now</button>`,
-});
-
-}
-UI.at(-1).n = 20;
-UI.at(-1).path = '../components/01-buttons/190-breathing-glow/demo.html';
-/* 21. Icon slide-in */
-{
-UI.push({
-  id: 'icon-slide-in',
-  title: 'Icon slide-in',
-  desc: 'The label makes room and an arrow slides in beside it on hover.',
-  html: `<button class="icon-slide-in">Continue${ic('arR', 20, 2.4)}</button>`,
-});
-
-}
-UI.at(-1).n = 21;
-UI.at(-1).path = '../components/01-buttons/200-icon-slide-in/demo.html';
-/* 22. Label roll */
-{
-UI.push({
-  id: 'label-roll',
-  title: 'Label roll',
-  desc: 'The label rolls up and a second line rolls in from below on hover.',
-  html: `<button class="label-roll"><span><b>Book a demo</b><b aria-hidden="true">Pick a time →</b></span></button>`,
-});
-
-}
-UI.at(-1).n = 22;
-UI.at(-1).path = '../components/01-buttons/210-label-roll/demo.html';
-/* 23. Download drop */
+/* 7. Download drop */
 {
 UI.push({
   id: 'download-drop',
@@ -4884,9 +3406,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 23;
+UI.at(-1).n = 7;
 UI.at(-1).path = '../components/01-buttons/220-download-drop/demo.html';
-/* 24. Add to cart fly */
+/* 8. Add to cart fly */
 {
 UI.push({
   id: 'add-to-cart-fly',
@@ -4938,71 +3460,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 24;
+UI.at(-1).n = 8;
 UI.at(-1).path = '../components/01-buttons/230-add-to-cart-fly/demo.html';
-/* 25. Button dots */
-{
-UI.push({
-  id: 'button-dots',
-  title: 'Button dots',
-  desc: 'While saving, the label gives way to three hopping dots, then says Saved.',
-  html: `<button class="button-dots"><span class="t">Save changes</span><span class="d" aria-label="Saving"><i></i><i></i><i></i></span></button>`,
-  init(r) {
-    const b = q(r, '.button-dots'),
-      t = q(b, '.t');
-    b.onclick = () => {
-      if (b.classList.contains('busy')) return;
-      b.classList.add('busy');
-      b.setAttribute('aria-busy', 'true');
-      later(1400, () => {
-        b.classList.remove('busy');
-        b.removeAttribute('aria-busy');
-        b.classList.add('ok');
-        t.textContent = 'Saved';
-        later(1500, () => {
-          b.classList.remove('ok');
-          t.textContent = 'Save changes';
-        });
-      });
-    };
-  },
-});
-
-}
-UI.at(-1).n = 25;
-UI.at(-1).path = '../components/01-buttons/240-button-dots/demo.html';
-/* 26. Refuse with a reason */
-{
-UI.push({
-  id: 'refuse-shake',
-  title: 'Refuse with a reason',
-  desc: 'Clicking a button that is not ready shakes it and says what is missing.',
-  html: `<div class="refuse-shake"><label><input type="checkbox"> I have read the summary</label><button aria-disabled="true">Publish</button><p aria-live="polite">Tick the box first</p></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      c = q(r, 'input'),
-      p = q(r, 'p');
-    c.onchange = () => {
-      b.classList.toggle('ready', c.checked);
-      b.setAttribute('aria-disabled', !c.checked);
-      p.classList.remove('on');
-      b.textContent = 'Publish';
-    };
-    b.onclick = () => {
-      if (!c.checked) {
-        replay(b, 'no');
-        p.classList.add('on');
-        return;
-      }
-      b.textContent = 'Published';
-    };
-  },
-});
-
-}
-UI.at(-1).n = 26;
-UI.at(-1).path = '../components/01-buttons/250-refuse-shake/demo.html';
-/* 27. Resend countdown */
+/* 9. Resend countdown */
 {
 UI.push({
   id: 'resend-countdown',
@@ -5040,9 +3500,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 27;
+UI.at(-1).n = 9;
 UI.at(-1).path = '../components/01-buttons/260-resend-countdown/demo.html';
-/* 28. Click again to confirm */
+/* 10. Click again to confirm */
 {
 UI.push({
   id: 'click-again-to-confirm',
@@ -5079,9 +3539,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 28;
+UI.at(-1).n = 10;
 UI.at(-1).path = '../components/01-buttons/270-click-again-to-confirm/demo.html';
-/* 29. Spinning border */
+/* 11. Spinning border */
 {
 UI.push({
   id: 'spinning-border',
@@ -5091,9 +3551,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 29;
+UI.at(-1).n = 11;
 UI.at(-1).path = '../components/01-buttons/280-spinning-border/demo.html';
-/* 30. Flip to confirm */
+/* 12. Flip to confirm */
 {
 UI.push({
   id: 'flip-to-confirm',
@@ -5107,9 +3567,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 30;
+UI.at(-1).n = 12;
 UI.at(-1).path = '../components/01-buttons/290-flip-to-confirm/demo.html';
-/* 31. Round button to pill */
+/* 13. Round button to pill */
 {
 UI.push({
   id: 'fab-to-pill',
@@ -5119,45 +3579,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 31;
+UI.at(-1).n = 13;
 UI.at(-1).path = '../components/01-buttons/300-fab-to-pill/demo.html';
-/* 32. Underline from the centre */
-{
-UI.push({
-  id: 'underline-from-centre',
-  title: 'Underline from the centre',
-  desc: 'A text button whose underline grows out from the middle on hover.',
-  html: `<div class="row"><button class="underline-from-centre">Read the docs</button><button class="underline-from-centre">Changelog</button></div>`,
-});
-
-}
-UI.at(-1).n = 32;
-UI.at(-1).path = '../components/01-buttons/310-underline-from-centre/demo.html';
-/* 33. Corner brackets */
-{
-UI.push({
-  id: 'corner-brackets',
-  title: 'Corner brackets',
-  desc: 'Four corner marks close in around the label like a camera finding focus.',
-  html: `<button class="corner-brackets"><i></i><i></i><i></i><i></i>Take a photo</button>`,
-});
-
-}
-UI.at(-1).n = 33;
-UI.at(-1).path = '../components/01-buttons/320-corner-brackets/demo.html';
-/* 34. Letter wave */
-{
-UI.push({
-  id: 'letter-wave',
-  title: 'Letter wave',
-  desc: 'Each letter of the label hops in turn, like a ripple running through the word.',
-  html: `<button class="letter-wave" aria-label="Let's go">${[..."Let's go!"].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('')}</button>`,
-});
-
-}
-UI.at(-1).n = 34;
-UI.at(-1).path = '../components/01-buttons/330-letter-wave/demo.html';
-/* 35. Gooey button */
+/* 14. Gooey button */
 {
 UI.push({
   id: 'gooey-button',
@@ -5167,21 +3591,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 35;
+UI.at(-1).n = 14;
 UI.at(-1).path = '../components/01-buttons/340-gooey-button/demo.html';
-/* 36. Circle to fill */
-{
-UI.push({
-  id: 'circle-to-fill',
-  title: 'Circle to fill',
-  desc: 'A round icon badge grows sideways until it covers the whole label.',
-  html: `<button class="circle-to-fill">${ic('arR', 24, 2.4)}Get started</button>`,
-});
-
-}
-UI.at(-1).n = 36;
-UI.at(-1).path = '../components/01-buttons/350-circle-to-fill/demo.html';
-/* 37. Share fan-out */
+/* 15. Share fan-out */
 {
 UI.push({
   id: 'share-fan-out',
@@ -5221,9 +3633,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 37;
+UI.at(-1).n = 15;
 UI.at(-1).path = '../components/01-buttons/360-share-fan-out/demo.html';
-/* 38. Spin to refresh */
+/* 16. Spin to refresh */
 {
 UI.push({
   id: 'spin-refresh',
@@ -5248,9 +3660,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 38;
+UI.at(-1).n = 16;
 UI.at(-1).path = '../components/01-buttons/370-spin-refresh/demo.html';
-/* 39. Calling rings */
+/* 17. Calling rings */
 {
 UI.push({
   id: 'calling-rings',
@@ -5280,92 +3692,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 39;
+UI.at(-1).n = 17;
 UI.at(-1).path = '../components/01-buttons/380-calling-rings/demo.html';
-/* 40. Hard shadow press */
-{
-UI.push({
-  id: 'hard-shadow-press',
-  title: 'Hard shadow press',
-  desc: 'A flat button with a solid offset shadow that it slides into when pressed.',
-  html: `<button class="hard-shadow-press">Ship it</button>`,
-});
-
-}
-UI.at(-1).n = 40;
-UI.at(-1).path = '../components/01-buttons/390-hard-shadow-press/demo.html';
-/* 41. Keycap */
-{
-UI.push({
-  id: 'keycap',
-  title: 'Keycap',
-  desc: 'A button that looks like a keyboard key and presses down when you hit K or click it.',
-  html: `<div class="keycap"><button aria-keyshortcuts="k">K</button><span>Press <kbd>K</kbd> or click. Count: <b aria-live="polite">0</b></span></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      c = q(r, 'b');
-    let n = 0;
-    const dn = () => b.classList.add('dn'),
-      up = () => {
-        if (!b.classList.contains('dn')) return;
-        b.classList.remove('dn');
-        c.textContent = ++n;
-      };
-    b.addEventListener('pointerdown', dn);
-    b.addEventListener('pointerup', up);
-    b.addEventListener('pointerleave', () => b.classList.remove('dn'));
-    const card = r.closest('.card') || document.body;
-    document.addEventListener('keydown', (e) => {
-      if (
-        e.key.toLowerCase() == 'k' &&
-        !e.repeat &&
-        !/INPUT|TEXTAREA/.test(document.activeElement.tagName) &&
-        (card.classList.contains('on') || !r.closest('.card'))
-      )
-        dn();
-    });
-    document.addEventListener('keyup', (e) => {
-      if (e.key.toLowerCase() == 'k') up();
-    });
-    b.addEventListener('click', (e) => {
-      if (e.detail === 0) {
-        n++;
-        c.textContent = n;
-      }
-    });
-  },
-});
-
-}
-UI.at(-1).n = 41;
-UI.at(-1).path = '../components/01-buttons/400-keycap/demo.html';
-/* 42. Striped busy state */
-{
-UI.push({
-  id: 'striped-busy',
-  title: 'Striped busy state',
-  desc: 'Diagonal stripes march across the button while the work runs.',
-  html: `<button class="striped-busy">Run report</button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => {
-      if (b.classList.contains('busy')) return;
-      b.classList.add('busy');
-      b.textContent = 'Running…';
-      b.setAttribute('aria-busy', 'true');
-      later(2200, () => {
-        b.classList.remove('busy');
-        b.removeAttribute('aria-busy');
-        b.textContent = 'Run again';
-      });
-    };
-  },
-});
-
-}
-UI.at(-1).n = 42;
-UI.at(-1).path = '../components/01-buttons/410-striped-busy/demo.html';
-/* 43. Lock to tick */
+/* 18. Lock to tick */
 {
 UI.push({
   id: 'lock-to-tick',
@@ -5403,9 +3732,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 43;
+UI.at(-1).n = 18;
 UI.at(-1).path = '../components/01-buttons/420-lock-to-tick/demo.html';
-/* 44. Star with count */
+/* 19. Star with count */
 {
 UI.push({
   id: 'star-with-count',
@@ -5428,92 +3757,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 44;
+UI.at(-1).n = 19;
 UI.at(-1).path = '../components/01-buttons/430-star-with-count/demo.html';
-/* 45. Rubber band */
-{
-UI.push({
-  id: 'rubber-band',
-  title: 'Rubber band',
-  desc: 'Pull the button and it stretches after your pointer, then snaps back with a wobble.',
-  html: `<button class="rubber-band">Pull me</button><p class="hint">Drag in any direction</p>`,
-  init(r) {
-    const b = q(r, '.rubber-band');
-    let x0,
-      y0,
-      dx = 0,
-      dy = 0,
-      raf;
-    const put = (x, y) => {
-      const d = Math.hypot(x, y),
-        k = d ? Math.min(d, 140) / d : 0,
-        s = 1 + Math.min(d, 140) / 500,
-        a = Math.atan2(y, x);
-      b.style.transform = `translate(${x * k * 0.6}px,${y * k * 0.6}px) rotate(${a}rad) scaleX(${s}) scaleY(${1 / s}) rotate(${-a}rad)`;
-    };
-    drag(b, {
-      down: (e) => {
-        cancelAnimationFrame(raf);
-        x0 = e.clientX;
-        y0 = e.clientY;
-        b.classList.add('dr');
-      },
-      move: (e) => {
-        dx = e.clientX - x0;
-        dy = e.clientY - y0;
-        put(dx, dy);
-      },
-      up: () => {
-        b.classList.remove('dr');
-        if (RM) {
-          b.style.transform = '';
-          return;
-        }
-        let vx = 0,
-          vy = 0;
-        const step = () => {
-          vx = (vx - dx * 0.18) * 0.78;
-          vy = (vy - dy * 0.18) * 0.78;
-          dx += vx;
-          dy += vy;
-          put(dx, dy);
-          if (Math.hypot(dx, dy, vx, vy) > 0.3) raf = requestAnimationFrame(step);
-          else b.style.transform = '';
-        };
-        step();
-      },
-    });
-  },
-});
-
-}
-UI.at(-1).n = 45;
-UI.at(-1).path = '../components/01-buttons/440-rubber-band/demo.html';
-/* 46. Echo shadow */
-{
-UI.push({
-  id: 'echo-shadow',
-  title: 'Echo shadow',
-  desc: 'Coloured copies of the label slide out behind it, one after another.',
-  html: `<button class="echo-shadow">PLAY</button>`,
-});
-
-}
-UI.at(-1).n = 46;
-UI.at(-1).path = '../components/01-buttons/450-echo-shadow/demo.html';
-/* 47. Split reveal */
-{
-UI.push({
-  id: 'split-reveal',
-  title: 'Split reveal',
-  desc: 'The button parts down the middle like doors to show an icon behind it.',
-  html: `<button class="split-reveal" aria-label="Open the vault"><span class="u">${ic('lock', 22)}</span><span class="h"><span>Open the vault</span></span><span class="h"><span>Open the vault</span></span></button>`,
-});
-
-}
-UI.at(-1).n = 47;
-UI.at(-1).path = '../components/01-buttons/460-split-reveal/demo.html';
-/* 48. Button to field */
+/* 20. Button to field */
 {
 UI.push({
   id: 'button-to-field',
@@ -5554,9 +3800,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 48;
+UI.at(-1).n = 20;
 UI.at(-1).path = '../components/01-buttons/470-button-to-field/demo.html';
-/* 49. Orbiting label */
+/* 21. Orbiting label */
 {
 UI.push({
   id: 'orbiting-label',
@@ -5566,9 +3812,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 49;
+UI.at(-1).n = 21;
 UI.at(-1).path = '../components/01-buttons/480-orbiting-label/demo.html';
-/* 50. Glitch label */
+/* 22. Glitch label */
 {
 UI.push({
   id: 'glitch-label',
@@ -5578,57 +3824,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 50;
+UI.at(-1).n = 22;
 UI.at(-1).path = '../components/01-buttons/490-glitch-label/demo.html';
-/* 51. Nudge wiggle */
-{
-UI.push({
-  id: 'nudge-wiggle',
-  title: 'Nudge wiggle',
-  desc: 'An unfinished step wiggles every few seconds to catch your eye, and stops once you use it.',
-  html: `<button class="nudge-wiggle">${ic('user', 18)}Finish your profile</button>`,
-  init(r) {
-    const b = q(r, 'button');
-    let t;
-    const go = () => {
-      if (RM) return;
-      clearInterval(t);
-      t = setInterval(() => {
-        if (!b.closest('.card') || b.closest('.card').classList.contains('on')) replay(b, 'w');
-      }, 3500);
-    };
-    b.onclick = () => {
-      if (b.classList.contains('done')) {
-        b.classList.remove('done');
-        b.lastChild.textContent = 'Finish your profile';
-        go();
-        return;
-      }
-      clearInterval(t);
-      b.classList.remove('w');
-      b.classList.add('done');
-      b.lastChild.textContent = 'Profile complete';
-    };
-    go();
-  },
-});
-
-}
-UI.at(-1).n = 51;
-UI.at(-1).path = '../components/01-buttons/500-nudge-wiggle/demo.html';
-/* 52. Wave fill */
-{
-UI.push({
-  id: 'wave-fill',
-  title: 'Wave fill',
-  desc: 'Water with a rolling surface rises inside the outline until it covers the label.',
-  html: `<button class="wave-fill">Dive in<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q50 0 100 10 T200 10 T300 10 T400 10 V60 H0z"/></svg></button>`,
-});
-
-}
-UI.at(-1).n = 52;
-UI.at(-1).path = '../components/01-buttons/510-wave-fill/demo.html';
-/* 53. Dog-ear */
+/* 23. Dog-ear */
 {
 UI.push({
   id: 'dog-ear',
@@ -5638,37 +3836,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 53;
+UI.at(-1).n = 23;
 UI.at(-1).path = '../components/01-buttons/520-dog-ear/demo.html';
-/* 54. Press tilt */
-{
-UI.push({
-  id: 'press-tilt',
-  title: 'Press tilt',
-  desc: 'The button dips towards the exact spot you press, like a soft panel.',
-  html: `<button class="press-tilt">Press any edge</button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.addEventListener('pointerdown', (e) => {
-      const o = b.getBoundingClientRect(),
-        x = (e.clientX - o.left) / o.width - 0.5,
-        y = (e.clientY - o.top) / o.height - 0.5;
-      b.classList.add('dn');
-      b.style.transform = `perspective(500px) rotateX(${y * -24}deg) rotateY(${x * 20}deg) scale(.97)`;
-    });
-    const up = () => {
-      b.classList.remove('dn');
-      b.style.transform = '';
-    };
-    b.addEventListener('pointerup', up);
-    b.addEventListener('pointerleave', up);
-  },
-});
-
-}
-UI.at(-1).n = 54;
-UI.at(-1).path = '../components/01-buttons/530-press-tilt/demo.html';
-/* 55. Spotlight group */
+/* 24. Spotlight group */
 {
 UI.push({
   id: 'spotlight-group',
@@ -5678,9 +3848,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 55;
+UI.at(-1).n = 24;
 UI.at(-1).path = '../components/01-buttons/540-spotlight-group/demo.html';
-/* 56. Busy icon button */
+/* 25. Busy icon button */
 {
 UI.push({
   id: 'icon-busy',
@@ -5706,7 +3876,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 56;
+UI.at(-1).n = 25;
 UI.at(-1).path = '../components/01-buttons/550-icon-busy/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

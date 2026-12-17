@@ -1,7 +1,7 @@
 UI.push({
   id: 'button',
   title: 'Button',
-  desc: 'One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state below, then try each of its looks.',
+  desc: 'One button through its whole life: hover, focus, press, loading, success, error, disabled, enter and leave. Pick a state above it, then try each of its looks.',
   states: ['hover', 'focus', 'press', 'loading', 'success', 'error', 'disabled', 'enter', 'leave'],
   looks: {
     hover: [

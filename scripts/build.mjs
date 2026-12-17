@@ -30,6 +30,26 @@ const coreCss = [read('src', 'tokens.css'), read('src', 'core.css')].join('\n');
 const coreJs = [read('src', 'icons.js'), read('src', 'core.js')].join('\n');
 const galleryCss = read('src', 'gallery', 'gallery.css');
 
+// How many interactions a component holds: an element with a lifecycle counts one per look of
+// each declared state (a state with no list of looks counts once); a plain design counts one.
+const literal = (js, key, open, close) => {
+  const i = js.search(new RegExp(`\\b${key}:\\s*\\${open}`));
+  if (i < 0) return null;
+  let d = 0;
+  for (let j = js.indexOf(open, i); j < js.length; j++) {
+    if (js[j] == open) d++;
+    else if (js[j] == close && !--d) return Function(`return ${js.slice(js.indexOf(open, i), j + 1)}`)();
+  }
+  return null;
+};
+const interactions = (js) => {
+  const states = literal(js, 'states', '[', ']');
+  if (!states) return 1;
+  const looks = literal(js, 'looks', '{', '}') || {};
+  return states.reduce((n, s) => n + (looks[s]?.length || 1), 0);
+};
+const plural = (n, w) => `${n} ${w}${n == 1 ? '' : 's'}`;
+
 // Collect components in order and number them 1, 2, 3 ...
 const all = [];
 for (const cat of cats) {
@@ -44,13 +64,15 @@ for (const cat of cats) {
     const meta = (k) =>
       (js.match(new RegExp(`\\b${k}:\\s*'((?:[^'\\\\]|\\\\.)*)'`)) || [])[1]?.replace(/\\'/g, "'");
     const c = { cat, name, css, js, title: meta('title'), desc: meta('desc'), n: all.length + 1 };
+    c.k = interactions(js);
     if (!c.title || !c.desc)
       throw new Error(`components/${cat.dir}/${name}: missing title or desc`);
     all.push(c);
     cat.items.push(c);
   }
 }
-const total = all.length;
+const total = all.reduce((n, c) => n + c.k, 0);
+const sum = (items) => items.reduce((n, c) => n + c.k, 0);
 cats = cats.filter((c) => c.items.length); // a category with nothing in it yet gets no page
 const titles = new Set();
 for (const c of all) {
@@ -101,7 +123,7 @@ cats.forEach((cat, ci) => {
       name: esc(cat.name),
       lname: esc(cat.name.toLowerCase()),
       color: cat.color,
-      count: cat.items.length,
+      count: sum(cat.items),
       first: cat.items[0].n,
       last: cat.items.at(-1).n,
       chips,
@@ -116,7 +138,7 @@ cats.forEach((cat, ci) => {
 const tiles = cats
   .map(
     (k) =>
-      `<a class="tile" href="categories/${k.key}.html" style="--c:${k.color}"><b>${esc(k.name)}</b><small>${k.items.length} interactions, numbers ${k.items[0].n} to ${k.items.at(-1).n}</small><span class="ex">${k.items
+      `<a class="tile" href="categories/${k.key}.html" style="--c:${k.color}"><b>${esc(k.name)}</b><small>${plural(sum(k.items), 'interaction')} on ${plural(k.items.length, 'card')}, numbers ${k.items[0].n} to ${k.items.at(-1).n}</small><span class="ex">${k.items
         .slice(0, 4)
         .map((c) => esc(c.title))
         .join(', ')} and more</span></a>`,
@@ -131,6 +153,7 @@ writeFileSync(
   join(root, 'index.html'),
   fill(read('src', 'pages', 'home.html'), {
     total,
+    cards: all.length,
     tiles,
     css: [coreCss, galleryCss].join('\n'),
     js: homeJs,
@@ -168,12 +191,12 @@ const readme = read('README.md')
     `<!-- categories -->\n| # | Category | Interactions | Numbers |\n|---|---|---|---|\n${cats
       .map(
         (k, i) =>
-          `| ${i + 1} | [${k.name}](${site}categories/${k.key}.html) | ${k.items.length} | ${k.items[0].n} to ${k.items.at(-1).n} |`,
+          `| ${i + 1} | [${k.name}](${site}categories/${k.key}.html) | ${sum(k.items)} | ${k.items[0].n} to ${k.items.at(-1).n} |`,
       )
       .join('\n')}\n<!-- /categories -->`,
   );
 writeFileSync(join(root, 'README.md'), readme);
-console.log(`Built index.html, ${cats.length} category pages and ${total} demo pages.`);
+console.log(`Built index.html, ${cats.length} category pages and ${all.length} demo pages: ${total} interactions.`);
 
 // A plain list of every interaction, for people and coding agents to scan
 const catalog = [

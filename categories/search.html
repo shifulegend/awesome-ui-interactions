@@ -813,7 +813,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 302. Search expand */
+/* 271. Search expand */
 .search-expand {
   position: relative;
   width: 44px;
@@ -880,7 +880,7 @@ main {
   transition-delay: 0.15s;
 }
 
-/* 303. Live highlight search */
+/* 272. Live highlight search */
 .live-highlight-search {
   width: min(270px, 100%);
 }
@@ -952,7 +952,7 @@ main {
   padding: 0 1px;
 }
 
-/* 304. Command palette */
+/* 273. Command palette */
 .command-palette {
   position: absolute;
   inset: 12px;
@@ -1037,7 +1037,7 @@ main {
   font-size: 14px;
 }
 
-/* 305. Recent searches */
+/* 274. Recent searches */
 .recent-searches {
   position: relative;
   width: 270px;
@@ -1149,7 +1149,7 @@ main {
   }
 }
 
-/* 306. Search inside a scope */
+/* 275. Search inside a scope */
 .scoped-search {
   width: 280px;
   font-size: 13px;
@@ -1230,7 +1230,7 @@ main {
   }
 }
 
-/* 307. Ghost text completion */
+/* 276. Ghost text completion */
 .ghost-complete {
   width: 280px;
   font-size: 13px;
@@ -1288,7 +1288,7 @@ main {
   display: none;
 }
 
-/* 308. Filters typed as tokens */
+/* 277. Filters typed as tokens */
 .search-tokens {
   width: 290px;
   font-size: 13px;
@@ -1370,7 +1370,7 @@ main {
   }
 }
 
-/* 309. Helpful no-results state */
+/* 278. Helpful no-results state */
 .no-results {
   width: 280px;
   font-size: 13px;
@@ -1440,7 +1440,7 @@ main {
   }
 }
 
-/* 310. Grouped search results */
+/* 279. Grouped search results */
 .grouped-results {
   width: 290px;
   border-radius: 14px;
@@ -1520,7 +1520,7 @@ main {
   color: var(--mute);
 }
 
-/* 311. Fuzzy file search */
+/* 280. Fuzzy file search */
 .fuzzy-search {
   width: 270px;
   font-size: 13px;
@@ -1570,7 +1570,7 @@ main {
   }
 }
 
-/* 312. Search after a pause */
+/* 281. Search after a pause */
 .debounced-search {
   width: 270px;
   font-size: 13px;
@@ -1644,7 +1644,7 @@ main {
   }
 }
 
-/* 313. Voice search */
+/* 282. Voice search */
 .voice-search {
   display: flex;
   flex-direction: column;
@@ -1719,7 +1719,7 @@ main {
   }
 }
 
-/* 314. Find in page bar */
+/* 283. Find in page bar */
 .find-in-page {
   width: 290px;
   font-size: 13px;
@@ -1784,7 +1784,7 @@ main {
   box-shadow: 0 0 0 2px #ff9632;
 }
 
-/* 315. Trending searches */
+/* 284. Trending searches */
 .trending-searches {
   width: 270px;
   font-size: 13px;
@@ -1860,7 +1860,7 @@ main {
   }
 }
 
-/* 316. Results with a preview pane */
+/* 285. Results with a preview pane */
 .result-preview {
   display: flex;
   width: 300px;
@@ -1929,7 +1929,7 @@ main {
   }
 }
 
-/* 317. Clear button that spins in */
+/* 286. Clear button that spins in */
 .clear-search {
   width: 260px;
 }
@@ -1993,7 +1993,7 @@ main {
   }
 }
 
-/* 318. Press / to search */
+/* 287. Press / to search */
 .search-hotkey {
   width: 270px;
   font-size: 13px;
@@ -2057,7 +2057,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Search and commands</h1>
       <p class="lede">
-        Numbers 302 to 318. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 271 to 287. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2475,7 +2475,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 302. Search expand */
+/* 271. Search expand */
 {
 UI.push({
   id: 'search-expand',
@@ -2510,9 +2510,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 302;
+UI.at(-1).n = 271;
 UI.at(-1).path = '../components/08-search/010-search-expand/demo.html';
-/* 303. Live highlight search */
+/* 272. Live highlight search */
 {
 UI.push({
   id: 'live-highlight-search',
@@ -2553,9 +2553,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 303;
+UI.at(-1).n = 272;
 UI.at(-1).path = '../components/08-search/020-live-highlight-search/demo.html';
-/* 304. Command palette */
+/* 273. Command palette */
 {
 UI.push({
   id: 'command-palette',
@@ -2652,9 +2652,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 304;
+UI.at(-1).n = 273;
 UI.at(-1).path = '../components/08-search/030-command-palette/demo.html';
-/* 305. Recent searches */
+/* 274. Recent searches */
 {
 UI.push({
   id: 'recent-searches',
@@ -2740,9 +2740,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 305;
+UI.at(-1).n = 274;
 UI.at(-1).path = '../components/08-search/040-recent-searches/demo.html';
-/* 306. Search inside a scope */
+/* 275. Search inside a scope */
 {
 UI.push({
   id: 'scoped-search',
@@ -2790,9 +2790,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 306;
+UI.at(-1).n = 275;
 UI.at(-1).path = '../components/08-search/050-scoped-search/demo.html';
-/* 307. Ghost text completion */
+/* 276. Ghost text completion */
 {
 UI.push({
   id: 'ghost-complete',
@@ -2841,9 +2841,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 307;
+UI.at(-1).n = 276;
 UI.at(-1).path = '../components/08-search/060-ghost-complete/demo.html';
-/* 308. Filters typed as tokens */
+/* 277. Filters typed as tokens */
 {
 UI.push({
   id: 'search-tokens',
@@ -2892,9 +2892,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 308;
+UI.at(-1).n = 277;
 UI.at(-1).path = '../components/08-search/070-search-tokens/demo.html';
-/* 309. Helpful no-results state */
+/* 278. Helpful no-results state */
 {
 UI.push({
   id: 'no-results',
@@ -2954,9 +2954,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 309;
+UI.at(-1).n = 278;
 UI.at(-1).path = '../components/08-search/080-no-results/demo.html';
-/* 310. Grouped search results */
+/* 279. Grouped search results */
 {
 UI.push({
   id: 'grouped-results',
@@ -3039,9 +3039,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 310;
+UI.at(-1).n = 279;
 UI.at(-1).path = '../components/08-search/090-grouped-results/demo.html';
-/* 311. Fuzzy file search */
+/* 280. Fuzzy file search */
 {
 UI.push({
   id: 'fuzzy-search',
@@ -3099,9 +3099,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 311;
+UI.at(-1).n = 280;
 UI.at(-1).path = '../components/08-search/100-fuzzy-search/demo.html';
-/* 312. Search after a pause */
+/* 281. Search after a pause */
 {
 UI.push({
   id: 'debounced-search',
@@ -3156,9 +3156,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 312;
+UI.at(-1).n = 281;
 UI.at(-1).path = '../components/08-search/110-debounced-search/demo.html';
-/* 313. Voice search */
+/* 282. Voice search */
 {
 UI.push({
   id: 'voice-search',
@@ -3200,9 +3200,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 313;
+UI.at(-1).n = 282;
 UI.at(-1).path = '../components/08-search/120-voice-search/demo.html';
-/* 314. Find in page bar */
+/* 283. Find in page bar */
 {
 UI.push({
   id: 'find-in-page',
@@ -3260,9 +3260,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 314;
+UI.at(-1).n = 283;
 UI.at(-1).path = '../components/08-search/130-find-in-page/demo.html';
-/* 315. Trending searches */
+/* 284. Trending searches */
 {
 UI.push({
   id: 'trending-searches',
@@ -3299,9 +3299,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 315;
+UI.at(-1).n = 284;
 UI.at(-1).path = '../components/08-search/140-trending-searches/demo.html';
-/* 316. Results with a preview pane */
+/* 285. Results with a preview pane */
 {
 UI.push({
   id: 'result-preview',
@@ -3373,9 +3373,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 316;
+UI.at(-1).n = 285;
 UI.at(-1).path = '../components/08-search/150-result-preview/demo.html';
-/* 317. Clear button that spins in */
+/* 286. Clear button that spins in */
 {
 UI.push({
   id: 'clear-search',
@@ -3413,9 +3413,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 317;
+UI.at(-1).n = 286;
 UI.at(-1).path = '../components/08-search/160-clear-search/demo.html';
-/* 318. Press / to search */
+/* 287. Press / to search */
 {
 UI.push({
   id: 'search-hotkey',
@@ -3442,7 +3442,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 318;
+UI.at(-1).n = 287;
 UI.at(-1).path = '../components/08-search/170-search-hotkey/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
