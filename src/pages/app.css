@@ -1,0 +1,192 @@
+/* The working demo screen (app.html) only. A small trip workspace laid out from tokens; every
+   control inside it is a gallery piece started with its own code. Pieces keep their own sizes:
+   each pane gives its piece a frame width through --frame-w, the same token the gallery uses. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url(fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2)
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url(fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.ws {
+  --font:
+    'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font);
+  --ws-max: 1240px;
+  --ws-pane: 336px;
+  background: var(--c-bg);
+  font-family: var(--font);
+}
+.skip {
+  position: absolute;
+  left: var(--sp-4);
+  top: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-s);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  translate: 0 -200%;
+}
+.skip:focus-visible {
+  translate: none;
+}
+.ws-top,
+.ws-grid,
+.ws-foot {
+  max-width: var(--ws-max);
+  margin-inline: auto;
+  padding-inline: max(4vw, var(--sp-4));
+}
+.ws-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'mark bell' 'title bell';
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  padding-block: var(--sp-6) var(--sp-5);
+}
+.mark {
+  grid-area: mark;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: max-content;
+  color: var(--c-text-2);
+  font: 650 var(--fs-2) / 1 var(--mono);
+  text-decoration: none;
+}
+.mark .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.ws-title {
+  grid-area: title;
+}
+.ws-title h1 {
+  margin: 0;
+  font: 750 clamp(30px, 4.4vw, 44px) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.ws-title p {
+  margin: var(--sp-2) 0 0;
+  color: var(--c-text-2);
+}
+/* The bell: the badge piece without its practice buttons. The chat and the to-dos ring it. */
+.ws-bell {
+  grid-area: bell;
+  --frame-w: 64px;
+}
+.ws-bell .badge .br {
+  display: none;
+}
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ws-pane)), 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+  padding-bottom: var(--sp-7);
+}
+.pane {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: center;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xl);
+  background: var(--c-panel);
+  --frame-w: 288px;
+}
+.pane.wide {
+  --frame-w: 380px;
+}
+@media (min-width: 760px) {
+  .pane.wide {
+    grid-column: span 2;
+  }
+}
+.ph {
+  justify-self: stretch;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.ph h2 {
+  margin: 0;
+  font: 700 var(--fs-6) / 1.2 var(--font-display);
+}
+.src {
+  color: var(--c-text-3);
+  font-size: var(--fs-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--c-line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src:hover {
+    color: var(--c-text);
+  }
+}
+.note {
+  justify-self: stretch;
+  margin: 0;
+  color: var(--c-text-2);
+  font-size: var(--fs-4);
+}
+/* Each piece keeps the frame's fixed width and height, so a pane never changes size while
+   its piece is used. */
+.slot {
+  display: grid;
+  place-items: start center;
+  width: var(--frame-w);
+  min-height: var(--slot-h, auto);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slot input,
+.slot textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.pane[data-part='14-overlays/001-sheet'] .slot {
+  --slot-h: var(--frame-h-tall);
+}
+.ws-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-6);
+  padding-block: var(--sp-6) var(--sp-7);
+  border-top: 1px solid var(--c-line);
+  color: var(--c-text-2);
+  font-size: var(--fs-4);
+}
+.ws-foot p {
+  margin: 0;
+  max-width: 70ch;
+}
+.ws-foot a {
+  color: var(--c-text);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip {
+    transition: none;
+  }
+}

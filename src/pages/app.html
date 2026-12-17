@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weekend in Lisbon: a working screen built from Awesome UI interactions</title>
+    <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta
+      name="description"
+      content="A small trip workspace built only from pieces in the collection: to-dos, a chat, a packing search, settings, toasts, a share sheet and a booking button, all working together."
+    />
+    <style>
+/*{{css}}*/
+</style>
+  </head>
+  <body class="ws">
+    <a class="skip" href="#main">Skip to the workspace</a>
+    <header class="ws-top">
+      <a class="mark" href="./" aria-label="Back to Awesome UI interactions"><span class="dot"></span>awesome-ui-interactions</a>
+      <div class="ws-title">
+        <h1>Weekend in Lisbon</h1>
+        <p>Friday to Sunday, you and Maya. A pretend trip: nothing leaves this page.</p>
+      </div>
+      <div class="ws-bell part" data-part="13-feedback/001-badge" aria-label="Notifications">
+        <div class="slot"></div>
+      </div>
+    </header>
+    <main id="main" class="ws-grid">
+      <section class="pane" data-part="17-lists/000-list-row" aria-labelledby="h-todo">
+        <div class="ph"><h2 id="h-todo">Before we go</h2><a class="src" href="#part:17-lists/000-list-row">{{title:17-lists/000-list-row}}</a></div>
+        <div class="slot"></div>
+      </section>
+      <section class="pane wide" data-part="19-chat/000-chat-composer" aria-labelledby="h-chat">
+        <div class="ph"><h2 id="h-chat">Chat with Maya</h2><a class="src" href="#part:19-chat/000-chat-composer">{{title:19-chat/000-chat-composer}}</a></div>
+        <div class="slot"></div>
+      </section>
+      <section class="pane" data-part="08-search/000-search" aria-labelledby="h-pack">
+        <div class="ph"><h2 id="h-pack">What to pack</h2><a class="src" href="#part:08-search/000-search">{{title:08-search/000-search}}</a></div>
+        <div class="slot"></div>
+      </section>
+      <section class="pane" data-part="02-toggles/000-switch" aria-labelledby="h-set">
+        <div class="ph"><h2 id="h-set">Settings</h2><a class="src" href="#part:02-toggles/000-switch">{{title:02-toggles/000-switch}}</a></div>
+        <div class="slot"></div>
+      </section>
+      <section class="pane" data-part="13-feedback/000-toast" aria-labelledby="h-mail">
+        <div class="ph"><h2 id="h-mail">Inbox</h2><a class="src" href="#part:13-feedback/000-toast">{{title:13-feedback/000-toast}}</a></div>
+        <p class="note">Clear the old trip emails out of the way.</p>
+        <div class="slot"></div>
+      </section>
+      <section class="pane" data-part="14-overlays/001-sheet" aria-labelledby="h-share">
+        <div class="ph"><h2 id="h-share">Share the plan</h2><a class="src" href="#part:14-overlays/001-sheet">{{title:14-overlays/001-sheet}}</a></div>
+        <div class="slot"></div>
+      </section>
+      <section class="pane wide" data-part="01-buttons/000-button" aria-labelledby="h-book">
+        <div class="ph"><h2 id="h-book">Book it</h2><a class="src" href="#part:01-buttons/000-button">{{title:01-buttons/000-button}}</a></div>
+        <p class="note">Train and hotel for two, held until Thursday.</p>
+        <div class="slot"></div>
+      </section>
+    </main>
+    <footer class="ws-foot">
+      <p>Every part of this screen is a piece from the collection, started with its own code; only its words were changed to fit the trip. Motion stops when your device asks for less of it.</p>
+      <a href="./">See all {{total}} interactions</a>
+    </footer>
+    <script>
+/*{{js}}*/
+</script>
+  </body>
+</html>

@@ -158,3 +158,28 @@ test('every standalone demo page starts and responds with no script errors', asy
   }
   assert.deepEqual(failures, []);
 });
+
+test('the working demo screen starts every piece and rings the bell when Maya replies', async (t) => {
+  const { w, d, errors } = load(read('app.html'));
+  t.after(() => w.close());
+  await sleep(50);
+  const slots = [...d.querySelectorAll('[data-part] .slot')];
+  assert.ok(slots.length >= 6);
+  assert.deepEqual(
+    slots.filter((s) => !s.children.length).map((s) => s.closest('[data-part]').dataset.part),
+    [],
+  );
+  const tx = d.querySelector('.chat-composer .tx');
+  tx.value = 'Booked the morning train';
+  d.querySelector('.chat-composer .cp').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await sleep(3200);
+  assert.equal(d.querySelector('.ws-bell .k').hasAttribute('data-has'), true);
+  assert.deepEqual(errors, []);
+});
+
+test('every piece the demo screen names links to its own card', () => {
+  const html = read('app.html');
+  const parts = [...html.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]);
+  for (const p of parts) assert.ok(existsSync(join(root, 'components', p, 'script.js')), p);
+  assert.doesNotMatch(html, /href="#part:/);
+});

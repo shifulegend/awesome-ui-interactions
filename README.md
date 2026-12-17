@@ -6,6 +6,8 @@ It's also a way to get the AI slop out of your UI. Ask a coding agent for an int
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
+**See them work together:** https://shifulegend.github.io/awesome-ui-interactions/app.html, a small trip-planning screen built only from pieces in this collection.
+
 <!-- count -->1,001 interactions in 20 categories.<!-- /count -->
 
 ## Why this exists
@@ -19,7 +21,7 @@ You don't need to install anything to browse.
 - Open the live site above, or
 - clone the repo and open `index.html` in your browser. Everything is inlined, so it works straight from your disk.
 
-The home page has a search box that looks through every interaction by name, idea or number. Each category has its own page, and each interaction has a standalone `demo.html` with nothing else on it.
+The home page has a search box that looks through every interaction by name, idea or number. Each category has its own page, and each interaction has a standalone `demo.html` with nothing else on it. `app.html` puts several of them together on one working screen.
 
 ## How to use
 

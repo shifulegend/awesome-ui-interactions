@@ -202,6 +202,36 @@ writeFileSync(
   ),
 );
 
+// The working demo screen: a trip workspace built from gallery pieces (src/pages/app.*)
+const appTpl = read('src', 'pages', 'app.html');
+const appParts = [...new Set([...appTpl.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]))].map(
+  part,
+);
+writeFileSync(
+  join(root, 'app.html'),
+  fill(
+    appTpl
+      .replace(/href="#part:([^"]+)"/g, (_, k) => `href="${href(part(k))}"`)
+      .replace(/\{\{title:([^}]+)\}\}/g, (_, k) => esc(part(k).title)),
+    {
+      total: total.toLocaleString('en'),
+      css: [
+        coreCss,
+        read('src', 'pages', 'app.css'),
+        ...appParts.map((c) => `/* ${c.n}. ${c.title} */\n${c.css}`),
+      ].join('\n'),
+      js: [
+        coreJs,
+        ...appParts.map(
+          (c) =>
+            `/* ${c.n}. ${c.title} */\n{\n${c.js}\n}\nUI.at(-1).n = ${c.n};\nUI.at(-1).key = '${c.cat.dir}/${c.name}';`,
+        ),
+        read('src', 'pages', 'app.js'),
+      ].join('\n'),
+    },
+  ),
+);
+
 // Standalone demo pages
 const demoTpl = read('src', 'demo.html');
 const demoCss = read('src', 'demo.css');
