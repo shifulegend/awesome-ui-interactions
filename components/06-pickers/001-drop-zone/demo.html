@@ -482,50 +482,438 @@ body {
 </style>
 <style>
 /* Drop zone */
+/* Drop zone: a file drop area through its whole lifecycle. The zone (.k) is the lifecycle
+   element: data-state on it, set by life() and the script; each state's look is
+   data-<state>. data-has means it holds a file, data-sent that the file is up, and --p is
+   the upload so far, from 0 to 1. The empty prompt and the file row share one box of fixed
+   size, so nothing moves around it. */
 .drop-zone {
-  width: min(270px, 100%);
-  height: 150px;
-  border: 2px dashed var(--s3);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--mute);
-  transition:
-    border-color 0.2s,
-    background-color 0.2s,
-    scale 0.2s var(--spring);
-  cursor: pointer;
+  width: min(var(--frame-w), 360px);
+  display: grid;
+  gap: var(--sp-2);
+}
+.drop-zone .k {
+  --p: 0;
   position: relative;
+  display: grid;
+  height: 168px;
+  padding: var(--sp-3);
+  border: 2px dashed var(--c-line);
+  border-radius: var(--r-xl);
+  background: var(--c-raised);
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
 }
-.drop-zone svg {
-  transition: translate 0.3s var(--spring);
+.drop-zone .in {
+  display: none;
 }
-.drop-zone.ov {
-  border-color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 8%, transparent);
-  scale: 1.03;
-  color: var(--blue);
+.drop-zone .em,
+.drop-zone .fl {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    visibility 0s linear var(--t-2);
 }
-.drop-zone.ov svg {
-  translate: 0 -6px;
+.drop-zone .em {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--sp-1);
+  text-align: center;
 }
-.drop-zone b {
-  color: var(--ink);
-}
-.drop-zone input {
-  position: absolute;
-  inset: 0;
+.drop-zone .k[data-has] .em,
+.drop-zone .k:not([data-has]) .fl {
   opacity: 0;
-  cursor: pointer;
+  visibility: hidden;
 }
-.drop-zone .ok {
-  color: var(--green);
-  font-weight: 700;
+.drop-zone .k[data-has] .fl,
+.drop-zone .k:not([data-has]) .em {
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.drop-zone .ui {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.drop-zone .hd {
+  display: grid;
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1.3 var(--font);
+}
+.drop-zone .hd > span {
+  grid-area: 1 / 1;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.drop-zone .hd .b,
+.drop-zone .k[data-state='drag'] .hd .a {
+  opacity: 0;
+}
+.drop-zone .k[data-state='drag'] .hd .b {
+  opacity: 1;
+}
+.drop-zone .sb {
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+.drop-zone .ch {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--c-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    outline-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
+}
+/* The link-sized button still has a 44px hit area */
+.drop-zone .ch::before {
+  content: '';
+  position: absolute;
+  inset: -14px -6px;
+}
+.drop-zone .ch:focus-visible,
+.drop-zone .rm:focus-visible {
+  outline-color: var(--c-focus);
+}
+
+/* One file */
+.drop-zone .fl {
+  position: relative;
+  align-self: center;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  grid-template-rows: auto auto;
+  column-gap: var(--sp-3);
+  row-gap: 2px;
+  align-items: center;
+  padding: var(--sp-3);
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-panel);
+}
+.drop-zone .fi {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-m);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.drop-zone .fi > span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.drop-zone .fi .t,
+.drop-zone .k[data-sent] .fi .f {
+  opacity: 0;
+  scale: 0.95;
+}
+.drop-zone .k[data-sent] .fi {
+  background: var(--c-positive-soft);
+  color: var(--c-positive);
+}
+.drop-zone .k[data-sent] .fi .t {
+  opacity: 1;
+  scale: 1;
+}
+.drop-zone .nm {
+  overflow: hidden;
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1.3 var(--font);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.drop-zone .sz {
+  grid-column: 2;
+  color: var(--c-text-2);
+  font: 500 var(--fs-2) / 1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.drop-zone .rm {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text-2);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.drop-zone .rm::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+.drop-zone .rm:active {
+  scale: 0.97;
+}
+@media (hover: hover) and (pointer: fine) {
+  .drop-zone .rm:hover {
+    background: var(--c-fill);
+  }
+}
+/* The upload bar along the row's bottom edge */
+.drop-zone .pb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  background: var(--c-accent);
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  transition: transform var(--t-1) linear;
+}
+.drop-zone .k[data-sent] .pb {
+  opacity: 0;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.drop-zone .nt {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+  text-align: center;
+}
+.drop-zone .bt {
+  display: flex;
+  gap: var(--sp-2);
+  justify-content: center;
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.drop-zone .k[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.drop-zone .k[data-state='hover'][data-hover='border'] {
+  border-color: var(--c-text-3);
+}
+.drop-zone .k[data-state='hover'][data-hover='lift'] {
+  translate: 0 -2px;
+  box-shadow: 0 10px 20px -14px var(--c-scrim);
+}
+
+/* ---------- Focus: on the choose button or the remove button ---------- */
+.drop-zone .k[data-state='focus'][data-focus='ring'] :is(:focus-visible, .fx-on) {
+  outline-color: var(--c-focus);
+}
+.drop-zone .k[data-state='focus'][data-focus='glow'] :is(:focus-visible, .fx-on) {
+  outline-color: transparent;
+  box-shadow:
+    0 0 0 2px var(--c-focus),
+    0 0 0 6px var(--c-accent-soft);
+}
+.drop-zone .k[data-state='focus'][data-focus='fill'] :is(:focus-visible, .fx-on) {
+  outline-color: transparent;
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Drag: a file is over the zone ---------- */
+.drop-zone .k[data-state='drag'] {
+  border-color: var(--c-accent);
+}
+.drop-zone .k[data-state='drag'] .ui {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  translate: 0 -4px;
+}
+.drop-zone .k[data-state='drag'][data-drag='lift'] {
+  translate: 0 -3px;
+  box-shadow: 0 14px 28px -18px var(--c-scrim);
+}
+.drop-zone .k[data-state='drag'][data-drag='glow'] {
+  background: var(--c-accent-soft);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.drop-zone .k[data-state='drag'][data-drag='dash'] {
+  border-style: solid;
+  background: var(--c-accent-soft);
+}
+.drop-zone .k[data-state='drag'][data-drag='grow'] {
+  scale: 1.02;
+}
+
+/* ---------- Reject: a file it can't take ---------- */
+.drop-zone .k[data-state='reject'] {
+  border-color: var(--c-danger);
+}
+.drop-zone .k[data-state='reject'] ~ .nt {
+  color: var(--c-danger);
+}
+.drop-zone .k[data-state='reject'][data-reject='shake'] {
+  animation: drop-zone-shake var(--t-4) var(--ease-out);
+}
+.drop-zone .k[data-state='reject'][data-reject='red'] {
+  background: var(--c-danger-soft);
+}
+.drop-zone .k[data-state='reject'][data-reject='red'] .ui {
+  background: var(--c-danger);
+  color: var(--c-on-status);
+}
+.drop-zone .k[data-state='reject'][data-reject='note'] ~ .nt {
+  font-weight: 600;
+  animation: drop-zone-note var(--t-3) var(--ease-out);
+}
+
+/* ---------- Upload: the file is on its way ---------- */
+.drop-zone .k[data-state='upload'][data-upload='ring'] .pb {
+  opacity: 0;
+}
+.drop-zone .k[data-state='upload'][data-upload='ring'] .fi {
+  background:
+    radial-gradient(closest-side, var(--c-panel) 78%, transparent 80%),
+    conic-gradient(var(--c-accent) calc(var(--p) * 1turn), var(--c-fill) 0);
+  border-radius: var(--r-full);
+}
+.drop-zone .k[data-state='upload'][data-upload='stripes'] .pb {
+  height: 6px;
+}
+.drop-zone .k[data-state='upload'][data-upload='stripes'] .pb::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 -24px;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--c-accent-soft) 6px 12px);
+  animation: drop-zone-march 0.6s linear infinite;
+}
+
+/* ---------- Done: the file is up ---------- */
+.drop-zone .k[data-state='done'][data-done='tick'] .fi .t {
+  animation: drop-zone-tick var(--t-3) var(--ease-out);
+}
+.drop-zone .k[data-state='done'][data-done='flash'] .fl {
+  animation: drop-zone-flash var(--t-5) var(--ease-out);
+}
+.drop-zone .k[data-state='done'][data-done='settle'] .fl {
+  border-color: var(--c-positive);
+  animation: drop-zone-settle var(--t-4) var(--ease-out);
+}
+
+/* ---------- Remove: the file goes ---------- */
+.drop-zone .k[data-state='remove'][data-remove='slide'] .fl {
+  animation: drop-zone-out-slide var(--t-3) var(--ease-in) both;
+}
+.drop-zone .k[data-state='remove'][data-remove='fade'] .fl {
+  animation: drop-zone-out var(--t-3) var(--ease-in) both;
+}
+.drop-zone .k[data-state='remove'][data-remove='shrink'] .fl {
+  animation: drop-zone-out-shrink var(--t-3) var(--ease-in) both;
+}
+
+@keyframes drop-zone-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+@keyframes drop-zone-note {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes drop-zone-march {
+  to {
+    translate: 24px 0;
+  }
+}
+@keyframes drop-zone-tick {
+  from {
+    scale: 0.95;
+  }
+  50% {
+    scale: 1.2;
+  }
+}
+@keyframes drop-zone-flash {
+  from {
+    background-color: var(--c-positive-soft);
+  }
+}
+@keyframes drop-zone-settle {
+  from {
+    scale: 1.03;
+  }
+}
+@keyframes drop-zone-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes drop-zone-out-slide {
+  to {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes drop-zone-out-shrink {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-zone .k,
+  .drop-zone .k .ui,
+  .drop-zone .k .fl,
+  .drop-zone .k .fi .t,
+  .drop-zone .k .pb::after,
+  .drop-zone .nt {
+    animation: none !important;
+    translate: none !important;
+  }
+  .drop-zone .k {
+    scale: 1 !important;
+  }
 }
 
 </style>
@@ -536,8 +924,8 @@ body {
   <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
     <h1>Drop zone</h1>
-    <p>Drag a file over the box: it lifts and lights up, then names the file.</p>
-    <nav><a href="../../../categories/pickers.html#i141">See the rest of this category</a></nav>
+    <p>A file drop area through its whole life: hover, focus, a file dragged over it, a file it turns away, uploading, done and removing. Drag a PDF or a picture onto it, choose one, or use the sample buttons; then pick a state above to try each look.</p>
+    <nav><a href="../../../categories/pickers.html#i140">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -936,29 +1324,142 @@ const lookDefaults = (el, looks = {}) =>
 UI.push({
   id: 'drop-zone',
   title: 'Drop zone',
-  desc: 'Drag a file over the box: it lifts and lights up, then names the file.',
-  html: `<label class="drop-zone">${ic('cloud', 30, 1.8)}<span><b>Drop a file</b> or click to choose</span><span class="ok" aria-live="polite"></span><input type="file" aria-label="Choose a file"></label>`,
+  desc: 'A file drop area through its whole life: hover, focus, a file dragged over it, a file it turns away, uploading, done and removing. Drag a PDF or a picture onto it, choose one, or use the sample buttons; then pick a state above to try each look.',
+  states: ['hover', 'focus', 'drag', 'reject', 'upload', 'done', 'remove'],
+  looks: {
+    hover: ['tint', 'border', 'lift'],
+    focus: ['ring', 'glow', 'fill'],
+    drag: ['lift', 'glow', 'dash', 'grow'],
+    reject: ['shake', 'red', 'note'],
+    upload: ['bar', 'ring', 'stripes'],
+    done: ['tick', 'flash', 'settle'],
+    remove: ['slide', 'fade', 'shrink'],
+  },
+  html: `<div class="drop-zone"><div class="k"><div class="em"><span class="ui" aria-hidden="true">${ic('upload', 22)}</span><p class="hd"><span class="a">Drop a PDF or a picture here</span><span class="b">Let go to upload</span></p><p class="sb">or <button class="ch" type="button">choose a file</button>, up to 5 MB</p></div><div class="fl"><span class="fi" aria-hidden="true"><span class="f">${ic('file', 18)}</span><span class="t">${ic('check', 16, 2.6)}</span></span><span class="nm"></span><span class="sz"></span><button class="rm" type="button">${ic('x', 16, 2.2)}<span class="sr">Remove file</span></button><i class="pb" aria-hidden="true"></i></div><input class="in" type="file" accept=".pdf,image/*" tabindex="-1" aria-hidden="true"></div><p class="nt" aria-live="polite"></p><div class="bt"><button class="btn g s1" type="button">Drop a sample PDF</button><button class="btn g s2" type="button">Drop a ZIP</button></div></div>`,
   init(r) {
-    const z = q(r, '.drop-zone'),
-      i = q(r, 'input'),
-      ok = q(r, '.ok');
-    const show = (f) => {
-      if (f) ok.textContent = `${f.name}, ${Math.max(1, Math.round(f.size / 1024))} KB ready`;
+    const k = q(r, '.k'),
+      nm = q(r, '.nm'),
+      sz = q(r, '.sz'),
+      nt = q(r, '.nt'),
+      inp = q(r, '.in'),
+      ch = q(r, '.ch'),
+      MAX = 5 * 1024 * 1024,
+      OK = /^(application\/pdf|image\/)/,
+      UPLOAD = 1400,
+      TICK = 90,
+      REJECT = 1200,
+      DONE = 1100,
+      REMOVE = 300,
+      SAMPLES = {
+        s1: { name: 'Lease agreement.pdf', size: 1258291, type: 'application/pdf' },
+        s2: { name: 'Photos.zip', size: 8808038, type: 'application/zip' },
+      };
+    lookDefaults(k, this.looks);
+    let real = 0,
+      demo = 0,
+      file = null,
+      p = 0,
+      tm,
+      run;
+    const mb = (n) => (n / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB';
+    const kindOf = (f) => (f.name.split('.').pop() || 'that').toUpperCase();
+    // Draw the zone: empty, or one file uploading (p under 1) or uploaded
+    const paint = (f, pp) => {
+      k.toggleAttribute('data-has', !!f);
+      k.toggleAttribute('data-sent', !!f && pp >= 1);
+      k.style.setProperty('--p', pp);
+      if (!f) return;
+      nm.textContent = f.name;
+      sz.textContent =
+        pp >= 1 ? `${mb(f.size)}, uploaded` : `${Math.round(pp * 100)}% of ${mb(f.size)}`;
+      q(r, '.rm .sr').textContent = pp >= 1 ? `Remove ${f.name}` : `Stop uploading ${f.name}`;
     };
-    ['dragenter', 'dragover'].forEach((k) =>
-      z.addEventListener(k, (e) => {
-        e.preventDefault();
-        z.classList.add('ov');
-      }),
-    );
-    ['dragleave', 'drop'].forEach((k) =>
-      z.addEventListener(k, (e) => {
-        e.preventDefault();
-        z.classList.remove('ov');
-      }),
-    );
-    z.addEventListener('drop', (e) => show(e.dataTransfer.files[0]));
-    i.addEventListener('change', () => show(i.files[0]));
+    const L0 = life(k, {
+      settle: {},
+      onState: (s) => {
+        if (real) return;
+        ch.classList.remove('fx-on');
+        // Back to live: the real file, or none
+        if (!k.__life.forced) {
+          if (demo) ((demo = 0), (nt.textContent = ''), paint(file, p));
+          return;
+        }
+        demo = 1;
+        nt.textContent = '';
+        const f = file || SAMPLES.s1;
+        if (s == 'reject')
+          (paint(null, 0), (nt.textContent = 'That’s a ZIP file. Use a PDF or a picture.'));
+        else if (s == 'upload') paint(f, 0.6);
+        else if (s == 'done' || s == 'remove') paint(f, 1);
+        else paint(s == 'drag' ? null : file, p);
+        if (s == 'focus') ch.classList.add('fx-on');
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const moment = (s, ms, then) => {
+      clearTimeout(tm);
+      L.set(s);
+      tm = later(ms, () => {
+        if (k.dataset.state == s) L.set(null);
+        then && then();
+      });
+    };
+    const take = (f) => {
+      if (!f) return;
+      if (!OK.test(f.type) || f.size > MAX) {
+        nt.textContent = !OK.test(f.type)
+          ? `That’s a ${kindOf(f)} file. Use a PDF or a picture.`
+          : `That file is ${mb(f.size)}. The limit is 5 MB.`;
+        return moment('reject', REJECT);
+      }
+      clearInterval(run);
+      nt.textContent = '';
+      file = { name: f.name, size: f.size };
+      p = 0;
+      paint(file, p);
+      L.set('upload');
+      // A pretend upload: it moves in small steps, never quite evenly
+      const t0 = Date.now();
+      run = setInterval(() => {
+        p = Math.min(1, (Date.now() - t0) / UPLOAD);
+        paint(file, p);
+        if (p < 1) return;
+        clearInterval(run);
+        nt.textContent = `${file.name} uploaded`;
+        moment('done', DONE);
+      }, TICK);
+    };
+    const drop = () => {
+      if (!file) return;
+      clearInterval(run);
+      const was = file.name;
+      moment('remove', REMOVE, () => {
+        file = null;
+        p = 0;
+        paint(null, 0);
+        nt.textContent = `${was} removed`;
+        ch.focus();
+      });
+    };
+    ch.addEventListener('click', () => inp.click());
+    inp.addEventListener('change', () => (take(inp.files[0]), (inp.value = '')));
+    q(r, '.rm').addEventListener('click', drop);
+    q(r, '.s1').addEventListener('click', () => take(SAMPLES.s1));
+    q(r, '.s2').addEventListener('click', () => take(SAMPLES.s2));
+    // Dragging a file over the zone; leaving to a child doesn't count as leaving
+    k.addEventListener('dragenter', (e) => (e.preventDefault(), L.set('drag')));
+    k.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    });
+    k.addEventListener('dragleave', (e) => {
+      if (!k.contains(e.relatedTarget) && k.dataset.state == 'drag') L.set(null);
+    });
+    k.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (k.dataset.state == 'drag') L.set(null);
+      take(e.dataTransfer && e.dataTransfer.files[0]);
+    });
   },
 });
 
