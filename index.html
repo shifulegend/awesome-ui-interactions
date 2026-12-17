@@ -2770,6 +2770,7 @@ main {
 }
 .slider .w {
   position: relative;
+  container-type: inline-size;
   height: 44px;
   touch-action: none;
   cursor: pointer;
@@ -2789,7 +2790,9 @@ main {
     margin var(--t-2) var(--ease-out);
 }
 .slider .fi {
-  width: var(--p);
+  /* Clip a full-width fill instead of resizing it, so moving it never reflows */
+  width: 100%;
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
   height: 100%;
   background: var(--c-accent);
 }
@@ -2813,7 +2816,9 @@ main {
 }
 .slider .kn {
   position: absolute;
-  left: var(--p);
+  left: 0;
+  /* Moved with translate across the track's measured width, not with left */
+  translate: calc(var(--pn) * 100cqi) 0;
   top: 50%;
   width: var(--kn);
   height: var(--kn);
@@ -2825,7 +2830,7 @@ main {
     var(--e-1);
   outline: none;
   transition:
-    left var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
     scale var(--t-2) var(--ease-spring),
     box-shadow var(--t-2) var(--ease-out);
 }
@@ -2837,7 +2842,7 @@ main {
 }
 .slider .fi {
   transition:
-    width var(--t-2) var(--ease-out),
+    clip-path var(--t-2) var(--ease-out),
     background-color var(--t-2) var(--ease-out);
 }
 .slider .bb {
@@ -8399,6 +8404,7 @@ UI.push({
       kn,
       on: (v, ch, src) => {
         k.style.setProperty('--p', v + '%');
+        k.style.setProperty('--pn', v / 100);
         n.textContent = bb.textContent = v;
         kn.setAttribute('aria-valuenow', v);
         kn.setAttribute('aria-valuetext', v + '%');
@@ -9874,7 +9880,12 @@ try {
     f.format = { useGrouping: true };
     // Start from the smallest number with as many digits, so the line keeps its width
     f.update(10 ** (String(n).length - 1));
-    s.replaceWith(f);
+    // Screen readers get the final number once, not each digit as it rolls
+    f.setAttribute('aria-hidden', 'true');
+    const t = document.createElement('span');
+    t.className = 'sr';
+    t.textContent = n.toLocaleString('en');
+    s.replaceWith(t, f);
     setTimeout(() => f.update(n), 500);
   }
 } catch (e) {}

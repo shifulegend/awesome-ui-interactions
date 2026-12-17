@@ -23,7 +23,12 @@ try {
     f.format = { useGrouping: true };
     // Start from the smallest number with as many digits, so the line keeps its width
     f.update(10 ** (String(n).length - 1));
-    s.replaceWith(f);
+    // Screen readers get the final number once, not each digit as it rolls
+    f.setAttribute('aria-hidden', 'true');
+    const t = document.createElement('span');
+    t.className = 'sr';
+    t.textContent = n.toLocaleString('en');
+    s.replaceWith(t, f);
     setTimeout(() => f.update(n), 500);
   }
 } catch (e) {}

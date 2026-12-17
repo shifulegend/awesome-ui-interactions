@@ -38,6 +38,7 @@
 }
 .slider .w {
   position: relative;
+  container-type: inline-size;
   height: 44px;
   touch-action: none;
   cursor: pointer;
@@ -57,7 +58,9 @@
     margin var(--t-2) var(--ease-out);
 }
 .slider .fi {
-  width: var(--p);
+  /* Clip a full-width fill instead of resizing it, so moving it never reflows */
+  width: 100%;
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
   height: 100%;
   background: var(--c-accent);
 }
@@ -81,7 +84,9 @@
 }
 .slider .kn {
   position: absolute;
-  left: var(--p);
+  left: 0;
+  /* Moved with translate across the track's measured width, not with left */
+  translate: calc(var(--pn) * 100cqi) 0;
   top: 50%;
   width: var(--kn);
   height: var(--kn);
@@ -93,7 +98,7 @@
     var(--e-1);
   outline: none;
   transition:
-    left var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
     scale var(--t-2) var(--ease-spring),
     box-shadow var(--t-2) var(--ease-out);
 }
@@ -105,7 +110,7 @@
 }
 .slider .fi {
   transition:
-    width var(--t-2) var(--ease-out),
+    clip-path var(--t-2) var(--ease-out),
     background-color var(--t-2) var(--ease-out);
 }
 .slider .bb {

@@ -28,6 +28,7 @@ UI.push({
       kn,
       on: (v, ch, src) => {
         k.style.setProperty('--p', v + '%');
+        k.style.setProperty('--pn', v / 100);
         n.textContent = bb.textContent = v;
         kn.setAttribute('aria-valuenow', v);
         kn.setAttribute('aria-valuetext', v + '%');
