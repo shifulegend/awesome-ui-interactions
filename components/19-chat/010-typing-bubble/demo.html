@@ -534,7 +534,7 @@ body {
   <header>
     <h1>Typing bubble</h1>
     <p>Three dots breathe in a bubble while the reply is on its way, then the message pops in.</p>
-    <nav><a href="../../../categories/chat.html#i271">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/chat.html#i269">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -848,6 +848,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

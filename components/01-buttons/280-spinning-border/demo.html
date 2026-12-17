@@ -857,6 +857,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
     get state() {
       return el.dataset.state;
     },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
+    },
     set(s) {
       clearTimeout(t);
       held = s && s != 'idle' ? s : null;

@@ -549,7 +549,7 @@ body {
   <header>
     <h1>Payment method list</h1>
     <p>Saved methods as tappable rows with a brand chip; a card that expires soon says so before you pick it.</p>
-    <nav><a href="../../../categories/pickers.html#i174">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/pickers.html#i172">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -863,6 +863,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

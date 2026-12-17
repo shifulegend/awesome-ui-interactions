@@ -575,7 +575,7 @@ body {
   <header>
     <h1>Press and hold for actions</h1>
     <p>Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too.</p>
-    <nav><a href="../../../categories/menus.html#i212">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i210">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -889,6 +889,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

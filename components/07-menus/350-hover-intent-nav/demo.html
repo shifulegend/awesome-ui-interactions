@@ -575,7 +575,7 @@ body {
   <header>
     <h1>Hover menu that waits</h1>
     <p>Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them.</p>
-    <nav><a href="../../../categories/menus.html#i209">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i207">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -889,6 +889,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

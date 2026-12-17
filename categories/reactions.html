@@ -6,7 +6,7 @@
     <title>Likes, ratings and reactions · Awesome UI interactions</title>
     <meta
       name="description"
-      content="71 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="90 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -1560,7 +1560,337 @@ main {
   scale: 0.6;
 }
 
-/* 68. Thumbs feedback */
+/* 68. Star rating */
+/* Star rating: five stars through their whole lifecycle. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. A star is lit by the class
+   .on (the value, or the hover preview); data-done swaps the stars for the thank-you line. */
+.rating {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+}
+.rating .k {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  text-align: center;
+}
+.rating .q {
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
+}
+.rating .ss {
+  display: flex;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out);
+}
+.rating .s {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text-3);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    filter var(--t-2) var(--ease-out);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.rating .s svg {
+  fill: transparent;
+  transition: fill var(--t-2) var(--ease-out);
+  transition-delay: inherit;
+}
+.rating .s.on {
+  color: var(--c-warning);
+}
+.rating .s.on svg {
+  fill: currentColor;
+}
+.rating .s:focus-visible {
+  outline: none;
+}
+/* The ring that bursts from a star */
+.rating .bu {
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--c-warning);
+  border-radius: var(--r-full);
+  opacity: 0;
+  pointer-events: none;
+}
+.rating .lb {
+  height: 1.4em;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1.4 var(--font);
+}
+.rating .lt {
+  display: inline-block;
+  transition:
+    color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.rating .br {
+  display: flex;
+  gap: var(--sp-2);
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.rating .br button {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.rating .br .sd {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.rating .br button:active {
+  scale: 0.97;
+}
+.rating .br button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rating .br .cl:hover {
+    background: var(--c-fill);
+  }
+}
+.rating .ty {
+  position: absolute;
+  inset: auto var(--sp-4) 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
+  translate: 0 50%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.rating .ty svg {
+  flex: none;
+  color: var(--c-positive);
+}
+
+/* ---------- Hover: the preview (lifecycle state; life() sets hover only for a mouse) ------ */
+.rating .k[data-state='hover'][data-hover='fill'] .s.on {
+  color: var(--c-warning);
+}
+.rating .k[data-state='hover'][data-hover='grow'] .s.on {
+  scale: 1.1;
+}
+.rating .k[data-state='hover'][data-hover='glow'] .s.on {
+  filter: drop-shadow(0 0 6px var(--c-warning-soft));
+}
+.rating .k[data-state='hover'][data-hover='label'] .lt {
+  color: var(--c-text);
+  scale: 1.08;
+}
+
+/* ---------- Focus: the focused star ---------- */
+.rating .k[data-state='focus'][data-focus='ring'] .s:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow'] .s:focus-visible {
+  background: var(--c-accent-soft);
+}
+.rating .k[data-state='focus'][data-focus='dot'] .s:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--c-focus);
+}
+/* A forced focus shows the look on the third star */
+.rating .k[data-state='focus'][data-focus='ring']:not(:has(:focus-visible)) .s:nth-child(3) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow']:not(:has(:focus-visible)) .s:nth-child(3) {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Press: the star under the pointer ---------- */
+.rating .k[data-state='press'][data-press='squish'] .s.pr {
+  animation: rating-squish var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='press'][data-press='sink'] .s.pr {
+  translate: 0 2px;
+}
+.rating .k[data-state='press'][data-press='spin'] .s.pr svg {
+  animation: rating-spin var(--t-4) var(--ease-out);
+}
+
+/* ---------- Rated: the first rating lands ---------- */
+.rating .k[data-state='rated'][data-rated='pop'] .s.on {
+  animation: rating-pop var(--t-3) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+.rating .k[data-state='rated'][data-rated='burst'] .s.on .bu {
+  animation: rating-burst var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.rating .k[data-state='rated'][data-rated='wave'] .s.on {
+  animation: rating-wave var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+/* ---------- Change: a new value replaces the old ---------- */
+.rating .k[data-state='change'][data-change='slide'] .lt {
+  animation: rating-slide var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='fade'] .s.on svg {
+  animation: rating-fade var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='blink'] .s.on {
+  animation: rating-blink var(--t-4) var(--ease-out);
+}
+
+/* ---------- Clear: the stars go out ---------- */
+.rating .k[data-state='clear'][data-clear='drain'] .s {
+  transition-delay: calc((4 - var(--i)) * 60ms);
+}
+.rating .k[data-state='clear'][data-clear='fade'] .ss {
+  animation: rating-fade var(--t-4) var(--ease-out);
+}
+.rating .k[data-state='clear'][data-clear='shrink'] .s {
+  animation: rating-shrink var(--t-3) var(--ease-out);
+  animation-delay: calc((4 - var(--i)) * 40ms);
+}
+
+/* ---------- Sent: thanks replace the stars ---------- */
+.rating .k[data-done] .ty {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-3) var(--ease-out) var(--t-1);
+}
+.rating .k[data-done] .ss,
+.rating .k[data-done] .br,
+.rating .k[data-done] .lb {
+  opacity: 0;
+  pointer-events: none;
+}
+.rating .k[data-done][data-sent='thanks'] .ty {
+  animation: rating-rise var(--t-3) var(--ease-out) var(--t-1) both;
+}
+.rating .k[data-done][data-sent='tick'] .ty svg {
+  animation: rating-pop var(--t-3) var(--ease-out) var(--t-2) both;
+}
+.rating .k[data-done][data-sent='fold'] .ss {
+  clip-path: inset(50% 0 50% 0);
+}
+
+@keyframes rating-squish {
+  40% {
+    scale: 0.85;
+  }
+}
+@keyframes rating-spin {
+  from {
+    rotate: -72deg;
+  }
+}
+@keyframes rating-pop {
+  0% {
+    scale: 0.95;
+  }
+  50% {
+    scale: 1.18;
+  }
+}
+@keyframes rating-burst {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+@keyframes rating-wave {
+  40% {
+    translate: 0 -6px;
+  }
+}
+@keyframes rating-slide {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes rating-fade {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes rating-blink {
+  30% {
+    color: var(--c-accent);
+  }
+}
+@keyframes rating-shrink {
+  40% {
+    scale: 0.8;
+  }
+}
+@keyframes rating-rise {
+  from {
+    opacity: 0;
+    translate: 0 calc(50% + 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating .k[data-state] :is(.s, .s svg, .bu, .lt, .ss, .ty, .ty svg) {
+    animation: none !important;
+    scale: 1 !important;
+    translate: none;
+  }
+  .rating .ty {
+    translate: 0 50% !important;
+  }
+  .rating .s {
+    transition-delay: 0s !important;
+  }
+}
+
+/* 69. Thumbs feedback */
 .thumbs-feedback {
   display: flex;
   flex-direction: column;
@@ -1624,61 +1954,6 @@ main {
 .thumbs-feedback.ch p {
   opacity: 1;
   translate: 0 0;
-}
-
-/* 69. Star rating */
-.star-rating {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.star-rating .st {
-  display: flex;
-}
-.star-rating button {
-  border: 0;
-  background: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: var(--s3);
-}
-.star-rating button svg {
-  transition:
-    scale 0.2s,
-    color 0.15s;
-}
-.star-rating button.h {
-  color: #ffc93c;
-}
-.star-rating button.h svg {
-  fill: currentColor;
-}
-.star-rating button.pv {
-  color: #ffdf8a;
-}
-.star-rating button.pv svg {
-  fill: currentColor;
-}
-.star-rating button.pop svg {
-  animation: star-rating-p 0.4s var(--spring) backwards;
-}
-@keyframes star-rating-p {
-  0% {
-    scale: 0.4;
-  }
-  60% {
-    scale: 1.3;
-  }
-}
-.star-rating p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--mute);
-  min-height: 22px;
 }
 
 /* 70. Reaction picker */
@@ -2209,49 +2484,7 @@ main {
   font-size: 13px;
 }
 
-/* 81. Five-star confetti */
-.five-star-confetti {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.five-star-confetti div {
-  display: flex;
-  gap: 4px;
-}
-.five-star-confetti button {
-  border: 0;
-  background: none;
-  padding: 2px;
-  color: var(--s3);
-  transition:
-    color 0.15s,
-    scale 0.2s var(--spring);
-}
-.five-star-confetti button.on {
-  color: var(--amber);
-}
-.five-star-confetti button:hover {
-  scale: 1.15;
-}
-.five-star-confetti i {
-  position: absolute;
-  left: 50%;
-  top: 20px;
-  width: 7px;
-  height: 10px;
-  border-radius: 2px;
-  pointer-events: none;
-}
-.five-star-confetti small {
-  font-size: 13px;
-  color: var(--mute);
-  min-height: 16px;
-}
-
-/* 82. Fly to wishlist */
+/* 81. Fly to wishlist */
 .wishlist-fly {
   position: relative;
   width: 240px;
@@ -2332,7 +2565,7 @@ main {
   }
 }
 
-/* 83. Double-tap like */
+/* 82. Double-tap like */
 .double-tap-like {
   position: relative;
   width: 220px;
@@ -2408,7 +2641,7 @@ main {
   }
 }
 
-/* 84. Approval stamp */
+/* 83. Approval stamp */
 .approval-stamp {
   position: relative;
   width: 230px;
@@ -2472,7 +2705,7 @@ main {
   }
 }
 
-/* 85. Spice level */
+/* 84. Spice level */
 .chili-rating {
   display: flex;
   flex-direction: column;
@@ -2511,7 +2744,7 @@ main {
   }
 }
 
-/* 86. Thumb scale */
+/* 85. Thumb scale */
 .thumb-scale {
   display: flex;
   flex-direction: column;
@@ -2550,7 +2783,7 @@ main {
   min-height: 18px;
 }
 
-/* 87. Agree or disagree */
+/* 86. Agree or disagree */
 .likert-scale {
   width: 270px;
   font-size: 13px;
@@ -2597,7 +2830,7 @@ main {
   color: var(--mute);
 }
 
-/* 88. Sticker slap */
+/* 87. Sticker slap */
 .sticker-slap {
   position: relative;
   width: 240px;
@@ -2657,7 +2890,7 @@ main {
   }
 }
 
-/* 89. Rocket boost */
+/* 88. Rocket boost */
 .rocket-boost {
   display: flex;
   flex-direction: column;
@@ -2706,48 +2939,7 @@ main {
   }
 }
 
-/* 90. Rating with words */
-.labelled-rating {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.labelled-rating div {
-  display: flex;
-  gap: 2px;
-}
-.labelled-rating button {
-  border: 0;
-  background: none;
-  padding: 2px;
-  color: var(--s3);
-  transition: color 0.12s;
-}
-.labelled-rating button.hot {
-  color: var(--amber);
-}
-.labelled-rating button.hot svg {
-  fill: currentColor;
-}
-.labelled-rating b {
-  height: 22px;
-  overflow: hidden;
-  font-size: 15px;
-}
-.labelled-rating b span {
-  display: block;
-  line-height: 22px;
-  animation: labelled-rating-u 0.2s var(--out);
-}
-@keyframes labelled-rating-u {
-  from {
-    translate: 0 100%;
-    opacity: 0;
-  }
-}
-
-/* 91. Reaction wheel */
+/* 89. Reaction wheel */
 .reaction-wheel {
   position: relative;
   width: 200px;
@@ -2810,7 +3002,7 @@ main {
   color: var(--mute);
 }
 
-/* 92. Kudos levels */
+/* 90. Kudos levels */
 .kudos-levels {
   display: flex;
   flex-direction: column;
@@ -2859,7 +3051,7 @@ main {
   }
 }
 
-/* 93. Streak flame */
+/* 91. Streak flame */
 .streak-flame {
   display: flex;
   flex-direction: column;
@@ -2904,7 +3096,7 @@ main {
   }
 }
 
-/* 94. Reaction summary */
+/* 92. Reaction summary */
 .reaction-summary {
   position: relative;
   font-size: 13px;
@@ -2993,7 +3185,7 @@ main {
   color: var(--mute);
 }
 
-/* 95. Love meter */
+/* 93. Love meter */
 .love-meter {
   display: flex;
   flex-direction: column;
@@ -3017,7 +3209,7 @@ main {
     height 0.35s var(--spring);
 }
 
-/* 96. Bar rating */
+/* 94. Bar rating */
 .bar-rating {
   display: flex;
   flex-direction: column;
@@ -3055,7 +3247,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* 97. Tap to like, hold to love */
+/* 95. Tap to like, hold to love */
 .hold-to-love {
   display: flex;
   flex-direction: column;
@@ -3087,7 +3279,7 @@ main {
   }
 }
 
-/* 98. Thumbs down with reasons */
+/* 96. Thumbs down with reasons */
 .thumbs-reasons {
   width: 260px;
   font-size: 14px;
@@ -3155,7 +3347,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Likes, ratings and reactions</h1>
       <p class="lede">
-        Numbers 67 to 98. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 67 to 96. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3507,6 +3699,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
     get state() {
       return el.dataset.state;
     },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
+    },
     set(s) {
       clearTimeout(t);
       held = s && s != 'idle' ? s : null;
@@ -3697,7 +3893,117 @@ UI.push({
 }
 UI.at(-1).n = 67;
 UI.at(-1).path = '../components/04-reactions/000-like/demo.html';
-/* 68. Thumbs feedback */
+/* 68. Star rating */
+{
+UI.push({
+  id: 'rating',
+  title: 'Star rating',
+  desc: 'A five star rating through its whole life: hover preview, focus, press, first rating, changing it, clearing it and sending it. Use the pointer or the arrow keys; then pick a state above to try each look.',
+  states: ['hover', 'focus', 'press', 'rated', 'change', 'clear', 'sent'],
+  looks: {
+    hover: ['fill', 'grow', 'glow', 'label'],
+    focus: ['ring', 'glow', 'dot'],
+    press: ['squish', 'sink', 'spin'],
+    rated: ['pop', 'burst', 'wave'],
+    change: ['slide', 'fade', 'blink'],
+    clear: ['drain', 'fade', 'shrink'],
+    sent: ['thanks', 'tick', 'fold'],
+  },
+  html: `<div class="rating"><div class="k"><p class="q">How was your stay in Lisbon?</p><div class="ss" role="radiogroup" aria-label="Rating">${[
+    1, 2, 3, 4, 5,
+  ]
+    .map(
+      (n) =>
+        `<button class="s" type="button" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" tabindex="${n == 1 ? 0 : -1}" style="--i:${n - 1}">${ic('star', 30)}<i class="bu" aria-hidden="true"></i></button>`,
+    )
+    .join(
+      '',
+    )}</div><p class="lb" aria-hidden="true"><span class="lt">Tap a star</span></p><div class="br"><button class="cl" type="button">Clear</button><button class="sd" type="button">Send</button></div><p class="ty" aria-hidden="true">${ic('check', 18)}Thanks, that helps other travellers.</p></div><span class="sr" role="status"></span></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      S = qa(r, '.s'),
+      lt = q(r, '.lt'),
+      sr = q(r, '.sr'),
+      WORDS = ['Tap a star', 'Poor', 'Fair', 'Good', 'Great', 'Loved it'],
+      MOMENT = 900,
+      SENT = 2600,
+      DEMO = { hover: 4, rated: 4, change: 3, press: 2, focus: 3 };
+    lookDefaults(k, this.looks);
+    let real = 0,
+      val = 0,
+      tm;
+    const say = (t) => (sr.textContent = t);
+    // Light the first n stars; data-n lets the label and looks know the count
+    const paint = (n) => {
+      S.forEach((s, i) => s.classList.toggle('on', i < n));
+      k.dataset.n = n;
+      lt.textContent = WORDS[n];
+    };
+    const check = () =>
+      S.forEach((s, i) => {
+        s.setAttribute('aria-checked', i + 1 == val);
+        s.tabIndex = i + 1 == (val || 1) ? 0 : -1;
+      });
+    const L0 = life(k, {
+      settle: { rated: MOMENT, change: MOMENT, clear: MOMENT, sent: SENT },
+      onState: (s, from) => {
+        if (from == 'sent') k.removeAttribute('data-done');
+        if (real) return;
+        // Back to live, or a passing state such as hover: show the real value
+        if (!k.__life.forced) return paint(val);
+        // A forced state paints the stars it would show
+        if (s == 'sent') k.dataset.done = '';
+        if (s == 'clear') (paint(DEMO.rated), requestAnimationFrame(() => paint(0)));
+        else paint(DEMO[s] ?? val);
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const pick = (n) => {
+      const was = val;
+      val = n;
+      check();
+      paint(n);
+      L.set(was ? 'change' : 'rated');
+      say(`${n} of 5, ${WORDS[n]}`);
+    };
+    S.forEach((s, i) => {
+      s.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && paint(i + 1));
+      s.addEventListener('pointerdown', () => replay(s, 'pr'));
+      s.addEventListener('click', () => pick(i + 1));
+      s.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const n = Math.max(1, Math.min(5, (val || (d > 0 ? 0 : 2)) + d));
+        S[n - 1].focus();
+        pick(n);
+      });
+    });
+    q(r, '.ss').addEventListener('pointerleave', () => paint(val));
+    q(r, '.cl').addEventListener('click', () => {
+      if (!val) return say('Nothing to clear');
+      val = 0;
+      check();
+      L.set('clear');
+      paint(0);
+      say('Rating cleared');
+    });
+    q(r, '.sd').addEventListener('click', () => {
+      if (!val) return (say('Pick a star first'), S[0].focus());
+      k.dataset.done = '';
+      L.set('sent');
+      say('Rating sent. Thanks.');
+      clearTimeout(tm);
+      tm = later(SENT, () => k.removeAttribute('data-done'));
+    });
+    paint(0);
+  },
+});
+
+}
+UI.at(-1).n = 68;
+UI.at(-1).path = '../components/04-reactions/001-rating/demo.html';
+/* 69. Thumbs feedback */
 {
 UI.push({
   id: 'thumbs-feedback',
@@ -3722,59 +4028,8 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 68;
-UI.at(-1).path = '../components/04-reactions/010-thumbs-feedback/demo.html';
-/* 69. Star rating */
-{
-UI.push({
-  id: 'star-rating',
-  title: 'Star rating',
-  desc: 'Hover previews the score; a click pops each star in turn.',
-  html: `<div class="star-rating"><div class="st" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((i) => `<button role="radio" aria-checked="false" aria-label="${i} star${i > 1 ? 's' : ''}" tabindex="${i == 1 ? 0 : -1}">${ic('star', 28, 1.6)}</button>`).join('')}</div><p>Rate this answer</p></div>`,
-  init(r) {
-    const bs = qa(r, 'button'),
-      p = q(r, 'p'),
-      g = q(r, '.st');
-    let v = 0;
-    const paint = (n, c) =>
-      bs.forEach((b, i) => {
-        b.classList.toggle(c, i < n);
-      });
-    bs.forEach((b, i) => {
-      b.onpointerenter = () => paint(i + 1, 'pv');
-      b.onclick = () => {
-        v = i + 1;
-        bs.forEach((x, k) => {
-          x.classList.remove('pop', 'pv');
-          x.setAttribute('aria-checked', k == i);
-          x.tabIndex = k == i ? 0 : -1;
-          if (k <= i) {
-            x.style.animationDelay = '';
-            q(x, 'svg').style.animationDelay = k * 50 + 'ms';
-            void x.offsetWidth;
-            x.classList.add('pop');
-          }
-        });
-        paint(v, 'h');
-        p.textContent = `${v} of 5, thanks`;
-      };
-    });
-    g.addEventListener('pointerleave', () => paint(0, 'pv'));
-    g.addEventListener('keydown', (e) => {
-      const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
-      if (d) {
-        e.preventDefault();
-        const n = clamp((v || 1) + d, 1, 5);
-        bs[n - 1].click();
-        bs[n - 1].focus();
-      }
-    });
-  },
-});
-
-}
 UI.at(-1).n = 69;
-UI.at(-1).path = '../components/04-reactions/020-star-rating/demo.html';
+UI.at(-1).path = '../components/04-reactions/010-thumbs-feedback/demo.html';
 /* 70. Reaction picker */
 {
 UI.push({
@@ -4218,58 +4473,7 @@ UI.push({
 }
 UI.at(-1).n = 80;
 UI.at(-1).path = '../components/04-reactions/220-helpful-feedback/demo.html';
-/* 81. Five-star confetti */
-{
-UI.push({
-  id: 'five-star-confetti',
-  title: 'Five-star confetti',
-  desc: 'Any rating fills the stars, and a full five bursts a little confetti over them.',
-  html: `<div class="five-star-confetti"><div role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) => `<button role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}">${ic('star', 30, 2)}</button>`).join('')}</div><small aria-live="polite"></small></div>`,
-  init(r) {
-    const w = q(r, '.five-star-confetti'),
-      bs = qa(w, 'button'),
-      s = q(w, 'small'),
-      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a', '#8a5cf6'];
-    bs.forEach(
-      (b, k) =>
-        (b.onclick = () => {
-          bs.forEach((x, j) => {
-            x.classList.toggle('on', j <= k);
-            x.setAttribute('aria-checked', j == k);
-            q(x, 'svg').style.fill = j <= k ? 'currentColor' : 'none';
-          });
-          s.textContent = k == 4 ? 'Thank you!' : `You rated ${k + 1} of 5`;
-          if (k < 4 || RM) return;
-          for (let i = 0; i < 24; i++) {
-            const p = document.createElement('i');
-            p.style.background = C[i % 5];
-            w.append(p);
-            if (!p.animate) {
-              p.remove();
-              continue;
-            }
-            const a = Math.random() * Math.PI - Math.PI,
-              d = 60 + Math.random() * 60;
-            p.animate(
-              [
-                { transform: 'translate(0,0) rotate(0)', opacity: 1 },
-                {
-                  transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 80}px) rotate(${Math.random() * 720}deg)`,
-                  opacity: 0,
-                },
-              ],
-              { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)' },
-            ).onfinish = () => p.remove();
-          }
-        }),
-    );
-  },
-});
-
-}
-UI.at(-1).n = 81;
-UI.at(-1).path = '../components/04-reactions/230-five-star-confetti/demo.html';
-/* 82. Fly to wishlist */
+/* 81. Fly to wishlist */
 {
 UI.push({
   id: 'wishlist-fly',
@@ -4331,9 +4535,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 82;
+UI.at(-1).n = 81;
 UI.at(-1).path = '../components/04-reactions/240-wishlist-fly/demo.html';
-/* 83. Double-tap like */
+/* 82. Double-tap like */
 {
 UI.push({
   id: 'double-tap-like',
@@ -4361,9 +4565,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 83;
+UI.at(-1).n = 82;
 UI.at(-1).path = '../components/04-reactions/250-double-tap-like/demo.html';
-/* 84. Approval stamp */
+/* 83. Approval stamp */
 {
 UI.push({
   id: 'approval-stamp',
@@ -4385,9 +4589,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 84;
+UI.at(-1).n = 83;
 UI.at(-1).path = '../components/04-reactions/260-approval-stamp/demo.html';
-/* 85. Spice level */
+/* 84. Spice level */
 {
 UI.push({
   id: 'chili-rating',
@@ -4411,9 +4615,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 85;
+UI.at(-1).n = 84;
 UI.at(-1).path = '../components/04-reactions/270-chili-rating/demo.html';
-/* 86. Thumb scale */
+/* 85. Thumb scale */
 {
 UI.push({
   id: 'thumb-scale',
@@ -4445,9 +4649,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 86;
+UI.at(-1).n = 85;
 UI.at(-1).path = '../components/04-reactions/280-thumb-scale/demo.html';
-/* 87. Agree or disagree */
+/* 86. Agree or disagree */
 {
 UI.push({
   id: 'likert-scale',
@@ -4474,9 +4678,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 87;
+UI.at(-1).n = 86;
 UI.at(-1).path = '../components/04-reactions/290-likert-scale/demo.html';
-/* 88. Sticker slap */
+/* 87. Sticker slap */
 {
 UI.push({
   id: 'sticker-slap',
@@ -4516,9 +4720,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 88;
+UI.at(-1).n = 87;
 UI.at(-1).path = '../components/04-reactions/300-sticker-slap/demo.html';
-/* 89. Rocket boost */
+/* 88. Rocket boost */
 {
 UI.push({
   id: 'rocket-boost',
@@ -4547,41 +4751,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 89;
+UI.at(-1).n = 88;
 UI.at(-1).path = '../components/04-reactions/310-rocket-boost/demo.html';
-/* 90. Rating with words */
-{
-UI.push({
-  id: 'labelled-rating',
-  title: 'Rating with words',
-  desc: 'As you hover the stars, a word slides in under them saying what that number means.',
-  html: `<div class="labelled-rating"><div role="radiogroup" aria-label="Rate the recipe">${['Poor', 'Fair', 'Good', 'Very good', 'Excellent'].map((t) => `<button role="radio" aria-checked="false" aria-label="${t}">${ic('star', 28, 2)}</button>`).join('')}</div><b aria-live="polite"><span>Hover to rate</span></b></div>`,
-  init(r) {
-    const bs = qa(r, 'button'),
-      b = q(r, 'b');
-    let set = -1;
-    const show = (k) => {
-      bs.forEach((x, j) => x.classList.toggle('hot', j <= k));
-      const t = k < 0 ? 'Hover to rate' : bs[k].getAttribute('aria-label');
-      if (b.textContent != t) b.innerHTML = `<span>${t}</span>`;
-    };
-    bs.forEach((x, k) => {
-      x.addEventListener('pointerenter', () => show(k));
-      x.addEventListener('focus', () => show(k));
-      x.onclick = () => {
-        set = k;
-        bs.forEach((y, j) => y.setAttribute('aria-checked', j == k));
-        show(k);
-      };
-    });
-    q(r, 'div').addEventListener('pointerleave', () => show(set));
-  },
-});
-
-}
-UI.at(-1).n = 90;
-UI.at(-1).path = '../components/04-reactions/320-labelled-rating/demo.html';
-/* 91. Reaction wheel */
+/* 89. Reaction wheel */
 {
 UI.push({
   id: 'reaction-wheel',
@@ -4651,9 +4823,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 91;
+UI.at(-1).n = 89;
 UI.at(-1).path = '../components/04-reactions/330-reaction-wheel/demo.html';
-/* 92. Kudos levels */
+/* 90. Kudos levels */
 {
 UI.push({
   id: 'kudos-levels',
@@ -4690,9 +4862,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 92;
+UI.at(-1).n = 90;
 UI.at(-1).path = '../components/04-reactions/340-kudos-levels/demo.html';
-/* 93. Streak flame */
+/* 91. Streak flame */
 {
 UI.push({
   id: 'streak-flame',
@@ -4731,9 +4903,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 93;
+UI.at(-1).n = 91;
 UI.at(-1).path = '../components/04-reactions/350-streak-flame/demo.html';
-/* 94. Reaction summary */
+/* 92. Reaction summary */
 {
 UI.push({
   id: 'reaction-summary',
@@ -4766,9 +4938,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 94;
+UI.at(-1).n = 92;
 UI.at(-1).path = '../components/04-reactions/360-reaction-summary/demo.html';
-/* 95. Love meter */
+/* 93. Love meter */
 {
 UI.push({
   id: 'love-meter',
@@ -4790,9 +4962,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 95;
+UI.at(-1).n = 93;
 UI.at(-1).path = '../components/04-reactions/370-love-meter/demo.html';
-/* 96. Bar rating */
+/* 94. Bar rating */
 {
 UI.push({
   id: 'bar-rating',
@@ -4830,9 +5002,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 96;
+UI.at(-1).n = 94;
 UI.at(-1).path = '../components/04-reactions/380-bar-rating/demo.html';
-/* 97. Tap to like, hold to love */
+/* 95. Tap to like, hold to love */
 {
 UI.push({
   id: 'hold-to-love',
@@ -4898,9 +5070,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 97;
+UI.at(-1).n = 95;
 UI.at(-1).path = '../components/04-reactions/390-hold-to-love/demo.html';
-/* 98. Thumbs down with reasons */
+/* 96. Thumbs down with reasons */
 {
 UI.push({
   id: 'thumbs-reasons',
@@ -4930,7 +5102,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 98;
+UI.at(-1).n = 96;
 UI.at(-1).path = '../components/04-reactions/400-thumbs-reasons/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

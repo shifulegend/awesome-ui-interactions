@@ -1,0 +1,328 @@
+/* Star rating: five stars through their whole lifecycle. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. A star is lit by the class
+   .on (the value, or the hover preview); data-done swaps the stars for the thank-you line. */
+.rating {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+}
+.rating .k {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  text-align: center;
+}
+.rating .q {
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
+}
+.rating .ss {
+  display: flex;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out);
+}
+.rating .s {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text-3);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    filter var(--t-2) var(--ease-out);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.rating .s svg {
+  fill: transparent;
+  transition: fill var(--t-2) var(--ease-out);
+  transition-delay: inherit;
+}
+.rating .s.on {
+  color: var(--c-warning);
+}
+.rating .s.on svg {
+  fill: currentColor;
+}
+.rating .s:focus-visible {
+  outline: none;
+}
+/* The ring that bursts from a star */
+.rating .bu {
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--c-warning);
+  border-radius: var(--r-full);
+  opacity: 0;
+  pointer-events: none;
+}
+.rating .lb {
+  height: 1.4em;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1.4 var(--font);
+}
+.rating .lt {
+  display: inline-block;
+  transition:
+    color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.rating .br {
+  display: flex;
+  gap: var(--sp-2);
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.rating .br button {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.rating .br .sd {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.rating .br button:active {
+  scale: 0.97;
+}
+.rating .br button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rating .br .cl:hover {
+    background: var(--c-fill);
+  }
+}
+.rating .ty {
+  position: absolute;
+  inset: auto var(--sp-4) 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
+  translate: 0 50%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.rating .ty svg {
+  flex: none;
+  color: var(--c-positive);
+}
+
+/* ---------- Hover: the preview (lifecycle state; life() sets hover only for a mouse) ------ */
+.rating .k[data-state='hover'][data-hover='fill'] .s.on {
+  color: var(--c-warning);
+}
+.rating .k[data-state='hover'][data-hover='grow'] .s.on {
+  scale: 1.1;
+}
+.rating .k[data-state='hover'][data-hover='glow'] .s.on {
+  filter: drop-shadow(0 0 6px var(--c-warning-soft));
+}
+.rating .k[data-state='hover'][data-hover='label'] .lt {
+  color: var(--c-text);
+  scale: 1.08;
+}
+
+/* ---------- Focus: the focused star ---------- */
+.rating .k[data-state='focus'][data-focus='ring'] .s:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow'] .s:focus-visible {
+  background: var(--c-accent-soft);
+}
+.rating .k[data-state='focus'][data-focus='dot'] .s:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--c-focus);
+}
+/* A forced focus shows the look on the third star */
+.rating .k[data-state='focus'][data-focus='ring']:not(:has(:focus-visible)) .s:nth-child(3) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow']:not(:has(:focus-visible)) .s:nth-child(3) {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Press: the star under the pointer ---------- */
+.rating .k[data-state='press'][data-press='squish'] .s.pr {
+  animation: rating-squish var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='press'][data-press='sink'] .s.pr {
+  translate: 0 2px;
+}
+.rating .k[data-state='press'][data-press='spin'] .s.pr svg {
+  animation: rating-spin var(--t-4) var(--ease-out);
+}
+
+/* ---------- Rated: the first rating lands ---------- */
+.rating .k[data-state='rated'][data-rated='pop'] .s.on {
+  animation: rating-pop var(--t-3) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+.rating .k[data-state='rated'][data-rated='burst'] .s.on .bu {
+  animation: rating-burst var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.rating .k[data-state='rated'][data-rated='wave'] .s.on {
+  animation: rating-wave var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+/* ---------- Change: a new value replaces the old ---------- */
+.rating .k[data-state='change'][data-change='slide'] .lt {
+  animation: rating-slide var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='fade'] .s.on svg {
+  animation: rating-fade var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='blink'] .s.on {
+  animation: rating-blink var(--t-4) var(--ease-out);
+}
+
+/* ---------- Clear: the stars go out ---------- */
+.rating .k[data-state='clear'][data-clear='drain'] .s {
+  transition-delay: calc((4 - var(--i)) * 60ms);
+}
+.rating .k[data-state='clear'][data-clear='fade'] .ss {
+  animation: rating-fade var(--t-4) var(--ease-out);
+}
+.rating .k[data-state='clear'][data-clear='shrink'] .s {
+  animation: rating-shrink var(--t-3) var(--ease-out);
+  animation-delay: calc((4 - var(--i)) * 40ms);
+}
+
+/* ---------- Sent: thanks replace the stars ---------- */
+.rating .k[data-done] .ty {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-3) var(--ease-out) var(--t-1);
+}
+.rating .k[data-done] .ss,
+.rating .k[data-done] .br,
+.rating .k[data-done] .lb {
+  opacity: 0;
+  pointer-events: none;
+}
+.rating .k[data-done][data-sent='thanks'] .ty {
+  animation: rating-rise var(--t-3) var(--ease-out) var(--t-1) both;
+}
+.rating .k[data-done][data-sent='tick'] .ty svg {
+  animation: rating-pop var(--t-3) var(--ease-out) var(--t-2) both;
+}
+.rating .k[data-done][data-sent='fold'] .ss {
+  clip-path: inset(50% 0 50% 0);
+}
+
+@keyframes rating-squish {
+  40% {
+    scale: 0.85;
+  }
+}
+@keyframes rating-spin {
+  from {
+    rotate: -72deg;
+  }
+}
+@keyframes rating-pop {
+  0% {
+    scale: 0.95;
+  }
+  50% {
+    scale: 1.18;
+  }
+}
+@keyframes rating-burst {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+@keyframes rating-wave {
+  40% {
+    translate: 0 -6px;
+  }
+}
+@keyframes rating-slide {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes rating-fade {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes rating-blink {
+  30% {
+    color: var(--c-accent);
+  }
+}
+@keyframes rating-shrink {
+  40% {
+    scale: 0.8;
+  }
+}
+@keyframes rating-rise {
+  from {
+    opacity: 0;
+    translate: 0 calc(50% + 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating .k[data-state] :is(.s, .s svg, .bu, .lt, .ss, .ty, .ty svg) {
+    animation: none !important;
+    scale: 1 !important;
+    translate: none;
+  }
+  .rating .ty {
+    translate: 0 50% !important;
+  }
+  .rating .s {
+    transition-delay: 0s !important;
+  }
+}

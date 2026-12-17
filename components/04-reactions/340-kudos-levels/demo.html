@@ -539,7 +539,7 @@ body {
   <header>
     <h1>Kudos levels</h1>
     <p>Every few kudos the badge levels up from bronze to silver to gold, with a bar showing the way to the next.</p>
-    <nav><a href="../../../categories/reactions.html#i92">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/reactions.html#i90">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -853,6 +853,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

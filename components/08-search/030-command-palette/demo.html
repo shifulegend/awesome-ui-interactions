@@ -575,7 +575,7 @@ body {
   <header>
     <h1>Command palette</h1>
     <p>Type to filter commands, move with arrows, run with Enter.</p>
-    <nav><a href="../../../categories/search.html#i221">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/search.html#i219">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -889,6 +889,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

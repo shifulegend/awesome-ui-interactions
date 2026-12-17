@@ -531,7 +531,7 @@ body {
   <header>
     <h1>Linked dropdowns</h1>
     <p>Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick.</p>
-    <nav><a href="../../../categories/menus.html#i203">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i201">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -845,6 +845,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

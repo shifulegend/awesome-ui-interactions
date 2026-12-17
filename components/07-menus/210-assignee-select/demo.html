@@ -586,7 +586,7 @@ body {
   <header>
     <h1>Assign to someone</h1>
     <p>A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has.</p>
-    <nav><a href="../../../categories/menus.html#i196">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i194">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -900,6 +900,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

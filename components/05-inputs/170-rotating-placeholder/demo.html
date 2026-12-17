@@ -533,7 +533,7 @@ body {
   <header>
     <h1>Rotating placeholder</h1>
     <p>The hint text cycles through example searches, sliding up one after another until you type.</p>
-    <nav><a href="../../../categories/inputs.html#i109">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/inputs.html#i107">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -847,6 +847,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

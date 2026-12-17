@@ -540,7 +540,7 @@ body {
   <header>
     <h1>Seat map</h1>
     <p>Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose.</p>
-    <nav><a href="../../../categories/pickers.html#i152">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/pickers.html#i150">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -854,6 +854,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

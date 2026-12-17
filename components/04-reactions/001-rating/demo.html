@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five-star confetti · UI micro-interactions</title>
+<title>Star rating · UI micro-interactions</title>
 <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
    here, so the whole collection reads as one family. Components must not hard-code these.
@@ -481,46 +481,334 @@ body {
 
 </style>
 <style>
-/* Five-star confetti */
-.five-star-confetti {
+/* Star rating */
+/* Star rating: five stars through their whole lifecycle. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. A star is lit by the class
+   .on (the value, or the hover preview); data-done swaps the stars for the thank-you line. */
+.rating {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+}
+.rating .k {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  text-align: center;
 }
-.five-star-confetti div {
-  display: flex;
-  gap: 4px;
+.rating .q {
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
 }
-.five-star-confetti button {
-  border: 0;
-  background: none;
-  padding: 2px;
-  color: var(--s3);
+.rating .ss {
+  display: flex;
   transition:
-    color 0.15s,
-    scale 0.2s var(--spring);
+    opacity var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out);
 }
-.five-star-confetti button.on {
-  color: var(--amber);
+.rating .s {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text-3);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    filter var(--t-2) var(--ease-out);
+  transition-delay: calc(var(--i) * 30ms);
 }
-.five-star-confetti button:hover {
-  scale: 1.15;
+.rating .s svg {
+  fill: transparent;
+  transition: fill var(--t-2) var(--ease-out);
+  transition-delay: inherit;
 }
-.five-star-confetti i {
+.rating .s.on {
+  color: var(--c-warning);
+}
+.rating .s.on svg {
+  fill: currentColor;
+}
+.rating .s:focus-visible {
+  outline: none;
+}
+/* The ring that bursts from a star */
+.rating .bu {
   position: absolute;
-  left: 50%;
-  top: 20px;
-  width: 7px;
-  height: 10px;
-  border-radius: 2px;
+  inset: 6px;
+  border: 2px solid var(--c-warning);
+  border-radius: var(--r-full);
+  opacity: 0;
   pointer-events: none;
 }
-.five-star-confetti small {
-  font-size: 13px;
-  color: var(--mute);
-  min-height: 16px;
+.rating .lb {
+  height: 1.4em;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1.4 var(--font);
+}
+.rating .lt {
+  display: inline-block;
+  transition:
+    color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.rating .br {
+  display: flex;
+  gap: var(--sp-2);
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.rating .br button {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.rating .br .sd {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.rating .br button:active {
+  scale: 0.97;
+}
+.rating .br button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rating .br .cl:hover {
+    background: var(--c-fill);
+  }
+}
+.rating .ty {
+  position: absolute;
+  inset: auto var(--sp-4) 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.4 var(--font);
+  translate: 0 50%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.rating .ty svg {
+  flex: none;
+  color: var(--c-positive);
+}
+
+/* ---------- Hover: the preview (lifecycle state; life() sets hover only for a mouse) ------ */
+.rating .k[data-state='hover'][data-hover='fill'] .s.on {
+  color: var(--c-warning);
+}
+.rating .k[data-state='hover'][data-hover='grow'] .s.on {
+  scale: 1.1;
+}
+.rating .k[data-state='hover'][data-hover='glow'] .s.on {
+  filter: drop-shadow(0 0 6px var(--c-warning-soft));
+}
+.rating .k[data-state='hover'][data-hover='label'] .lt {
+  color: var(--c-text);
+  scale: 1.08;
+}
+
+/* ---------- Focus: the focused star ---------- */
+.rating .k[data-state='focus'][data-focus='ring'] .s:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow'] .s:focus-visible {
+  background: var(--c-accent-soft);
+}
+.rating .k[data-state='focus'][data-focus='dot'] .s:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--c-focus);
+}
+/* A forced focus shows the look on the third star */
+.rating .k[data-state='focus'][data-focus='ring']:not(:has(:focus-visible)) .s:nth-child(3) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.rating .k[data-state='focus'][data-focus='glow']:not(:has(:focus-visible)) .s:nth-child(3) {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Press: the star under the pointer ---------- */
+.rating .k[data-state='press'][data-press='squish'] .s.pr {
+  animation: rating-squish var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='press'][data-press='sink'] .s.pr {
+  translate: 0 2px;
+}
+.rating .k[data-state='press'][data-press='spin'] .s.pr svg {
+  animation: rating-spin var(--t-4) var(--ease-out);
+}
+
+/* ---------- Rated: the first rating lands ---------- */
+.rating .k[data-state='rated'][data-rated='pop'] .s.on {
+  animation: rating-pop var(--t-3) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+.rating .k[data-state='rated'][data-rated='burst'] .s.on .bu {
+  animation: rating-burst var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.rating .k[data-state='rated'][data-rated='wave'] .s.on {
+  animation: rating-wave var(--t-4) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+/* ---------- Change: a new value replaces the old ---------- */
+.rating .k[data-state='change'][data-change='slide'] .lt {
+  animation: rating-slide var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='fade'] .s.on svg {
+  animation: rating-fade var(--t-3) var(--ease-out);
+}
+.rating .k[data-state='change'][data-change='blink'] .s.on {
+  animation: rating-blink var(--t-4) var(--ease-out);
+}
+
+/* ---------- Clear: the stars go out ---------- */
+.rating .k[data-state='clear'][data-clear='drain'] .s {
+  transition-delay: calc((4 - var(--i)) * 60ms);
+}
+.rating .k[data-state='clear'][data-clear='fade'] .ss {
+  animation: rating-fade var(--t-4) var(--ease-out);
+}
+.rating .k[data-state='clear'][data-clear='shrink'] .s {
+  animation: rating-shrink var(--t-3) var(--ease-out);
+  animation-delay: calc((4 - var(--i)) * 40ms);
+}
+
+/* ---------- Sent: thanks replace the stars ---------- */
+.rating .k[data-done] .ty {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-3) var(--ease-out) var(--t-1);
+}
+.rating .k[data-done] .ss,
+.rating .k[data-done] .br,
+.rating .k[data-done] .lb {
+  opacity: 0;
+  pointer-events: none;
+}
+.rating .k[data-done][data-sent='thanks'] .ty {
+  animation: rating-rise var(--t-3) var(--ease-out) var(--t-1) both;
+}
+.rating .k[data-done][data-sent='tick'] .ty svg {
+  animation: rating-pop var(--t-3) var(--ease-out) var(--t-2) both;
+}
+.rating .k[data-done][data-sent='fold'] .ss {
+  clip-path: inset(50% 0 50% 0);
+}
+
+@keyframes rating-squish {
+  40% {
+    scale: 0.85;
+  }
+}
+@keyframes rating-spin {
+  from {
+    rotate: -72deg;
+  }
+}
+@keyframes rating-pop {
+  0% {
+    scale: 0.95;
+  }
+  50% {
+    scale: 1.18;
+  }
+}
+@keyframes rating-burst {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+@keyframes rating-wave {
+  40% {
+    translate: 0 -6px;
+  }
+}
+@keyframes rating-slide {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes rating-fade {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes rating-blink {
+  30% {
+    color: var(--c-accent);
+  }
+}
+@keyframes rating-shrink {
+  40% {
+    scale: 0.8;
+  }
+}
+@keyframes rating-rise {
+  from {
+    opacity: 0;
+    translate: 0 calc(50% + 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating .k[data-state] :is(.s, .s svg, .bu, .lt, .ss, .ty, .ty svg) {
+    animation: none !important;
+    scale: 1 !important;
+    translate: none;
+  }
+  .rating .ty {
+    translate: 0 50% !important;
+  }
+  .rating .s {
+    transition-delay: 0s !important;
+  }
 }
 
 </style>
@@ -530,9 +818,9 @@ body {
   <div class="stage"></div>
   <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
-    <h1>Five-star confetti</h1>
-    <p>Any rating fills the stars, and a full five bursts a little confetti over them.</p>
-    <nav><a href="../../../categories/reactions.html#i81">See the rest of this category</a></nav>
+    <h1>Star rating</h1>
+    <p>A five star rating through its whole life: hover preview, focus, press, first rating, changing it, clearing it and sending it. Use the pointer or the arrow keys; then pick a state above to try each look.</p>
+    <nav><a href="../../../categories/reactions.html#i68">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -847,6 +1135,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
     get state() {
       return el.dataset.state;
     },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
+    },
     set(s) {
       clearTimeout(t);
       held = s && s != 'idle' ? s : null;
@@ -923,50 +1215,109 @@ const lookDefaults = (el, looks = {}) =>
 
 </script>
 <script>
-/* Five-star confetti */
+/* Star rating */
 UI.push({
-  id: 'five-star-confetti',
-  title: 'Five-star confetti',
-  desc: 'Any rating fills the stars, and a full five bursts a little confetti over them.',
-  html: `<div class="five-star-confetti"><div role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) => `<button role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}">${ic('star', 30, 2)}</button>`).join('')}</div><small aria-live="polite"></small></div>`,
+  id: 'rating',
+  title: 'Star rating',
+  desc: 'A five star rating through its whole life: hover preview, focus, press, first rating, changing it, clearing it and sending it. Use the pointer or the arrow keys; then pick a state above to try each look.',
+  states: ['hover', 'focus', 'press', 'rated', 'change', 'clear', 'sent'],
+  looks: {
+    hover: ['fill', 'grow', 'glow', 'label'],
+    focus: ['ring', 'glow', 'dot'],
+    press: ['squish', 'sink', 'spin'],
+    rated: ['pop', 'burst', 'wave'],
+    change: ['slide', 'fade', 'blink'],
+    clear: ['drain', 'fade', 'shrink'],
+    sent: ['thanks', 'tick', 'fold'],
+  },
+  html: `<div class="rating"><div class="k"><p class="q">How was your stay in Lisbon?</p><div class="ss" role="radiogroup" aria-label="Rating">${[
+    1, 2, 3, 4, 5,
+  ]
+    .map(
+      (n) =>
+        `<button class="s" type="button" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" tabindex="${n == 1 ? 0 : -1}" style="--i:${n - 1}">${ic('star', 30)}<i class="bu" aria-hidden="true"></i></button>`,
+    )
+    .join(
+      '',
+    )}</div><p class="lb" aria-hidden="true"><span class="lt">Tap a star</span></p><div class="br"><button class="cl" type="button">Clear</button><button class="sd" type="button">Send</button></div><p class="ty" aria-hidden="true">${ic('check', 18)}Thanks, that helps other travellers.</p></div><span class="sr" role="status"></span></div>`,
   init(r) {
-    const w = q(r, '.five-star-confetti'),
-      bs = qa(w, 'button'),
-      s = q(w, 'small'),
-      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a', '#8a5cf6'];
-    bs.forEach(
-      (b, k) =>
-        (b.onclick = () => {
-          bs.forEach((x, j) => {
-            x.classList.toggle('on', j <= k);
-            x.setAttribute('aria-checked', j == k);
-            q(x, 'svg').style.fill = j <= k ? 'currentColor' : 'none';
-          });
-          s.textContent = k == 4 ? 'Thank you!' : `You rated ${k + 1} of 5`;
-          if (k < 4 || RM) return;
-          for (let i = 0; i < 24; i++) {
-            const p = document.createElement('i');
-            p.style.background = C[i % 5];
-            w.append(p);
-            if (!p.animate) {
-              p.remove();
-              continue;
-            }
-            const a = Math.random() * Math.PI - Math.PI,
-              d = 60 + Math.random() * 60;
-            p.animate(
-              [
-                { transform: 'translate(0,0) rotate(0)', opacity: 1 },
-                {
-                  transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 80}px) rotate(${Math.random() * 720}deg)`,
-                  opacity: 0,
-                },
-              ],
-              { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)' },
-            ).onfinish = () => p.remove();
-          }
-        }),
-    );
+    const k = q(r, '.k'),
+      S = qa(r, '.s'),
+      lt = q(r, '.lt'),
+      sr = q(r, '.sr'),
+      WORDS = ['Tap a star', 'Poor', 'Fair', 'Good', 'Great', 'Loved it'],
+      MOMENT = 900,
+      SENT = 2600,
+      DEMO = { hover: 4, rated: 4, change: 3, press: 2, focus: 3 };
+    lookDefaults(k, this.looks);
+    let real = 0,
+      val = 0,
+      tm;
+    const say = (t) => (sr.textContent = t);
+    // Light the first n stars; data-n lets the label and looks know the count
+    const paint = (n) => {
+      S.forEach((s, i) => s.classList.toggle('on', i < n));
+      k.dataset.n = n;
+      lt.textContent = WORDS[n];
+    };
+    const check = () =>
+      S.forEach((s, i) => {
+        s.setAttribute('aria-checked', i + 1 == val);
+        s.tabIndex = i + 1 == (val || 1) ? 0 : -1;
+      });
+    const L0 = life(k, {
+      settle: { rated: MOMENT, change: MOMENT, clear: MOMENT, sent: SENT },
+      onState: (s, from) => {
+        if (from == 'sent') k.removeAttribute('data-done');
+        if (real) return;
+        // Back to live, or a passing state such as hover: show the real value
+        if (!k.__life.forced) return paint(val);
+        // A forced state paints the stars it would show
+        if (s == 'sent') k.dataset.done = '';
+        if (s == 'clear') (paint(DEMO.rated), requestAnimationFrame(() => paint(0)));
+        else paint(DEMO[s] ?? val);
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const pick = (n) => {
+      const was = val;
+      val = n;
+      check();
+      paint(n);
+      L.set(was ? 'change' : 'rated');
+      say(`${n} of 5, ${WORDS[n]}`);
+    };
+    S.forEach((s, i) => {
+      s.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && paint(i + 1));
+      s.addEventListener('pointerdown', () => replay(s, 'pr'));
+      s.addEventListener('click', () => pick(i + 1));
+      s.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const n = Math.max(1, Math.min(5, (val || (d > 0 ? 0 : 2)) + d));
+        S[n - 1].focus();
+        pick(n);
+      });
+    });
+    q(r, '.ss').addEventListener('pointerleave', () => paint(val));
+    q(r, '.cl').addEventListener('click', () => {
+      if (!val) return say('Nothing to clear');
+      val = 0;
+      check();
+      L.set('clear');
+      paint(0);
+      say('Rating cleared');
+    });
+    q(r, '.sd').addEventListener('click', () => {
+      if (!val) return (say('Pick a star first'), S[0].focus());
+      k.dataset.done = '';
+      L.set('sent');
+      say('Rating sent. Thanks.');
+      clearTimeout(tm);
+      tm = later(SENT, () => k.removeAttribute('data-done'));
+    });
+    paint(0);
   },
 });
 

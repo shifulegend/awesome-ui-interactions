@@ -525,7 +525,7 @@ body {
   <header>
     <h1>Morph spinner</h1>
     <p>One shape turns while it shifts between square, circle and leaf, changing colour.</p>
-    <nav><a href="../../../categories/loaders.html#i246">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/loaders.html#i244">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -839,6 +839,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

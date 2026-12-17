@@ -594,7 +594,7 @@ body {
   <header>
     <h1>Account menu</h1>
     <p>The avatar opens a menu with who you’re signed in as at the top and sign-out kept apart at the bottom.</p>
-    <nav><a href="../../../categories/menus.html#i187">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i185">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -908,6 +908,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

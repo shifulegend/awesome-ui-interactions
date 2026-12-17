@@ -529,7 +529,7 @@ body {
   <header>
     <h1>Thumb scale</h1>
     <p>Five thumbs that rotate from straight down to straight up, so the angle itself shows the answer.</p>
-    <nav><a href="../../../categories/reactions.html#i86">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/reactions.html#i85">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -843,6 +843,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

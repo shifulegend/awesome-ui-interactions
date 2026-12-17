@@ -536,7 +536,7 @@ body {
   <header>
     <h1>Password generator</h1>
     <p>The dice button types a strong random password into the field, scrambling through characters first.</p>
-    <nav><a href="../../../categories/inputs.html#i122">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/inputs.html#i120">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -850,6 +850,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

@@ -525,7 +525,7 @@ body {
   <header>
     <h1>Link preview from title</h1>
     <p>As you type a title, the web address underneath is built from it live, lower-case and hyphenated.</p>
-    <nav><a href="../../../categories/inputs.html#i115">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/inputs.html#i113">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -839,6 +839,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

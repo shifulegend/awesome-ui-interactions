@@ -583,7 +583,7 @@ body {
   <header>
     <h1>Saved addresses</h1>
     <p>Pick from saved places, or add a new one in place; the new address joins the list already chosen.</p>
-    <nav><a href="../../../categories/pickers.html#i168">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/pickers.html#i166">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -897,6 +897,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

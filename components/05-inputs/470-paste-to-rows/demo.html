@@ -560,7 +560,7 @@ body {
   <header>
     <h1>Paste a list</h1>
     <p>Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged.</p>
-    <nav><a href="../../../categories/inputs.html#i135">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/inputs.html#i133">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -874,6 +874,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

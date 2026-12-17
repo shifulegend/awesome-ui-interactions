@@ -807,7 +807,7 @@ body {
   <header>
     <h1>Swipe row</h1>
     <p>A message row through a whole swipe: hover hint, drag, armed past the line, snap back, archive or delete, and back again with undo. Swipe right to archive, left to delete, or use its two buttons; then pick a state above to try each look.</p>
-    <nav><a href="../../../categories/gestures.html#i268">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/gestures.html#i266">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -1121,6 +1121,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

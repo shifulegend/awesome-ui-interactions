@@ -571,7 +571,7 @@ body {
   <header>
     <h1>Status dropdown</h1>
     <p>A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast.</p>
-    <nav><a href="../../../categories/menus.html#i195">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/menus.html#i193">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -885,6 +885,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

@@ -562,7 +562,7 @@ body {
   <header>
     <h1>Velocity tilt</h1>
     <p>Drag fast and the value bubble swings the other way, then settles upright.</p>
-    <nav><a href="../../../categories/sliders.html#i241">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/sliders.html#i239">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -876,6 +876,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

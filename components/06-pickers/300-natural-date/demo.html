@@ -548,7 +548,7 @@ body {
   <header>
     <h1>Type a date in words</h1>
     <p>Write “next fri” or “in 3 days” and the field shows the real date it understood, before you commit to it.</p>
-    <nav><a href="../../../categories/pickers.html#i172">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/pickers.html#i170">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -862,6 +862,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);

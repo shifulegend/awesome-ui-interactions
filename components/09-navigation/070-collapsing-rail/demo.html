@@ -562,7 +562,7 @@ body {
   <header>
     <h1>Collapsing rail</h1>
     <p>The sidebar folds into an icon rail and the labels fade out.</p>
-    <nav><a href="../../../categories/navigation.html#i238">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/navigation.html#i236">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -876,6 +876,10 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   const api = {
     get state() {
       return el.dataset.state;
+    },
+    // The state a chip above the stage is holding, if any
+    get forced() {
+      return forced;
     },
     set(s) {
       clearTimeout(t);
