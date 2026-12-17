@@ -2,13 +2,13 @@
    data-state on .k, set by life() and the script; each state's look is data-<state> on .k.
    .tp sits at the hovered button's centre (--x); its bubble .tb does the showing and hiding,
    so moving and appearing never fight over one transform. */
-.tip {
+.tooltip {
   width: var(--frame-w);
   display: grid;
   justify-items: center;
   padding-top: 44px;
 }
-.tip .k {
+.tooltip .k {
   position: relative;
   display: flex;
   gap: var(--sp-1);
@@ -17,7 +17,7 @@
   border-radius: var(--r-l);
   background: var(--c-raised);
 }
-.tip .b {
+.tooltip .b {
   position: relative;
   width: 44px;
   height: 44px;
@@ -36,18 +36,18 @@
     box-shadow var(--t-2) var(--ease-out),
     scale var(--t-1) var(--ease-out);
 }
-.tip .b.on {
+.tooltip .b.on {
   color: var(--c-text);
 }
-.tip .b:active {
+.tooltip .b:active {
   scale: 0.97;
 }
 @media (hover: hover) and (pointer: fine) {
-  .tip .b:hover {
+  .tooltip .b:hover {
     color: var(--c-text);
   }
 }
-.tip .b::after {
+.tooltip .b::after {
   content: '';
   position: absolute;
   left: 10px;
@@ -62,14 +62,14 @@
 }
 
 /* The tip */
-.tip .tp {
+.tooltip .tp {
   position: absolute;
   left: 0;
   bottom: calc(100% + 8px);
   translate: calc(var(--x, 0px) - 50%) 0;
   pointer-events: none;
 }
-.tip .tb {
+.tooltip .tb {
   position: relative;
   display: flex;
   align-items: center;
@@ -89,7 +89,7 @@
     filter var(--t-2) var(--ease-out),
     background-color var(--t-2) var(--ease-out);
 }
-.tip .tb::after {
+.tooltip .tb::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -99,10 +99,10 @@
   border-top-color: var(--c-inverse);
   transition: border-color var(--t-2) var(--ease-out);
 }
-.tip .tb .ic {
+.tooltip .tb .ic {
   display: none;
 }
-.tip
+.tooltip
   .k.k:is([data-state='open'], [data-state='switch'], [data-state='focus'], [data-state='done'])
   .tb {
   opacity: 1;
@@ -112,117 +112,117 @@
 }
 
 /* ---------- wait: the pause before the first tip ---------- */
-.tip .k[data-state='wait'][data-wait='tint'] .b.on {
+.tooltip .k[data-state='wait'][data-wait='tint'] .b.on {
   background: var(--c-fill);
 }
-.tip .k[data-state='wait'][data-wait='bar'] .b.on::after {
+.tooltip .k[data-state='wait'][data-wait='bar'] .b.on::after {
   opacity: 1;
-  animation: tip-wait 500ms linear forwards;
+  animation: tooltip-wait 500ms linear forwards;
 }
-@keyframes tip-wait {
+@keyframes tooltip-wait {
   to {
     scale: 1 1;
   }
 }
 
 /* ---------- open: how the first tip appears (its start, held while hidden) ---------- */
-.tip .k[data-open='scale'] .tb {
+.tooltip .k[data-open='scale'] .tb {
   scale: 0.95;
 }
-.tip .k[data-open='rise'] .tb {
+.tooltip .k[data-open='rise'] .tb {
   translate: 0 4px;
 }
-.tip .k[data-open='blur'] .tb {
+.tooltip .k[data-open='blur'] .tb {
   filter: blur(4px);
 }
 
 /* ---------- switch: moving to a neighbour while the row is warm ---------- */
-.tip .k[data-switch='glide'][data-state='switch'] .tp {
+.tooltip .k[data-switch='glide'][data-state='switch'] .tp {
   transition: translate var(--t-2) var(--ease-out);
 }
-.tip .k[data-switch='fade'] .tb.nw {
-  animation: tip-in var(--t-2) var(--ease-out);
+.tooltip .k[data-switch='fade'] .tb.nw {
+  animation: tooltip-in var(--t-2) var(--ease-out);
 }
-@keyframes tip-in {
+@keyframes tooltip-in {
   from {
     opacity: 0;
   }
 }
-.tip .tp.still {
+.tooltip .tp.still {
   transition: none;
 }
 
 /* ---------- focus: shown at once for the keyboard, with the button marked ---------- */
-.tip .k[data-state='focus'] .tb {
+.tooltip .k[data-state='focus'] .tb {
   transition: none;
 }
-.tip .k[data-focus='ring'] .b:focus-visible {
+.tooltip .k[data-focus='ring'] .b:focus-visible {
   box-shadow:
     0 0 0 2px var(--c-raised),
     0 0 0 4px var(--c-accent);
 }
-.tip .k[data-focus='fill'] .b:focus-visible {
+.tooltip .k[data-focus='fill'] .b:focus-visible {
   background: var(--c-accent-soft);
   color: var(--c-accent);
 }
-.tip .k[data-focus='under'] .b:focus-visible {
+.tooltip .k[data-focus='under'] .b:focus-visible {
   background: var(--c-fill);
 }
-.tip .k[data-focus='under'] .b:focus-visible::after {
+.tooltip .k[data-focus='under'] .b:focus-visible::after {
   opacity: 1;
   scale: 1 1;
 }
-.tip .k[data-state='focus'][data-focus='ring'] .b.on {
+.tooltip .k[data-state='focus'][data-focus='ring'] .b.on {
   box-shadow:
     0 0 0 2px var(--c-raised),
     0 0 0 4px var(--c-accent);
 }
-.tip .k[data-state='focus'][data-focus='fill'] .b.on {
+.tooltip .k[data-state='focus'][data-focus='fill'] .b.on {
   background: var(--c-accent-soft);
   color: var(--c-accent);
 }
-.tip .k[data-state='focus'][data-focus='under'] .b.on::after {
+.tooltip .k[data-state='focus'][data-focus='under'] .b.on::after {
   opacity: 1;
   scale: 1 1;
 }
 
 /* ---------- done: the tip confirms a press ---------- */
-.tip .k[data-done='swap'] .tb.nw {
-  animation: tip-in var(--t-2) var(--ease-out);
+.tooltip .k[data-done='swap'] .tb.nw {
+  animation: tooltip-in var(--t-2) var(--ease-out);
 }
-.tip .k[data-state='done'][data-done='tick'] .tb .ic {
+.tooltip .k[data-state='done'][data-done='tick'] .tb .ic {
   display: block;
 }
-.tip .k[data-state='done'][data-done='accent'] .tb {
+.tooltip .k[data-state='done'][data-done='accent'] .tb {
   background: var(--c-accent);
   color: var(--c-on-accent);
 }
-.tip .k[data-state='done'][data-done='accent'] .tb::after {
+.tooltip .k[data-state='done'][data-done='accent'] .tb::after {
   border-top-color: var(--c-accent);
 }
 
 /* ---------- close: how the tip leaves ---------- */
-.tip .k[data-state='close'] .tb {
+.tooltip .k[data-state='close'] .tb {
   opacity: 0;
   transition-duration: 160ms;
 }
-.tip .k[data-state='close'][data-close='shrink'] .tb {
+.tooltip .k[data-state='close'][data-close='shrink'] .tb {
   scale: 0.95;
 }
-.tip .k[data-state='close'][data-close='sink'] .tb {
+.tooltip .k[data-state='close'][data-close='sink'] .tb {
   translate: 0 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tip .b,
-  .tip .b::after,
-  .tip .tp,
-  .tip .tb,
-  .tip .tb::after {
+  .tooltip .b,
+  .tooltip .b::after,
+  .tooltip .tp,
+  .tooltip .tb,
+  .tooltip .tb::after {
     transition: none;
     animation: none;
   }
-  .tip .tb {
+  .tooltip .tb {
     scale: 1;
     translate: 0 0;
     filter: none;

@@ -1,5 +1,5 @@
 UI.push({
-  id: 'tip',
+  id: 'tooltip',
   title: 'Tooltip',
   desc: 'One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it.',
   states: ['wait', 'open', 'switch', 'focus', 'done', 'close'],
@@ -11,7 +11,7 @@ UI.push({
     done: ['swap', 'tick', 'accent'],
     close: ['fade', 'shrink', 'sink'],
   },
-  html: `<div class="tip"><div class="k" role="toolbar" aria-label="Reply actions">${[
+  html: `<div class="tooltip"><div class="k" role="toolbar" aria-label="Reply actions">${[
     ['copy', 'Copy reply', 'Copied'],
     ['refresh', 'Try again', 'Asked again'],
     ['thumb', 'Good answer', 'Thanks for the note'],
