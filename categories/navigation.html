@@ -805,7 +805,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 231. Tabs */
+/* 230. Tabs */
 /* Tabs: one element through its whole lifecycle. The state is data-state on .k, set by life();
    each state's look is data-<state> on .k. --l and --r are the chosen tab's edges inside the
    list, so the marker can move with plain transitions. .go is replayed on every change and
@@ -1057,7 +1057,7 @@ main {
   }
 }
 
-/* 232. Accordion */
+/* 231. Accordion */
 /* Accordion: three sections through their whole lifecycle. Each section (.it) is a lifecycle
    element: data-state on the section, set by life() and the script; each state's look is
    data-<state> on the section. Sections sit at fixed places; an open one pushes the rows
@@ -1376,7 +1376,7 @@ main {
   }
 }
 
-/* 233. Burger morph */
+/* 232. Burger morph */
 .burger-morph {
   width: 56px;
   height: 56px;
@@ -1425,7 +1425,7 @@ main {
   rotate: -45deg;
 }
 
-/* 234. Stretch dots */
+/* 233. Stretch dots */
 .stretch-dots {
   display: flex;
   flex-direction: column;
@@ -1469,7 +1469,7 @@ main {
   background: var(--ink);
 }
 
-/* 235. Folding breadcrumbs */
+/* 234. Folding breadcrumbs */
 .folding-breadcrumbs {
   display: flex;
   align-items: center;
@@ -1522,7 +1522,7 @@ main {
   display: none;
 }
 
-/* 236. Collapsing rail */
+/* 235. Collapsing rail */
 .collapsing-rail {
   position: absolute;
   inset: 14px;
@@ -1601,7 +1601,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Navigation and tabs</h1>
       <p class="lede">
-        Numbers 231 to 236. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 230 to 235. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2031,7 +2031,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 231. Tabs */
+/* 230. Tabs */
 {
 UI.push({
   id: 'tabs',
@@ -2124,9 +2124,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 231;
+UI.at(-1).n = 230;
 UI.at(-1).path = '../components/09-navigation/000-tabs/demo.html';
-/* 232. Accordion */
+/* 231. Accordion */
 {
 UI.push({
   id: 'accordion',
@@ -2243,9 +2243,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 232;
+UI.at(-1).n = 231;
 UI.at(-1).path = '../components/09-navigation/001-accordion/demo.html';
-/* 233. Burger morph */
+/* 232. Burger morph */
 {
 UI.push({
   id: 'burger-morph',
@@ -2259,9 +2259,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 233;
+UI.at(-1).n = 232;
 UI.at(-1).path = '../components/09-navigation/010-burger-morph/demo.html';
-/* 234. Stretch dots */
+/* 233. Stretch dots */
 {
 UI.push({
   id: 'stretch-dots',
@@ -2286,9 +2286,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 234;
+UI.at(-1).n = 233;
 UI.at(-1).path = '../components/09-navigation/040-stretch-dots/demo.html';
-/* 235. Folding breadcrumbs */
+/* 234. Folding breadcrumbs */
 {
 UI.push({
   id: 'folding-breadcrumbs',
@@ -2307,9 +2307,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 235;
+UI.at(-1).n = 234;
 UI.at(-1).path = '../components/09-navigation/050-folding-breadcrumbs/demo.html';
-/* 236. Collapsing rail */
+/* 235. Collapsing rail */
 {
 UI.push({
   id: 'collapsing-rail',
@@ -2347,7 +2347,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 236;
+UI.at(-1).n = 235;
 UI.at(-1).path = '../components/09-navigation/070-collapsing-rail/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

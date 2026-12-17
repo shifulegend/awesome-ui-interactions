@@ -6,7 +6,7 @@
     <title>Checkboxes, radios and chips · Awesome UI interactions</title>
     <meta
       name="description"
-      content="74 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="94 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -1579,7 +1579,301 @@ main {
   transition-delay: calc(var(--n) * 40ms);
 }
 
-/* 46. Tri-state tree */
+/* 46. Filter chip */
+/* Filter chip: a row of chips through their whole lifecycle. Each chip (.c) is a lifecycle
+   element: data-state on the chip, set by life() and the script; each state's look is
+   data-<state> on the chip. Being picked is aria-pressed. Every chip keeps room for its tick,
+   so turning one on never pushes its neighbours along. */
+.chip {
+  width: min(var(--frame-w), 360px);
+  display: grid;
+  gap: var(--sp-3);
+}
+.chip .k {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.chip .c {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-1) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+/* Each chip's hit area reaches 44px tall; the gap between chips counts too */
+.chip .c::before {
+  content: '';
+  position: absolute;
+  inset: -5px -4px;
+}
+.chip .ti {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.chip .c:focus-visible {
+  outline-color: transparent;
+}
+/* Picked */
+.chip .c:is([aria-pressed='true'], [data-state='on']) {
+  border-color: var(--c-accent);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.chip .c:is([aria-pressed='true'], [data-state='on']) .ti {
+  opacity: 1;
+  scale: 1;
+}
+/* With three picked, the others say they're full */
+.chip .k[data-full] .c[aria-pressed='false']:not([data-state='disabled']) {
+  color: var(--c-text-2);
+}
+.chip .ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.chip .ca {
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-accent);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.chip .ca:active {
+  scale: 0.97;
+}
+.chip .ca:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip .ca:hover {
+    background: var(--c-accent-soft);
+  }
+}
+.chip .lm {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--c-danger);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.chip .c[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.chip .c[data-state='hover'][data-hover='tint'][aria-pressed='true'] {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+}
+.chip .c[data-state='hover'][data-hover='lift'] {
+  translate: 0 -2px;
+  box-shadow: 0 6px 14px -8px var(--c-scrim);
+}
+.chip .c[data-state='hover'][data-hover='border'] {
+  border-color: var(--c-text-2);
+}
+
+/* ---------- Focus ---------- */
+.chip .c[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.chip .c[data-state='focus'][data-focus='glow'] {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+  border-color: var(--c-focus);
+}
+.chip .c[data-state='focus'][data-focus='inset'] {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+
+/* ---------- Press ---------- */
+.chip .c[data-state='press'][data-press='squish'] {
+  scale: 0.97;
+}
+.chip .c[data-state='press'][data-press='sink'] {
+  translate: 0 1px;
+}
+.chip .c[data-state='press'][data-press='dim'] {
+  opacity: 0.7;
+}
+
+/* ---------- On: picked ---------- */
+.chip .c[data-state='on'][data-on='tick'] .ti {
+  animation: chip-tick var(--t-3) var(--ease-out) both;
+}
+.chip .c[data-state='on'][data-on='fill'] {
+  animation: chip-fill var(--t-4) var(--ease-out);
+}
+.chip .c[data-state='on'][data-on='pop'] {
+  animation: chip-pop var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='on'][data-on='outline'] {
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+/* ---------- Off: unpicked ---------- */
+.chip .c[data-state='off'][data-off='fade'] {
+  animation: chip-unfill var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='off'][data-off='untick'] .ti {
+  animation: chip-untick var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='off'][data-off='quick'] {
+  transition-duration: var(--t-1);
+}
+
+/* ---------- Limit: a fourth pick is turned away ---------- */
+.chip .c[data-state='limit'] {
+  border-color: var(--c-danger);
+  color: var(--c-danger);
+}
+.chip .c[data-state='limit'][data-limit='shake'] {
+  animation: chip-shake var(--t-4) var(--ease-out);
+}
+.chip .c[data-state='limit'][data-limit='flash'] {
+  animation: chip-flash var(--t-5) var(--ease-out);
+}
+.chip .c[data-state='limit'][data-limit='note']::after {
+  content: '3 max';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  padding: 3px 8px;
+  border-radius: var(--r-s);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 600 var(--fs-1) / 1.2 var(--font);
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: chip-note var(--t-2) var(--ease-out) both;
+}
+
+/* ---------- Disabled: not offered here ---------- */
+.chip .c[data-state='disabled'] {
+  cursor: not-allowed;
+}
+.chip .c[data-state='disabled'] .ti {
+  opacity: 0;
+}
+.chip .c[data-state='disabled'][data-disabled='dim'] {
+  opacity: 0.45;
+}
+.chip .c[data-state='disabled'][data-disabled='strike'] {
+  color: var(--c-text-3);
+}
+.chip .c[data-state='disabled'][data-disabled='strike'] .tx {
+  text-decoration: line-through;
+}
+.chip .c[data-state='disabled'][data-disabled='lock'] {
+  border-style: dashed;
+  color: var(--c-text-3);
+}
+.chip .c[data-state='disabled'][data-disabled='lock'] .ti {
+  opacity: 1;
+  scale: 1;
+}
+
+@keyframes chip-tick {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+@keyframes chip-fill {
+  from {
+    background-color: var(--c-accent);
+  }
+}
+@keyframes chip-pop {
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes chip-unfill {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes chip-untick {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes chip-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+@keyframes chip-flash {
+  from {
+    background-color: var(--c-danger-soft);
+  }
+}
+@keyframes chip-note {
+  from {
+    opacity: 0;
+    translate: -50% 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip .c,
+  .chip .c .ti,
+  .chip .c::after {
+    animation: none !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+  .chip .c[data-state='limit'][data-limit='note']::after {
+    translate: -50% 0 !important;
+  }
+}
+
+/* 47. Tri-state tree */
 .tri-state-tree {
   font-size: 14px;
   width: 220px;
@@ -1603,44 +1897,6 @@ main {
   height: 18px;
   accent-color: var(--blue);
   margin: 0;
-}
-
-/* 47. Filter chips */
-.filter-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 280px;
-  justify-content: center;
-}
-.filter-chips button {
-  display: flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 17px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  font-size: 14px;
-  transition:
-    background-color 0.2s,
-    padding 0.25s var(--out),
-    border-color 0.2s;
-}
-.filter-chips button span {
-  display: inline-grid;
-  width: 0;
-  overflow: hidden;
-  transition: width 0.25s var(--out);
-}
-.filter-chips button[aria-pressed='true'] {
-  background: rgb(10 92 255/0.1);
-  border-color: var(--blue);
-  color: var(--blue);
-  padding-left: 10px;
-}
-.filter-chips button[aria-pressed='true'] span {
-  width: 20px;
 }
 
 /* 48. Shift-click range */
@@ -1784,57 +2040,7 @@ main {
   scale: 1;
 }
 
-/* 51. Pick up to three */
-.limit-chips {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  max-width: 280px;
-}
-.limit-chips div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.limit-chips button {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  font-size: 13px;
-  transition: 0.2s;
-}
-.limit-chips button[aria-pressed='true'] {
-  background: var(--blue);
-  color: #fff;
-  border-color: var(--blue);
-}
-.limit-chips button.no {
-  animation: limit-chips-s 0.35s;
-}
-.limit-chips small {
-  font-size: 12px;
-  color: var(--mute);
-}
-.limit-chips small.warn {
-  color: var(--red);
-}
-@keyframes limit-chips-s {
-  25% {
-    translate: -5px;
-  }
-  50% {
-    translate: 5px;
-  }
-  75% {
-    translate: -3px;
-  }
-}
-
-/* 52. Drag to tick */
+/* 51. Drag to tick */
 .drag-to-check {
   width: 230px;
   user-select: none;
@@ -1876,7 +2082,7 @@ main {
   color: var(--mute);
 }
 
-/* 53. Photo select */
+/* 52. Photo select */
 .photo-select {
   display: grid;
   grid-template-columns: repeat(3, 72px);
@@ -1928,7 +2134,7 @@ main {
   scale: 1;
 }
 
-/* 54. Interest pills */
+/* 53. Interest pills */
 .interest-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1965,7 +2171,7 @@ main {
   clip-path: circle(120% at var(--x, 50%) var(--y, 50%));
 }
 
-/* 55. Accept or decline */
+/* 54. Accept or decline */
 .accept-decline {
   display: flex;
   flex-direction: column;
@@ -2013,7 +2219,7 @@ main {
   text-decoration: line-through;
 }
 
-/* 56. Agree to continue */
+/* 55. Agree to continue */
 .agree-to-continue {
   width: 250px;
   display: flex;
@@ -2056,7 +2262,7 @@ main {
   }
 }
 
-/* 57. Select all rows */
+/* 56. Select all rows */
 .select-all-table {
   width: 260px;
   font-size: 13px;
@@ -2085,7 +2291,7 @@ main {
   color: var(--mute);
 }
 
-/* 58. People chips */
+/* 57. People chips */
 .people-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2135,7 +2341,7 @@ main {
   scale: 1;
 }
 
-/* 59. Quiz answers */
+/* 58. Quiz answers */
 .quiz-answers {
   width: 260px;
   font-size: 14px;
@@ -2182,7 +2388,7 @@ main {
   }
 }
 
-/* 60. Poll vote */
+/* 59. Poll vote */
 .poll-vote {
   width: 260px;
   font-size: 14px;
@@ -2238,7 +2444,7 @@ main {
   color: var(--mute);
 }
 
-/* 61. Ranked choice */
+/* 60. Ranked choice */
 .ranked-choice {
   width: 240px;
   font-size: 14px;
@@ -2288,7 +2494,7 @@ main {
   font-size: 12px;
 }
 
-/* 62. Yes, no, maybe */
+/* 61. Yes, no, maybe */
 .yes-no-maybe {
   display: flex;
   flex-direction: column;
@@ -2335,7 +2541,7 @@ main {
   font-size: 12px;
 }
 
-/* 63. Checklist progress */
+/* 62. Checklist progress */
 .checklist-progress {
   width: 250px;
   font-size: 14px;
@@ -2380,7 +2586,7 @@ main {
   color: var(--green);
 }
 
-/* 64. Weekday picker */
+/* 63. Weekday picker */
 .weekday-picker {
   display: flex;
   flex-direction: column;
@@ -2424,7 +2630,7 @@ main {
   font-size: 12px;
 }
 
-/* 65. Spinning border pick */
+/* 64. Spinning border pick */
 .spin-border-card {
   display: flex;
   gap: 12px;
@@ -2466,7 +2672,7 @@ main {
   font-size: 24px;
 }
 
-/* 66. Permissions grid */
+/* 65. Permissions grid */
 .permissions-grid {
   font-size: 13px;
 }
@@ -2520,7 +2726,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Checkboxes, radios and chips</h1>
       <p class="lede">
-        Numbers 44 to 66. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 44 to 65. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3098,7 +3304,101 @@ UI.push({
 }
 UI.at(-1).n = 45;
 UI.at(-1).path = '../components/03-selection/001-radio/demo.html';
-/* 46. Tri-state tree */
+/* 46. Filter chip */
+{
+UI.push({
+  id: 'chip',
+  title: 'Filter chip',
+  desc: 'Filter chips through their whole life: hover, focus, press, turning on, turning off, hitting the limit of three and one that is unavailable. The count of places updates as you pick. Then pick a state above to try each look.',
+  states: ['hover', 'focus', 'press', 'on', 'off', 'limit', 'disabled'],
+  looks: {
+    hover: ['tint', 'lift', 'border'],
+    focus: ['ring', 'glow', 'inset'],
+    press: ['squish', 'sink', 'dim'],
+    on: ['tick', 'fill', 'pop', 'outline'],
+    off: ['fade', 'untick', 'quick'],
+    limit: ['shake', 'flash', 'note'],
+    disabled: ['dim', 'strike', 'lock'],
+  },
+  html: `<div class="chip"><div class="k" role="group" aria-label="Filters for places to eat"></div><p class="ft"><span class="ct" aria-live="polite"></span><button class="ca" type="button">Clear all</button></p><p class="lm" role="alert"></p></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      ct = q(r, '.ct'),
+      lm = q(r, '.lm'),
+      looks = this.looks,
+      CHIPS = [
+        ['Open now', 0.6],
+        ['Under 30 euros', 0.55],
+        ['Vegan', 0.3],
+        ['Rated 4+', 0.5],
+        ['Outdoor seating', 0.4],
+        ['Delivery', 0, 'off'],
+      ],
+      ALL = 48,
+      MAX = 3,
+      MOMENT = 520,
+      LIMIT = 1100;
+    const chips = [];
+    const picked = () => chips.filter((c) => c.getAttribute('aria-pressed') == 'true');
+    const count = () => {
+      const n = picked().reduce((a, c) => a * c.__share, ALL);
+      const p = Math.max(1, Math.round(n));
+      ct.textContent = picked().length ? `${p} place${p == 1 ? '' : 's'} match` : `${ALL} places`;
+      k.toggleAttribute('data-full', picked().length >= MAX);
+    };
+    CHIPS.forEach(([t, share, kind]) => {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'c';
+      c.__share = share;
+      c.setAttribute('aria-pressed', 'false');
+      c.innerHTML = `<span class="ti" aria-hidden="true">${ic(kind ? 'lock' : 'check', 14)}</span><span class="tx"></span>`;
+      q(c, '.tx').textContent = t;
+      Object.entries(looks).forEach(([s, L]) => c.setAttribute('data-' + s, L[0]));
+      k.append(c);
+      const set = life(c, { settle: { on: MOMENT, off: MOMENT, limit: LIMIT } }).set;
+      c.__set = set;
+      c.addEventListener('click', () => {
+        if (kind) return;
+        const on = c.getAttribute('aria-pressed') != 'true';
+        if (on && picked().length >= MAX) {
+          set('limit');
+          lm.textContent = `Three filters at most. Turn one off to add ${t}.`;
+          return;
+        }
+        lm.textContent = '';
+        c.setAttribute('aria-pressed', on);
+        set(on ? 'on' : 'off');
+        count();
+      });
+      if (kind) {
+        // life() marks it aria-disabled; it stays in the tab order so its reason can be read
+        set('disabled');
+        c.title = 'Not offered near you yet';
+        c.setAttribute('aria-label', t + ', not offered near you yet');
+      }
+      chips.push(c);
+    });
+    q(r, '.ca').addEventListener('click', () => {
+      picked().forEach((c) => (c.setAttribute('aria-pressed', 'false'), c.__set('off')));
+      lm.textContent = '';
+      count();
+    });
+    k.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key],
+        i = chips.indexOf(document.activeElement);
+      if (!d || i < 0) return;
+      e.preventDefault();
+      chips[(i + d + chips.length) % chips.length].focus();
+    });
+    count();
+  },
+});
+
+}
+UI.at(-1).n = 46;
+UI.at(-1).path = '../components/03-selection/002-chip/demo.html';
+/* 47. Tri-state tree */
 {
 UI.push({
   id: 'tri-state-tree',
@@ -3121,27 +3421,8 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 46;
-UI.at(-1).path = '../components/03-selection/050-tri-state-tree/demo.html';
-/* 47. Filter chips */
-{
-UI.push({
-  id: 'filter-chips',
-  title: 'Filter chips',
-  desc: 'Picking a chip slides a tick in from the left and tints it, nudging its neighbours along.',
-  html: `<div class="filter-chips" role="group" aria-label="Cuisine">${['Thai', 'Italian', 'Vegan', 'Under ₹300', 'Open now', 'Rated 4+'].map((t) => `<button aria-pressed="false"><span aria-hidden="true">${ic('check', 14, 2.5)}</span>${t}</button>`).join('')}</div>`,
-  init(r) {
-    qa(r, 'button').forEach(
-      (b) =>
-        (b.onclick = () =>
-          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true')),
-    );
-  },
-});
-
-}
 UI.at(-1).n = 47;
-UI.at(-1).path = '../components/03-selection/070-filter-chips/demo.html';
+UI.at(-1).path = '../components/03-selection/050-tri-state-tree/demo.html';
 /* 48. Shift-click range */
 {
 UI.push({
@@ -3224,41 +3505,7 @@ UI.push({
 }
 UI.at(-1).n = 50;
 UI.at(-1).path = '../components/03-selection/120-selection-bar/demo.html';
-/* 51. Pick up to three */
-{
-UI.push({
-  id: 'limit-chips',
-  title: 'Pick up to three',
-  desc: 'Once three are chosen, trying a fourth shakes the chip and flashes the limit.',
-  html: `<div class="limit-chips"><div role="group" aria-label="Topics">${['Design', 'Music', 'Travel', 'Food', 'Code', 'Film', 'Books'].map((t) => `<button aria-pressed="false">${t}</button>`).join('')}</div><small aria-live="polite">0 of 3 chosen</small></div>`,
-  init(r) {
-    const bs = qa(r, 'button'),
-      s = q(r, 'small');
-    bs.forEach(
-      (b) =>
-        (b.onclick = () => {
-          const on = b.getAttribute('aria-pressed') == 'true',
-            n = bs.filter((x) => x.getAttribute('aria-pressed') == 'true').length;
-          if (!on && n >= 3) {
-            b.classList.remove('no');
-            void b.offsetWidth;
-            b.classList.add('no');
-            s.textContent = 'You can pick up to 3';
-            s.classList.add('warn');
-            return;
-          }
-          b.setAttribute('aria-pressed', !on);
-          s.classList.remove('warn');
-          s.textContent = (on ? n - 1 : n + 1) + ' of 3 chosen';
-        }),
-    );
-  },
-});
-
-}
-UI.at(-1).n = 51;
-UI.at(-1).path = '../components/03-selection/130-limit-chips/demo.html';
-/* 52. Drag to tick */
+/* 51. Drag to tick */
 {
 UI.push({
   id: 'drag-to-check',
@@ -3298,9 +3545,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 52;
+UI.at(-1).n = 51;
 UI.at(-1).path = '../components/03-selection/140-drag-to-check/demo.html';
-/* 53. Photo select */
+/* 52. Photo select */
 {
 UI.push({
   id: 'photo-select',
@@ -3317,9 +3564,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 53;
+UI.at(-1).n = 52;
 UI.at(-1).path = '../components/03-selection/150-photo-select/demo.html';
-/* 54. Interest pills */
+/* 53. Interest pills */
 {
 UI.push({
   id: 'interest-pills',
@@ -3350,9 +3597,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 54;
+UI.at(-1).n = 53;
 UI.at(-1).path = '../components/03-selection/160-interest-pills/demo.html';
-/* 55. Accept or decline */
+/* 54. Accept or decline */
 {
 UI.push({
   id: 'accept-decline',
@@ -3375,9 +3622,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 55;
+UI.at(-1).n = 54;
 UI.at(-1).path = '../components/03-selection/170-accept-decline/demo.html';
-/* 56. Agree to continue */
+/* 55. Agree to continue */
 {
 UI.push({
   id: 'agree-to-continue',
@@ -3395,9 +3642,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 56;
+UI.at(-1).n = 55;
 UI.at(-1).path = '../components/03-selection/220-agree-to-continue/demo.html';
-/* 57. Select all rows */
+/* 56. Select all rows */
 {
 UI.push({
   id: 'select-all-table',
@@ -3433,9 +3680,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 57;
+UI.at(-1).n = 56;
 UI.at(-1).path = '../components/03-selection/230-select-all-table/demo.html';
-/* 58. People chips */
+/* 57. People chips */
 {
 UI.push({
   id: 'people-chips',
@@ -3465,9 +3712,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 58;
+UI.at(-1).n = 57;
 UI.at(-1).path = '../components/03-selection/240-people-chips/demo.html';
-/* 59. Quiz answers */
+/* 58. Quiz answers */
 {
 UI.push({
   id: 'quiz-answers',
@@ -3507,9 +3754,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 59;
+UI.at(-1).n = 58;
 UI.at(-1).path = '../components/03-selection/250-quiz-answers/demo.html';
-/* 60. Poll vote */
+/* 59. Poll vote */
 {
 UI.push({
   id: 'poll-vote',
@@ -3541,9 +3788,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 60;
+UI.at(-1).n = 59;
 UI.at(-1).path = '../components/03-selection/260-poll-vote/demo.html';
-/* 61. Ranked choice */
+/* 60. Ranked choice */
 {
 UI.push({
   id: 'ranked-choice',
@@ -3586,9 +3833,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 61;
+UI.at(-1).n = 60;
 UI.at(-1).path = '../components/03-selection/270-ranked-choice/demo.html';
-/* 62. Yes, no, maybe */
+/* 61. Yes, no, maybe */
 {
 UI.push({
   id: 'yes-no-maybe',
@@ -3612,9 +3859,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 62;
+UI.at(-1).n = 61;
 UI.at(-1).path = '../components/03-selection/280-yes-no-maybe/demo.html';
-/* 63. Checklist progress */
+/* 62. Checklist progress */
 {
 UI.push({
   id: 'checklist-progress',
@@ -3639,9 +3886,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 63;
+UI.at(-1).n = 62;
 UI.at(-1).path = '../components/03-selection/310-checklist-progress/demo.html';
-/* 64. Weekday picker */
+/* 63. Weekday picker */
 {
 UI.push({
   id: 'weekday-picker',
@@ -3686,9 +3933,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 64;
+UI.at(-1).n = 63;
 UI.at(-1).path = '../components/03-selection/320-weekday-picker/demo.html';
-/* 65. Spinning border pick */
+/* 64. Spinning border pick */
 {
 UI.push({
   id: 'spin-border-card',
@@ -3712,9 +3959,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 65;
+UI.at(-1).n = 64;
 UI.at(-1).path = '../components/03-selection/330-spin-border-card/demo.html';
-/* 66. Permissions grid */
+/* 65. Permissions grid */
 {
 UI.push({
   id: 'permissions-grid',
@@ -3744,7 +3991,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 66;
+UI.at(-1).n = 65;
 UI.at(-1).path = '../components/03-selection/350-permissions-grid/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

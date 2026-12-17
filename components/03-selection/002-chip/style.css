@@ -1,0 +1,292 @@
+/* Filter chip: a row of chips through their whole lifecycle. Each chip (.c) is a lifecycle
+   element: data-state on the chip, set by life() and the script; each state's look is
+   data-<state> on the chip. Being picked is aria-pressed. Every chip keeps room for its tick,
+   so turning one on never pushes its neighbours along. */
+.chip {
+  width: min(var(--frame-w), 360px);
+  display: grid;
+  gap: var(--sp-3);
+}
+.chip .k {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.chip .c {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-1) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+/* Each chip's hit area reaches 44px tall; the gap between chips counts too */
+.chip .c::before {
+  content: '';
+  position: absolute;
+  inset: -5px -4px;
+}
+.chip .ti {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.chip .c:focus-visible {
+  outline-color: transparent;
+}
+/* Picked */
+.chip .c:is([aria-pressed='true'], [data-state='on']) {
+  border-color: var(--c-accent);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.chip .c:is([aria-pressed='true'], [data-state='on']) .ti {
+  opacity: 1;
+  scale: 1;
+}
+/* With three picked, the others say they're full */
+.chip .k[data-full] .c[aria-pressed='false']:not([data-state='disabled']) {
+  color: var(--c-text-2);
+}
+.chip .ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.chip .ca {
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-accent);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.chip .ca:active {
+  scale: 0.97;
+}
+.chip .ca:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip .ca:hover {
+    background: var(--c-accent-soft);
+  }
+}
+.chip .lm {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--c-danger);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.chip .c[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.chip .c[data-state='hover'][data-hover='tint'][aria-pressed='true'] {
+  background: var(--c-accent-soft);
+  border-color: var(--c-accent);
+}
+.chip .c[data-state='hover'][data-hover='lift'] {
+  translate: 0 -2px;
+  box-shadow: 0 6px 14px -8px var(--c-scrim);
+}
+.chip .c[data-state='hover'][data-hover='border'] {
+  border-color: var(--c-text-2);
+}
+
+/* ---------- Focus ---------- */
+.chip .c[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.chip .c[data-state='focus'][data-focus='glow'] {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+  border-color: var(--c-focus);
+}
+.chip .c[data-state='focus'][data-focus='inset'] {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+
+/* ---------- Press ---------- */
+.chip .c[data-state='press'][data-press='squish'] {
+  scale: 0.97;
+}
+.chip .c[data-state='press'][data-press='sink'] {
+  translate: 0 1px;
+}
+.chip .c[data-state='press'][data-press='dim'] {
+  opacity: 0.7;
+}
+
+/* ---------- On: picked ---------- */
+.chip .c[data-state='on'][data-on='tick'] .ti {
+  animation: chip-tick var(--t-3) var(--ease-out) both;
+}
+.chip .c[data-state='on'][data-on='fill'] {
+  animation: chip-fill var(--t-4) var(--ease-out);
+}
+.chip .c[data-state='on'][data-on='pop'] {
+  animation: chip-pop var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='on'][data-on='outline'] {
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+/* ---------- Off: unpicked ---------- */
+.chip .c[data-state='off'][data-off='fade'] {
+  animation: chip-unfill var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='off'][data-off='untick'] .ti {
+  animation: chip-untick var(--t-3) var(--ease-out);
+}
+.chip .c[data-state='off'][data-off='quick'] {
+  transition-duration: var(--t-1);
+}
+
+/* ---------- Limit: a fourth pick is turned away ---------- */
+.chip .c[data-state='limit'] {
+  border-color: var(--c-danger);
+  color: var(--c-danger);
+}
+.chip .c[data-state='limit'][data-limit='shake'] {
+  animation: chip-shake var(--t-4) var(--ease-out);
+}
+.chip .c[data-state='limit'][data-limit='flash'] {
+  animation: chip-flash var(--t-5) var(--ease-out);
+}
+.chip .c[data-state='limit'][data-limit='note']::after {
+  content: '3 max';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  padding: 3px 8px;
+  border-radius: var(--r-s);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 600 var(--fs-1) / 1.2 var(--font);
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: chip-note var(--t-2) var(--ease-out) both;
+}
+
+/* ---------- Disabled: not offered here ---------- */
+.chip .c[data-state='disabled'] {
+  cursor: not-allowed;
+}
+.chip .c[data-state='disabled'] .ti {
+  opacity: 0;
+}
+.chip .c[data-state='disabled'][data-disabled='dim'] {
+  opacity: 0.45;
+}
+.chip .c[data-state='disabled'][data-disabled='strike'] {
+  color: var(--c-text-3);
+}
+.chip .c[data-state='disabled'][data-disabled='strike'] .tx {
+  text-decoration: line-through;
+}
+.chip .c[data-state='disabled'][data-disabled='lock'] {
+  border-style: dashed;
+  color: var(--c-text-3);
+}
+.chip .c[data-state='disabled'][data-disabled='lock'] .ti {
+  opacity: 1;
+  scale: 1;
+}
+
+@keyframes chip-tick {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+@keyframes chip-fill {
+  from {
+    background-color: var(--c-accent);
+  }
+}
+@keyframes chip-pop {
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes chip-unfill {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes chip-untick {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes chip-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+@keyframes chip-flash {
+  from {
+    background-color: var(--c-danger-soft);
+  }
+}
+@keyframes chip-note {
+  from {
+    opacity: 0;
+    translate: -50% 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip .c,
+  .chip .c .ti,
+  .chip .c::after {
+    animation: none !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+  .chip .c[data-state='limit'][data-limit='note']::after {
+    translate: -50% 0 !important;
+  }
+}
