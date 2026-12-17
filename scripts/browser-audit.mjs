@@ -129,8 +129,10 @@ const auditPage = async ([w, h], path) => {
         // Popovers and calendars are positioned out of the design's own box, so they count
         // too: every visible absolutely placed part that no part of the design clips.
         const clipped = (n) => {
-          for (let p = n.parentElement; p && p != el; p = p.parentElement)
+          for (let p = n.parentElement; p; p = p.parentElement) {
             if (getComputedStyle(p).overflow != 'visible') return true;
+            if (p == el) return false;
+          }
           return false;
         };
         let top = r.top,

@@ -1,5 +1,6 @@
 UI.push({
   id: 'export-menu',
+  frame: 'tall',
   title: 'Export menu with progress',
   desc: 'Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready.',
   html: `<div class="export-menu"><button aria-haspopup="menu" aria-expanded="false">${ic('arD', 14, 2.5)} Export</button><div role="menu" hidden>${[

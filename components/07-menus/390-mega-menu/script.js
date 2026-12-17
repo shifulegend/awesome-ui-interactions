@@ -1,5 +1,6 @@
 UI.push({
   id: 'mega-menu',
+  frame: 'tall',
   title: 'Wide menu with columns',
   desc: 'A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom.',
   html: `<div class="mega-menu"><button aria-expanded="false" aria-controls="mega-menu-p">Products ${ic('chD', 12, 2.5)}</button><div class="p" id="mega-menu-p" hidden><div class="col"><h4>Build</h4>${[

@@ -894,20 +894,49 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
   return api;
 };
 
-// The rows under a design. The first lists Live and each declared state; pressing one holds
-// every lifecycle element on the stage in that state. The second lists the looks a design
-// offers for the chosen state (for example several hover treatments); pressing one applies it.
-// Keep a design's top edge where it started. The frame centres a design when it starts; after
+// How far a design reaches above and below its own top edge, counting every popover it can open
+// (menus, calendars, tips), so the frame can keep room for them. Hidden popovers are shown for
+// one synchronous measure, unseen, then hidden again; parts the design clips are left out.
+const isPlaced = (n) => /absolute|fixed/.test(getComputedStyle(n).position);
+const reach = (el) => {
+  const top = el.getBoundingClientRect().top,
+    shut = [...el.querySelectorAll('[hidden]')].filter(isPlaced),
+    vis = shut.map((n) => n.style.visibility);
+  shut.forEach((n) => ((n.hidden = false), (n.style.visibility = 'hidden')));
+  const clipped = (n) => {
+    for (let p = n.parentElement; p; p = p.parentElement) {
+      if (getComputedStyle(p).overflow != 'visible') return true;
+      if (p == el) return false;
+    }
+    return false;
+  };
+  let up = 0,
+    down = el.offsetHeight;
+  for (const n of el.querySelectorAll('*')) {
+    if (!isPlaced(n) || clipped(n)) continue;
+    const r = n.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    up = Math.max(up, top - r.top);
+    down = Math.max(down, r.bottom - top);
+  }
+  shut.forEach((n, i) => ((n.hidden = true), (n.style.visibility = vis[i])));
+  return { up, down };
+};
+// Keep a design's top edge where it started. The frame centres a design, with room kept for its popovers, when it starts; after
 // that, a design that grows (a menu opening, a list filling) grows downwards, so the control
 // that was just used stays under the pointer instead of the whole design rising to recentre.
 // A design that fills the frame itself (position: absolute) is left alone.
 const anchor = (stage) => {
   const el = [...stage.children].find((e) => !e.matches('.hint, .states, script, style'));
   if (!el || getComputedStyle(el).position == 'absolute') return;
-  const pad = parseFloat(getComputedStyle(stage).paddingBottom);
-  stage.style.paddingTop = Math.max(pad, (stage.clientHeight - el.offsetHeight) / 2) + 'px';
+  const pad = parseFloat(getComputedStyle(stage).paddingBottom),
+    { up, down } = reach(el);
+  stage.style.paddingTop = Math.max(pad + up, (stage.clientHeight - up - down) / 2 + up) + 'px';
   stage.classList.add('anchored');
 };
+// The rows under a design. The first lists Live and each declared state; pressing one holds
+// every lifecycle element on the stage in that state. The second lists the looks a design
+// offers for the chosen state (for example several hover treatments); pressing one applies it.
 const lifeBar = (bar, stage, states, looks = {}) => {
   bar.innerHTML = `<div class="st">${['live', ...states]
     .map(

@@ -1,5 +1,6 @@
 UI.push({
   id: 'date-presets-menu',
+  frame: 'tall',
   title: 'Date range presets',
   desc: 'Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it.',
   html: `<div class="date-presets-menu"><button aria-haspopup="menu" aria-expanded="false">${ic('book', 14, 2)}<span>Last 7 days</span><small></small>${ic('chD', 12, 2.5)}</button><div class="pop" role="menu" hidden></div></div>`,

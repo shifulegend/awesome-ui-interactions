@@ -1,5 +1,6 @@
 UI.push({
   id: 'grouped-select',
+  frame: 'tall',
   title: 'Select with groups',
   desc: 'A dropdown whose options are grouped under headings and carry a short description; arrow keys skip the headings.',
   html: `<div class="grouped-select"><span id="grouped-select-l">Model</span><button aria-haspopup="listbox" aria-expanded="false" aria-labelledby="grouped-select-l grouped-select-v"><span id="grouped-select-v">Balanced</span>${ic('chD', 14, 2.5)}</button><div role="listbox" tabindex="-1" hidden aria-labelledby="grouped-select-l"></div></div>`,

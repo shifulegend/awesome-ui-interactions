@@ -1,5 +1,6 @@
 UI.push({
   id: 'notification-menu',
+  frame: 'tall',
   title: 'Notifications dropdown',
   desc: 'Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go.',
   html: `<div class="notification-menu"><button aria-haspopup="true" aria-expanded="false" aria-label="Notifications, 3 unread">${ic('bell', 18, 2)}<b aria-hidden="true">3</b></button><div class="pop" hidden><header>Notifications<button>Mark all read</button></header><ul>${[

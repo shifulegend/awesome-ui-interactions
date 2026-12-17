@@ -6,6 +6,7 @@ const MODELS = [
 ];
 UI.push({
   id: 'model-picker',
+  frame: 'tall',
   title: 'Model picker',
   desc: 'A model menu that shows each model’s context size at a glance.',
   html: `<div class="model-picker"><button class="tr" aria-haspopup="listbox" aria-expanded="false"><span class="ic"></span><span class="nm"><b></b><small></small></span>${ic('chD', 18)}</button><ul role="listbox" tabindex="-1" aria-label="Model">${MODELS.map((m, i) => `<li role="option" id="model-picker-o${i}" aria-selected="${i == 0}"><span class="ic" style="background:${m[3]}">${m[4]}</span><span><b>${m[0]}</b><small><span class="ctx"><i style="width:${m[2] * 100}%"></i></span>${m[1]}</small></span>${ic('check', 16, 2.6)}</li>`).join('')}</ul></div>`,

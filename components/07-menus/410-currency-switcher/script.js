@@ -1,5 +1,6 @@
 UI.push({
   id: 'currency-switcher',
+  frame: 'tall',
   title: 'Currency switcher',
   desc: 'Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one.',
   html: `<div class="currency-switcher"><div class="price" aria-live="polite"><span></span> <small>/ month</small></div><button aria-haspopup="listbox" aria-expanded="false" aria-label="Currency"></button><div role="listbox" tabindex="-1" hidden aria-label="Currency"></div><p>Demo rates, not live prices</p></div>`,
