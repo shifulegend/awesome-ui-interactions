@@ -43,14 +43,14 @@ qa(document, '[data-part]').forEach((p) => {
   if (x) mount(x, q(p, '.slot'));
 });
 
-// Maya answers a moment after you send her a message, and the bell counts it until you open it.
-const BELL_AFTER = 2600;
+// When Maya's reply lands in the chat, the bell counts it until you open it. Watching the
+// chat's log works however the message was sent (the Send button or the Enter key).
+const BELL_AFTER = 1200;
 const bell = q(document, '.ws-bell .m1'),
-  chat = q(document, '.chat-composer .cp');
-// Capture runs before the chat's own handler clears the box, so an empty send rings nothing.
-if (bell && chat)
-  chat.addEventListener(
-    'submit',
-    () => q(chat, '.tx').value.trim() && later(BELL_AFTER, () => bell.click()),
-    true,
-  );
+  log = q(document, '.chat-composer .lg');
+if (bell && log)
+  new MutationObserver(
+    (ms) =>
+      ms.some((m) => [...m.addedNodes].some((n) => n.classList?.contains('a'))) &&
+      later(BELL_AFTER, () => bell.click()),
+  ).observe(log, { childList: true });
