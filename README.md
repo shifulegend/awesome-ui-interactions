@@ -41,6 +41,16 @@ Use the GitHub repo shifulegend/awesome-ui-interactions (https://github.com/shif
 
 [`CATALOG.md`](CATALOG.md) is rebuilt with everything else, so it always matches the site.
 
+### As an agent skill
+
+The same instructions ship as [`SKILL.md`](SKILL.md), so your agent can pick them up without the prompt. For Claude Code:
+
+```bash
+git clone --depth 1 https://github.com/shifulegend/awesome-ui-interactions.git ~/.claude/skills/awesome-ui-interactions
+```
+
+Then ask for what you want built, or type `/awesome-ui-interactions`.
+
 ### By hand
 
 Most cards are **elements**: one control shown through its whole life, from hover, focus and press to loading, success, error, disabled, entering and leaving. Each state has one or more looks, and every look counts as one interaction. The row of states under a card holds the element in that state, and the row below it switches between that state's looks.
