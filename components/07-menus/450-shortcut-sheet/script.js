@@ -1,5 +1,6 @@
 UI.push({
   id: 'shortcut-sheet',
+  frame: 'tall',
   title: 'Keyboard shortcut list',
   desc: 'Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps.',
   html: `<div class="shortcut-sheet"><button aria-expanded="false" aria-controls="shortcut-sheet-p">Shortcuts <kbd>?</kbd></button><div class="p" id="shortcut-sheet-p" hidden role="region" aria-label="Keyboard shortcuts"><input aria-label="Filter shortcuts" placeholder="Filter shortcuts"><div class="l"></div></div></div>`,

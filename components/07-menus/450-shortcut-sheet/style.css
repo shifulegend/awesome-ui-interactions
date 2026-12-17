@@ -75,3 +75,8 @@
     translate: 0 -4px;
   }
 }
+.shortcut-sheet .l {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

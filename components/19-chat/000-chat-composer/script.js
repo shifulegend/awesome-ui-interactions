@@ -1,5 +1,6 @@
 UI.push({
   id: 'chat-composer',
+  frame: 'tall',
   title: 'Chat composer',
   desc: 'A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look.',
   states: ['focus', 'typing', 'attach', 'send', 'stream', 'error', 'done'],

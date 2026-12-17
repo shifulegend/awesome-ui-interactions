@@ -92,7 +92,7 @@
 
   /* The demo frame every design is built to fit */
   --frame-w: 288px;
-  --frame-h: 220px;
+  --frame-h: 280px;
   /* A design that opens a calendar or a sheet inside its frame declares frame: 'tall' */
   --frame-h-tall: 420px;
 
@@ -4681,6 +4681,11 @@ main {
     translate: 0 -4px;
   }
 }
+.shortcut-sheet .l {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
 </style>
   </head>
@@ -6990,6 +6995,7 @@ UI.at(-1).path = '../components/07-menus/310-zoom-menu/demo.html';
 {
 UI.push({
   id: 'action-sheet',
+  frame: 'tall',
   title: 'Action sheet',
   desc: 'The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels.',
   html: `<div class="action-sheet"><output aria-live="polite"></output><button class="t" aria-haspopup="dialog">Photo options</button><div class="dim"></div><div class="sh" role="dialog" aria-label="Photo options" aria-modal="true"><div class="g"><p>This photo is shared with 3 people</p><button>Save to device</button><button>Copy link</button><button class="d">Delete photo</button></div><div class="g"><button class="c">Cancel</button></div></div></div>`,
@@ -7815,6 +7821,7 @@ UI.at(-1).path = '../components/07-menus/440-pinned-menu/demo.html';
 {
 UI.push({
   id: 'shortcut-sheet',
+  frame: 'tall',
   title: 'Keyboard shortcut list',
   desc: 'Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps.',
   html: `<div class="shortcut-sheet"><button aria-expanded="false" aria-controls="shortcut-sheet-p">Shortcuts <kbd>?</kbd></button><div class="p" id="shortcut-sheet-p" hidden role="region" aria-label="Keyboard shortcuts"><input aria-label="Filter shortcuts" placeholder="Filter shortcuts"><div class="l"></div></div></div>`,

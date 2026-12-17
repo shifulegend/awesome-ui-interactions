@@ -88,7 +88,7 @@
 
   /* The demo frame every design is built to fit */
   --frame-w: 288px;
-  --frame-h: 220px;
+  --frame-h: 280px;
   /* A design that opens a calendar or a sheet inside its frame declares frame: 'tall' */
   --frame-h-tall: 420px;
 
@@ -1334,6 +1334,7 @@ const lookDefaults = (el, looks = {}) =>
 /* Chat composer */
 UI.push({
   id: 'chat-composer',
+  frame: 'tall',
   title: 'Chat composer',
   desc: 'A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look.',
   states: ['focus', 'typing', 'attach', 'send', 'stream', 'error', 'done'],

@@ -1,5 +1,6 @@
 UI.push({
   id: 'font-picker',
+  frame: 'tall',
   title: 'Font picker',
   desc: 'Each option is written in its own typeface, and hovering previews it on the sample text before you choose.',
   html: `<div class="font-picker"><span id="font-picker-l">Heading font</span><ul role="listbox" aria-labelledby="font-picker-l" tabindex="0"></ul><div class="pv">The quick brown fox jumps over the lazy dog</div></div>`,

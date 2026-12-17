@@ -129,6 +129,7 @@ const auditPage = async ([w, h], path) => {
           padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
         return {
           x: r.left - s.left,
+          y: r.top - s.top,
           w: r.width,
           h: r.height,
           room: s.width - pad,
@@ -154,7 +155,8 @@ const auditPage = async ([w, h], path) => {
     }
     // The frame clips anything taller than its content box, so a design that grows past it
     // in any state is cut off. A design that needs more room declares frame: 'tall'.
-    let tallest = a.h;
+    let tallest = a.h,
+      upDown = 0;
     const url = page.url();
     const steps = [];
     const box = await card.$('.stage').then((s) => s.boundingBox());
@@ -205,6 +207,20 @@ const auditPage = async ([w, h], path) => {
       tallest = Math.max(tallest, b.h);
       const dx = Math.abs(b.x - a.x),
         dw = Math.abs(b.w - a.w);
+      // A design that grows downwards, like a menu opening, is centred in its frame, so its
+      // top edge rises and the button you just used moves away from the pointer.
+      const dy = Math.abs(b.y - a.y);
+      if (dy > TOL && !upDown) {
+        upDown = 1;
+        problem({
+          width: w,
+          page: path,
+          card: id,
+          kind: 'design-moved-up',
+          step: name,
+          dy: Math.round(dy),
+        });
+      }
       if (dx > TOL || dw > TOL || b.sx || b.sy) {
         pageInfo.shifted++;
         problem({

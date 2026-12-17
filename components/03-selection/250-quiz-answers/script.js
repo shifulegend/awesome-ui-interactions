@@ -1,5 +1,6 @@
 UI.push({
   id: 'quiz-answers',
+  frame: 'tall',
   title: 'Quiz answers',
   desc: 'Pick an answer and it shakes red if wrong, while the right one lights up green either way.',
   html: `<div class="quiz-answers"><p>Which planet has the shortest day?</p>${['Earth', 'Jupiter', 'Mars', 'Venus'].map((t) => `<button>${t}<span aria-hidden="true"></span></button>`).join('')}<button class="btn g" style="justify-content:center;border:0;margin-top:10px" hidden>Try again</button></div>`,

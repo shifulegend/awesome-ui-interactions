@@ -88,7 +88,7 @@
 
   /* The demo frame every design is built to fit */
   --frame-w: 288px;
-  --frame-h: 220px;
+  --frame-h: 280px;
   /* A design that opens a calendar or a sheet inside its frame declares frame: 'tall' */
   --frame-h-tall: 420px;
 
@@ -943,6 +943,7 @@ const lookDefaults = (el, looks = {}) =>
 /* Font picker */
 UI.push({
   id: 'font-picker',
+  frame: 'tall',
   title: 'Font picker',
   desc: 'Each option is written in its own typeface, and hovering previews it on the sample text before you choose.',
   html: `<div class="font-picker"><span id="font-picker-l">Heading font</span><ul role="listbox" aria-labelledby="font-picker-l" tabindex="0"></ul><div class="pv">The quick brown fox jumps over the lazy dog</div></div>`,

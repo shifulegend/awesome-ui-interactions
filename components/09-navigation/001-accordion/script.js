@@ -1,5 +1,6 @@
 UI.push({
   id: 'accordion',
+  frame: 'tall',
   title: 'Accordion',
   desc: 'An accordion through its whole life: hover, focus, press, an answer that loads the first time, opening, closing and a section that is not open yet. One section opens at a time; the rows below slide down rather than the page reflowing. Then pick a state above to try each look.',
   states: ['hover', 'focus', 'press', 'loading', 'open', 'close', 'disabled'],
