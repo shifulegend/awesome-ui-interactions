@@ -1,0 +1,353 @@
+/* Dialog: one element through its whole lifecycle. The state is data-state on .k (the layer
+   that holds the scrim and the dialog), set by life(); each state's look is data-<state> on .k.
+   The layer shows while the state is open, scrim, busy or nudge, and plays its exit in close.
+   .in is replayed each time it opens. */
+.dialog {
+  position: relative;
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-l);
+}
+.dialog .pg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--r-l);
+  background: var(--c-panel);
+}
+.dialog .pg i {
+  height: 10px;
+  width: 70%;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+}
+.dialog .pg i:first-child {
+  width: 40%;
+  height: 14px;
+}
+.dialog .tg {
+  position: relative;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-danger);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    scale var(--t-1) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
+}
+.dialog .tg:active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .dialog .tg:hover {
+    border-color: var(--c-danger);
+  }
+}
+.dialog .k {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+.dialog
+  .k:is(
+    [data-state='open'],
+    [data-state='scrim'],
+    [data-state='busy'],
+    [data-state='nudge'],
+    [data-state='close']
+  ) {
+  visibility: visible;
+}
+.dialog
+  .k:is([data-state='open'], [data-state='scrim'], [data-state='busy'], [data-state='nudge']) {
+  pointer-events: auto;
+}
+.dialog .sc {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-l);
+  background: var(--c-scrim);
+}
+.dialog .dl {
+  position: relative;
+  width: 252px;
+  padding: var(--sp-4);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: var(--e-3);
+}
+.dialog h4 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-5);
+}
+.dialog p {
+  margin: 0 0 var(--sp-4);
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  line-height: 1.45;
+}
+.dialog .ac {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+.dialog .ac button {
+  position: relative;
+  height: 36px;
+  padding: 0 var(--sp-4);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-s);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    scale var(--t-1) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.dialog .ac button > * {
+  grid-area: 1 / 1;
+}
+.dialog .ac button:active:not(:disabled) {
+  scale: 0.97;
+}
+.dialog .no {
+  background: var(--c-fill);
+  color: var(--c-text);
+}
+.dialog .ok {
+  background: var(--c-danger);
+  color: var(--c-on-status);
+}
+.dialog .no:disabled {
+  opacity: 0.5;
+}
+.dialog .ok:disabled {
+  cursor: progress;
+}
+@media (hover: hover) {
+  .dialog .no:hover:not(:disabled) {
+    background: var(--c-fill-2);
+  }
+  .dialog .ok:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--c-danger) 88%, var(--c-text));
+  }
+}
+.dialog .sp,
+.dialog .dt,
+.dialog .br {
+  opacity: 0;
+}
+.dialog .sp {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, var(--c-on-status) 35%, transparent);
+  border-top-color: var(--c-on-status);
+  border-radius: var(--r-full);
+}
+.dialog .dt {
+  display: flex;
+  gap: 4px;
+}
+.dialog .dt i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--c-on-status);
+}
+.dialog .br {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c-on-status) 22%, transparent);
+  transform-origin: left;
+}
+
+/* ---------- open and scrim ---------- */
+.dialog .k.in .sc {
+  animation: dialog-fade var(--t-3) var(--ease-out);
+}
+.dialog .k.in .dl {
+  animation: var(--dialog-in, dialog-scale) var(--t-3) var(--ease-out);
+}
+.dialog .k[data-open='rise'] {
+  --dialog-in: dialog-rise;
+}
+.dialog .k[data-open='drop'] {
+  --dialog-in: dialog-drop;
+}
+.dialog .k[data-open='spring'].in .dl {
+  animation: dialog-scale var(--t-4) var(--ease-spring);
+}
+.dialog .k[data-open='blur'] {
+  --dialog-in: dialog-blur;
+}
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-scale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes dialog-drop {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes dialog-blur {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 1.03;
+  }
+}
+.dialog .k[data-scrim='blur'] .sc {
+  background: color-mix(in srgb, var(--c-scrim) 50%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.dialog .k[data-scrim='tint'] .sc {
+  background: color-mix(in srgb, var(--c-danger) 22%, var(--c-scrim));
+}
+
+/* ---------- busy: working after Delete ---------- */
+.dialog .k[data-state='busy'] .lb {
+  opacity: 0;
+}
+.dialog .k[data-state='busy'][data-busy='spinner'] .sp {
+  opacity: 1;
+  animation: spin 0.7s linear infinite;
+}
+.dialog .k[data-state='busy'][data-busy='dots'] .dt {
+  opacity: 1;
+}
+.dialog .k[data-state='busy'][data-busy='dots'] .dt i {
+  animation: dialog-dot 0.8s var(--ease-in-out) infinite;
+}
+.dialog .dt i:nth-child(2) {
+  animation-delay: 0.12s !important;
+}
+.dialog .dt i:nth-child(3) {
+  animation-delay: 0.24s !important;
+}
+@keyframes dialog-dot {
+  50% {
+    opacity: 0.3;
+    translate: 0 -3px;
+  }
+}
+.dialog .k[data-state='busy'][data-busy='bar'] .lb {
+  opacity: 1;
+}
+.dialog .k[data-state='busy'][data-busy='bar'] .br {
+  opacity: 1;
+  animation: dialog-bar 1.3s var(--ease-out) forwards;
+}
+@keyframes dialog-bar {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ---------- nudge: a tap outside asks for an answer ---------- */
+.dialog .k[data-state='nudge'][data-nudge='shake'] .dl {
+  animation: dialog-shake var(--t-4) var(--ease-out);
+}
+@keyframes dialog-shake {
+  20% {
+    translate: -6px 0;
+  }
+  45% {
+    translate: 5px 0;
+  }
+  70% {
+    translate: -2px 0;
+  }
+}
+.dialog .k[data-state='nudge'][data-nudge='pulse'] .dl {
+  animation: dialog-pulse var(--t-4) var(--ease-out);
+}
+@keyframes dialog-pulse {
+  40% {
+    scale: 1.03;
+  }
+}
+.dialog .k[data-state='nudge'][data-nudge='bounce'] .dl {
+  animation: dialog-bounce var(--t-4) var(--ease-spring);
+}
+@keyframes dialog-bounce {
+  35% {
+    translate: 0 -8px;
+  }
+}
+
+/* ---------- close ---------- */
+.dialog .k[data-state='close'] .sc {
+  animation: dialog-out var(--t-3) var(--ease-out) forwards;
+}
+.dialog .k[data-state='close'] .dl {
+  animation: var(--dialog-out, dialog-out) var(--t-3) var(--ease-out) forwards;
+}
+.dialog .k[data-close='shrink'] {
+  --dialog-out: dialog-out-shrink;
+}
+.dialog .k[data-close='sink'] {
+  --dialog-out: dialog-out-sink;
+}
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-out-shrink {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes dialog-out-sink {
+  to {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog .k.in .sc,
+  .dialog .k.in .dl,
+  .dialog .k[data-state] .dl,
+  .dialog .k[data-state] .sc,
+  .dialog .dt i {
+    animation: none;
+  }
+  .dialog .k[data-state='close'] {
+    visibility: hidden;
+  }
+}

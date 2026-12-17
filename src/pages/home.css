@@ -121,7 +121,6 @@
 .app .lab {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   gap: var(--sp-3);
   margin: 0 0 var(--sp-2);
   color: var(--c-text);
@@ -187,7 +186,16 @@
   width: auto;
 }
 .app .text-field {
-  padding: 14px 0 0;
+  padding: 0;
+}
+/* Size and Receipt sit side by side, so their labels and fields share one line and one height */
+.app .lab {
+  min-height: 20px;
+  align-items: center;
+}
+.app .menu .t,
+.app .text-field .f {
+  height: 50px;
 }
 .app .switch,
 .app .checkbox {
@@ -230,6 +238,7 @@
   display: none;
 }
 .app .menu .ls {
+  top: 56px;
   z-index: 5;
 }
 
@@ -263,13 +272,13 @@
 }
 .home .tile {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 1fr auto;
   padding: 0;
   gap: 0;
   border: 1px solid var(--c-line);
   border-radius: 20px;
-  background: var(--c-panel);
+  background: var(--c-bg);
   overflow: hidden;
   transition:
     translate var(--t-3) var(--ease-out),
@@ -280,7 +289,11 @@
   box-shadow: var(--e-2);
 }
 .tile .stage {
-  flex: 1 0 184px;
+  /* The stage fills whatever height the row gives the tile, so a short title never leaves a
+     strip of the tile's own background between the stage and the label */
+  height: auto;
+  min-height: 184px;
+  border-bottom: 0;
   display: grid;
   place-items: center;
   overflow: hidden;

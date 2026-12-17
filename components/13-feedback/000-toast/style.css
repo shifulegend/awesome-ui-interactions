@@ -1,0 +1,327 @@
+/* Toast: one element through its whole lifecycle. The state is data-state on .k (the region
+   that holds the toasts), set by life(); each state's look is data-<state> on .k. Each toast
+   has --i (0 is the newest), --r (time left, 1 to 0), and while swiped --dx and --o. The
+   stack look sets how far older toasts sit above the newest one: --gap, --sc and --fo. */
+.toast {
+  position: relative;
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.toast .go {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    scale var(--t-1) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
+}
+.toast .go:active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .toast .go:hover {
+    border-color: var(--c-fill-2);
+  }
+}
+.toast .k {
+  --gap: 10px;
+  --sc: 0.05;
+  --fo: 0.25;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 156px;
+}
+.toast .tr {
+  position: absolute;
+  inset: 0;
+}
+.toast .t {
+  --i: 0;
+  --r: 1;
+  --dx: 0px;
+  --o: 1;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: calc(10 - var(--i));
+  width: 272px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  box-shadow: var(--e-2);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  translate: calc(-50% + var(--dx)) calc(var(--i) * var(--gap) * -1);
+  scale: calc(1 - var(--i) * var(--sc));
+  opacity: calc((1 - var(--i) * var(--fo)) * var(--o));
+  transform-origin: 50% 0;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.toast .t.dg {
+  cursor: grabbing;
+  transition-property: scale, background-color, box-shadow;
+}
+.toast .ti {
+  flex: none;
+  display: grid;
+  opacity: 0.8;
+}
+.toast .tx {
+  flex: auto;
+  display: grid;
+  font-size: var(--fs-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.toast .tx > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.toast .tx .b,
+.toast .t.done .tx .a {
+  opacity: 0;
+}
+.toast .t.done .tx .b {
+  opacity: 1;
+}
+.toast .tx.go > span {
+  animation: toast-tx var(--t-3) var(--ease-out);
+}
+@keyframes toast-tx {
+  from {
+    translate: 0 6px;
+  }
+}
+.toast .u,
+.toast .x {
+  flex: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.toast .u {
+  height: 32px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-s);
+  font: 600 var(--fs-3) / 1 var(--font);
+  color: color-mix(in srgb, var(--c-accent) 60%, var(--c-on-inverse));
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.toast .t.done .u {
+  opacity: 0;
+  pointer-events: none;
+}
+.toast .x {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--r-full);
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  .toast .u:hover,
+  .toast .x:hover {
+    background: color-mix(in srgb, var(--c-on-inverse) 12%, transparent);
+  }
+}
+.toast .u:active,
+.toast .x:active {
+  scale: 0.97;
+}
+.toast .rn {
+  position: absolute;
+  inset: 2px;
+  rotate: -90deg;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc((1 - var(--r)) * 100);
+  opacity: 0;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.toast .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--r) * 100%);
+  background: color-mix(in srgb, var(--c-on-inverse) 45%, transparent);
+  transition:
+    width 0.1s linear,
+    background-color var(--t-2);
+}
+
+/* ---------- enter: a new toast arrives ---------- */
+.toast .t.in {
+  animation: var(--toast-in, toast-rise) var(--t-3) var(--ease-out) backwards;
+}
+.toast .k[data-enter='drop'] {
+  --toast-in: toast-drop;
+}
+.toast .k[data-enter='slide'] {
+  --toast-in: toast-slide;
+}
+.toast .k[data-enter='scale'] {
+  --toast-in: toast-scale;
+}
+.toast .k[data-enter='spring'] .t.in {
+  animation: toast-rise var(--t-4) var(--ease-spring) backwards;
+}
+@keyframes toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes toast-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes toast-slide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+@keyframes toast-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ---------- timer: time left before it leaves ---------- */
+.toast .k[data-timer='ring'] .bar {
+  opacity: 0;
+}
+.toast .k[data-timer='ring'] .rn {
+  opacity: 1;
+}
+
+/* ---------- hover: pointing at the stack pauses it ---------- */
+.toast .k[data-state='hover'] .bar {
+  background: color-mix(in srgb, var(--c-on-inverse) 25%, transparent);
+}
+.toast .k[data-state='hover'][data-hover='expand'] {
+  --gap: 56px;
+  --sc: 0;
+  --fo: 0;
+}
+.toast .k[data-state='hover'][data-hover='lift'] .t {
+  box-shadow: var(--e-3);
+  translate: calc(-50% + var(--dx)) calc(var(--i) * var(--gap) * -1 - 3px);
+}
+
+/* ---------- stack: older toasts behind the newest ---------- */
+.toast .k[data-stack='list'] {
+  --gap: 56px;
+  --sc: 0;
+  --fo: 0;
+}
+.toast .k[data-stack='fade'] {
+  --gap: 0px;
+  --sc: 0.05;
+  --fo: 1;
+}
+
+/* ---------- swipe and action ---------- */
+.toast .k[data-action='tick'] .t.done .ti {
+  color: var(--c-positive);
+  opacity: 1;
+  animation: toast-scale var(--t-3) var(--ease-spring);
+}
+.toast .k[data-action='flash'] .t.done {
+  animation: toast-flash 0.5s var(--ease-out);
+}
+@keyframes toast-flash {
+  from {
+    background: var(--c-accent);
+  }
+}
+
+/* ---------- leave: the toast goes ---------- */
+.toast .t.out {
+  pointer-events: none;
+  animation: var(--toast-out, toast-fade) var(--t-3) var(--ease-out) forwards;
+}
+.toast .k[data-leave='slide'] {
+  --toast-out: toast-out-slide;
+}
+.toast .k[data-leave='drop'] {
+  --toast-out: toast-out-drop;
+}
+.toast .k[data-leave='shrink'] {
+  --toast-out: toast-out-shrink;
+}
+@keyframes toast-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes toast-out-slide {
+  to {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+@keyframes toast-out-drop {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes toast-out-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast .t,
+  .toast .t.in,
+  .toast .t.out,
+  .toast .tx.go > span,
+  .toast .ti {
+    transition: none;
+    animation: none;
+  }
+  .toast .t.out {
+    opacity: 0;
+  }
+}

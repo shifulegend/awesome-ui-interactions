@@ -6,7 +6,7 @@
     <title>Toasts, alerts and badges · Awesome UI interactions</title>
     <meta
       name="description"
-      content="6 toasts, alerts and badges interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="27 toasts, alerts and badges interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -802,7 +802,336 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 253. Badge pop */
+/* 253. Toast */
+/* Toast: one element through its whole lifecycle. The state is data-state on .k (the region
+   that holds the toasts), set by life(); each state's look is data-<state> on .k. Each toast
+   has --i (0 is the newest), --r (time left, 1 to 0), and while swiped --dx and --o. The
+   stack look sets how far older toasts sit above the newest one: --gap, --sc and --fo. */
+.toast {
+  position: relative;
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.toast .go {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    scale var(--t-1) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
+}
+.toast .go:active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .toast .go:hover {
+    border-color: var(--c-fill-2);
+  }
+}
+.toast .k {
+  --gap: 10px;
+  --sc: 0.05;
+  --fo: 0.25;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 156px;
+}
+.toast .tr {
+  position: absolute;
+  inset: 0;
+}
+.toast .t {
+  --i: 0;
+  --r: 1;
+  --dx: 0px;
+  --o: 1;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: calc(10 - var(--i));
+  width: 272px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  box-shadow: var(--e-2);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  translate: calc(-50% + var(--dx)) calc(var(--i) * var(--gap) * -1);
+  scale: calc(1 - var(--i) * var(--sc));
+  opacity: calc((1 - var(--i) * var(--fo)) * var(--o));
+  transform-origin: 50% 0;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.toast .t.dg {
+  cursor: grabbing;
+  transition-property: scale, background-color, box-shadow;
+}
+.toast .ti {
+  flex: none;
+  display: grid;
+  opacity: 0.8;
+}
+.toast .tx {
+  flex: auto;
+  display: grid;
+  font-size: var(--fs-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.toast .tx > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.toast .tx .b,
+.toast .t.done .tx .a {
+  opacity: 0;
+}
+.toast .t.done .tx .b {
+  opacity: 1;
+}
+.toast .tx.go > span {
+  animation: toast-tx var(--t-3) var(--ease-out);
+}
+@keyframes toast-tx {
+  from {
+    translate: 0 6px;
+  }
+}
+.toast .u,
+.toast .x {
+  flex: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.toast .u {
+  height: 32px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-s);
+  font: 600 var(--fs-3) / 1 var(--font);
+  color: color-mix(in srgb, var(--c-accent) 60%, var(--c-on-inverse));
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.toast .t.done .u {
+  opacity: 0;
+  pointer-events: none;
+}
+.toast .x {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--r-full);
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  .toast .u:hover,
+  .toast .x:hover {
+    background: color-mix(in srgb, var(--c-on-inverse) 12%, transparent);
+  }
+}
+.toast .u:active,
+.toast .x:active {
+  scale: 0.97;
+}
+.toast .rn {
+  position: absolute;
+  inset: 2px;
+  rotate: -90deg;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc((1 - var(--r)) * 100);
+  opacity: 0;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.toast .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--r) * 100%);
+  background: color-mix(in srgb, var(--c-on-inverse) 45%, transparent);
+  transition:
+    width 0.1s linear,
+    background-color var(--t-2);
+}
+
+/* ---------- enter: a new toast arrives ---------- */
+.toast .t.in {
+  animation: var(--toast-in, toast-rise) var(--t-3) var(--ease-out) backwards;
+}
+.toast .k[data-enter='drop'] {
+  --toast-in: toast-drop;
+}
+.toast .k[data-enter='slide'] {
+  --toast-in: toast-slide;
+}
+.toast .k[data-enter='scale'] {
+  --toast-in: toast-scale;
+}
+.toast .k[data-enter='spring'] .t.in {
+  animation: toast-rise var(--t-4) var(--ease-spring) backwards;
+}
+@keyframes toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes toast-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes toast-slide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+@keyframes toast-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ---------- timer: time left before it leaves ---------- */
+.toast .k[data-timer='ring'] .bar {
+  opacity: 0;
+}
+.toast .k[data-timer='ring'] .rn {
+  opacity: 1;
+}
+
+/* ---------- hover: pointing at the stack pauses it ---------- */
+.toast .k[data-state='hover'] .bar {
+  background: color-mix(in srgb, var(--c-on-inverse) 25%, transparent);
+}
+.toast .k[data-state='hover'][data-hover='expand'] {
+  --gap: 56px;
+  --sc: 0;
+  --fo: 0;
+}
+.toast .k[data-state='hover'][data-hover='lift'] .t {
+  box-shadow: var(--e-3);
+  translate: calc(-50% + var(--dx)) calc(var(--i) * var(--gap) * -1 - 3px);
+}
+
+/* ---------- stack: older toasts behind the newest ---------- */
+.toast .k[data-stack='list'] {
+  --gap: 56px;
+  --sc: 0;
+  --fo: 0;
+}
+.toast .k[data-stack='fade'] {
+  --gap: 0px;
+  --sc: 0.05;
+  --fo: 1;
+}
+
+/* ---------- swipe and action ---------- */
+.toast .k[data-action='tick'] .t.done .ti {
+  color: var(--c-positive);
+  opacity: 1;
+  animation: toast-scale var(--t-3) var(--ease-spring);
+}
+.toast .k[data-action='flash'] .t.done {
+  animation: toast-flash 0.5s var(--ease-out);
+}
+@keyframes toast-flash {
+  from {
+    background: var(--c-accent);
+  }
+}
+
+/* ---------- leave: the toast goes ---------- */
+.toast .t.out {
+  pointer-events: none;
+  animation: var(--toast-out, toast-fade) var(--t-3) var(--ease-out) forwards;
+}
+.toast .k[data-leave='slide'] {
+  --toast-out: toast-out-slide;
+}
+.toast .k[data-leave='drop'] {
+  --toast-out: toast-out-drop;
+}
+.toast .k[data-leave='shrink'] {
+  --toast-out: toast-out-shrink;
+}
+@keyframes toast-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes toast-out-slide {
+  to {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+@keyframes toast-out-drop {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes toast-out-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast .t,
+  .toast .t.in,
+  .toast .t.out,
+  .toast .tx.go > span,
+  .toast .ti {
+    transition: none;
+    animation: none;
+  }
+  .toast .t.out {
+    opacity: 0;
+  }
+}
+
+/* 254. Badge pop */
 .badge-pop {
   position: relative;
 }
@@ -850,7 +1179,7 @@ main {
   gap: 18px;
 }
 
-/* 254. Live dot */
+/* 255. Live dot */
 .live-dot {
   display: flex;
   align-items: center;
@@ -893,66 +1222,6 @@ main {
   }
   to {
     scale: 3;
-    opacity: 0;
-  }
-}
-
-/* 255. Stacking toasts */
-.stacking-toasts-w {
-  position: absolute;
-  inset: 0;
-}
-.stacking-toasts-w .btn {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-}
-.stacking-toasts {
-  position: absolute;
-  right: 14px;
-  left: 14px;
-  bottom: 14px;
-  height: 120px;
-}
-.stacking-toasts .t {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--s1);
-  border-radius: 14px;
-  box-shadow: var(--shl);
-  padding: 12px 14px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 14px;
-  transition:
-    translate 0.35s var(--out),
-    scale 0.35s var(--out),
-    opacity 0.3s;
-  transform-origin: bottom center;
-}
-.stacking-toasts .t i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex: none;
-}
-.stacking-toasts .t b {
-  display: block;
-  font-size: 14px;
-}
-.stacking-toasts .t span {
-  color: var(--mute);
-  font-size: 13px;
-}
-.stacking-toasts .t.in {
-  animation: stacking-toasts 0.4s var(--out);
-}
-@keyframes stacking-toasts {
-  from {
-    translate: 0 30px;
     opacity: 0;
   }
 }
@@ -1618,7 +1887,140 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 253. Badge pop */
+/* 253. Toast */
+{
+UI.push({
+  id: 'toast',
+  title: 'Toast',
+  desc: 'One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look.',
+  states: ['enter', 'timer', 'hover', 'stack', 'swipe', 'action', 'leave'],
+  looks: {
+    enter: ['rise', 'drop', 'slide', 'scale', 'spring'],
+    timer: ['bar', 'ring'],
+    hover: ['expand', 'pause', 'lift'],
+    stack: ['pile', 'list', 'fade'],
+    swipe: ['follow', 'resist'],
+    action: ['undo', 'tick', 'flash'],
+    leave: ['fade', 'slide', 'drop', 'shrink'],
+  },
+  html: `<div class="toast"><button class="go" type="button">${ic('folder', 16)}Archive email</button><div class="k" role="region" aria-label="Notifications"><div class="tr" aria-live="polite"></div></div></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      tr = q(r, '.tr'),
+      go = q(r, '.go');
+    lookDefaults(k, this.looks);
+    const LIFE = RM ? 6000 : 4500,
+      WHO = ['Maya Chen', 'Order #2041', 'Weekly digest', 'Sam Ortiz', 'Receipts'];
+    let n = 0,
+      real = 0,
+      paused = false,
+      frozen = false;
+    const all = () => qa(tr, '.t:not(.out)');
+    const order = () =>
+      all()
+        .reverse()
+        .forEach((t, i) => t.style.setProperty('--i', i));
+    const make = () => {
+      const t = document.createElement('div');
+      t.className = 't in';
+      t.setAttribute('role', 'status');
+      t.left = LIFE;
+      t.innerHTML = `<span class="ti">${ic('folder', 18)}</span><span class="tx"><span class="a">Archived “${WHO[n++ % WHO.length]}”</span><span class="b">Moved back to your inbox</span></span><button class="u" type="button">Undo</button><button class="x" type="button" aria-label="Dismiss">${ic('x', 14, 2.25)}<svg class="rn" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" pathLength="100"/></svg></button><i class="bar" aria-hidden="true"></i>`;
+      tr.append(t);
+      later(RM ? 0 : 320, () => t.classList.remove('in'));
+      q(t, '.u').onclick = () => undo(t);
+      q(t, '.x').onclick = () => drop(t);
+      swipe(t);
+      while (all().length > 3) drop(all()[0], 1);
+      order();
+      return t;
+    };
+    const drop = (t, quiet) => {
+      if (t.classList.contains('out')) return;
+      const newest = t == all().at(-1);
+      t.classList.add('out');
+      order();
+      if (newest && !quiet) L.set('leave');
+      later(RM ? 0 : 300, () => (t.remove(), order()));
+    };
+    const undo = (t) => {
+      t.classList.add('done');
+      replay(q(t, '.tx'), 'go');
+      t.left = Math.min(t.left, 1100);
+      if (t == all().at(-1)) L.set('action');
+    };
+    const swipe = (t) => {
+      let x0 = 0,
+        dx = 0;
+      drag(t, {
+        down: (e) => {
+          if (e.target.closest('button')) return false;
+          x0 = e.clientX;
+          t.classList.add('dg');
+        },
+        move: (e) => {
+          dx = e.clientX - x0;
+          if (Math.abs(dx) < 4) return;
+          // Past 40px the toast resists, so it is clear when letting go will dismiss it
+          const m =
+            k.dataset.swipe == 'resist' && Math.abs(dx) > 40
+              ? 40 * Math.sign(dx) + (dx - 40 * Math.sign(dx)) * 0.4
+              : dx;
+          t.style.setProperty('--dx', m + 'px');
+          t.style.setProperty('--o', Math.max(0.3, 1 - Math.abs(m) / 180));
+          if (k.dataset.state != 'swipe') L.set('swipe');
+        },
+        up: () => {
+          t.classList.remove('dg');
+          if (Math.abs(dx) > 80) (t.style.setProperty('--dx', Math.sign(dx) * 300 + 'px'), drop(t));
+          else (t.style.setProperty('--dx', '0px'), t.style.setProperty('--o', 1), L.set(null));
+          dx = 0;
+        },
+      });
+    };
+    // One clock for every toast. Pointing at the stack pauses it.
+    setInterval(() => {
+      if (paused || frozen) return;
+      all().forEach((t) => {
+        t.left -= 100;
+        t.style.setProperty('--r', Math.max(0, t.left / LIFE));
+        if (t.left <= 0) drop(t);
+      });
+    }, 100);
+    const L0 = life(k, {
+      settle: { enter: 320, action: 1100, leave: 320 },
+      onState: (s) => {
+        paused = s == 'hover' || s == 'swipe';
+        if (real) return;
+        // Show each state on demand when it is picked above the demo
+        frozen = !['idle', 'hover', 'focus', 'press'].includes(s);
+        const need = s == 'stack' || s == 'hover' ? 3 : s == 'idle' ? 0 : 1;
+        while (all().length < need) make();
+        if (s == 'enter') (all().at(-1).remove(), make());
+        const t = all().at(-1);
+        qa(tr, '.t').forEach((x) => {
+          x.classList.remove('done', 'dg');
+          x.style.setProperty('--dx', '0px');
+          x.style.setProperty('--o', 1);
+          if (s != 'leave') x.classList.remove('out');
+        });
+        order();
+        if (!t) return;
+        if (s == 'timer') t.style.setProperty('--r', 0.6);
+        if (s == 'swipe') (t.style.setProperty('--dx', '64px'), t.style.setProperty('--o', 0.65));
+        if (s == 'action') (t.classList.add('done'), replay(q(t, '.tx'), 'go'));
+        if (s == 'leave') (t.classList.add('out'), order());
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    go.addEventListener('click', () => (make(), L.set('enter')));
+  },
+});
+
+}
+UI.at(-1).n = 253;
+UI.at(-1).path = '../components/13-feedback/000-toast/demo.html';
+/* 254. Badge pop */
 {
 UI.push({
   id: 'badge-pop',
@@ -1653,9 +2055,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 253;
+UI.at(-1).n = 254;
 UI.at(-1).path = '../components/13-feedback/010-badge-pop/demo.html';
-/* 254. Live dot */
+/* 255. Live dot */
 {
 UI.push({
   id: 'live-dot',
@@ -1680,68 +2082,8 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 254;
-UI.at(-1).path = '../components/13-feedback/020-live-dot/demo.html';
-/* 255. Stacking toasts */
-{
-UI.push({
-  id: 'stacking-toasts',
-  title: 'Stacking toasts',
-  desc: 'New notices push older ones back into a neat stack; hover to fan them out.',
-  html: `<div class="stacking-toasts-w"><button class="btn">Show a notice</button><div class="stacking-toasts" role="status" aria-live="polite"></div></div>`,
-  init(r) {
-    const st = q(r, '.stacking-toasts'),
-      M = [
-        ['Chat exported', 'Saved as Markdown', '#00a05a'],
-        ['Model switched', 'Now using Qwen 3 32B', '#0a5cff'],
-        ['Chat compacted', 'Older turns summarised', '#ffb400'],
-        ['Link copied', 'Ready to paste', '#e6261f'],
-      ];
-    let n = 0,
-      hov = false;
-    const lay = () => {
-      const ts = [...st.children].reverse();
-      ts.forEach((t, i) => {
-        const y = hov ? -i * 62 : -i * 10,
-          s = hov ? 1 : 1 - i * 0.05;
-        t.style.translate = `0 ${y}px`;
-        t.style.scale = s;
-        t.style.opacity = i > 2 ? 0 : 1;
-        t.style.zIndex = 10 - i;
-      });
-    };
-    q(r, '.btn').onclick = () => {
-      const m = M[n++ % 4],
-        t = document.createElement('div');
-      t.className = 't in';
-      t.innerHTML = `<i style="background:${m[2]}"></i><div><b></b><span></span></div>`;
-      q(t, 'b').textContent = m[0];
-      q(t, 'span').textContent = m[1];
-      st.append(t);
-      while (st.children.length > 4) st.firstChild.remove();
-      lay();
-      later(5000, () => {
-        t.style.opacity = 0;
-        later(300, () => {
-          t.remove();
-          lay();
-        });
-      });
-    };
-    st.addEventListener('pointerenter', () => {
-      hov = true;
-      lay();
-    });
-    st.addEventListener('pointerleave', () => {
-      hov = false;
-      lay();
-    });
-  },
-});
-
-}
 UI.at(-1).n = 255;
-UI.at(-1).path = '../components/13-feedback/030-stacking-toasts/demo.html';
+UI.at(-1).path = '../components/13-feedback/020-live-dot/demo.html';
 /* 256. Timed banner */
 {
 UI.push({
