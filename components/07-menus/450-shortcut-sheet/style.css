@@ -1,5 +1,7 @@
 .shortcut-sheet {
   width: 280px;
+  /* Room for the open panel, so opening it never moves the button */
+  min-height: 350px;
   font-size: 13px;
 }
 .shortcut-sheet > button {

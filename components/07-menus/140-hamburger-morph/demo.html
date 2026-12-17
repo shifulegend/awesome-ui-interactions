@@ -1000,6 +1000,7 @@ const lookDefaults = (el, looks = {}) =>
 /* Menu icon that becomes a close icon */
 UI.push({
   id: 'hamburger-morph',
+  frame: 'tall',
   title: 'Menu icon that becomes a close icon',
   desc: 'The three lines fold into an X while the menu below opens and its links fade in one after another.',
   html: `<div class="hamburger-morph"><header>Studio<button aria-expanded="false" aria-controls="hamburger-morph-n" aria-label="Menu"><i></i><i></i><i></i></button></header><nav id="hamburger-morph-n"><div>${['Work', 'About', 'Journal', 'Contact'].map((x, k) => `<a href="#" style="--k:${k}" tabindex="-1">${x}</a>`).join('')}</div></nav></div>`,

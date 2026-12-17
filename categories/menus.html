@@ -2840,6 +2840,8 @@ main {
 /* 194. Filter with counts */
 .filter-counts-menu {
   width: 240px;
+  /* Room for the open list, so opening it never moves the button */
+  min-height: 250px;
   font-size: 13px;
 }
 .filter-counts-menu .bar {
@@ -4609,6 +4611,8 @@ main {
 /* 215. Keyboard shortcut list */
 .shortcut-sheet {
   width: 280px;
+  /* Room for the open panel, so opening it never moves the button */
+  min-height: 350px;
   font-size: 13px;
 }
 .shortcut-sheet > button {
@@ -5903,6 +5907,7 @@ UI.at(-1).path = '../components/07-menus/130-typeahead-menu/demo.html';
 {
 UI.push({
   id: 'hamburger-morph',
+  frame: 'tall',
   title: 'Menu icon that becomes a close icon',
   desc: 'The three lines fold into an X while the menu below opens and its links fade in one after another.',
   html: `<div class="hamburger-morph"><header>Studio<button aria-expanded="false" aria-controls="hamburger-morph-n" aria-label="Menu"><i></i><i></i><i></i></button></header><nav id="hamburger-morph-n"><div>${['Work', 'About', 'Journal', 'Contact'].map((x, k) => `<a href="#" style="--k:${k}" tabindex="-1">${x}</a>`).join('')}</div></nav></div>`,
@@ -7797,6 +7802,7 @@ UI.at(-1).path = '../components/07-menus/430-row-hover-actions/demo.html';
 {
 UI.push({
   id: 'pinned-menu',
+  frame: 'tall',
   title: 'Pin items to the top',
   desc: 'Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list.',
   html: `<div class="pinned-menu"><small>Pinned</small><ul class="p"></ul><small>All pages</small><ul class="o"></ul></div>`,

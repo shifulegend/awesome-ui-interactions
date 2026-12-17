@@ -1,5 +1,6 @@
 UI.push({
   id: 'pinned-menu',
+  frame: 'tall',
   title: 'Pin items to the top',
   desc: 'Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list.',
   html: `<div class="pinned-menu"><small>Pinned</small><ul class="p"></ul><small>All pages</small><ul class="o"></ul></div>`,
