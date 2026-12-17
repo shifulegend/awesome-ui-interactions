@@ -1,12 +1,12 @@
 # Awesome UI interactions
 
-A growing collection of small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
+A collection of over 1,000 small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
 
 It's also a way to get the AI slop out of your UI. Ask a coding agent for an interface and you tend to get the same one every time: a gradient hero, a grid of identical rounded cards, buttons that do nothing when you press them. What separates that from something that feels made by a person who cared is mostly the small moments. How a switch moves. What a button does while it waits. How a list makes room for a new row. This repo is a pile of those moments, written plainly enough that you or your agent can lift them into a real project.
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
-<!-- count -->1001 interactions in 20 categories so far.<!-- /count -->
+<!-- count -->1,001 interactions in 20 categories.<!-- /count -->
 
 ## Why this exists
 

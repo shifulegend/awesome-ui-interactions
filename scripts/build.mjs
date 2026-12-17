@@ -215,7 +215,7 @@ const site = JSON.parse(read('package.json')).homepage;
 const readme = read('README.md')
   .replace(
     /<!-- count -->[\s\S]*?<!-- \/count -->/,
-    `<!-- count -->${total} interactions in ${cats.length} categories so far.<!-- /count -->`,
+    `<!-- count -->${total.toLocaleString('en')} interactions in ${cats.length} categories.<!-- /count -->`,
   )
   .replace(
     /<!-- categories -->[\s\S]*?<!-- \/categories -->/,
