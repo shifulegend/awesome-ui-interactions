@@ -55,7 +55,7 @@
   text-decoration: none;
   transition: color var(--t-2) var(--ease-out);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .top nav a:hover,
   .foot a:hover,
   .app .src:hover {
@@ -81,7 +81,7 @@
 }
 .hero h1 {
   margin: 0;
-  max-width: 11ch;
+  max-width: 12ch;
   font-size: clamp(46px, 6.4vw, 92px);
   font-weight: 800;
   line-height: 0.96;
@@ -220,6 +220,9 @@
   margin: 0;
 }
 /* The slider's own label repeats the part's, so it stays for screen readers only */
+.app .slider .hd {
+  margin-inline: calc(-1 * var(--sp-2));
+}
 .app .slider .lb {
   position: absolute;
   width: 1px;
@@ -299,7 +302,7 @@
 }
 .home .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: var(--sp-4);
   padding: 0;
 }
@@ -321,7 +324,7 @@
   /* The stage fills whatever height the row gives the tile, so a short title never leaves a
      strip between the stage and the label */
   height: auto;
-  min-height: 236px;
+  min-height: 212px;
   border-bottom: 0;
   background: var(--c-panel);
   display: grid;

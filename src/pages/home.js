@@ -83,6 +83,33 @@ qa(document, '.app [data-part]').forEach((p) => {
   if (x) mount(x, q(p, '.slot'), { tweak: true });
 });
 
+// Once, after the opening, the code entry types its own code so a visitor sees what the panel
+// is for: the digits land, it checks, they fold into a tick, and the field clears for them.
+// Any touch, click or key in the panel first stops it for good.
+(() => {
+  const app = q(document, '.app'),
+    inp = app && q(app, '.code .in');
+  if (!inp || RM) return;
+  let stop = 0;
+  const halt = () => {
+    if (stop) return;
+    stop = 1;
+    if (inp.value.length < 6) {
+      inp.value = '';
+      inp.dispatchEvent(new Event('input'));
+    }
+  };
+  ['pointerdown', 'keydown', 'focusin'].forEach((t) => app.addEventListener(t, halt, true));
+  const code = '246810';
+  const typeAt = (i) => {
+    if (stop || i > code.length) return;
+    inp.value = code.slice(0, i);
+    inp.dispatchEvent(new Event('input'));
+    later(i ? 150 : 0, () => typeAt(i + 1));
+  };
+  later(1600, () => typeAt(1));
+})();
+
 // ---------- tiles: each plays its category's first piece when it scrolls in ----------
 // A piece with a lifecycle walks through these of its states; any other gets a tap.
 const TOUR = [

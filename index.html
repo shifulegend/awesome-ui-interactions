@@ -89,7 +89,7 @@
   --t-3: 240ms; /* move: slide, resize */
   --t-4: 380ms; /* enter and leave */
   --t-5: 600ms; /* celebrate, settle */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in: cubic-bezier(0.45, 0, 0.9, 0.4);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   /* A damped spring: overshoots a little and settles, like a real object */
@@ -868,7 +868,7 @@ main {
   text-decoration: none;
   transition: color var(--t-2) var(--ease-out);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .top nav a:hover,
   .foot a:hover,
   .app .src:hover {
@@ -894,7 +894,7 @@ main {
 }
 .hero h1 {
   margin: 0;
-  max-width: 11ch;
+  max-width: 12ch;
   font-size: clamp(46px, 6.4vw, 92px);
   font-weight: 800;
   line-height: 0.96;
@@ -1033,6 +1033,9 @@ main {
   margin: 0;
 }
 /* The slider's own label repeats the part's, so it stays for screen readers only */
+.app .slider .hd {
+  margin-inline: calc(-1 * var(--sp-2));
+}
 .app .slider .lb {
   position: absolute;
   width: 1px;
@@ -1112,7 +1115,7 @@ main {
 }
 .home .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: var(--sp-4);
   padding: 0;
 }
@@ -1134,7 +1137,7 @@ main {
   /* The stage fills whatever height the row gives the tile, so a short title never leaves a
      strip between the stage and the label */
   height: auto;
-  min-height: 236px;
+  min-height: 212px;
   border-bottom: 0;
   background: var(--c-panel);
   display: grid;
@@ -1492,7 +1495,7 @@ main {
   color: var(--c-danger);
 }
 .code .k[data-wrong='shake'][data-state='wrong'] .cs {
-  animation: code-shake var(--t-4) var(--ease-out);
+  animation: code-shake var(--t-3) var(--ease-out);
 }
 @keyframes code-shake {
   20%,
@@ -1515,7 +1518,7 @@ main {
   }
 }
 .code .k[data-wrong='drop'][data-state='wrong'] .c b {
-  animation: code-drop var(--t-3) var(--ease-in) forwards;
+  animation: code-drop var(--t-3) var(--ease-out) forwards;
   animation-delay: calc(120ms + var(--i) * 30ms);
 }
 @keyframes code-drop {
@@ -9712,6 +9715,33 @@ qa(document, '.app [data-part]').forEach((p) => {
   const x = PART[p.dataset.part];
   if (x) mount(x, q(p, '.slot'), { tweak: true });
 });
+
+// Once, after the opening, the code entry types its own code so a visitor sees what the panel
+// is for: the digits land, it checks, they fold into a tick, and the field clears for them.
+// Any touch, click or key in the panel first stops it for good.
+(() => {
+  const app = q(document, '.app'),
+    inp = app && q(app, '.code .in');
+  if (!inp || RM) return;
+  let stop = 0;
+  const halt = () => {
+    if (stop) return;
+    stop = 1;
+    if (inp.value.length < 6) {
+      inp.value = '';
+      inp.dispatchEvent(new Event('input'));
+    }
+  };
+  ['pointerdown', 'keydown', 'focusin'].forEach((t) => app.addEventListener(t, halt, true));
+  const code = '246810';
+  const typeAt = (i) => {
+    if (stop || i > code.length) return;
+    inp.value = code.slice(0, i);
+    inp.dispatchEvent(new Event('input'));
+    later(i ? 150 : 0, () => typeAt(i + 1));
+  };
+  later(1600, () => typeAt(1));
+})();
 
 // ---------- tiles: each plays its category's first piece when it scrolls in ----------
 // A piece with a lifecycle walks through these of its states; any other gets a tap.
