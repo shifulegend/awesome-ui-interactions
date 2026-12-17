@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Awesome UI interactions: try them, then copy the code</title>
+    <link rel="preload" href="fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta
       name="description"
       content="Buttons, switches, menus and fields built through their whole life: hover, press, loading, success and error. Plain HTML, CSS and JavaScript, MIT licensed."
@@ -815,13 +817,48 @@ main {
  * hero: a pretend speaker setup built from live pieces, beside the headline · nav: wordmark left, two text links right · footer: one line and the source link · imagery: the product · signature: the setup panel made of the gallery's own pieces, led by the code entry
  * axes: redesign on the 2026-12-17 audit · contrast: pass · fold: pass */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the tile grid keeps its shape; kept because every tile is a live piece, not a picture */
-/* Hallmark · waive 1 · system font stack on the display head · the owner allows system fonts only until a font licence is approved, so weight 800 and tight tracking carry the headline */
 
-/* Home page only. One raspberry accent, the system font, character from size, weight and a
+/* Two OFL typefaces, self-hosted beside their licences in fonts/ (see fonts/README.md).
+   Bricolage Grotesque gives the headings their character; Instrument Sans carries the text
+   and every piece in the setup. Both are preloaded, and `optional` means a slow first visit
+   keeps the system font rather than swapping later and moving the text. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: optional;
+  src: url(fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2)
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url(fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Home page only. One raspberry accent, two typefaces, character from size, weight and a
    surface ladder: the lead band on the panel tone, the setup raised on it, the tiles below on
    the page tone with their stages on the panel tone again. */
 .home {
+  --font:
+    'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font);
   background: var(--c-bg);
+  font-family: var(--font);
+}
+.hero h1,
+.sect h2,
+.app .head b,
+.tile .go b {
+  font-family: var(--font-display);
 }
 .home .band {
   max-width: 1320px;
@@ -901,7 +938,7 @@ main {
   font-size: clamp(40px, 12cqi, 92px);
   font-weight: 800;
   line-height: 0.96;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -1116,7 +1153,7 @@ main {
   font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 .sect p {
   margin: 0;

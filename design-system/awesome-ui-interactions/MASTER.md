@@ -249,8 +249,10 @@ user feedback, the gallery keeps these instead:
   background `--c-bg`, foreground `--c-text`, card `--c-raised`, muted `--c-panel`/`--c-fill`,
   muted foreground `--c-text-2`, border `--c-line`, ring `--c-focus`, accent `--c-accent`,
   destructive `--c-danger`. No second accent.
-- **Type:** system fonts only (`--font`, `--mono`). No Google Fonts or other hosted fonts: every
-  third-party asset must be MIT, and none is loaded from another site.
+- **Type (updated 2026-12-17):** the home page uses two OFL typefaces the owner approved,
+  Bricolage Grotesque for headings and Instrument Sans for text, self-hosted in `fonts/` with
+  their licences, preloaded, `font-display: optional`. Category and demo pages keep the system
+  stack (`--font`, `--mono`). Nothing is loaded from a font service. Code is MIT; fonts are OFL.
 - **Motion:** under 300ms, ease-out, entrances from 0.95 scale (never 0), press 0.97, springs only
   for drag and interruptible moves, hover inside `@media (hover: hover)`, and a reduced-motion
   rule in every component.
