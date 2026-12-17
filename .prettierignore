@@ -3,3 +3,4 @@ src/**/*.html
 categories/
 node_modules/
 CATALOG.md
+vendor/

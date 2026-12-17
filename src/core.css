@@ -11,12 +11,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.55 Figtree,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+  font: 16px/1.55 var(--font);
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }

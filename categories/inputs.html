@@ -8,12 +8,6 @@
       name="description"
       content="75 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
    here, so the whole collection reads as one family. Components must not hard-code these.
@@ -66,7 +60,7 @@
   --r-full: 999px;
 
   /* Type */
-  --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-1: 11px;
   --fs-2: 12px;
@@ -168,12 +162,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.55 Figtree,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+  font: 16px/1.55 var(--font);
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }

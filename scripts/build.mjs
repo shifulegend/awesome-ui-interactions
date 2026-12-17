@@ -38,7 +38,8 @@ const literal = (js, key, open, close) => {
   let d = 0;
   for (let j = js.indexOf(open, i); j < js.length; j++) {
     if (js[j] == open) d++;
-    else if (js[j] == close && !--d) return Function(`return ${js.slice(js.indexOf(open, i), j + 1)}`)();
+    else if (js[j] == close && !--d)
+      return Function(`return ${js.slice(js.indexOf(open, i), j + 1)}`)();
   }
   return null;
 };
@@ -134,30 +135,60 @@ cats.forEach((cat, ci) => {
   );
 });
 
-// Home page
+// Home page: a checkout made of the pieces its template names with data-part, a search across
+// everything, and a tile per category that plays the category's first piece.
+const homeTpl = read('src', 'pages', 'home.html');
+const byKey = new Map(all.map((c) => [`${c.cat.dir}/${c.name}`, c]));
+const part = (k) => {
+  const c = byKey.get(k);
+  if (!c) throw new Error(`src/pages/home.html names a piece that does not exist: ${k}`);
+  return c;
+};
+const href = (c) => `categories/${c.cat.key}.html#i${c.n}`;
+const heroParts = [...new Set([...homeTpl.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]))].map(
+  part,
+);
+const tileParts = cats.map((k) => k.items[0]);
+const homeParts = [...new Set([...heroParts, ...tileParts])];
 const tiles = cats
-  .map(
-    (k) =>
-      `<a class="tile" href="categories/${k.key}.html" style="--c:${k.color}"><b>${esc(k.name)}</b><small>${plural(sum(k.items), 'interaction')} on ${plural(k.items.length, 'card')}, numbers ${k.items[0].n} to ${k.items.at(-1).n}</small><span class="ex">${k.items
-        .slice(0, 4)
-        .map((c) => esc(c.title))
-        .join(', ')} and more</span></a>`,
-  )
+  .map((k) => {
+    const c = k.items[0];
+    return `<article class="tile" data-tile="${c.cat.dir}/${c.name}"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/${k.key}.html"><b>${esc(k.name)}</b><span>${sum(k.items)}</span></a></article>`;
+  })
   .join('');
 const homeJs = [
-  `const CATS = ${JSON.stringify(cats.map((k) => ({ key: k.key, name: k.name, color: k.color })))};`,
+  `const CATS = ${JSON.stringify(cats.map((k) => ({ key: k.key, name: k.name })))};`,
   `const SEARCH = ${JSON.stringify(all.map((c) => [c.n, c.title, c.desc, cats.indexOf(c.cat)]))};`,
+  coreJs,
+  ...homeParts.map(
+    (c) =>
+      `/* ${c.n}. ${c.title} */\n{\n${c.js}\n}\nUI.at(-1).n = ${c.n};\nUI.at(-1).key = '${c.cat.dir}/${c.name}';`,
+  ),
   read('src', 'pages', 'home.js'),
 ].join('\n');
+const repo = JSON.parse(read('package.json')).repository.url;
 writeFileSync(
   join(root, 'index.html'),
-  fill(read('src', 'pages', 'home.html'), {
-    total,
-    cards: all.length,
-    tiles,
-    css: [coreCss, galleryCss].join('\n'),
-    js: homeJs,
-  }),
+  fill(
+    homeTpl
+      .replace(/href="#part:([^"]+)"/g, (_, k) => `href="${href(part(k))}"`)
+      .replace(/\{\{title:([^}]+)\}\}/g, (_, k) => esc(part(k).title)),
+    {
+      total,
+      cards: all.length,
+      ncats: cats.length,
+      repo,
+      tiles,
+      css: [
+        coreCss,
+        galleryCss,
+        read('src', 'pages', 'home.css'),
+        ...homeParts.map((c) => `/* ${c.n}. ${c.title} */\n${c.css}`),
+      ].join('\n'),
+      js: homeJs,
+      module: read('src', 'pages', 'home.mjs'),
+    },
+  ),
 );
 
 // Standalone demo pages
@@ -196,7 +227,9 @@ const readme = read('README.md')
       .join('\n')}\n<!-- /categories -->`,
   );
 writeFileSync(join(root, 'README.md'), readme);
-console.log(`Built index.html, ${cats.length} category pages and ${all.length} demo pages: ${total} interactions.`);
+console.log(
+  `Built index.html, ${cats.length} category pages and ${all.length} demo pages: ${total} interactions.`,
+);
 
 // A plain list of every interaction, for people and coding agents to scan
 const catalog = [

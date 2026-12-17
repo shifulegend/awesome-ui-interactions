@@ -49,7 +49,7 @@
   --r-full: 999px;
 
   /* Type */
-  --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-1: 11px;
   --fs-2: 12px;

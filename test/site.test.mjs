@@ -66,7 +66,7 @@ test('categories with no designs yet get no page and no tile, and nothing stale 
   assert.deepEqual(pages, used.map((c) => `${c.key}.html`).sort());
   const { w, d } = load(read('index.html'));
   t.after(() => w.close());
-  const tiles = [...d.querySelectorAll('.tile')].map((a) => a.getAttribute('href'));
+  const tiles = [...d.querySelectorAll('.tile .go')].map((a) => a.getAttribute('href'));
   assert.deepEqual(
     tiles,
     used.map((c) => `categories/${c.key}.html`),
@@ -121,6 +121,27 @@ test('home page lists every category and searches all components', async (t) => 
   q.dispatchEvent(new w.Event('input'));
   assert.equal(d.getElementById('cats').hidden, false);
   assert.deepEqual(errors, []);
+});
+
+test('the home checkout is built from live pieces that link to their own cards', async (t) => {
+  const { w, d, errors } = load(read('index.html'));
+  t.after(() => w.close());
+  await sleep(50);
+  const parts = [...d.querySelectorAll('.app [data-part]')];
+  assert.ok(parts.length >= 5);
+  for (const p of parts) {
+    assert.ok(p.querySelector('.slot').children.length, `${p.dataset.part} rendered nothing`);
+    assert.match(p.querySelector('.src').getAttribute('href'), /^categories\/[\w-]+\.html#i\d+$/);
+    poke(w, p.querySelector('.slot'));
+  }
+  await sleep(1500);
+  assert.deepEqual(errors, []);
+});
+
+test('the home page loads no font or script from another site', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /<link[^>]+https?:/);
+  assert.doesNotMatch(html, /<script[^>]+src="https?:/);
 });
 
 test('every standalone demo page starts and responds with no script errors', async () => {

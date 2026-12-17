@@ -1,0 +1,391 @@
+/* Home page only. One accent, the system font, character from size and spacing. */
+.home {
+  background: var(--c-bg);
+}
+.home .band {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: 64px;
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1 var(--mono);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.mark .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.top nav {
+  display: flex;
+  gap: var(--sp-5);
+}
+.top nav a,
+.foot a {
+  color: var(--c-text-2);
+  font-size: var(--fs-4);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--t-2) var(--ease-out);
+}
+.top nav a:hover,
+.foot a:hover {
+  color: var(--c-accent);
+}
+
+/* ---------- first screen ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  min-height: min(860px, calc(100svh - 64px));
+  padding-block: var(--sp-6) var(--sp-8);
+}
+.hero h1 {
+  margin: 0;
+  max-width: 11ch;
+  font-size: clamp(42px, 6.4vw, 80px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hero .lede {
+  margin: var(--sp-6) 0 0;
+  max-width: 50ch;
+  color: var(--c-text-2);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.home .srch.big {
+  max-width: 520px;
+  margin-top: var(--sp-7);
+  border: 1px solid var(--c-line);
+  background: var(--c-panel);
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.home .srch.big:focus-within {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.quiet {
+  margin: var(--sp-4) 0 0;
+  color: var(--c-text-3);
+  font-size: var(--fs-4);
+  font-variant-numeric: tabular-nums;
+}
+.quiet .nf,
+.quiet number-flow {
+  color: var(--c-text-2);
+  font-weight: 600;
+}
+
+/* The checkout: every part is a real piece from the collection */
+.app {
+  position: relative;
+  display: grid;
+  padding: var(--sp-2) var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: 24px;
+  background: var(--c-raised);
+  box-shadow: var(--e-3);
+}
+.app .part {
+  padding-block: var(--sp-4);
+}
+.app .part + .part {
+  border-top: 1px solid var(--c-line);
+}
+.app .part:has(.menu) {
+  position: relative;
+  z-index: 3;
+}
+.app .lab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-2);
+  color: var(--c-text);
+  font-size: var(--fs-3);
+  font-weight: 600;
+}
+.app .lab.end {
+  justify-content: flex-end;
+  margin: var(--sp-2) 0 0;
+}
+.app .src {
+  color: var(--c-text-3);
+  font: 500 var(--fs-2) / 1.2 var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--t-2) var(--ease-out);
+}
+.app .src::after {
+  content: ' \2197';
+}
+.app .src:hover {
+  color: var(--c-accent);
+}
+.app .head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+}
+.app .head .src {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+.prod {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.prod .sw {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--c-warning) 30%, var(--c-fill));
+}
+.prod b {
+  display: block;
+  font-size: var(--fs-5);
+}
+.prod small {
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+}
+.app .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+/* Fit the pieces to the panel: no demo notes, full width */
+.app .slot > * {
+  width: 100%;
+}
+.app .note {
+  display: none;
+}
+.app .head .like {
+  width: auto;
+}
+.app .text-field {
+  padding: 14px 0 0;
+}
+.app .switch,
+.app .checkbox {
+  justify-items: start;
+}
+.app .button {
+  justify-items: stretch;
+}
+.app .button .b {
+  width: 100%;
+}
+.app .menu {
+  height: auto;
+  justify-items: stretch;
+}
+.app .menu .m {
+  width: 100%;
+}
+.app .menu .t {
+  width: 100%;
+  justify-content: space-between;
+}
+.app .menu .t > .ic:first-child,
+.app .menu .o .ic {
+  display: none;
+}
+.app .menu .ls {
+  z-index: 5;
+}
+
+/* ---------- categories ---------- */
+.sect {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-6);
+  padding-top: var(--sp-8);
+  margin-bottom: var(--sp-5);
+  border-top: 1px solid var(--c-line);
+}
+.sect h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.sect p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--c-text-2);
+}
+.home .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  gap: var(--sp-4);
+  padding: 0;
+}
+.home .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: var(--c-panel);
+  overflow: hidden;
+  transition:
+    translate var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.home .tile:hover {
+  translate: 0 -2px;
+  box-shadow: var(--e-2);
+}
+.tile .stage {
+  height: 184px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tile .fr {
+  width: var(--frame-w);
+  height: var(--frame-h);
+  display: grid;
+  place-items: center;
+  scale: 0.8;
+}
+.tile .go {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: 14px var(--sp-4);
+  border-top: 1px solid var(--c-line);
+  background: var(--c-raised);
+  color: var(--c-text);
+  text-decoration: none;
+  outline: none;
+}
+.tile .go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tile .go b {
+  font-size: var(--fs-5);
+  line-height: 1.3;
+}
+.tile .go span {
+  flex: none;
+  color: var(--c-text-3);
+  font: 500 var(--fs-2) / 1.3 var(--mono);
+}
+.home .tile:has(.go:focus-visible) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.home .hits a {
+  border-left: 1px solid var(--c-line);
+  background: var(--c-panel);
+}
+.home .hits a:hover {
+  border-color: var(--c-accent);
+}
+.home .foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+  padding-block: var(--sp-6) var(--sp-8);
+  border-top: 1px solid var(--c-line);
+  color: var(--c-text-3);
+  font-size: var(--fs-4);
+}
+.home .foot p {
+  margin: 0;
+}
+/* While a search is open the checkout steps aside, so the results sit right under it */
+.searching .hero {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.searching .app {
+  display: none;
+}
+/* Before the opening plays (removed at once with reduced motion or no script) */
+.pre .hero .intro > *,
+.pre .app .part {
+  opacity: 0;
+}
+
+/* ---------- phone: the checkout becomes a swipe row of live pieces ---------- */
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: var(--sp-4) var(--sp-7);
+  }
+  .app {
+    display: flex;
+    gap: var(--sp-3);
+    margin-inline: calc(-1 * max(5vw, 16px));
+    padding: var(--sp-1) max(5vw, 16px) var(--sp-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(5vw, 16px);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    scrollbar-width: none;
+  }
+  .app::-webkit-scrollbar {
+    display: none;
+  }
+  .app .part,
+  .app .part + .part {
+    flex: 0 0 min(84%, 340px);
+    min-height: 300px;
+    padding: var(--sp-4);
+    border: 1px solid var(--c-line);
+    border-radius: 20px;
+    background: var(--c-raised);
+    scroll-snap-align: start;
+  }
+  .app .head {
+    align-content: center;
+  }
+  .app .pair {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .sect {
+    padding-top: var(--sp-7);
+  }
+}

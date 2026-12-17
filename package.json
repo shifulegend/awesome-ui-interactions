@@ -15,5 +15,9 @@
     "playwright": "^1.66.0",
     "prettier": "^3.6.0"
   },
-  "homepage": "https://shifulegend.github.io/awesome-ui-interactions/"
+  "homepage": "https://shifulegend.github.io/awesome-ui-interactions/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shifulegend/awesome-ui-interactions"
+  }
 }

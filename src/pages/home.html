@@ -3,61 +3,126 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Awesome UI interactions</title>
+    <title>Awesome UI interactions: try them, then copy the code</title>
     <meta
       name="description"
-      content="A growing collection of small UI interactions in plain HTML, CSS and JavaScript. Every one is a live demo you can copy."
+      content="Buttons, switches, menus and fields built through their whole life: hover, press, loading, success and error. Plain HTML, CSS and JavaScript, MIT licensed."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // Hide the first screen for a moment so its opening can play (see home.mjs)
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        (document.documentElement.classList.add('pre'),
+        setTimeout(() => document.documentElement.classList.remove('pre'), 1500));
+    </script>
     <style>
 /*{{css}}*/
 </style>
   </head>
-  <body>
-    <header class="band hdr">
-      <h1>Awesome UI interactions</h1>
-      <p class="lede">
-        A growing collection of small interface details, each one live and each one plain HTML, CSS
-        and JavaScript you can copy. {{total}} interactions on {{cards}} cards so far: pick a category or search them all.
-      </p>
-      <label class="srch big" for="q"
-        ><svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-4-4" /></svg
-        ><input
-          id="q"
-          type="search"
-          placeholder="Search all {{cards}} cards by name, idea or number"
-          autocomplete="off"
-          aria-label="Search every interaction"
-      /></label>
+  <body class="home">
+    <header class="band top">
+      <a class="mark" href="./" aria-label="Awesome UI interactions, home"><span class="dot"></span>awesome-ui-interactions</a>
+      <nav aria-label="Site">
+        <a href="#cats">Categories</a>
+        <a href="{{repo}}">GitHub</a>
+      </nav>
     </header>
+    <section class="band hero" aria-labelledby="h">
+      <div class="intro">
+        <h1 id="h">UI interactions you can try here, then copy.</h1>
+        <p class="lede">
+          Buttons, switches, menus and fields, each built through its whole life: hover, press,
+          loading, success and error. Every one is plain HTML, CSS and JavaScript, with no
+          framework and no build step.
+        </p>
+        <label class="srch big" for="q"
+          ><svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" /></svg
+          ><input
+            id="q"
+            type="search"
+            placeholder="Search by name, idea or number"
+            autocomplete="off"
+            aria-label="Search every interaction"
+        /></label>
+        <p class="quiet">
+          <span class="nf" data-n="{{total}}">{{total}}</span> interactions on
+          <span class="nf" data-n="{{cards}}">{{cards}}</span> cards in {{ncats}} categories. MIT
+          licensed.
+        </p>
+      </div>
+      <div class="app" aria-label="A checkout built only from pieces in this collection">
+        <div class="part head" data-part="04-reactions/000-like">
+          <div class="prod">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Linen overshirt</b><small>$48, in sand</small></span>
+          </div>
+          <div class="slot"></div>
+          <a class="src" href="#part:04-reactions/000-like">{{title:04-reactions/000-like}}</a>
+        </div>
+        <div class="part" data-part="07-menus/000-menu">
+          <p class="lab">Size<a class="src" href="#part:07-menus/000-menu">{{title:07-menus/000-menu}}</a></p>
+          <div class="slot"></div>
+        </div>
+        <div class="part" data-part="05-inputs/000-text-field">
+          <p class="lab">Receipt<a class="src" href="#part:05-inputs/000-text-field">{{title:05-inputs/000-text-field}}</a></p>
+          <div class="slot"></div>
+        </div>
+        <div class="part" data-part="03-selection/001-radio">
+          <p class="lab">Delivery<a class="src" href="#part:03-selection/001-radio">{{title:03-selection/001-radio}}</a></p>
+          <div class="slot"></div>
+        </div>
+        <div class="part pair">
+          <div data-part="02-toggles/000-switch">
+            <p class="lab">Extras<a class="src" href="#part:02-toggles/000-switch">{{title:02-toggles/000-switch}}</a></p>
+            <div class="slot"></div>
+          </div>
+          <div data-part="03-selection/000-checkbox">
+            <p class="lab"><span></span><a class="src" href="#part:03-selection/000-checkbox">{{title:03-selection/000-checkbox}}</a></p>
+            <div class="slot"></div>
+          </div>
+        </div>
+        <div class="part" data-part="01-buttons/000-button">
+          <div class="slot"></div>
+          <p class="lab end"><a class="src" href="#part:01-buttons/000-button">{{title:01-buttons/000-button}}</a></p>
+        </div>
+      </div>
+    </section>
     <main class="band">
       <section id="results" hidden aria-live="polite">
         <p class="count" id="count"></p>
         <ol class="hits" id="hits"></ol>
       </section>
-      <section id="cats" aria-label="Categories"><div class="tiles">{{tiles}}</div></section>
+      <section id="cats" aria-labelledby="ch">
+        <div class="sect">
+          <h2 id="ch">Browse by category</h2>
+          <p>Every tile plays its category's best piece. Open one to try all of its states and looks.</p>
+        </div>
+        <div class="tiles">{{tiles}}</div>
+      </section>
     </main>
     <footer class="band foot">
-      MIT licensed. Motion is cut back when your device asks for reduced motion.
+      <p>
+        MIT licensed, so you can use any of it in your own work. Motion stops when your device asks
+        for less of it.
+      </p>
+      <a href="{{repo}}">Source on GitHub</a>
     </footer>
     <script>
 /*{{js}}*/
+</script>
+    <script src="vendor/motion/motion.js" defer></script>
+    <script type="module">
+/*{{module}}*/
 </script>
   </body>
 </html>
