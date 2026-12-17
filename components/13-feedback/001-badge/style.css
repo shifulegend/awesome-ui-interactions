@@ -1,0 +1,344 @@
+/* Notification badge: a bell's count through its whole lifecycle. The state is data-state on
+   .k, set by life() and the script; each state's look is data-<state> on .k. The script
+   replays .go each time the count changes; the old number stays in .o so it can leave as the
+   new one (.n) arrives. data-has means there is a count; data-big means it passed 99. */
+.badge {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+}
+.badge .k {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.badge .bl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.badge .bl:active {
+  scale: 0.97;
+}
+.badge .bl:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.badge .bl svg {
+  transform-origin: 50% 4px;
+}
+.badge .bd {
+  position: absolute;
+  left: 34px;
+  top: 2px;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 2px solid var(--c-raised);
+  border-radius: var(--r-full);
+  background: var(--c-danger);
+  color: var(--c-on-status);
+  font: 700 var(--fs-1) / 16px var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.badge .k[data-has] .bd {
+  opacity: 1;
+  scale: 1;
+}
+.badge .o,
+.badge .n {
+  grid-area: 1 / 1;
+}
+.badge .o {
+  opacity: 0;
+}
+/* The ring that spreads from a live badge */
+.badge .rg {
+  position: absolute;
+  left: 34px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-danger);
+  opacity: 0;
+  pointer-events: none;
+}
+.badge .ok {
+  position: absolute;
+  left: 38px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+}
+.badge .br {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.badge .br button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.badge .br button:active {
+  scale: 0.97;
+}
+.badge .br button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .badge .br button:hover {
+    background: var(--c-fill);
+  }
+}
+
+/* ---------- Appear: the first unread ---------- */
+.badge .k.go[data-state='appear'][data-appear='pop'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='appear'][data-appear='drop'] .bd {
+  animation: badge-drop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='appear'][data-appear='fade'] .bd {
+  animation: badge-fade var(--t-3) var(--ease-out);
+}
+
+/* ---------- Count: the number goes up ---------- */
+.badge .k.go[data-state='count'][data-count='roll'] .o {
+  animation: badge-roll-out var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='roll'] .n {
+  animation: badge-roll-in var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='bump'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='flip'] .n {
+  animation: badge-flip var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='slide'] .o {
+  animation: badge-slide-out var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='slide'] .n {
+  animation: badge-slide-in var(--t-3) var(--ease-out);
+}
+
+/* ---------- Overflow: more than 99 ---------- */
+.badge .k[data-big][data-overflow='plus'] .bd {
+  padding: 0 4px;
+}
+.badge .k.go[data-state='overflow'][data-overflow='plus'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k[data-big][data-overflow='wide'] .bd {
+  left: 30px;
+  padding: 0 7px;
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+.badge .k[data-big][data-overflow='dot'] .bd {
+  left: 38px;
+  top: 6px;
+  min-width: 14px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+
+/* ---------- Mention: someone needs you, so it keeps calling ---------- */
+.badge .k[data-state='mention'][data-mention='pulse'] .bd {
+  animation: badge-pulse 1.2s ease-in-out infinite;
+}
+.badge .k[data-state='mention'][data-mention='ring'] .rg {
+  animation: badge-ring 1.4s var(--ease-out) infinite;
+}
+.badge .k[data-state='mention'][data-mention='blink'] .bd {
+  animation: badge-blink 1.6s steps(1) infinite;
+}
+
+/* ---------- Hover: on the bell (lifecycle state; life() sets hover only for a mouse) ------ */
+.badge .k[data-state='hover'][data-hover='tint'] .bl {
+  background: var(--c-fill);
+}
+.badge .k[data-state='hover'][data-hover='wiggle'] .bl svg {
+  animation: badge-wiggle var(--t-5) var(--ease-out);
+}
+.badge .k[data-state='hover'][data-hover='lift'] .bl {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px -8px var(--c-scrim);
+}
+
+/* ---------- Read: the bell was opened ---------- */
+.badge .k[data-state='read'][data-read='shrink'] .bd {
+  opacity: 0;
+  scale: 0.6;
+}
+.badge .k[data-state='read'][data-read='fade'] .bd {
+  opacity: 0;
+  transition-duration: var(--t-4);
+}
+.badge .k[data-state='read'][data-read='tick'] .bd {
+  opacity: 0;
+}
+.badge .k[data-state='read'][data-read='tick'] .ok {
+  animation: badge-tick var(--t-5) var(--ease-out);
+}
+
+@keyframes badge-pop {
+  0% {
+    scale: 0.95;
+  }
+  45% {
+    scale: 1.25;
+  }
+}
+@keyframes badge-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes badge-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes badge-roll-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes badge-roll-in {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes badge-flip {
+  from {
+    rotate: x 90deg;
+  }
+}
+@keyframes badge-slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: -100% 0;
+  }
+}
+@keyframes badge-slide-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes badge-pulse {
+  50% {
+    scale: 1.15;
+  }
+}
+@keyframes badge-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@keyframes badge-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes badge-wiggle {
+  20% {
+    rotate: 14deg;
+  }
+  40% {
+    rotate: -10deg;
+  }
+  60% {
+    rotate: 6deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+@keyframes badge-tick {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+  30%,
+  70% {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge .k :is(.bd, .o, .n, .rg, .ok, .bl svg) {
+    animation-name: badge-fade !important;
+    animation-iteration-count: 1 !important;
+    scale: 1 !important;
+  }
+  .badge .k[data-state='read'][data-read='tick'] .ok {
+    animation-name: badge-tick !important;
+  }
+  .badge .bl {
+    translate: none !important;
+  }
+}

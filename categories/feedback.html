@@ -6,7 +6,7 @@
     <title>Toasts, alerts and badges · Awesome UI interactions</title>
     <meta
       name="description"
-      content="27 toasts, alerts and badges interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="44 toasts, alerts and badges interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -1134,102 +1134,353 @@ main {
   }
 }
 
-/* 251. Badge pop */
-.badge-pop {
+/* 251. Notification badge */
+/* Notification badge: a bell's count through its whole lifecycle. The state is data-state on
+   .k, set by life() and the script; each state's look is data-<state> on .k. The script
+   replays .go each time the count changes; the old number stays in .o so it can leave as the
+   new one (.n) arrives. data-has means there is a count; data-big means it passed 99. */
+.badge {
+  width: min(var(--frame-w), 340px);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+}
+.badge .k {
   position: relative;
-}
-.badge-pop .ib {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-}
-.badge-pop .bd {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  border-radius: 12px;
-  background: var(--red);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
   display: grid;
   place-items: center;
-  border: 2px solid var(--bg);
-  font-variant-numeric: tabular-nums;
-  transition: scale 0.2s;
 }
-.badge-pop .bd.z {
-  scale: 0;
-}
-.badge-pop .bd.pop {
-  animation: badge-pop 0.45s var(--spring);
-}
-@keyframes badge-pop {
-  0% {
-    scale: 0.4;
-  }
-  60% {
-    scale: 1.3;
-  }
-}
-.badge-pop-w {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
-/* 252. Live dot */
-.live-dot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--s1);
-  border-radius: 99px;
-  box-shadow: var(--sh);
-  padding: 10px 18px 10px 14px;
-  font-weight: 600;
-  font-size: 15px;
-}
-.live-dot .d {
+.badge .bl {
   position: relative;
-  width: 12px;
-  height: 12px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
 }
-.live-dot .d i {
+.badge .bl:active {
+  scale: 0.97;
+}
+.badge .bl:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.badge .bl svg {
+  transform-origin: 50% 4px;
+}
+.badge .bd {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--green);
+  left: 34px;
+  top: 2px;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 2px solid var(--c-raised);
+  border-radius: var(--r-full);
+  background: var(--c-danger);
+  color: var(--c-on-status);
+  font: 700 var(--fs-1) / 16px var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
 }
-.live-dot .d i + i {
-  animation: live-dot 1.6s ease-out infinite;
+.badge .k[data-has] .bd {
+  opacity: 1;
+  scale: 1;
 }
-.live-dot.off .d i {
-  background: var(--s3);
+.badge .o,
+.badge .n {
+  grid-area: 1 / 1;
 }
-.live-dot.off .d i + i {
-  animation: none;
+.badge .o {
   opacity: 0;
 }
-.live-dot.bz .d i {
-  background: var(--amber);
+/* The ring that spreads from a live badge */
+.badge .rg {
+  position: absolute;
+  left: 34px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-danger);
+  opacity: 0;
+  pointer-events: none;
 }
-@keyframes live-dot {
+.badge .ok {
+  position: absolute;
+  left: 38px;
+  top: 4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+}
+.badge .br {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.badge .br button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.badge .br button:active {
+  scale: 0.97;
+}
+.badge .br button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .badge .br button:hover {
+    background: var(--c-fill);
+  }
+}
+
+/* ---------- Appear: the first unread ---------- */
+.badge .k.go[data-state='appear'][data-appear='pop'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='appear'][data-appear='drop'] .bd {
+  animation: badge-drop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='appear'][data-appear='fade'] .bd {
+  animation: badge-fade var(--t-3) var(--ease-out);
+}
+
+/* ---------- Count: the number goes up ---------- */
+.badge .k.go[data-state='count'][data-count='roll'] .o {
+  animation: badge-roll-out var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='roll'] .n {
+  animation: badge-roll-in var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='bump'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='flip'] .n {
+  animation: badge-flip var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='slide'] .o {
+  animation: badge-slide-out var(--t-3) var(--ease-out);
+}
+.badge .k.go[data-state='count'][data-count='slide'] .n {
+  animation: badge-slide-in var(--t-3) var(--ease-out);
+}
+
+/* ---------- Overflow: more than 99 ---------- */
+.badge .k[data-big][data-overflow='plus'] .bd {
+  padding: 0 4px;
+}
+.badge .k.go[data-state='overflow'][data-overflow='plus'] .bd {
+  animation: badge-pop var(--t-3) var(--ease-out);
+}
+.badge .k[data-big][data-overflow='wide'] .bd {
+  left: 30px;
+  padding: 0 7px;
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+.badge .k[data-big][data-overflow='dot'] .bd {
+  left: 38px;
+  top: 6px;
+  min-width: 14px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+
+/* ---------- Mention: someone needs you, so it keeps calling ---------- */
+.badge .k[data-state='mention'][data-mention='pulse'] .bd {
+  animation: badge-pulse 1.2s ease-in-out infinite;
+}
+.badge .k[data-state='mention'][data-mention='ring'] .rg {
+  animation: badge-ring 1.4s var(--ease-out) infinite;
+}
+.badge .k[data-state='mention'][data-mention='blink'] .bd {
+  animation: badge-blink 1.6s steps(1) infinite;
+}
+
+/* ---------- Hover: on the bell (lifecycle state; life() sets hover only for a mouse) ------ */
+.badge .k[data-state='hover'][data-hover='tint'] .bl {
+  background: var(--c-fill);
+}
+.badge .k[data-state='hover'][data-hover='wiggle'] .bl svg {
+  animation: badge-wiggle var(--t-5) var(--ease-out);
+}
+.badge .k[data-state='hover'][data-hover='lift'] .bl {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px -8px var(--c-scrim);
+}
+
+/* ---------- Read: the bell was opened ---------- */
+.badge .k[data-state='read'][data-read='shrink'] .bd {
+  opacity: 0;
+  scale: 0.6;
+}
+.badge .k[data-state='read'][data-read='fade'] .bd {
+  opacity: 0;
+  transition-duration: var(--t-4);
+}
+.badge .k[data-state='read'][data-read='tick'] .bd {
+  opacity: 0;
+}
+.badge .k[data-state='read'][data-read='tick'] .ok {
+  animation: badge-tick var(--t-5) var(--ease-out);
+}
+
+@keyframes badge-pop {
+  0% {
+    scale: 0.95;
+  }
+  45% {
+    scale: 1.25;
+  }
+}
+@keyframes badge-drop {
   from {
-    scale: 1;
-    opacity: 0.7;
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes badge-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes badge-roll-out {
+  from {
+    opacity: 1;
   }
   to {
-    scale: 3;
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes badge-roll-in {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes badge-flip {
+  from {
+    rotate: x 90deg;
+  }
+}
+@keyframes badge-slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: -100% 0;
+  }
+}
+@keyframes badge-slide-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes badge-pulse {
+  50% {
+    scale: 1.15;
+  }
+}
+@keyframes badge-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+@keyframes badge-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes badge-wiggle {
+  20% {
+    rotate: 14deg;
+  }
+  40% {
+    rotate: -10deg;
+  }
+  60% {
+    rotate: 6deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+@keyframes badge-tick {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+  30%,
+  70% {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
     opacity: 0;
   }
 }
 
-/* 253. Timed banner */
+@media (prefers-reduced-motion: reduce) {
+  .badge .k :is(.bd, .o, .n, .rg, .ok, .bl svg) {
+    animation-name: badge-fade !important;
+    animation-iteration-count: 1 !important;
+    scale: 1 !important;
+  }
+  .badge .k[data-state='read'][data-read='tick'] .ok {
+    animation-name: badge-tick !important;
+  }
+  .badge .bl {
+    translate: none !important;
+  }
+}
+
+/* 252. Timed banner */
 .timed-banner {
   position: absolute;
   left: 12px;
@@ -1290,7 +1541,7 @@ main {
   }
 }
 
-/* 254. Delete with undo */
+/* 253. Delete with undo */
 .delete-with-undo {
   width: min(260px, 100%);
 }
@@ -1382,7 +1633,7 @@ main {
   }
 }
 
-/* 255. Success morph */
+/* 254. Success morph */
 .success-morph {
   width: min(240px, 100%);
   height: 150px;
@@ -1464,7 +1715,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Toasts, alerts and badges</h1>
       <p class="lede">
-        Numbers 250 to 255. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 250 to 254. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2027,71 +2278,98 @@ UI.push({
 }
 UI.at(-1).n = 250;
 UI.at(-1).path = '../components/13-feedback/000-toast/demo.html';
-/* 251. Badge pop */
+/* 251. Notification badge */
 {
 UI.push({
-  id: 'badge-pop',
-  title: 'Badge pop',
-  desc: 'The unread badge pops each time the count rises and shrinks away at zero.',
-  html: `<div class="badge-pop-w"><div class="badge-pop"><button class="ib" aria-label="Inbox, 2 unread">${ic('bell', 24)}</button><span class="bd" aria-hidden="true">2</span></div><div class="row"><button class="btn g ad">New message</button><button class="btn g rd">Read all</button></div></div>`,
+  id: 'badge',
+  title: 'Notification badge',
+  desc: 'A count badge through its whole life: appearing, counting up, passing 99, a mention that keeps pulsing, hover on its bell, and being read. Use the buttons to send messages, then open the bell to read them; then pick a state above to try each look.',
+  states: ['appear', 'count', 'overflow', 'mention', 'hover', 'read'],
+  looks: {
+    appear: ['pop', 'drop', 'fade'],
+    count: ['roll', 'bump', 'flip', 'slide'],
+    overflow: ['plus', 'wide', 'dot'],
+    mention: ['pulse', 'ring', 'blink'],
+    hover: ['tint', 'wiggle', 'lift'],
+    read: ['shrink', 'fade', 'tick'],
+  },
+  html: `<div class="badge"><div class="k"><button class="bl" type="button">${ic('bell', 22)}<span class="bd" aria-hidden="true"><span class="o"></span><span class="n"></span></span><i class="rg" aria-hidden="true"></i></button><span class="ok" aria-hidden="true">${ic('check', 12)}</span></div><div class="br"><button class="m1" type="button">${ic('plus', 14)}1 message</button><button class="m40" type="button">${ic('plus', 14)}40 messages</button><button class="mn" type="button">${ic('user', 14)}Mention me</button></div><span class="sr" role="status"></span></div>`,
   init(r) {
-    const bd = q(r, '.bd'),
-      ib = q(r, '.ib');
-    let n = 2;
-    const draw = (p) => {
-      bd.textContent = n > 9 ? '9+' : n;
-      bd.classList.toggle('z', !n);
-      ib.setAttribute('aria-label', `Inbox, ${n} unread`);
-      if (p && n) replay(bd, 'pop');
+    const k = q(r, '.k'),
+      bl = q(r, '.bl'),
+      o = q(r, '.o'),
+      n = q(r, '.n'),
+      sr = q(r, '.sr'),
+      CAP = 99,
+      MOMENT = 520,
+      READ = 600,
+      DEMO = { appear: 1, count: 4, overflow: 120, mention: 3, hover: 3, read: 3 };
+    lookDefaults(k, this.looks);
+    let real = 0,
+      c = 0,
+      shown = 0,
+      tm;
+    const say = (t) => (sr.textContent = t);
+    const fmt = (v) => (v > CAP ? (k.dataset.overflow == 'dot' ? '' : CAP + '+') : String(v));
+    // Show a count; the old number stays in .o so a look can roll it away
+    const show = (v) => {
+      o.textContent = fmt(shown);
+      n.textContent = fmt(v);
+      shown = v;
+      k.toggleAttribute('data-has', v > 0);
+      k.toggleAttribute('data-big', v > CAP);
+      bl.setAttribute(
+        'aria-label',
+        v ? `Notifications, ${v > CAP ? 'more than ' + CAP : v} unread` : 'Notifications',
+      );
+      replay(k, 'go');
     };
-    q(r, '.ad').onclick = () => {
-      n++;
-      draw(1);
+    const L0 = life(k, {
+      settle: {},
+      onState: (s) => {
+        if (real) return;
+        if (!k.__life.forced) return show(c);
+        // A forced state shows the count it is about
+        if (s == 'appear') (show(0), show(DEMO.appear));
+        else if (s == 'count') (show(DEMO.count - 1), show(DEMO.count));
+        else show(DEMO[s]);
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const back = () => L.set(k.hasAttribute('data-urgent') && c ? 'mention' : null);
+    const add = (x) => {
+      const was = c;
+      c += x;
+      show(c);
+      clearTimeout(tm);
+      L.set(!was ? 'appear' : c > CAP && was <= CAP ? 'overflow' : 'count');
+      tm = later(MOMENT, back);
+      say(`${c} unread`);
     };
-    q(r, '.rd').onclick = () => {
-      n = 0;
-      draw();
-    };
-    ib.onclick = () => {
-      if (n) {
-        n--;
-        draw();
-      }
-    };
+    q(r, '.m1').addEventListener('click', () => add(1));
+    q(r, '.m40').addEventListener('click', () => add(40));
+    q(r, '.mn').addEventListener('click', () => {
+      k.dataset.urgent = '';
+      add(1);
+      say(`Maya mentioned you. ${c} unread`);
+    });
+    bl.addEventListener('click', () => {
+      if (!c) return say('No new notifications');
+      c = 0;
+      k.removeAttribute('data-urgent');
+      clearTimeout(tm);
+      L.set('read');
+      say('All read');
+      tm = later(READ, () => (show(0), L.set(null)));
+    });
+    show(0);
   },
 });
 
 }
 UI.at(-1).n = 251;
-UI.at(-1).path = '../components/13-feedback/010-badge-pop/demo.html';
-/* 252. Live dot */
-{
-UI.push({
-  id: 'live-dot',
-  title: 'Live dot',
-  desc: 'A status dot sends out a soft ping while live; tap it to change status.',
-  html: `<button class="live-dot" aria-live="polite"><span class="d"><i></i><i></i></span><span class="t">Model online</span></button>`,
-  init(r) {
-    const b = q(r, '.live-dot'),
-      t = q(r, '.t'),
-      S = [
-        ['', 'Model online'],
-        ['bz', 'Busy, 2 in queue'],
-        ['off', 'Model offline'],
-      ];
-    let i = 0;
-    b.onclick = () => {
-      i = (i + 1) % 3;
-      b.className = 'live-dot ' + S[i][0];
-      t.textContent = S[i][1];
-    };
-  },
-});
-
-}
-UI.at(-1).n = 252;
-UI.at(-1).path = '../components/13-feedback/020-live-dot/demo.html';
-/* 253. Timed banner */
+UI.at(-1).path = '../components/13-feedback/001-badge/demo.html';
+/* 252. Timed banner */
 {
 UI.push({
   id: 'timed-banner',
@@ -2113,9 +2391,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 253;
+UI.at(-1).n = 252;
 UI.at(-1).path = '../components/13-feedback/040-timed-banner/demo.html';
-/* 254. Delete with undo */
+/* 253. Delete with undo */
 {
 UI.push({
   id: 'delete-with-undo',
@@ -2156,9 +2434,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 254;
+UI.at(-1).n = 253;
 UI.at(-1).path = '../components/13-feedback/050-delete-with-undo/demo.html';
-/* 255. Success morph */
+/* 254. Success morph */
 {
 UI.push({
   id: 'success-morph',
@@ -2184,7 +2462,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 255;
+UI.at(-1).n = 254;
 UI.at(-1).path = '../components/13-feedback/060-success-morph/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

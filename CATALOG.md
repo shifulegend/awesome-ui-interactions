@@ -1,6 +1,6 @@
 # Catalogue
 
-All 877 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 894 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -290,53 +290,52 @@ All 877 interactions, grouped by category. Each folder holds a `style.css` and a
 ## Toasts, alerts and badges
 
 - **250. Toast**: One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look. `components/13-feedback/000-toast/`
-- **251. Badge pop**: The unread badge pops each time the count rises and shrinks away at zero. `components/13-feedback/010-badge-pop/`
-- **252. Live dot**: A status dot sends out a soft ping while live; tap it to change status. `components/13-feedback/020-live-dot/`
-- **253. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
-- **254. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
-- **255. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
+- **251. Notification badge**: A count badge through its whole life: appearing, counting up, passing 99, a mention that keeps pulsing, hover on its bell, and being read. Use the buttons to send messages, then open the bell to read them; then pick a state above to try each look. `components/13-feedback/001-badge/`
+- **252. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
+- **253. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
+- **254. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
 
 ## Dialogs, sheets and drawers
 
-- **256. Dialog**: One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look. `components/14-overlays/000-dialog/`
-- **257. Bottom sheet**: A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look. `components/14-overlays/001-sheet/`
-- **258. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
+- **255. Dialog**: One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look. `components/14-overlays/000-dialog/`
+- **256. Bottom sheet**: A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look. `components/14-overlays/001-sheet/`
+- **257. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
 
 ## Tooltips, hints and tours
 
-- **259. Tooltip**: One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it. `components/15-tooltips/000-tooltip/`
+- **258. Tooltip**: One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it. `components/15-tooltips/000-tooltip/`
 
 ## Cards
 
-- **260. Content card**: A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look. `components/16-cards/000-content-card/`
-- **261. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
-- **262. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
+- **259. Content card**: A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look. `components/16-cards/000-content-card/`
+- **260. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
+- **261. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
 
 ## Lists and tables
 
-- **263. List row**: A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look. `components/17-lists/000-list-row/`
-- **264. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
+- **262. List row**: A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look. `components/17-lists/000-list-row/`
+- **263. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
 
 ## Drag, swipe and gestures
 
-- **265. Swipe row**: A message row through a whole swipe: hover hint, drag, armed past the line, snap back, archive or delete, and back again with undo. Swipe right to archive, left to delete, or use its two buttons; then pick a state above to try each look. `components/18-gestures/000-swipe-row/`
-- **266. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
+- **264. Swipe row**: A message row through a whole swipe: hover hint, drag, armed past the line, snap back, archive or delete, and back again with undo. Swipe right to archive, left to delete, or use its two buttons; then pick a state above to try each look. `components/18-gestures/000-swipe-row/`
+- **265. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
 
 ## Chat and AI
 
-- **267. Chat composer**: A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look. `components/19-chat/000-chat-composer/`
-- **268. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
-- **269. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
-- **270. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
-- **271. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
-- **272. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
-- **273. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
-- **274. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
-- **275. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
-- **276. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
-- **277. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
-- **278. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
+- **266. Chat composer**: A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look. `components/19-chat/000-chat-composer/`
+- **267. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
+- **268. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
+- **269. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
+- **270. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
+- **271. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
+- **272. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
+- **273. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
+- **274. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
+- **275. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
+- **276. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
+- **277. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
 
 ## Text effects
 
-- **279. Live headline**: A status line through its whole life: loading, arriving, updating with new news, hover, copy and expanding its detail. Press Next update to change it, Copy to copy it and More to expand it; then pick a state above to try each look. `components/20-text/000-live-headline/`
+- **278. Live headline**: A status line through its whole life: loading, arriving, updating with new news, hover, copy and expanding its detail. Press Next update to change it, Copy to copy it and More to expand it; then pick a state above to try each look. `components/20-text/000-live-headline/`
