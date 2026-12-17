@@ -6,7 +6,7 @@ It's also a way to get the AI slop out of your UI. Ask a coding agent for an int
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
-<!-- count -->400 interactions in 20 categories so far.<!-- /count -->
+<!-- count -->439 interactions in 20 categories so far.<!-- /count -->
 
 ## Why this exists
 
@@ -87,24 +87,24 @@ Class names are prefixed with the card's id (`.button`, `.button .b`), so they w
 |---|---|---|---|
 | 1 | [Buttons](https://shifulegend.github.io/awesome-ui-interactions/categories/buttons.html) | 64 | 1 to 25 |
 | 2 | [Switches and toggles](https://shifulegend.github.io/awesome-ui-interactions/categories/toggles.html) | 55 | 26 to 43 |
-| 3 | [Checkboxes, radios and chips](https://shifulegend.github.io/awesome-ui-interactions/categories/selection.html) | 35 | 44 to 78 |
-| 4 | [Likes, ratings and reactions](https://shifulegend.github.io/awesome-ui-interactions/categories/reactions.html) | 40 | 79 to 118 |
-| 5 | [Text fields and forms](https://shifulegend.github.io/awesome-ui-interactions/categories/inputs.html) | 55 | 119 to 173 |
-| 6 | [Pickers and uploads](https://shifulegend.github.io/awesome-ui-interactions/categories/pickers.html) | 35 | 174 to 208 |
-| 7 | [Menus and dropdowns](https://shifulegend.github.io/awesome-ui-interactions/categories/menus.html) | 45 | 209 to 253 |
-| 8 | [Search and commands](https://shifulegend.github.io/awesome-ui-interactions/categories/search.html) | 17 | 254 to 270 |
-| 9 | [Navigation and tabs](https://shifulegend.github.io/awesome-ui-interactions/categories/navigation.html) | 7 | 271 to 277 |
-| 10 | [Sliders, dials and steppers](https://shifulegend.github.io/awesome-ui-interactions/categories/sliders.html) | 6 | 278 to 283 |
-| 11 | [Spinners and loaders](https://shifulegend.github.io/awesome-ui-interactions/categories/loaders.html) | 5 | 284 to 288 |
-| 12 | [Progress and steps](https://shifulegend.github.io/awesome-ui-interactions/categories/progress.html) | 4 | 289 to 292 |
-| 13 | [Toasts, alerts and badges](https://shifulegend.github.io/awesome-ui-interactions/categories/feedback.html) | 6 | 293 to 298 |
-| 14 | [Dialogs, sheets and drawers](https://shifulegend.github.io/awesome-ui-interactions/categories/overlays.html) | 2 | 299 to 300 |
-| 15 | [Tooltips, hints and tours](https://shifulegend.github.io/awesome-ui-interactions/categories/tooltips.html) | 1 | 301 to 301 |
-| 16 | [Cards](https://shifulegend.github.io/awesome-ui-interactions/categories/cards.html) | 5 | 302 to 306 |
-| 17 | [Lists and tables](https://shifulegend.github.io/awesome-ui-interactions/categories/lists.html) | 2 | 307 to 308 |
-| 18 | [Drag, swipe and gestures](https://shifulegend.github.io/awesome-ui-interactions/categories/gestures.html) | 2 | 309 to 310 |
-| 19 | [Chat and AI](https://shifulegend.github.io/awesome-ui-interactions/categories/chat.html) | 13 | 311 to 323 |
-| 20 | [Text effects](https://shifulegend.github.io/awesome-ui-interactions/categories/text.html) | 1 | 324 to 324 |
+| 3 | [Checkboxes, radios and chips](https://shifulegend.github.io/awesome-ui-interactions/categories/selection.html) | 74 | 44 to 66 |
+| 4 | [Likes, ratings and reactions](https://shifulegend.github.io/awesome-ui-interactions/categories/reactions.html) | 40 | 67 to 106 |
+| 5 | [Text fields and forms](https://shifulegend.github.io/awesome-ui-interactions/categories/inputs.html) | 55 | 107 to 161 |
+| 6 | [Pickers and uploads](https://shifulegend.github.io/awesome-ui-interactions/categories/pickers.html) | 35 | 162 to 196 |
+| 7 | [Menus and dropdowns](https://shifulegend.github.io/awesome-ui-interactions/categories/menus.html) | 45 | 197 to 241 |
+| 8 | [Search and commands](https://shifulegend.github.io/awesome-ui-interactions/categories/search.html) | 17 | 242 to 258 |
+| 9 | [Navigation and tabs](https://shifulegend.github.io/awesome-ui-interactions/categories/navigation.html) | 7 | 259 to 265 |
+| 10 | [Sliders, dials and steppers](https://shifulegend.github.io/awesome-ui-interactions/categories/sliders.html) | 6 | 266 to 271 |
+| 11 | [Spinners and loaders](https://shifulegend.github.io/awesome-ui-interactions/categories/loaders.html) | 5 | 272 to 276 |
+| 12 | [Progress and steps](https://shifulegend.github.io/awesome-ui-interactions/categories/progress.html) | 4 | 277 to 280 |
+| 13 | [Toasts, alerts and badges](https://shifulegend.github.io/awesome-ui-interactions/categories/feedback.html) | 6 | 281 to 286 |
+| 14 | [Dialogs, sheets and drawers](https://shifulegend.github.io/awesome-ui-interactions/categories/overlays.html) | 2 | 287 to 288 |
+| 15 | [Tooltips, hints and tours](https://shifulegend.github.io/awesome-ui-interactions/categories/tooltips.html) | 1 | 289 to 289 |
+| 16 | [Cards](https://shifulegend.github.io/awesome-ui-interactions/categories/cards.html) | 5 | 290 to 294 |
+| 17 | [Lists and tables](https://shifulegend.github.io/awesome-ui-interactions/categories/lists.html) | 2 | 295 to 296 |
+| 18 | [Drag, swipe and gestures](https://shifulegend.github.io/awesome-ui-interactions/categories/gestures.html) | 2 | 297 to 298 |
+| 19 | [Chat and AI](https://shifulegend.github.io/awesome-ui-interactions/categories/chat.html) | 13 | 299 to 311 |
+| 20 | [Text effects](https://shifulegend.github.io/awesome-ui-interactions/categories/text.html) | 1 | 312 to 312 |
 <!-- /categories -->
 
 ## Accessibility

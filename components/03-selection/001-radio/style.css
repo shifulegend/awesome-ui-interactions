@@ -1,0 +1,355 @@
+/* Radio group: one element through its whole lifecycle. The choice is aria-checked on each
+   option and --i on the group; the state is data-state on .g, set by life(); each state's
+   look is data-<state> on .g. Hover looks show on the option under the pointer (.hv). */
+.radio {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
+.radio .g {
+  --row: 52px;
+  --gap: 6px;
+  --ink: var(--c-accent);
+  position: relative;
+  width: 240px;
+  display: grid;
+  gap: var(--gap);
+  outline: none;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
+}
+.radio .o {
+  position: relative;
+  z-index: 1;
+  height: var(--row);
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-3) / 1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    height var(--t-4) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-3) var(--ease-out);
+}
+.radio .tx {
+  display: grid;
+  gap: 2px;
+}
+.radio .tx b {
+  font-weight: 600;
+}
+.radio .tx small {
+  color: var(--c-text-3);
+  font-size: var(--fs-2);
+}
+.radio .pr {
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+.radio .rd {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--c-fill-2);
+  border-radius: var(--r-full);
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    border-width var(--t-3) var(--ease-spring),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.radio .rd i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  scale: 0;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.radio .rd svg {
+  position: absolute;
+  inset: -2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.radio .dr,
+.radio .tk {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.radio .dr {
+  stroke: var(--ink);
+  stroke-width: 2;
+  rotate: -90deg;
+  transform-origin: center;
+}
+.radio .tk {
+  stroke: var(--c-on-accent);
+  stroke-width: 2.5;
+}
+.radio .o[aria-checked='true'] .rd {
+  border-color: var(--ink);
+}
+.radio .o[aria-checked='true'] .rd i {
+  scale: 1;
+}
+.radio .mv {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i, 0) * (var(--row) + var(--gap)));
+  width: 100%;
+  height: var(--row);
+  border-radius: var(--r-m);
+  opacity: 0;
+  pointer-events: none;
+  transition: top var(--t-4) var(--ease-spring);
+}
+
+/* ---------- on: how the choice moves ---------- */
+/* pop is the base: the dot springs in */
+.radio .g[data-on='ripple'] .o[aria-checked='true'] .rd {
+  animation: radio-ripple 0.6s var(--ease-out);
+}
+@keyframes radio-ripple {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-accent) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+/* travel and goo: one dot slides to the new choice instead of one vanishing */
+.radio .g[data-on='travel'] .rd i,
+.radio .g[data-on='goo'] .rd i,
+.radio .g[data-on='band'] .rd i {
+  display: none;
+}
+.radio .g[data-on='travel'] .mv,
+.radio .g[data-on='goo'] .mv {
+  opacity: 1;
+  left: calc(var(--sp-3) + 7px);
+  top: calc(var(--i, 0) * (var(--row) + var(--gap)) + var(--row) / 2 - 5px);
+  width: 10px;
+  height: 10px;
+  z-index: 2;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.radio .g[data-on='goo'].moved .mv {
+  animation: radio-goo var(--t-4) var(--ease-out);
+}
+@keyframes radio-goo {
+  40% {
+    scale: 0.8 3.2;
+  }
+  70% {
+    scale: 1.2 0.8;
+  }
+}
+/* band: a tinted band with an accent edge glides to the chosen row */
+.radio .g[data-on='band'] .mv {
+  opacity: 1;
+  z-index: 2;
+  background: color-mix(in srgb, var(--c-accent) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.radio .g[data-on='band'] .o[aria-checked='true'] {
+  border-color: var(--ink);
+}
+/* card: the chosen card lifts, outlines and gets a tick badge */
+.radio .g[data-on='card'] .o[aria-checked='true'] {
+  translate: 0 -2px;
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--ink),
+    var(--e-1);
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .rd {
+  background: var(--ink);
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .rd i {
+  scale: 0;
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .tk {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+/* expand: the chosen option opens to show its details */
+.radio .g[data-on='expand'] .o {
+  height: 40px;
+}
+.radio .g[data-on='expand'] .tx small {
+  display: block;
+  height: 0;
+  opacity: 0;
+  transition:
+    height var(--t-4) var(--ease-spring),
+    opacity var(--t-3);
+}
+.radio .g[data-on='expand'] .o[aria-checked='true'] {
+  height: 64px;
+}
+.radio .g[data-on='expand'] .o[aria-checked='true'] small {
+  height: 1.2em;
+  opacity: 1;
+}
+/* fill: the ring thickens inwards until only a small hole is left */
+.radio .g[data-on='fill'] .rd i {
+  display: none;
+}
+.radio .g[data-on='fill'] .o[aria-checked='true'] .rd {
+  border-width: 7px;
+}
+/* tick: the chosen radio fills and draws a tick */
+.radio .g[data-on='tick'] .o[aria-checked='true'] .rd {
+  background: var(--ink);
+}
+.radio .g[data-on='tick'] .o[aria-checked='true'] .rd i {
+  scale: 0;
+}
+.radio .g[data-on='tick'] .o[aria-checked='true'] .tk {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out) 80ms;
+}
+/* glow: the chosen row lights up softly */
+.radio .g[data-on='glow'] .o[aria-checked='true'] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-accent) 18%, transparent);
+}
+.radio .g[data-on='glow'] .o[aria-checked='true'] .rd i {
+  box-shadow: 0 0 8px var(--ink);
+}
+/* bounce: the dot overshoots and settles */
+.radio .g[data-on='bounce'] .o[aria-checked='true'] .rd i {
+  animation: radio-bounce var(--t-5) var(--ease-out);
+}
+@keyframes radio-bounce {
+  from {
+    scale: 0;
+  }
+  45% {
+    scale: 1.5;
+  }
+  70% {
+    scale: 0.85;
+  }
+}
+/* draw: a ring draws itself around the choice, then the dot drops in */
+.radio .g[data-on='draw'] .o[aria-checked='true'] .rd {
+  border-color: var(--c-fill-2);
+}
+.radio .g[data-on='draw'] .o[aria-checked='true'] .dr {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+.radio .g[data-on='draw'] .o[aria-checked='true'] .rd i {
+  transition-delay: var(--t-3);
+}
+
+/* ---------- hover: on the option under the pointer ---------- */
+.radio .g[data-state='hover'][data-hover='tint'] .hv {
+  background: var(--c-panel);
+}
+.radio .g[data-state='hover'][data-hover='ring'] .hv .rd {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-accent) 16%, transparent);
+  border-color: var(--ink);
+}
+.radio .g[data-state='hover'][data-hover='preview'] .hv[aria-checked='false'] .rd i {
+  scale: 0.6;
+  opacity: 0.35;
+}
+
+/* ---------- focus ---------- */
+.radio .o:focus-visible {
+  outline: none;
+}
+.radio .g[data-state='focus'][data-focus='ring'] .o[aria-checked='true'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.radio .g[data-state='focus'][data-focus='halo'] .o[aria-checked='true'] .rd {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 40%, transparent);
+}
+
+/* ---------- press ---------- */
+.radio .g[data-state='press'][data-press='squash'] .hv .rd {
+  scale: 0.8;
+}
+.radio .g[data-state='press'][data-press='sink'] .hv {
+  scale: 0.97;
+  background: var(--c-panel);
+}
+
+/* ---------- error ---------- */
+.radio .g[data-state='error'] .o {
+  border-color: var(--c-danger);
+}
+.radio .g[data-state='error'][data-error='shake'] {
+  animation: radio-shake 0.4s var(--ease-out);
+}
+@keyframes radio-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.radio .g[data-state='error'][data-error='flash'] .o {
+  animation: radio-flash 0.9s var(--ease-out);
+}
+@keyframes radio-flash {
+  30%,
+  70% {
+    background: var(--c-danger-soft);
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.radio .g[data-state='disabled'] {
+  opacity: 0.45;
+  filter: saturate(0.2);
+}
+.radio .g[data-state='disabled'] .o {
+  cursor: not-allowed;
+}
+.radio .g[data-state='enter'] .o {
+  animation: radio-in var(--t-4) var(--ease-spring) backwards;
+  animation-delay: calc(var(--n) * 60ms);
+}
+@keyframes radio-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.radio .g[data-state='leave'] .o {
+  opacity: 0;
+  translate: 0 -10px;
+  transition-delay: calc(var(--n) * 40ms);
+}

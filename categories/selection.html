@@ -6,7 +6,7 @@
     <title>Checkboxes, radios and chips · Awesome UI interactions</title>
     <meta
       name="description"
-      content="35 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="74 checkboxes, radios and chips interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -813,271 +813,781 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 44. Drawn checkbox */
-.drawn-checkbox {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* 44. Checkbox */
+/* Checkbox: one element through its whole lifecycle. The value is aria-checked (true, false
+   or mixed); the state is data-state, set by life(); each state's look is data-<state>. */
+.checkbox {
+  width: var(--frame-w);
   display: grid;
-  gap: 6px;
-  width: min(240px, 100%);
+  justify-items: center;
+  gap: var(--sp-4);
 }
-.drawn-checkbox label {
+.checkbox .note {
+  height: 18px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+}
+.checkbox .c {
+  --x: 20px;
+  --y: 50%;
+  --ink: var(--c-accent);
+  position: relative;
+  width: 220px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 500 var(--fs-4) / 1.2 var(--font);
+  text-align: left;
   cursor: pointer;
-  font-size: 15px;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-3) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
 }
-.drawn-checkbox input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.drawn-checkbox .bx {
+.checkbox .bx {
+  position: relative;
+  flex: none;
   width: 24px;
   height: 24px;
-  flex: none;
-  border-radius: 7px;
-  border: 2px solid var(--s3);
   display: grid;
   place-items: center;
+  border: 2px solid var(--c-fill-2);
+  border-radius: var(--r-xs);
+  background: var(--c-raised);
+  color: var(--c-on-accent);
   transition:
-    background-color 0.2s,
-    border-color 0.2s;
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    border-radius var(--t-4) var(--ease-spring),
+    rotate var(--t-4) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    box-shadow var(--t-3) var(--ease-out);
 }
-.drawn-checkbox .bx path {
-  stroke-dasharray: 22;
-  stroke-dashoffset: 22;
-  transition: stroke-dashoffset 0.3s 0.05s var(--out);
-}
-.drawn-checkbox input:checked + .bx {
+.checkbox .c[aria-checked='true'] .bx,
+.checkbox .c[aria-checked='mixed'] .bx {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--bg);
 }
-.drawn-checkbox input:checked + .bx path {
+.checkbox svg {
+  position: absolute;
+  inset: -2px;
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  overflow: visible;
+}
+.checkbox .tk {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--t-2) var(--ease-in);
+}
+.checkbox .c[aria-checked='true'] .tk {
   stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out) 60ms;
 }
-.drawn-checkbox input:focus-visible + .bx {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
+.checkbox .rg {
+  display: none;
+  stroke: var(--c-positive);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  rotate: -90deg;
+  transform-origin: center;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
 }
-.drawn-checkbox .tx {
+.checkbox .ds {
+  width: 12px;
+  height: 2.5px;
+  border-radius: var(--r-full);
+  background: currentColor;
+  scale: 0 1;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.checkbox .c[aria-checked='mixed'] .ds {
+  scale: 1;
+}
+.checkbox .em,
+.checkbox .fl,
+.checkbox .bs {
+  position: absolute;
+  pointer-events: none;
+}
+.checkbox .em {
+  font-size: 15px;
+  line-height: 1;
+  scale: 0;
+  opacity: 0;
+}
+.checkbox .fl {
+  inset: 0;
+  z-index: -1;
+  background: var(--c-positive-soft);
+  clip-path: circle(0 at var(--x) var(--y));
+  transition: clip-path var(--t-5) var(--ease-out);
+}
+.checkbox .bs {
+  inset: 0;
+}
+.checkbox .bs i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: var(--r-full);
+  background: var(--c-warning);
+  opacity: 0;
+}
+.checkbox .bs i:nth-child(even) {
+  background: var(--c-accent);
+}
+.checkbox .tx {
   position: relative;
+  transition: color var(--t-3) var(--ease-out);
 }
-.drawn-checkbox .tx::after {
+.checkbox .tx::after {
   content: '';
   position: absolute;
   left: 0;
-  top: 52%;
+  top: 55%;
   height: 2px;
   width: 100%;
-  background: var(--mute);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s 0.15s var(--out);
-}
-.drawn-checkbox input:checked ~ .tx {
-  color: var(--mute);
-}
-.drawn-checkbox input:checked ~ .tx::after {
-  transform: scaleX(1);
-}
-
-/* 45. Ripple radio */
-.ripple-radio {
-  display: grid;
-  gap: 4px;
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-.ripple-radio label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  cursor: pointer;
-  font-size: 15px;
-}
-.ripple-radio input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.ripple-radio .o {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--s3);
-  position: relative;
-  display: grid;
-  place-items: center;
-  transition: border-color 0.2s;
-}
-.ripple-radio .o::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--blue);
-  scale: 0;
-  transition: scale 0.3s var(--spring);
-}
-.ripple-radio .o::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--blue);
-  opacity: 0;
-}
-.ripple-radio input:checked + .o {
-  border-color: var(--blue);
-}
-.ripple-radio input:checked + .o::before {
-  scale: 1;
-}
-.ripple-radio input:checked + .o::after {
-  animation: ripple-radio-r 0.55s ease-out;
-}
-.ripple-radio input:focus-visible + .o {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-.ripple-radio small {
-  color: var(--mute);
-  font-size: 13px;
-  margin-left: auto;
-  padding-left: 14px;
-}
-@keyframes ripple-radio-r {
-  0% {
-    opacity: 0.7;
-    scale: 1;
-  }
-  100% {
-    opacity: 0;
-    scale: 2.2;
-  }
-}
-
-/* 46. Bouncy check */
-.bouncy-check {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 15px;
-}
-.bouncy-check label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-.bouncy-check input {
-  appearance: none;
-  margin: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  border: 2px solid var(--line);
-  display: grid;
-  place-items: center;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
-}
-.bouncy-check input::after {
-  content: '';
-  width: 6px;
-  height: 12px;
-  border: solid #fff;
-  border-width: 0 3px 3px 0;
-  rotate: 45deg;
-  margin-top: -3px;
-  scale: 0;
-}
-.bouncy-check input:checked {
-  background: var(--blue);
-  border-color: var(--blue);
-  animation: bouncy-check-b 0.45s var(--spring);
-}
-.bouncy-check input:checked::after {
-  scale: 1;
-  transition: scale 0.3s 0.05s var(--spring);
-}
-@keyframes bouncy-check-b {
-  0% {
-    scale: 1;
-  }
-  30% {
-    scale: 0.75;
-  }
-  70% {
-    scale: 1.15;
-  }
-  100% {
-    scale: 1;
-  }
-}
-
-/* 47. Strike-through to-do */
-.strike-todo {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 220px;
-}
-.strike-todo label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  cursor: pointer;
-}
-.strike-todo input {
-  appearance: none;
-  margin: 0;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid var(--mute);
-  transition: 0.2s;
-}
-.strike-todo input:checked {
-  background: var(--green);
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 3px var(--card);
-}
-.strike-todo span {
-  position: relative;
-  transition: color 0.3s;
-}
-.strike-todo span::after {
-  content: '';
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 52%;
-  height: 2px;
   background: currentColor;
   scale: 0 1;
   transform-origin: left;
-  transition: scale 0.35s var(--out);
-}
-.strike-todo input:checked + span {
-  color: var(--mute);
-}
-.strike-todo input:checked + span::after {
-  scale: 1 1;
+  transition: scale var(--t-4) var(--ease-out);
 }
 
-/* 48. Tri-state tree */
+/* ---------- on: how it ticks ---------- */
+/* draw is the base above: fill, then the tick draws itself */
+.checkbox .c[data-on='bounce'][aria-checked='true'] .bx {
+  animation: checkbox-bounce var(--t-5) var(--ease-out);
+}
+@keyframes checkbox-bounce {
+  30% {
+    scale: 0.75;
+  }
+  65% {
+    scale: 1.18;
+  }
+}
+.checkbox .c[data-on='burst'] {
+  --ink: var(--c-positive);
+}
+.checkbox .c[data-on='burst'][aria-checked='true'] .bs i {
+  animation: checkbox-burst var(--t-5) var(--ease-out);
+}
+@keyframes checkbox-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate(22px) scale(0.4);
+  }
+}
+.checkbox .c[data-on='strike'][aria-checked='true'] .tx {
+  color: var(--c-text-3);
+}
+.checkbox .c[data-on='strike'][aria-checked='true'] .tx::after {
+  scale: 1;
+  transition-delay: 120ms;
+}
+.checkbox .c[data-on='circle'] .bx {
+  border-radius: var(--r-full);
+  color: var(--c-positive);
+}
+.checkbox .c[data-on='circle'] .rg {
+  display: block;
+}
+.checkbox .c[data-on='circle'][aria-checked='true'] .bx {
+  background: var(--c-raised);
+  border-color: transparent;
+}
+.checkbox .c[data-on='circle'][aria-checked='true'] .rg {
+  stroke-dashoffset: 0;
+}
+.checkbox .c[data-on='circle'][aria-checked='true'] .tk {
+  transition-delay: var(--t-3);
+}
+.checkbox .c[data-on='morph'] .bx {
+  border-radius: var(--r-full);
+}
+.checkbox .c[data-on='morph'][aria-checked='true'] .bx {
+  border-radius: var(--r-s);
+  rotate: 90deg;
+}
+.checkbox .c[data-on='morph'] svg {
+  rotate: -90deg;
+}
+.checkbox .c[data-on='flood'] {
+  --ink: var(--c-positive);
+}
+.checkbox .c[data-on='flood'][aria-checked='true'] .fl {
+  clip-path: circle(150% at var(--x) var(--y));
+}
+.checkbox .c[data-on='flood'][aria-checked='true'] {
+  border-color: var(--c-positive);
+}
+.checkbox .c[data-on='emoji'] .tk {
+  display: none;
+}
+.checkbox .c[data-on='emoji'] {
+  --ink: var(--c-positive-soft);
+}
+.checkbox .c[data-on='emoji'][aria-checked='true'] .em {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale var(--t-4) var(--ease-bounce),
+    opacity var(--t-2);
+}
+.checkbox .c[data-on='flip'] .bx {
+  rotate: y calc(var(--f, 0) * 180deg);
+  transition:
+    rotate var(--t-4) var(--ease-out),
+    background-color 0s 110ms,
+    border-color 0s 110ms;
+}
+.checkbox .c[data-on='flip'][aria-checked='true'] .bx {
+  --f: 1;
+}
+.checkbox .c[data-on='flip'] svg {
+  rotate: y 180deg;
+}
+.checkbox .c[data-on='stamp'][aria-checked='true'] svg {
+  animation: checkbox-stamp var(--t-4) var(--ease-out);
+}
+.checkbox .c[data-on='stamp'] .tk,
+.checkbox .c[data-on='pop'] .tk {
+  transition: none;
+}
+@keyframes checkbox-stamp {
+  from {
+    scale: 2.4;
+    rotate: -20deg;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.9;
+    opacity: 1;
+  }
+}
+.checkbox .c[data-on='sweep'][aria-checked='true'] .bx {
+  background: linear-gradient(90deg, var(--ink) 50%, var(--c-raised) 50%) 100% 0 / 200% 100%;
+  animation: checkbox-sweep var(--t-4) var(--ease-out) forwards;
+}
+@keyframes checkbox-sweep {
+  to {
+    background-position: 0 0;
+  }
+}
+.checkbox .c[data-on='sweep'][aria-checked='true'] .tk {
+  transition-delay: var(--t-3);
+}
+.checkbox .c[data-on='glow'][aria-checked='true'] .bx {
+  animation: checkbox-glow 0.8s var(--ease-out);
+}
+@keyframes checkbox-glow {
+  30% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 35%, transparent);
+  }
+}
+.checkbox .c[data-on='jelly'][aria-checked='true'] .bx {
+  animation: checkbox-jelly var(--t-5) var(--ease-out);
+}
+@keyframes checkbox-jelly {
+  25% {
+    scale: 1.3 0.7;
+  }
+  45% {
+    scale: 0.8 1.2;
+  }
+  65% {
+    scale: 1.1 0.9;
+  }
+}
+.checkbox .c[data-on='pop'][aria-checked='true'] svg {
+  animation: checkbox-pop var(--t-4) var(--ease-bounce);
+}
+@keyframes checkbox-pop {
+  from {
+    scale: 0;
+  }
+}
+
+/* ---------- mixed ---------- */
+.checkbox .c[data-mixed='half'][aria-checked='mixed'] .bx {
+  background: linear-gradient(to top, var(--ink) 50%, var(--c-raised) 50%);
+}
+.checkbox .c[data-mixed='half'][aria-checked='mixed'] .ds {
+  background: var(--c-on-accent);
+}
+
+/* ---------- hover ---------- */
+.checkbox .c[data-state='hover'][data-hover='tint'] {
+  background: var(--c-panel);
+}
+.checkbox .c[data-state='hover'][data-hover='tint'] .bx {
+  border-color: var(--ink);
+}
+.checkbox .c[data-state='hover'][data-hover='lift'] {
+  translate: 0 -2px;
+  box-shadow: var(--e-1);
+}
+.checkbox .c[data-state='hover'][data-hover='ring'] .bx {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.checkbox .c[data-state='hover'][data-hover='preview'][aria-checked='false'] .tk {
+  stroke: var(--c-fill-2);
+  stroke-dashoffset: 0;
+}
+
+/* ---------- focus ---------- */
+.checkbox .c[data-state='focus'] {
+  outline: none;
+}
+.checkbox .c[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.checkbox .c[data-state='focus'][data-focus='halo'] .bx {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 40%, transparent);
+}
+
+/* ---------- press ---------- */
+.checkbox .c[data-state='press'][data-press='squash'] .bx {
+  scale: 0.8;
+}
+.checkbox .c[data-state='press'][data-press='sink'] {
+  scale: 0.97;
+  background: var(--c-panel);
+}
+
+/* ---------- error ---------- */
+.checkbox .c[data-state='error'] {
+  border-color: var(--c-danger);
+}
+.checkbox .c[data-state='error'] .bx {
+  border-color: var(--c-danger);
+}
+.checkbox .c[data-state='error'][data-error='shake'] {
+  animation: checkbox-shake 0.4s var(--ease-out);
+}
+@keyframes checkbox-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.checkbox .c[data-state='error'][data-error='flash'] .bx {
+  animation: checkbox-flash 0.9s var(--ease-out);
+}
+@keyframes checkbox-flash {
+  25%,
+  75% {
+    background: var(--c-danger-soft);
+    box-shadow: 0 0 0 4px var(--c-danger-soft);
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.checkbox .c[data-state='disabled'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.2);
+}
+.checkbox .c[data-state='enter'] {
+  animation: checkbox-in var(--t-4) var(--ease-spring);
+}
+@keyframes checkbox-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.checkbox .c[data-state='leave'] {
+  opacity: 0;
+  translate: -24px 0;
+}
+
+/* 45. Radio group */
+/* Radio group: one element through its whole lifecycle. The choice is aria-checked on each
+   option and --i on the group; the state is data-state on .g, set by life(); each state's
+   look is data-<state> on .g. Hover looks show on the option under the pointer (.hv). */
+.radio {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
+.radio .g {
+  --row: 52px;
+  --gap: 6px;
+  --ink: var(--c-accent);
+  position: relative;
+  width: 240px;
+  display: grid;
+  gap: var(--gap);
+  outline: none;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
+}
+.radio .o {
+  position: relative;
+  z-index: 1;
+  height: var(--row);
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 400 var(--fs-3) / 1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    height var(--t-4) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-3) var(--ease-out);
+}
+.radio .tx {
+  display: grid;
+  gap: 2px;
+}
+.radio .tx b {
+  font-weight: 600;
+}
+.radio .tx small {
+  color: var(--c-text-3);
+  font-size: var(--fs-2);
+}
+.radio .pr {
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+.radio .rd {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--c-fill-2);
+  border-radius: var(--r-full);
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    border-width var(--t-3) var(--ease-spring),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.radio .rd i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  scale: 0;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.radio .rd svg {
+  position: absolute;
+  inset: -2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.radio .dr,
+.radio .tk {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.radio .dr {
+  stroke: var(--ink);
+  stroke-width: 2;
+  rotate: -90deg;
+  transform-origin: center;
+}
+.radio .tk {
+  stroke: var(--c-on-accent);
+  stroke-width: 2.5;
+}
+.radio .o[aria-checked='true'] .rd {
+  border-color: var(--ink);
+}
+.radio .o[aria-checked='true'] .rd i {
+  scale: 1;
+}
+.radio .mv {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i, 0) * (var(--row) + var(--gap)));
+  width: 100%;
+  height: var(--row);
+  border-radius: var(--r-m);
+  opacity: 0;
+  pointer-events: none;
+  transition: top var(--t-4) var(--ease-spring);
+}
+
+/* ---------- on: how the choice moves ---------- */
+/* pop is the base: the dot springs in */
+.radio .g[data-on='ripple'] .o[aria-checked='true'] .rd {
+  animation: radio-ripple 0.6s var(--ease-out);
+}
+@keyframes radio-ripple {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-accent) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+/* travel and goo: one dot slides to the new choice instead of one vanishing */
+.radio .g[data-on='travel'] .rd i,
+.radio .g[data-on='goo'] .rd i,
+.radio .g[data-on='band'] .rd i {
+  display: none;
+}
+.radio .g[data-on='travel'] .mv,
+.radio .g[data-on='goo'] .mv {
+  opacity: 1;
+  left: calc(var(--sp-3) + 7px);
+  top: calc(var(--i, 0) * (var(--row) + var(--gap)) + var(--row) / 2 - 5px);
+  width: 10px;
+  height: 10px;
+  z-index: 2;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.radio .g[data-on='goo'].moved .mv {
+  animation: radio-goo var(--t-4) var(--ease-out);
+}
+@keyframes radio-goo {
+  40% {
+    scale: 0.8 3.2;
+  }
+  70% {
+    scale: 1.2 0.8;
+  }
+}
+/* band: a tinted band with an accent edge glides to the chosen row */
+.radio .g[data-on='band'] .mv {
+  opacity: 1;
+  z-index: 2;
+  background: color-mix(in srgb, var(--c-accent) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.radio .g[data-on='band'] .o[aria-checked='true'] {
+  border-color: var(--ink);
+}
+/* card: the chosen card lifts, outlines and gets a tick badge */
+.radio .g[data-on='card'] .o[aria-checked='true'] {
+  translate: 0 -2px;
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--ink),
+    var(--e-1);
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .rd {
+  background: var(--ink);
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .rd i {
+  scale: 0;
+}
+.radio .g[data-on='card'] .o[aria-checked='true'] .tk {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+/* expand: the chosen option opens to show its details */
+.radio .g[data-on='expand'] .o {
+  height: 40px;
+}
+.radio .g[data-on='expand'] .tx small {
+  display: block;
+  height: 0;
+  opacity: 0;
+  transition:
+    height var(--t-4) var(--ease-spring),
+    opacity var(--t-3);
+}
+.radio .g[data-on='expand'] .o[aria-checked='true'] {
+  height: 64px;
+}
+.radio .g[data-on='expand'] .o[aria-checked='true'] small {
+  height: 1.2em;
+  opacity: 1;
+}
+/* fill: the ring thickens inwards until only a small hole is left */
+.radio .g[data-on='fill'] .rd i {
+  display: none;
+}
+.radio .g[data-on='fill'] .o[aria-checked='true'] .rd {
+  border-width: 7px;
+}
+/* tick: the chosen radio fills and draws a tick */
+.radio .g[data-on='tick'] .o[aria-checked='true'] .rd {
+  background: var(--ink);
+}
+.radio .g[data-on='tick'] .o[aria-checked='true'] .rd i {
+  scale: 0;
+}
+.radio .g[data-on='tick'] .o[aria-checked='true'] .tk {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out) 80ms;
+}
+/* glow: the chosen row lights up softly */
+.radio .g[data-on='glow'] .o[aria-checked='true'] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-accent) 18%, transparent);
+}
+.radio .g[data-on='glow'] .o[aria-checked='true'] .rd i {
+  box-shadow: 0 0 8px var(--ink);
+}
+/* bounce: the dot overshoots and settles */
+.radio .g[data-on='bounce'] .o[aria-checked='true'] .rd i {
+  animation: radio-bounce var(--t-5) var(--ease-out);
+}
+@keyframes radio-bounce {
+  from {
+    scale: 0;
+  }
+  45% {
+    scale: 1.5;
+  }
+  70% {
+    scale: 0.85;
+  }
+}
+/* draw: a ring draws itself around the choice, then the dot drops in */
+.radio .g[data-on='draw'] .o[aria-checked='true'] .rd {
+  border-color: var(--c-fill-2);
+}
+.radio .g[data-on='draw'] .o[aria-checked='true'] .dr {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-4) var(--ease-out);
+}
+.radio .g[data-on='draw'] .o[aria-checked='true'] .rd i {
+  transition-delay: var(--t-3);
+}
+
+/* ---------- hover: on the option under the pointer ---------- */
+.radio .g[data-state='hover'][data-hover='tint'] .hv {
+  background: var(--c-panel);
+}
+.radio .g[data-state='hover'][data-hover='ring'] .hv .rd {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-accent) 16%, transparent);
+  border-color: var(--ink);
+}
+.radio .g[data-state='hover'][data-hover='preview'] .hv[aria-checked='false'] .rd i {
+  scale: 0.6;
+  opacity: 0.35;
+}
+
+/* ---------- focus ---------- */
+.radio .o:focus-visible {
+  outline: none;
+}
+.radio .g[data-state='focus'][data-focus='ring'] .o[aria-checked='true'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.radio .g[data-state='focus'][data-focus='halo'] .o[aria-checked='true'] .rd {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 40%, transparent);
+}
+
+/* ---------- press ---------- */
+.radio .g[data-state='press'][data-press='squash'] .hv .rd {
+  scale: 0.8;
+}
+.radio .g[data-state='press'][data-press='sink'] .hv {
+  scale: 0.97;
+  background: var(--c-panel);
+}
+
+/* ---------- error ---------- */
+.radio .g[data-state='error'] .o {
+  border-color: var(--c-danger);
+}
+.radio .g[data-state='error'][data-error='shake'] {
+  animation: radio-shake 0.4s var(--ease-out);
+}
+@keyframes radio-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.radio .g[data-state='error'][data-error='flash'] .o {
+  animation: radio-flash 0.9s var(--ease-out);
+}
+@keyframes radio-flash {
+  30%,
+  70% {
+    background: var(--c-danger-soft);
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.radio .g[data-state='disabled'] {
+  opacity: 0.45;
+  filter: saturate(0.2);
+}
+.radio .g[data-state='disabled'] .o {
+  cursor: not-allowed;
+}
+.radio .g[data-state='enter'] .o {
+  animation: radio-in var(--t-4) var(--ease-spring) backwards;
+  animation-delay: calc(var(--n) * 60ms);
+}
+@keyframes radio-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.radio .g[data-state='leave'] .o {
+  opacity: 0;
+  translate: 0 -10px;
+  transition-delay: calc(var(--n) * 40ms);
+}
+
+/* 46. Tri-state tree */
 .tri-state-tree {
   font-size: 14px;
   width: 220px;
@@ -1103,63 +1613,7 @@ main {
   margin: 0;
 }
 
-/* 49. Radio cards */
-.radio-cards {
-  display: flex;
-  gap: 10px;
-}
-.radio-cards label {
-  position: relative;
-  width: 92px;
-  padding: 14px 10px;
-  border-radius: 14px;
-  border: 2px solid var(--line);
-  background: var(--card);
-  text-align: center;
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    translate 0.2s,
-    box-shadow 0.2s;
-}
-.radio-cards label:has(input:checked) {
-  border-color: var(--blue);
-  translate: 0 -4px;
-  box-shadow: 0 8px 18px rgb(10 92 255/0.2);
-}
-.radio-cards label:has(input:focus-visible) {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-.radio-cards input {
-  position: absolute;
-  opacity: 0;
-}
-.radio-cards b {
-  display: block;
-  font-size: 20px;
-  margin-bottom: 4px;
-}
-.radio-cards i {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  scale: 0;
-  transition: scale 0.25s var(--spring);
-}
-.radio-cards label:has(input:checked) i {
-  scale: 1;
-}
-
-/* 50. Filter chips */
+/* 47. Filter chips */
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1197,7 +1651,7 @@ main {
   width: 20px;
 }
 
-/* 51. Shift-click range */
+/* 48. Shift-click range */
 .shift-range-select {
   width: 240px;
   font-size: 14px;
@@ -1233,90 +1687,7 @@ main {
   font-size: 12px;
 }
 
-/* 52. Burst check */
-.burst-check {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-}
-.burst-check button {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 2px solid var(--line);
-  background: var(--card);
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
-}
-.burst-check button[aria-checked='true'] {
-  background: var(--green);
-  border-color: var(--green);
-}
-.burst-check button svg {
-  scale: 0;
-  transition: scale 0.25s var(--spring);
-}
-.burst-check button[aria-checked='true'] svg {
-  scale: 1;
-}
-.burst-check i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* 53. Travelling radio dot */
-.travelling-radio-dot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  font-size: 15px;
-}
-.travelling-radio-dot label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-.travelling-radio-dot input {
-  appearance: none;
-  margin: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--mute);
-}
-.travelling-radio-dot input:checked {
-  border-color: var(--blue);
-}
-.travelling-radio-dot .dot {
-  position: absolute;
-  left: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--blue);
-  pointer-events: none;
-  transition:
-    top 0.35s var(--spring),
-    height 0.35s;
-}
-
-/* 54. Size chips */
+/* 49. Size chips */
 .size-chips {
   display: flex;
   flex-direction: column;
@@ -1365,7 +1736,7 @@ main {
   min-height: 16px;
 }
 
-/* 55. Selection bar */
+/* 50. Selection bar */
 .selection-bar {
   position: relative;
   width: 250px;
@@ -1421,7 +1792,7 @@ main {
   scale: 1;
 }
 
-/* 56. Pick up to three */
+/* 51. Pick up to three */
 .limit-chips {
   display: flex;
   flex-direction: column;
@@ -1471,7 +1842,7 @@ main {
   }
 }
 
-/* 57. Drag to tick */
+/* 52. Drag to tick */
 .drag-to-check {
   width: 230px;
   user-select: none;
@@ -1513,7 +1884,7 @@ main {
   color: var(--mute);
 }
 
-/* 58. Photo select */
+/* 53. Photo select */
 .photo-select {
   display: grid;
   grid-template-columns: repeat(3, 72px);
@@ -1565,7 +1936,7 @@ main {
   scale: 1;
 }
 
-/* 59. Interest pills */
+/* 54. Interest pills */
 .interest-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1602,7 +1973,7 @@ main {
   clip-path: circle(120% at var(--x, 50%) var(--y, 50%));
 }
 
-/* 60. Accept or decline */
+/* 55. Accept or decline */
 .accept-decline {
   display: flex;
   flex-direction: column;
@@ -1650,182 +2021,7 @@ main {
   text-decoration: line-through;
 }
 
-/* 61. Highlighted radio list */
-.plan-radio-list {
-  width: 260px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  position: relative;
-}
-.plan-radio-list label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  font-size: 14px;
-  cursor: pointer;
-  position: relative;
-  z-index: 1;
-}
-.plan-radio-list label + label {
-  border-top: 1px solid var(--line);
-}
-.plan-radio-list b {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-.plan-radio-list input {
-  margin: 0;
-  accent-color: var(--blue);
-}
-.plan-radio-list .hl {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 0;
-  background: rgb(10 92 255/0.1);
-  border-left: 3px solid var(--blue);
-  transition:
-    top 0.3s var(--out),
-    height 0.3s var(--out);
-}
-
-/* 62. Expanding radio */
-.expanding-radio {
-  width: 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.expanding-radio .o {
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  transition: border-color 0.2s;
-}
-.expanding-radio .o:has(:checked) {
-  border-color: var(--blue);
-}
-.expanding-radio label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 11px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.expanding-radio input {
-  margin: 0;
-  accent-color: var(--blue);
-}
-.expanding-radio .d {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s var(--out);
-}
-.expanding-radio .o:has(:checked) .d {
-  grid-template-rows: 1fr;
-}
-.expanding-radio .d > div {
-  overflow: hidden;
-  font-size: 13px;
-  color: var(--mute);
-  padding: 0 12px 0 36px;
-}
-.expanding-radio .o:has(:checked) .d > div {
-  padding-bottom: 12px;
-}
-
-/* 63. Circle then tick */
-.circle-draw-check {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 15px;
-}
-.circle-draw-check label {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  cursor: pointer;
-}
-.circle-draw-check input {
-  position: absolute;
-  opacity: 0;
-}
-.circle-draw-check svg {
-  flex: none;
-  color: var(--green);
-}
-.circle-draw-check .c {
-  stroke-dasharray: 63;
-  stroke-dashoffset: 0;
-  stroke: var(--mute);
-  transition:
-    stroke-dashoffset 0.4s,
-    stroke 0.2s;
-}
-.circle-draw-check .t {
-  stroke-dasharray: 16;
-  stroke-dashoffset: 16;
-  transition: stroke-dashoffset 0.25s;
-}
-.circle-draw-check input:checked + svg .c {
-  stroke: currentColor;
-  animation: circle-draw-check-c 0.4s;
-}
-.circle-draw-check input:checked + svg .t {
-  stroke-dashoffset: 0;
-  transition-delay: 0.3s;
-}
-.circle-draw-check input:focus-visible + svg {
-  outline: 2px solid var(--blue);
-  border-radius: 50%;
-}
-@keyframes circle-draw-check-c {
-  from {
-    stroke-dashoffset: 63;
-  }
-}
-
-/* 64. Circle to square check */
-.shape-morph-check {
-  display: flex;
-  gap: 16px;
-}
-.shape-morph-check button {
-  width: 44px;
-  height: 44px;
-  border: 2.5px solid var(--mute);
-  border-radius: 50%;
-  background: none;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  transition:
-    border-radius 0.35s var(--out),
-    background-color 0.3s,
-    border-color 0.3s,
-    rotate 0.35s var(--out);
-}
-.shape-morph-check button[aria-checked='true'] {
-  border-radius: 12px;
-  background: var(--blue);
-  border-color: var(--blue);
-  rotate: 90deg;
-}
-.shape-morph-check button svg {
-  rotate: -90deg;
-  scale: 0;
-  transition: scale 0.25s 0.1s var(--spring);
-}
-.shape-morph-check button[aria-checked='true'] svg {
-  scale: 1;
-}
-
-/* 65. Agree to continue */
+/* 56. Agree to continue */
 .agree-to-continue {
   width: 250px;
   display: flex;
@@ -1868,7 +2064,7 @@ main {
   }
 }
 
-/* 66. Select all rows */
+/* 57. Select all rows */
 .select-all-table {
   width: 260px;
   font-size: 13px;
@@ -1897,7 +2093,7 @@ main {
   color: var(--mute);
 }
 
-/* 67. People chips */
+/* 58. People chips */
 .people-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1947,7 +2143,7 @@ main {
   scale: 1;
 }
 
-/* 68. Quiz answers */
+/* 59. Quiz answers */
 .quiz-answers {
   width: 260px;
   font-size: 14px;
@@ -1994,7 +2190,7 @@ main {
   }
 }
 
-/* 69. Poll vote */
+/* 60. Poll vote */
 .poll-vote {
   width: 260px;
   font-size: 14px;
@@ -2050,7 +2246,7 @@ main {
   color: var(--mute);
 }
 
-/* 70. Ranked choice */
+/* 61. Ranked choice */
 .ranked-choice {
   width: 240px;
   font-size: 14px;
@@ -2100,7 +2296,7 @@ main {
   font-size: 12px;
 }
 
-/* 71. Yes, no, maybe */
+/* 62. Yes, no, maybe */
 .yes-no-maybe {
   display: flex;
   flex-direction: column;
@@ -2147,109 +2343,7 @@ main {
   font-size: 12px;
 }
 
-/* 72. Gooey radio */
-.gooey-radio {
-  position: relative;
-  display: flex;
-  gap: 28px;
-}
-.gooey-radio .bl {
-  position: absolute;
-  inset: 0;
-  filter: url(#gooey-radio-f);
-  pointer-events: none;
-}
-.gooey-radio .bl i {
-  position: absolute;
-  top: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--blue);
-  transition: left 0.5s var(--out);
-}
-.gooey-radio .bl i + i {
-  transition-delay: 0.07s;
-}
-.gooey-radio button {
-  position: relative;
-  z-index: 1;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--line);
-  background: none;
-  font-weight: 800;
-  color: var(--ink);
-  padding: 0;
-  transition: color 0.3s;
-}
-.gooey-radio button[aria-checked='true'] {
-  color: #fff;
-  border-color: transparent;
-}
-.gooey-radio svg {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-/* 73. Fill from the tap */
-.fill-from-click-check {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 240px;
-}
-.fill-from-click-check button {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  font-size: 14px;
-  text-align: left;
-  isolation: isolate;
-  transition:
-    color 0.3s,
-    border-color 0.3s;
-}
-.fill-from-click-check button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--green);
-  clip-path: circle(0 at var(--x, 0) var(--y, 50%));
-  transition: clip-path 0.45s var(--out);
-}
-.fill-from-click-check button[aria-checked='true'] {
-  color: #fff;
-  border-color: var(--green);
-}
-.fill-from-click-check button[aria-checked='true']::before {
-  clip-path: circle(150% at var(--x, 0) var(--y, 50%));
-}
-.fill-from-click-check i {
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  border: 2px solid currentColor;
-  display: grid;
-  place-items: center;
-}
-.fill-from-click-check i svg {
-  opacity: 0;
-}
-.fill-from-click-check button[aria-checked='true'] i svg {
-  opacity: 1;
-}
-
-/* 74. Checklist progress */
+/* 63. Checklist progress */
 .checklist-progress {
   width: 250px;
   font-size: 14px;
@@ -2294,7 +2388,7 @@ main {
   color: var(--green);
 }
 
-/* 75. Weekday picker */
+/* 64. Weekday picker */
 .weekday-picker {
   display: flex;
   flex-direction: column;
@@ -2338,7 +2432,7 @@ main {
   font-size: 12px;
 }
 
-/* 76. Spinning border pick */
+/* 65. Spinning border pick */
 .spin-border-card {
   display: flex;
   gap: 12px;
@@ -2380,49 +2474,7 @@ main {
   font-size: 24px;
 }
 
-/* 77. Emoji check */
-.emoji-check {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 15px;
-}
-.emoji-check button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 0;
-  background: none;
-  padding: 0;
-  font-size: 15px;
-  text-align: left;
-}
-.emoji-check i {
-  position: relative;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  border: 2px solid var(--line);
-  display: grid;
-  place-items: center;
-  font-style: normal;
-  font-size: 18px;
-  transition: 0.2s;
-}
-.emoji-check i::after {
-  content: attr(data-e);
-  scale: 0;
-  transition: scale 0.35s var(--spring);
-}
-.emoji-check button[aria-checked='true'] i {
-  border-color: transparent;
-  background: var(--s2);
-}
-.emoji-check button[aria-checked='true'] i::after {
-  scale: 1;
-}
-
-/* 78. Permissions grid */
+/* 66. Permissions grid */
 .permissions-grid {
   font-size: 13px;
 }
@@ -2476,7 +2528,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Checkboxes, radios and chips</h1>
       <p class="lede">
-        Numbers 44 to 78. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 44 to 66. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2902,66 +2954,155 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 44. Drawn checkbox */
+/* 44. Checkbox */
 {
 UI.push({
-  id: 'drawn-checkbox',
-  title: 'Drawn checkbox',
-  desc: 'The tick draws itself in and a line strikes through the finished task.',
-  html: `<ul class="drawn-checkbox">${['Draft the release notes', 'Review the prompt', 'Ship the build'].map((t, i) => `<li><label><input type="checkbox"${i == 0 ? ' checked' : ''}><span class="bx">${ic('check', 16, 3)}</span><span class="tx">${t}</span></label></li>`).join('')}</ul>`,
+  id: 'checkbox',
+  title: 'Checkbox',
+  desc: 'One checkbox through its whole life, including the half-ticked mixed state. Pick a state above it, then try each look for how it ticks.',
+  states: ['hover', 'focus', 'press', 'on', 'mixed', 'error', 'disabled', 'enter', 'leave'],
+  looks: {
+    hover: ['tint', 'lift', 'ring', 'preview'],
+    focus: ['ring', 'halo'],
+    press: ['squash', 'sink'],
+    on: [
+      'draw',
+      'bounce',
+      'burst',
+      'strike',
+      'circle',
+      'morph',
+      'flood',
+      'emoji',
+      'flip',
+      'stamp',
+      'sweep',
+      'glow',
+      'jelly',
+      'pop',
+    ],
+    mixed: ['dash', 'half'],
+    error: ['shake', 'flash'],
+  },
+  html: `<div class="checkbox"><button class="c" type="button" role="checkbox" aria-checked="false"><span class="fl" aria-hidden="true"></span><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="rg" cx="12" cy="12" r="10.5" pathLength="1"/><path class="tk" d="M6.5 12.5l3.75 3.75L17.5 8.5" pathLength="1"/></svg><i class="ds"></i><b class="em">🌱</b><span class="bs">${'<i></i>'.repeat(8)}</span></span><span class="tx">Water the plants</span></button><p class="note" aria-live="polite">Tick it, then tick it again</p></div>`,
+  init(r) {
+    const c = q(r, '.c'),
+      note = q(r, '.note');
+    lookDefaults(c, this.looks);
+    qa(c, '.bs i').forEach((i, k) => i.style.setProperty('--a', k * 45 + 'deg'));
+    const set = (v) => c.setAttribute('aria-checked', v);
+    life(c, {
+      onState: (s) => {
+        // Play the tick from empty each time a look is shown
+        if (s == 'on' || s == 'mixed') {
+          set('false');
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => set(s == 'on' ? 'true' : 'mixed')),
+          );
+        }
+        note.textContent =
+          { mixed: 'Some of the steps below are done', error: 'Tick this to carry on' }[s] ||
+          'Tick it, then tick it again';
+      },
+    });
+    c.addEventListener('pointerdown', (e) => {
+      const o = c.getBoundingClientRect();
+      c.style.setProperty('--x', e.clientX - o.left + 'px');
+      c.style.setProperty('--y', e.clientY - o.top + 'px');
+    });
+    c.addEventListener('click', () => {
+      if (c.dataset.state == 'disabled') return;
+      set(c.getAttribute('aria-checked') == 'true' ? 'false' : 'true');
+    });
+  },
 });
 
 }
 UI.at(-1).n = 44;
-UI.at(-1).path = '../components/03-selection/010-drawn-checkbox/demo.html';
-/* 45. Ripple radio */
+UI.at(-1).path = '../components/03-selection/000-checkbox/demo.html';
+/* 45. Radio group */
 {
 UI.push({
-  id: 'ripple-radio',
-  title: 'Ripple radio',
-  desc: 'The chosen dot springs in and a ring pulses out from it.',
-  html: `<fieldset class="ripple-radio"><legend class="sr">Answer style</legend>${[
-    ['Fast', 'short answers'],
-    ['Balanced', 'default'],
-    ['Precise', 'takes longer'],
-  ]
-    .map(
-      ([t, s], i) =>
-        `<label><input type="radio" name="ripple-radio"${i == 1 ? ' checked' : ''}><span class="o"></span>${t}<small>${s}</small></label>`,
-    )
-    .join('')}</fieldset>`,
+  id: 'radio',
+  title: 'Radio group',
+  desc: 'One set of radio buttons through its whole life. Pick a state above it, then try each look for how the choice moves.',
+  states: ['hover', 'focus', 'press', 'on', 'error', 'disabled', 'enter', 'leave'],
+  looks: {
+    hover: ['tint', 'ring', 'preview'],
+    focus: ['ring', 'halo'],
+    press: ['squash', 'sink'],
+    on: [
+      'pop',
+      'ripple',
+      'travel',
+      'goo',
+      'band',
+      'card',
+      'expand',
+      'fill',
+      'tick',
+      'glow',
+      'bounce',
+      'draw',
+    ],
+    error: ['shake', 'flash'],
+  },
+  html: (() => {
+    const O = [
+      ['Standard', '3 to 5 days', 'Free'],
+      ['Express', 'Tomorrow by 6 PM', '$9'],
+      ['Overnight', 'Before 10 AM', '$19'],
+    ];
+    return `<div class="radio"><div class="g" role="radiogroup" aria-label="Delivery" tabindex="-1"><span class="mv" aria-hidden="true"></span>${O.map(
+      ([a, b, c], i) =>
+        `<button class="o" type="button" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}" style="--n:${i}"><span class="rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle class="dr" cx="12" cy="12" r="10" pathLength="1"/><path class="tk" d="M7 12.5l3.5 3.5L17 9" pathLength="1"/></svg><i></i></span><span class="tx"><b>${a}</b><small>${b}</small></span><span class="pr">${c}</span></button>`,
+    ).join('')}</div></div>`;
+  })(),
+  init(r) {
+    const g = q(r, '.g'),
+      O = qa(g, '.o');
+    lookDefaults(g, this.looks);
+    let cur = 0;
+    const pick = (i, from = cur) => {
+      cur = i;
+      g.style.setProperty('--i', i);
+      g.style.setProperty('--from', from);
+      O.forEach((o, k) => {
+        o.setAttribute('aria-checked', k == i);
+        o.tabIndex = k == i ? 0 : -1;
+      });
+      replay(g, 'moved');
+    };
+    pick(0);
+    life(g, {
+      onState: (s) => {
+        // Show the choice moving each time the on look is picked
+        if (s == 'on') pick((cur + 1) % 3);
+      },
+    });
+    g.addEventListener('pointerover', (e) => {
+      const o = e.target.closest('.o');
+      if (o) O.forEach((x) => x.classList.toggle('hv', x == o));
+    });
+    g.addEventListener('click', (e) => {
+      const o = e.target.closest('.o');
+      if (o && g.dataset.state != 'disabled') pick(O.indexOf(o));
+    });
+    g.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      pick((cur + d + 3) % 3);
+      O[cur].focus();
+    });
+    O[1].classList.add('hv');
+  },
 });
 
 }
 UI.at(-1).n = 45;
-UI.at(-1).path = '../components/03-selection/020-ripple-radio/demo.html';
-/* 46. Bouncy check */
-{
-UI.push({
-  id: 'bouncy-check',
-  title: 'Bouncy check',
-  desc: 'The box squashes in when pressed and springs back out with the tick.',
-  html: `<div class="bouncy-check">${['Email me updates', 'Weekly digest', 'Product tips'].map((t) => `<label><input type="checkbox"> ${t}</label>`).join('')}</div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 46;
-UI.at(-1).path = '../components/03-selection/030-bouncy-check/demo.html';
-/* 47. Strike-through to-do */
-{
-UI.push({
-  id: 'strike-todo',
-  title: 'Strike-through to-do',
-  desc: 'Ticking an item draws a line through its text from left to right and greys it out.',
-  html: `<div class="strike-todo">${['Buy oat milk', 'Call the plumber', 'Renew passport', 'Water the plants'].map((t) => `<label><input type="checkbox"><span>${t}</span></label>`).join('')}</div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 47;
-UI.at(-1).path = '../components/03-selection/040-strike-todo/demo.html';
-/* 48. Tri-state tree */
+UI.at(-1).path = '../components/03-selection/001-radio/demo.html';
+/* 46. Tri-state tree */
 {
 UI.push({
   id: 'tri-state-tree',
@@ -2984,31 +3125,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 48;
+UI.at(-1).n = 46;
 UI.at(-1).path = '../components/03-selection/050-tri-state-tree/demo.html';
-/* 49. Radio cards */
-{
-UI.push({
-  id: 'radio-cards',
-  title: 'Radio cards',
-  desc: 'Each choice is a card that lifts, outlines and gets a tick badge when picked.',
-  html: `<div class="radio-cards" role="radiogroup" aria-label="Plan">${[
-    ['Free', '₹0'],
-    ['Plus', '₹199'],
-    ['Team', '₹499'],
-  ]
-    .map(
-      ([t, p], i) =>
-        `<label><input type="radio" name="radio-cards" ${i == 1 ? 'checked' : ''}><b>${p}</b>${t}<i aria-hidden="true">${ic('check', 12, 3)}</i></label>`,
-    )
-    .join('')}</div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 49;
-UI.at(-1).path = '../components/03-selection/060-radio-cards/demo.html';
-/* 50. Filter chips */
+/* 47. Filter chips */
 {
 UI.push({
   id: 'filter-chips',
@@ -3025,9 +3144,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 50;
+UI.at(-1).n = 47;
 UI.at(-1).path = '../components/03-selection/070-filter-chips/demo.html';
-/* 51. Shift-click range */
+/* 48. Shift-click range */
 {
 UI.push({
   id: 'shift-range-select',
@@ -3050,70 +3169,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 51;
+UI.at(-1).n = 48;
 UI.at(-1).path = '../components/03-selection/080-shift-range-select/demo.html';
-/* 52. Burst check */
-{
-UI.push({
-  id: 'burst-check',
-  title: 'Burst check',
-  desc: 'Completing the task fires a small ring of coloured sparks out of the checkbox.',
-  html: `<div class="burst-check"><button role="checkbox" aria-checked="false" aria-label="Ship the release"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button><span>Ship the release</span></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      C = ['#e6261f', '#0a5cff', '#ffb400', '#00a05a'];
-    b.onclick = () => {
-      const on = b.getAttribute('aria-checked') != 'true';
-      b.setAttribute('aria-checked', on);
-      if (!on || RM) return;
-      for (let k = 0; k < 10; k++) {
-        const i = document.createElement('i'),
-          a = (k / 10) * Math.PI * 2;
-        i.style.background = C[k % 4];
-        b.append(i);
-        i.animate(
-          [
-            { transform: 'translate(0,0) scale(1)', opacity: 1 },
-            {
-              transform: `translate(${Math.cos(a) * 30}px,${Math.sin(a) * 30}px) scale(0)`,
-              opacity: 0,
-            },
-          ],
-          { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' },
-        );
-        later(560, () => i.remove());
-      }
-    };
-  },
-});
-
-}
-UI.at(-1).n = 52;
-UI.at(-1).path = '../components/03-selection/090-burst-check/demo.html';
-/* 53. Travelling radio dot */
-{
-UI.push({
-  id: 'travelling-radio-dot',
-  title: 'Travelling radio dot',
-  desc: 'Instead of one dot vanishing and another appearing, a single dot slides to the new choice.',
-  html: `<div class="travelling-radio-dot" role="radiogroup" aria-label="Delivery">${['Standard', 'Express', 'Same day', 'Pick up'].map((t, i) => `<label><input type="radio" name="trd" ${i == 0 ? 'checked' : ''}>${t}</label>`).join('')}<span class="dot"></span></div>`,
-  init(r) {
-    const d = q(r, '.dot'),
-      w = q(r, '.travelling-radio-dot');
-    const mv = () => {
-      const c = q(w, ':checked');
-      if (!c) return;
-      d.style.top = c.offsetTop + 6 + 'px';
-    };
-    qa(w, 'input').forEach((i) => (i.onchange = mv));
-    later(30, mv);
-  },
-});
-
-}
-UI.at(-1).n = 53;
-UI.at(-1).path = '../components/03-selection/100-travelling-radio-dot/demo.html';
-/* 54. Size chips */
+/* 49. Size chips */
 {
 UI.push({
   id: 'size-chips',
@@ -3135,9 +3193,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 54;
+UI.at(-1).n = 49;
 UI.at(-1).path = '../components/03-selection/110-size-chips/demo.html';
-/* 55. Selection bar */
+/* 50. Selection bar */
 {
 UI.push({
   id: 'selection-bar',
@@ -3168,9 +3226,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 55;
+UI.at(-1).n = 50;
 UI.at(-1).path = '../components/03-selection/120-selection-bar/demo.html';
-/* 56. Pick up to three */
+/* 51. Pick up to three */
 {
 UI.push({
   id: 'limit-chips',
@@ -3202,9 +3260,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 56;
+UI.at(-1).n = 51;
 UI.at(-1).path = '../components/03-selection/130-limit-chips/demo.html';
-/* 57. Drag to tick */
+/* 52. Drag to tick */
 {
 UI.push({
   id: 'drag-to-check',
@@ -3244,9 +3302,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 57;
+UI.at(-1).n = 52;
 UI.at(-1).path = '../components/03-selection/140-drag-to-check/demo.html';
-/* 58. Photo select */
+/* 53. Photo select */
 {
 UI.push({
   id: 'photo-select',
@@ -3263,9 +3321,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 58;
+UI.at(-1).n = 53;
 UI.at(-1).path = '../components/03-selection/150-photo-select/demo.html';
-/* 59. Interest pills */
+/* 54. Interest pills */
 {
 UI.push({
   id: 'interest-pills',
@@ -3296,9 +3354,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 59;
+UI.at(-1).n = 54;
 UI.at(-1).path = '../components/03-selection/160-interest-pills/demo.html';
-/* 60. Accept or decline */
+/* 55. Accept or decline */
 {
 UI.push({
   id: 'accept-decline',
@@ -3321,95 +3379,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 60;
+UI.at(-1).n = 55;
 UI.at(-1).path = '../components/03-selection/170-accept-decline/demo.html';
-/* 61. Highlighted radio list */
-{
-UI.push({
-  id: 'plan-radio-list',
-  title: 'Highlighted radio list',
-  desc: 'A tinted band with an accent edge glides to whichever row you pick.',
-  html: `<div class="plan-radio-list" role="radiogroup" aria-label="Storage"><span class="hl"></span>${[
-    ['50 GB', '₹59'],
-    ['200 GB', '₹149'],
-    ['2 TB', '₹449'],
-  ]
-    .map(
-      ([t, p], i) =>
-        `<label><input type="radio" name="prl" ${i == 1 ? 'checked' : ''}>${t}<b>${p}/mo</b></label>`,
-    )
-    .join('')}</div>`,
-  init(r) {
-    const h = q(r, '.hl');
-    const mv = () => {
-      const l = q(r, ':checked')?.parentNode;
-      if (!l) return;
-      h.style.top = l.offsetTop + 'px';
-      h.style.height = l.offsetHeight + 'px';
-    };
-    qa(r, 'input').forEach((i) => (i.onchange = mv));
-    later(30, mv);
-  },
-});
-
-}
-UI.at(-1).n = 61;
-UI.at(-1).path = '../components/03-selection/180-plan-radio-list/demo.html';
-/* 62. Expanding radio */
-{
-UI.push({
-  id: 'expanding-radio',
-  title: 'Expanding radio',
-  desc: 'Choosing an option opens its details underneath and folds the previous one away.',
-  html: `<div class="expanding-radio" role="radiogroup" aria-label="Payment">${[
-    ['UPI', 'Pay from any UPI app. Instant.'],
-    ['Card', 'Visa, Mastercard and RuPay. 3-D Secure.'],
-    ['Net banking', 'All major banks. You will be redirected.'],
-  ]
-    .map(
-      ([t, d], i) =>
-        `<div class="o"><label><input type="radio" name="exr" ${i == 0 ? 'checked' : ''}>${t}</label><div class="d"><div>${d}</div></div></div>`,
-    )
-    .join('')}</div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 62;
-UI.at(-1).path = '../components/03-selection/190-expanding-radio/demo.html';
-/* 63. Circle then tick */
-{
-UI.push({
-  id: 'circle-draw-check',
-  title: 'Circle then tick',
-  desc: 'The ring redraws itself around the box in green, then the tick is drawn inside it.',
-  html: `<div class="circle-draw-check">${['Read the brief', 'Book the venue', 'Send invites'].map((t) => `<label><input type="checkbox"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="c" cx="12" cy="12" r="10" transform="rotate(-90 12 12)"/><path class="t" d="M7 12.5l3.5 3.5L17 9" stroke="currentColor"/></svg>${t}</label>`).join('')}</div>`,
-  init(r) {},
-});
-
-}
-UI.at(-1).n = 63;
-UI.at(-1).path = '../components/03-selection/200-circle-draw-check/demo.html';
-/* 64. Circle to square check */
-{
-UI.push({
-  id: 'shape-morph-check',
-  title: 'Circle to square check',
-  desc: 'An empty circle turns a quarter and becomes a filled rounded square when checked.',
-  html: `<div class="shape-morph-check">${['One', 'Two', 'Three'].map((t) => `<button role="checkbox" aria-checked="false" aria-label="${t}">${ic('check', 20, 3)}</button>`).join('')}</div>`,
-  init(r) {
-    qa(r, 'button').forEach(
-      (b) =>
-        (b.onclick = () =>
-          b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true')),
-    );
-  },
-});
-
-}
-UI.at(-1).n = 64;
-UI.at(-1).path = '../components/03-selection/210-shape-morph-check/demo.html';
-/* 65. Agree to continue */
+/* 56. Agree to continue */
 {
 UI.push({
   id: 'agree-to-continue',
@@ -3427,9 +3399,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 65;
+UI.at(-1).n = 56;
 UI.at(-1).path = '../components/03-selection/220-agree-to-continue/demo.html';
-/* 66. Select all rows */
+/* 57. Select all rows */
 {
 UI.push({
   id: 'select-all-table',
@@ -3465,9 +3437,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 66;
+UI.at(-1).n = 57;
 UI.at(-1).path = '../components/03-selection/230-select-all-table/demo.html';
-/* 67. People chips */
+/* 58. People chips */
 {
 UI.push({
   id: 'people-chips',
@@ -3497,9 +3469,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 67;
+UI.at(-1).n = 58;
 UI.at(-1).path = '../components/03-selection/240-people-chips/demo.html';
-/* 68. Quiz answers */
+/* 59. Quiz answers */
 {
 UI.push({
   id: 'quiz-answers',
@@ -3539,9 +3511,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 68;
+UI.at(-1).n = 59;
 UI.at(-1).path = '../components/03-selection/250-quiz-answers/demo.html';
-/* 69. Poll vote */
+/* 60. Poll vote */
 {
 UI.push({
   id: 'poll-vote',
@@ -3573,9 +3545,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 69;
+UI.at(-1).n = 60;
 UI.at(-1).path = '../components/03-selection/260-poll-vote/demo.html';
-/* 70. Ranked choice */
+/* 61. Ranked choice */
 {
 UI.push({
   id: 'ranked-choice',
@@ -3618,9 +3590,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 70;
+UI.at(-1).n = 61;
 UI.at(-1).path = '../components/03-selection/270-ranked-choice/demo.html';
-/* 71. Yes, no, maybe */
+/* 62. Yes, no, maybe */
 {
 UI.push({
   id: 'yes-no-maybe',
@@ -3644,67 +3616,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 71;
+UI.at(-1).n = 62;
 UI.at(-1).path = '../components/03-selection/280-yes-no-maybe/demo.html';
-/* 72. Gooey radio */
-{
-UI.push({
-  id: 'gooey-radio',
-  title: 'Gooey radio',
-  desc: 'The selection blob stretches like liquid from one option to the next.',
-  html: `<div class="gooey-radio" role="radiogroup" aria-label="Guests"><div class="bl"><i></i><i></i></div>${[1, 2, 3, 4].map((n, i) => `<button role="radio" aria-checked="${i == 0}">${n}</button>`).join('')}<svg aria-hidden="true"><filter id="gooey-radio-f"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg></div>`,
-  init(r) {
-    const bs = qa(r, 'button'),
-      is = qa(r, '.bl i');
-    const go = (b) => {
-      bs.forEach((x) => {
-        x.setAttribute('aria-checked', x == b);
-        x.tabIndex = x == b ? 0 : -1;
-      });
-      is.forEach((i) => (i.style.left = b.offsetLeft + 'px'));
-    };
-    bs.forEach((b, k) => {
-      b.onclick = () => go(b);
-      b.onkeydown = (e) => {
-        const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
-        if (d) {
-          e.preventDefault();
-          const n = bs[(k + d + 4) % 4];
-          go(n);
-          n.focus();
-        }
-      };
-    });
-    later(30, () => go(bs[0]));
-  },
-});
-
-}
-UI.at(-1).n = 72;
-UI.at(-1).path = '../components/03-selection/290-gooey-radio/demo.html';
-/* 73. Fill from the tap */
-{
-UI.push({
-  id: 'fill-from-click-check',
-  title: 'Fill from the tap',
-  desc: 'Checking a row floods it with colour outwards from the spot you tapped.',
-  html: `<div class="fill-from-click-check">${['Pack charger', 'Print tickets', 'Lock windows'].map((t) => `<button role="checkbox" aria-checked="false"><i aria-hidden="true">${ic('check', 12, 3)}</i>${t}</button>`).join('')}</div>`,
-  init(r) {
-    qa(r, 'button').forEach((b) =>
-      b.addEventListener('click', (e) => {
-        const R = b.getBoundingClientRect();
-        b.style.setProperty('--x', (e.clientX ? e.clientX - R.left : 20) + 'px');
-        b.style.setProperty('--y', (e.clientY ? e.clientY - R.top : R.height / 2) + 'px');
-        b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-      }),
-    );
-  },
-});
-
-}
-UI.at(-1).n = 73;
-UI.at(-1).path = '../components/03-selection/300-fill-from-click-check/demo.html';
-/* 74. Checklist progress */
+/* 63. Checklist progress */
 {
 UI.push({
   id: 'checklist-progress',
@@ -3729,9 +3643,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 74;
+UI.at(-1).n = 63;
 UI.at(-1).path = '../components/03-selection/310-checklist-progress/demo.html';
-/* 75. Weekday picker */
+/* 64. Weekday picker */
 {
 UI.push({
   id: 'weekday-picker',
@@ -3776,9 +3690,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 75;
+UI.at(-1).n = 64;
 UI.at(-1).path = '../components/03-selection/320-weekday-picker/demo.html';
-/* 76. Spinning border pick */
+/* 65. Spinning border pick */
 {
 UI.push({
   id: 'spin-border-card',
@@ -3802,38 +3716,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 76;
+UI.at(-1).n = 65;
 UI.at(-1).path = '../components/03-selection/330-spin-border-card/demo.html';
-/* 77. Emoji check */
-{
-UI.push({
-  id: 'emoji-check',
-  title: 'Emoji check',
-  desc: 'Each item gets its own emoji instead of a tick, popping in with a bounce.',
-  html: `<div class="emoji-check">${[
-    ['Gym', '💪'],
-    ['Read 20 pages', '📚'],
-    ['Drink water', '💧'],
-    ['Sleep by 11', '😴'],
-  ]
-    .map(
-      ([t, e]) =>
-        `<button role="checkbox" aria-checked="false"><i data-e="${e}" aria-hidden="true"></i>${t}</button>`,
-    )
-    .join('')}</div>`,
-  init(r) {
-    qa(r, 'button').forEach(
-      (b) =>
-        (b.onclick = () =>
-          b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true')),
-    );
-  },
-});
-
-}
-UI.at(-1).n = 77;
-UI.at(-1).path = '../components/03-selection/340-emoji-check/demo.html';
-/* 78. Permissions grid */
+/* 66. Permissions grid */
 {
 UI.push({
   id: 'permissions-grid',
@@ -3863,7 +3748,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 78;
+UI.at(-1).n = 66;
 UI.at(-1).path = '../components/03-selection/350-permissions-grid/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
