@@ -198,6 +198,9 @@ button {
   user-select: none;
   -webkit-user-select: none;
 }
+.stage.anchored {
+  align-content: start;
+}
 .stage.tall {
   height: calc(var(--frame-h-tall) + 2 * var(--sp-5));
 }
@@ -894,6 +897,17 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
 // The rows under a design. The first lists Live and each declared state; pressing one holds
 // every lifecycle element on the stage in that state. The second lists the looks a design
 // offers for the chosen state (for example several hover treatments); pressing one applies it.
+// Keep a design's top edge where it started. The frame centres a design when it starts; after
+// that, a design that grows (a menu opening, a list filling) grows downwards, so the control
+// that was just used stays under the pointer instead of the whole design rising to recentre.
+// A design that fills the frame itself (position: absolute) is left alone.
+const anchor = (stage) => {
+  const el = [...stage.children].find((e) => !e.matches('.hint, .states, script, style'));
+  if (!el || getComputedStyle(el).position == 'absolute') return;
+  const pad = parseFloat(getComputedStyle(stage).paddingBottom);
+  stage.style.paddingTop = Math.max(pad, (stage.clientHeight - el.offsetHeight) / 2) + 'px';
+  stage.classList.add('anchored');
+};
 const lifeBar = (bar, stage, states, looks = {}) => {
   bar.innerHTML = `<div class="st">${['live', ...states]
     .map(
@@ -1009,6 +1023,7 @@ UI.push({
   stage.classList.toggle('tall', c.frame === 'tall');
   stage.innerHTML = c.html;
   c.init && c.init(stage);
+  anchor(stage);
   if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }
   stage.dispatchEvent(new Event('seen'));
 }

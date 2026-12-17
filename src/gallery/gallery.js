@@ -32,6 +32,7 @@ const start = (card) => {
   } catch (e) {
     console.error(`${x.title} failed to start`, e);
   }
+  anchor(st);
   st.dispatchEvent(new Event('seen'));
 };
 

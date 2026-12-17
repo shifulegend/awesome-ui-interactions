@@ -125,15 +125,16 @@ const auditPage = async ([w, h], path) => {
         const s = st.getBoundingClientRect(),
           r = el.getBoundingClientRect(),
           cs = getComputedStyle(st),
-          pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight),
-          padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
         return {
           x: r.left - s.left,
           y: r.top - s.top,
           w: r.width,
           h: r.height,
           room: s.width - pad,
-          roomH: s.height - padY,
+          sh: s.height,
+          pb: parseFloat(cs.paddingBottom),
+          abs: getComputedStyle(el).position == 'absolute',
           sx: st.scrollLeft,
           sy: st.scrollTop,
         };
@@ -153,9 +154,11 @@ const auditPage = async ([w, h], path) => {
         room: Math.round(a.room),
       });
     }
-    // The frame clips anything taller than its content box, so a design that grows past it
-    // in any state is cut off. A design that needs more room declares frame: 'tall'.
-    let tallest = a.h,
+    // The frame clips anything outside it, so a design that grows past its padding in any state
+    // is cut off. A design that fills the frame (position: absolute) may use the padding too.
+    // A design that needs more room declares frame: 'tall'.
+    let top = a.y,
+      bottom = a.y + a.h,
       upDown = 0;
     const url = page.url();
     const steps = [];
@@ -204,7 +207,8 @@ const auditPage = async ([w, h], path) => {
       }
       const b = await measure().catch(() => null);
       if (!b) break;
-      tallest = Math.max(tallest, b.h);
+      top = Math.min(top, b.y);
+      bottom = Math.max(bottom, b.y + b.h);
       const dx = Math.abs(b.x - a.x),
         dw = Math.abs(b.w - a.w);
       // A design that grows downwards, like a menu opening, is centred in its frame, so its
@@ -240,14 +244,17 @@ const auditPage = async ([w, h], path) => {
         break;
       }
     }
-    if (tallest > a.roomH + TOL)
+    const edge = a.abs ? 0 : a.pb;
+    if (top < edge - TOL || bottom > a.sh - edge + TOL)
       problem({
         width: w,
         page: path,
         card: id,
-        kind: 'taller-than-stage',
-        h: Math.round(tallest),
-        room: Math.round(a.roomH),
+        kind: 'outside-stage',
+        top: Math.round(top),
+        bottom: Math.round(bottom),
+        stage: Math.round(a.sh),
+        pad: Math.round(edge),
       });
     await page.keyboard.press('Escape').catch(() => {});
   }

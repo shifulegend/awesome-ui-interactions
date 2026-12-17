@@ -37,6 +37,7 @@
   stage.classList.toggle('tall', c.frame === 'tall');
   stage.innerHTML = c.html;
   c.init && c.init(stage);
+  anchor(stage);
   if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }
   stage.dispatchEvent(new Event('seen'));
 }

@@ -47,6 +47,9 @@ button {
   user-select: none;
   -webkit-user-select: none;
 }
+.stage.anchored {
+  align-content: start;
+}
 .stage.tall {
   height: calc(var(--frame-h-tall) + 2 * var(--sp-5));
 }
