@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch · UI micro-interactions</title>
+<style>
+/* The design system. Every design takes its colour, space, shape, type and motion from
+   here, so the whole collection reads as one family. Components must not hard-code these.
+   Names: --c-* colour roles, --sp-* space, --r-* radius, --fs-* type, --e-* elevation,
+   --t-* durations, --ease-* curves, --frame-* the fixed demo frame. */
+:root {
+  color-scheme: light dark;
+
+  /* Colour roles, light and dark */
+  --c-bg: light-dark(#ffffff, #0d1015);
+  --c-panel: light-dark(#f5f5f7, #14181f);
+  --c-raised: light-dark(#ffffff, #1f2530);
+  --c-fill: light-dark(#eeeef2, #272d38);
+  --c-fill-2: light-dark(#dcdce4, #363d4a);
+  --c-line: light-dark(#e3e3ea, #2a303b);
+  --c-text: light-dark(#121419, #f0f1f4);
+  --c-text-2: light-dark(#5d6170, #9ba1ad);
+  --c-text-3: light-dark(#9a9eaa, #646b78);
+  --c-inverse: light-dark(#1b1a20, #f2f2f5);
+  --c-on-inverse: light-dark(#ffffff, #131218);
+  --c-accent: light-dark(#0b5cff, #4d8bff);
+  --c-accent-soft: light-dark(#e6efff, #16264a);
+  --c-on-accent: #ffffff;
+  --c-positive: light-dark(#00a05a, #2fc57f);
+  --c-positive-soft: light-dark(#e3f6ec, #12301f);
+  --c-warning: light-dark(#f0a500, #ffc23d);
+  --c-warning-soft: light-dark(#fff4d9, #3a2e0f);
+  --c-danger: light-dark(#e3261f, #ff5a52);
+  --c-danger-soft: light-dark(#fde8e7, #3f1716);
+  --c-on-status: #ffffff;
+  --c-scrim: rgb(10 12 16 / 0.45);
+  --c-focus: var(--c-accent);
+
+  /* Space on a 4px scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+
+  /* Corner radius */
+  --r-xs: 4px;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 22px;
+  --r-full: 999px;
+
+  /* Type */
+  --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-1: 11px;
+  --fs-2: 12px;
+  --fs-3: 13px;
+  --fs-4: 14px;
+  --fs-5: 16px;
+  --fs-6: 20px;
+  --fs-7: 28px;
+
+  /* Elevation */
+  --e-1: 0 1px 2px rgb(0 0 0 / 0.1), 0 4px 12px rgb(0 0 0 / 0.06);
+  --e-2: 0 2px 6px rgb(0 0 0 / 0.12), 0 16px 40px rgb(0 0 0 / 0.14);
+  --e-3: 0 8px 20px rgb(0 0 0 / 0.16), 0 32px 72px rgb(0 0 0 / 0.2);
+
+  /* Motion. Durations by the size of the change; curves by its character. */
+  --t-1: 90ms; /* instant feedback: press, colour */
+  --t-2: 160ms; /* small: hover, focus */
+  --t-3: 240ms; /* move: slide, resize */
+  --t-4: 380ms; /* enter and leave */
+  --t-5: 600ms; /* celebrate, settle */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.45, 0, 0.9, 0.4);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A damped spring: overshoots a little and settles, like a real object */
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.8, 0.45, 0.85);
+
+  /* The demo frame every design is built to fit */
+  --frame-w: 288px;
+  --frame-h: 220px;
+
+  /* Older names, kept so every design shares the same roles. New work uses the names above. */
+  --bg: var(--c-bg);
+  --ink: var(--c-text);
+  --mute: var(--c-text-2);
+  --line: var(--c-line);
+  --card: var(--c-panel);
+  --s1: var(--c-raised);
+  --s2: var(--c-fill);
+  --s3: var(--c-fill-2);
+  --pri: var(--c-inverse);
+  --onpri: var(--c-on-inverse);
+  --red: var(--c-danger);
+  --blue: var(--c-accent);
+  --amber: var(--c-warning);
+  --green: var(--c-positive);
+  --sh: var(--e-1);
+  --shl: var(--e-2);
+  --spring: var(--ease-spring);
+  --out: var(--ease-out);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.18 6%,
+      0.62 15%,
+      0.96 24%,
+      1.1 31%,
+      1.13 36%,
+      1.09 44%,
+      1.02 53%,
+      0.98 62%,
+      0.995 78%,
+      1
+    );
+    --ease-bounce: linear(
+      0,
+      0.25 5%,
+      0.9 13%,
+      1.22 21%,
+      1.24 25%,
+      1.1 33%,
+      0.96 41%,
+      0.94 47%,
+      1.01 61%,
+      1.005 74%,
+      1
+    );
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Shared by every component (after tokens.css): base element styles, the demo stage,
+   small utility classes and the reduced-motion rule. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Figtree,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.stage {
+  /* A fixed frame: the same size at every screen width. Nothing inside can scroll it,
+     resize it or reach outside it, so a design can never move the page. */
+  position: relative;
+  height: calc(var(--frame-h) + 2 * var(--sp-5));
+  display: grid;
+  grid-template-columns: var(--frame-w);
+  place-content: center;
+  place-items: center;
+  padding: var(--sp-5) var(--sp-4);
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-line);
+  overflow: clip;
+  contain: layout paint;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage > * {
+  max-width: var(--frame-w);
+}
+.stage input,
+.stage textarea,
+.stage [contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+  pointer-events: none;
+}
+.hint.l {
+  left: 14px;
+  right: auto;
+  text-align: left;
+}
+.btn {
+  border: 0;
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  background: var(--pri);
+  color: var(--onpri);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn.g {
+  background: var(--s2);
+  color: var(--ink);
+}
+.ib {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pieces used by more than one component */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.fld {
+  position: relative;
+  width: min(260px, 100%);
+}
+.rng {
+  position: relative;
+  width: min(250px, 100%);
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
+}
+.rng .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s3);
+}
+.rng .fi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--blue);
+  border-radius: 3px;
+}
+.rng .kn {
+  position: absolute;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0/0.3);
+  transition: scale 0.2s var(--spring);
+}
+.rng .kn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.rng .kn.ac {
+  scale: 1.2;
+}
+.rgv {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.rgv small {
+  font-size: 14px;
+  color: var(--mute);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.cw {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.cw .ms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.bu {
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.bu.me {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+}
+.bu.ai {
+  align-self: flex-start;
+  background: var(--s2);
+  border-bottom-left-radius: 5px;
+}
+.gh {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: 0;
+}
+
+/* State and look chips under a design. Both rows have a fixed height. */
+.states {
+  border-bottom: 1px solid var(--c-line);
+  background: var(--c-bg);
+}
+.states .st,
+.states .lk {
+  display: flex;
+  gap: var(--sp-1);
+  height: 38px;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.states .lk {
+  height: 34px;
+  padding-top: 0;
+  border-top: 1px dashed var(--c-line);
+}
+.states .lk span {
+  flex: none;
+  color: var(--c-text-3);
+  font-size: var(--fs-2);
+  margin-right: var(--sp-1);
+}
+.states ::-webkit-scrollbar {
+  display: none;
+}
+.states button {
+  flex: none;
+  height: 26px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text-2);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  text-transform: capitalize;
+  transition:
+    background var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
+}
+.states .lk button {
+  height: 24px;
+  font-weight: 500;
+  text-transform: none;
+}
+.states button[aria-pressed='true'] {
+  background: var(--c-inverse);
+  border-color: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+
+/* Layout of a single component's demo page. */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.demo {
+  width: min(420px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.demo .stage {
+  height: 300px;
+}
+.demo header {
+  padding: 14px 18px 18px;
+}
+.demo h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.demo p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.demo nav {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.demo nav a {
+  color: var(--blue);
+}
+
+</style>
+<style>
+/* Switch */
+/* Switch: one element through its whole lifecycle. The value is aria-checked; the state is
+   data-state, set by life(); each state's look is data-<state> on .s. The on looks restyle
+   the track and knob for both sides, so they show when it is off as well. */
+.switch {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+}
+.switch .row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font: 500 var(--fs-4) / 1 var(--font);
+  color: var(--c-text);
+}
+.switch .lbl {
+  width: 110px;
+  text-align: right;
+}
+.switch .note {
+  height: 18px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+}
+.switch .s {
+  --on: var(--c-positive);
+  --off: var(--c-fill-2);
+  --k: 0;
+  --w: 64px;
+  --h: 36px;
+  --p: 4px;
+  --d: calc(var(--h) - 2 * var(--p));
+  --run: calc(var(--k) * (var(--w) - var(--h)));
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-offset var(--t-2) var(--ease-out);
+}
+.switch .s[aria-checked='true'] {
+  --k: 1;
+}
+.switch .tr {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--off);
+  overflow: hidden;
+  transition:
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.switch .s[aria-checked='true'] .tr {
+  background: var(--on);
+}
+.switch .kn {
+  position: absolute;
+  top: var(--p);
+  left: var(--p);
+  width: var(--d);
+  height: var(--d);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text-3);
+  box-shadow: var(--e-1);
+  display: grid;
+  place-items: center;
+  translate: var(--run) 0;
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    width var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-4) var(--ease-spring),
+    background-color var(--t-3) var(--ease-out),
+    color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+/* Decorations, each shown by its look */
+.switch .ki,
+.switch .fc,
+.switch .sp,
+.switch .fill,
+.switch .st,
+.switch .w1,
+.switch .w0 {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-4) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring);
+}
+.switch .ki {
+  display: grid;
+  place-items: center;
+}
+.switch .ki svg {
+  transition: rotate var(--t-4) var(--ease-spring);
+}
+
+/* ---------- on: how the switch looks and changes ---------- */
+/* squash: the knob stretches into an oval mid-slide */
+.switch .s[data-on='squash'] .kn {
+  animation: switch-sq0 var(--t-4) var(--ease-out);
+}
+.switch .s[data-on='squash'][aria-checked='true'] .kn {
+  animation-name: switch-sq1;
+}
+@keyframes switch-sq0 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+@keyframes switch-sq1 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+/* icon: a cross on the knob draws off and a tick draws on */
+.switch .s[data-on='icon'] .ki,
+.switch .s[data-on='day'] .ki,
+.switch .s[data-on='plane'] .ki,
+.switch .s[data-on='lock'] .ki,
+.switch .s[data-on='bell'] .ki,
+.switch .s[data-on='wifi'] .ki,
+.switch .s[data-on='eye'] .ki,
+.switch .s[data-on='mic'] .ki,
+.switch .s[data-on='camera'] .ki,
+.switch .s[data-on='power'] .ki {
+  opacity: 1;
+}
+.switch .s[data-on='icon'][aria-checked='true'] .kn {
+  color: var(--on);
+}
+/* day: a sun on a sky turns into a moon on a night with stars */
+.switch .s[data-on='day'] {
+  --off: var(--c-accent-soft);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='day'] .kn {
+  background: var(--c-warning);
+  color: var(--c-on-status);
+  rotate: calc(var(--k) * 360deg);
+}
+.switch .s[data-on='day'][aria-checked='true'] .kn {
+  background: var(--c-on-inverse);
+  color: var(--c-warning);
+}
+.switch .s[data-on='day'] .st {
+  inset: 0;
+  opacity: 1;
+}
+.switch .st i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-on-inverse);
+  scale: 0;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.switch .st i:nth-child(1) {
+  left: 10px;
+  top: 9px;
+}
+.switch .st i:nth-child(2) {
+  left: 20px;
+  top: 21px;
+  transition-delay: 60ms;
+}
+.switch .st i:nth-child(3) {
+  left: 28px;
+  top: 11px;
+  transition-delay: 120ms;
+}
+.switch .s[data-on='day'][aria-checked='true'] .st i {
+  scale: 1;
+}
+/* words: the track spells ON or OFF on the side the knob leaves empty */
+.switch .w1,
+.switch .w0 {
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 var(--fs-1) / 1 var(--font);
+  letter-spacing: 0.04em;
+}
+.switch .w1 {
+  left: 10px;
+  color: var(--c-on-status);
+}
+.switch .w0 {
+  right: 8px;
+  color: var(--c-text-2);
+}
+.switch .s[data-on='words'] .w0,
+.switch .s[data-on='words'][aria-checked='true'] .w1 {
+  opacity: 1;
+}
+.switch .s[data-on='words'][aria-checked='true'] .w0 {
+  opacity: 0;
+  translate: 8px -50%;
+}
+.switch .s[data-on='words']:not([aria-checked='true']) .w1 {
+  translate: -8px -50%;
+}
+/* goo: the knob pulls out like a drop of liquid, then gathers itself back */
+.switch .s[data-on='goo'] .kn {
+  animation: switch-goo0 var(--t-5) var(--ease-out);
+}
+.switch .s[data-on='goo'][aria-checked='true'] .kn {
+  animation-name: switch-goo1;
+}
+@keyframes switch-goo1 {
+  0% {
+    translate: 0 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: var(--r-full) 40% 40% var(--r-full);
+  }
+  70% {
+    translate: calc(var(--w) - var(--h) - 4px) 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+@keyframes switch-goo0 {
+  0% {
+    translate: calc(var(--w) - var(--h)) 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: 40% var(--r-full) var(--r-full) 40%;
+  }
+  70% {
+    translate: 0 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+/* soft: a pressed-in track, a raised knob and a small light that glows when on */
+.switch .s[data-on='soft'] {
+  --off: var(--c-fill);
+  --on: var(--c-fill);
+}
+.switch .s[data-on='soft'] .tr {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.18),
+    inset 0 -1px 1px rgb(255 255 255 / 0.5);
+}
+.switch .s[data-on='soft'] .kn {
+  box-shadow: var(--e-2);
+}
+.switch .s[data-on='soft'] .kn::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--c-fill-2);
+  transition:
+    background-color var(--t-3),
+    box-shadow var(--t-3);
+}
+.switch .s[data-on='soft'][aria-checked='true'] .kn::after {
+  background: var(--c-positive);
+  box-shadow: 0 0 8px var(--c-positive);
+}
+/* mood: the knob frowns when off and smiles when on */
+.switch .s[data-on='mood'] .fc {
+  inset: 0;
+  opacity: 1;
+}
+.switch .fc i {
+  position: absolute;
+  top: 9px;
+  width: 3px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+.switch .fc i:first-child {
+  left: 8px;
+}
+.switch .fc i:nth-child(2) {
+  right: 8px;
+}
+.switch .fc u {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 12px;
+  height: 6px;
+  translate: -50% 0;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  transition:
+    border-radius var(--t-3) var(--ease-spring),
+    top var(--t-3) var(--ease-spring);
+}
+.switch .s[data-on='mood'] .kn {
+  color: var(--c-text-2);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  color: var(--c-text);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .fc u {
+  top: 13px;
+  border: 2px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+/* coin: the knob flips over as it rolls, from a grey face to a gold one */
+.switch .s[data-on='coin'] .kn {
+  background: var(--c-fill-2);
+  box-shadow: inset 0 0 0 3px var(--c-text-3);
+  rotate: y calc(var(--k) * 360deg);
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    rotate var(--t-5) var(--ease-out),
+    background-color 0s var(--t-2),
+    box-shadow 0s var(--t-2);
+}
+.switch .s[data-on='coin'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  box-shadow: inset 0 0 0 3px var(--c-warning-soft);
+}
+.switch .s[data-on='coin'] {
+  --on: var(--c-warning-soft);
+}
+/* liquid: switching on floods the track from below with a rolling wave */
+.switch .fill {
+  inset: 0;
+  top: 100%;
+  background: var(--on);
+  transition: top var(--t-5) var(--ease-out);
+}
+.switch .fill::before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: -6px;
+  width: 200%;
+  height: 12px;
+  background: radial-gradient(10px 7px at 10px 0, transparent 70%, var(--on) 72%) 0 0 / 20px 100%;
+  animation: switch-wave 1.2s linear infinite;
+}
+@keyframes switch-wave {
+  to {
+    translate: 20px 0;
+  }
+}
+.switch .s[data-on='liquid'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='liquid'] .fill {
+  opacity: 1;
+}
+.switch .s[data-on='liquid'] .tr,
+.switch .s[data-on='liquid'][aria-checked='true'] .tr {
+  background: var(--off);
+}
+.switch .s[data-on='liquid'][aria-checked='true'] .fill {
+  top: 0;
+}
+/* plane: the knob carries a plane that turns to face the way it flies */
+.switch .s[data-on='plane'] {
+  --on: var(--c-warning);
+}
+.switch .s[data-on='plane'] .ki svg {
+  rotate: -90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .ki svg {
+  rotate: 90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .kn {
+  color: var(--c-warning);
+}
+/* lock, bell, eye, mic and camera: the knob swaps its icon, drawing the new one on */
+.switch .s[data-on='lock'] {
+  --on: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .kn {
+  color: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .ki svg {
+  animation: switch-clunk var(--t-4) var(--ease-spring);
+}
+@keyframes switch-clunk {
+  40% {
+    translate: 0 2px;
+    scale: 1.1 0.9;
+  }
+}
+.switch .s[data-on='bell'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .ki svg {
+  transform-origin: 50% 15%;
+  animation: switch-ring 0.7s var(--ease-out) 0.15s;
+}
+@keyframes switch-ring {
+  15%,
+  45%,
+  75% {
+    rotate: 18deg;
+  }
+  30%,
+  60%,
+  90% {
+    rotate: -14deg;
+  }
+}
+.switch .s[data-on='eye'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='eye'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='mic'] {
+  --off: var(--c-danger-soft);
+}
+.switch .s[data-on='mic'] .kn {
+  color: var(--c-danger);
+}
+.switch .s[data-on='mic'][aria-checked='true'] .kn {
+  color: var(--c-positive);
+}
+.switch .s[data-on='camera'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='camera'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+/* wifi: the signal arcs light one by one from the dot outwards */
+.switch .s[data-on='wifi'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='wifi'] .ki path {
+  opacity: 0.3;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path {
+  opacity: 1;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(3) {
+  transition-delay: 120ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(2) {
+  transition-delay: 240ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(1) {
+  transition-delay: 360ms;
+}
+/* power: the knob lights up with a halo when on */
+.switch .s[data-on='power'][aria-checked='true'] .kn {
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  box-shadow:
+    0 0 0 4px var(--c-positive-soft),
+    0 0 16px var(--c-positive);
+}
+/* neon: a dark track whose knob and edge glow in the accent colour */
+.switch .s[data-on='neon'] {
+  --off: var(--c-inverse);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='neon'] .kn {
+  background: var(--c-text-2);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .kn {
+  background: var(--c-accent);
+  box-shadow:
+    0 0 10px var(--c-accent),
+    0 0 22px var(--c-accent);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .tr {
+  box-shadow: inset 0 0 0 1.5px var(--c-accent);
+}
+/* stripes: when on, the track runs with moving stripes */
+.switch .s[data-on='stripes'][aria-checked='true'] .tr {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgb(255 255 255 / 0.22) 6px 12px) 0 0 /
+      17px 17px,
+    var(--on);
+  animation: switch-march 0.8s linear infinite;
+}
+@keyframes switch-march {
+  to {
+    background-position: 17px 0;
+  }
+}
+
+/* ---------- hover ---------- */
+.switch .s[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--on) 22%, transparent);
+}
+.switch .s[data-state='hover'][data-hover='grow'] .kn {
+  scale: 1.12;
+}
+.switch .s[data-state='hover'][data-hover='tint'] .tr {
+  background: color-mix(in srgb, var(--on) 35%, var(--off));
+}
+.switch .s[data-state='hover'][data-hover='tint'][aria-checked='true'] .tr {
+  background: color-mix(in srgb, var(--on) 80%, var(--c-text));
+}
+.switch .s[data-state='hover'][data-hover='peek'] .kn {
+  translate: calc(var(--run) + 6px - var(--k) * 12px) 0;
+}
+.switch .s[data-state='hover'][data-hover='ring'] {
+  outline: 2px solid var(--c-line);
+  outline-offset: 3px;
+}
+
+/* ---------- focus ---------- */
+.switch .s[data-state='focus'] {
+  outline: none;
+}
+.switch .s[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.switch .s[data-state='focus'][data-focus='halo'] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 35%, transparent);
+}
+
+/* ---------- press ---------- */
+.switch .s[data-state='press'][data-press='squash'] .kn {
+  width: calc(var(--d) + 8px);
+  translate: calc(var(--run) - var(--k) * 8px) 0;
+}
+.switch .s[data-state='press'][data-press='sink'] {
+  scale: 0.92;
+}
+.switch .s[data-state='press'][data-press='stretch'] .kn {
+  scale: 1.18 0.84;
+}
+
+/* ---------- loading ---------- */
+.switch .sp {
+  inset: 5px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--c-accent);
+}
+.switch .s[data-state='loading'] {
+  cursor: progress;
+}
+.switch .s[data-state='loading'][data-loading='spinner'] .sp,
+.switch .s[data-state='loading'][data-loading='half'] .sp {
+  opacity: 1;
+  animation: switch-spin 0.7s linear infinite;
+}
+.switch .s[data-state='loading'] .ki,
+.switch .s[data-state='loading'] .fc {
+  opacity: 0;
+}
+@keyframes switch-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.switch .s[data-state='loading'][data-loading='half'] .kn {
+  translate: calc((var(--w) - var(--h)) / 2) 0;
+}
+.switch .s[data-state='loading'][data-loading='pulse'] .tr {
+  animation: switch-pulse 0.9s var(--ease-in-out) infinite alternate;
+}
+@keyframes switch-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- error ---------- */
+.switch .s[data-state='error'] .tr {
+  box-shadow: inset 0 0 0 2px var(--c-danger);
+}
+.switch .s[data-state='error'][data-error='shake'] {
+  animation: switch-shake 0.4s var(--ease-out);
+}
+@keyframes switch-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.switch .s[data-state='error'][data-error='snap'] .kn {
+  animation: switch-snap var(--t-5) var(--ease-spring);
+  background: var(--c-danger);
+}
+@keyframes switch-snap {
+  35% {
+    translate: calc(var(--run) + (1 - 2 * var(--k)) * 20px) 0;
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.switch .s[data-state='disabled'] {
+  opacity: 0.4;
+  filter: saturate(0.2);
+  cursor: not-allowed;
+}
+.switch .s[data-state='enter'] {
+  animation: switch-in var(--t-4) var(--ease-spring);
+}
+@keyframes switch-in {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+.switch .s[data-state='leave'] {
+  scale: 0.5;
+  opacity: 0;
+}
+
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="stage"></div>
+  <div class="states" role="group" aria-label="Show a state" hidden></div>
+  <header>
+    <h1>Switch</h1>
+    <p>One on and off switch through its whole life. Pick a state above it, then try each look; the on looks restyle the whole switch.</p>
+    <nav><a href="../../../categories/toggles.html#i26">See the rest of this category</a></nav>
+  </header>
+</main>
+<script>
+/* The icon set: drawn for this collection on a 24px grid with a 3px safe margin,
+   round caps and joins, 2.5px corner radius, and no fills, so it matches the type.
+   Every path is written so it can be drawn on and off (see icSwap in core.js). */
+const P = {
+  // Arrows and chevrons
+  arR: '<path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/>',
+  arL: '<path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/>',
+  arU: '<path d="M12 19.5v-15"/><path d="m6 10.5 6-6 6 6"/>',
+  arD: '<path d="M12 4.5v15"/><path d="m6 13.5 6 6 6-6"/>',
+  up: '<path d="M12 20V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/>',
+  chR: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+  chL: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+  chU: '<path d="m5.5 14.5 6.5-6.5 6.5 6.5"/>',
+  chD: '<path d="m5.5 9.5 6.5 6.5 6.5-6.5"/>',
+  ext: '<path d="M10 5H7.5A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M14 4.5h5.5V10"/><path d="m19 5-7.5 7.5"/>',
+  refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.1"/><path d="M19.5 4v4.8h-4.8"/>',
+  undo: '<path d="M8.5 6 4.5 10l4 4"/><path d="M4.5 10H15a4.5 4.5 0 0 1 0 9h-3"/>',
+  redo: '<path d="m15.5 6 4 4-4 4"/><path d="M19.5 10H9a4.5 4.5 0 0 0 0 9h3"/>',
+  // Marks
+  check: '<path d="m4.5 12.5 4.8 4.8L19.5 7"/>',
+  x: '<path d="m6 6 12 12"/><path d="M18 6 6 18"/>',
+  plus: '<path d="M12 4.5v15"/><path d="M4.5 12h15"/>',
+  minus: '<path d="M4.5 12h15"/>',
+  dots: '<path d="M5.5 12h.01"/><path d="M12 12h.01"/><path d="M18.5 12h.01"/>',
+  dotsV: '<path d="M12 5.5v.01"/><path d="M12 12v.01"/><path d="M12 18.5v.01"/>',
+  menu: '<path d="M4.5 7h15"/><path d="M4.5 12h15"/><path d="M4.5 17h15"/>',
+  grip: '<path d="M9 6h.01"/><path d="M15 6h.01"/><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M9 18h.01"/><path d="M15 18h.01"/>',
+  filter: '<path d="M4.5 6.5h15"/><path d="M7.5 12h9"/><path d="M10.5 17.5h3"/>',
+  sort: '<path d="M7.5 4.5v15"/><path d="m4.5 16.5 3 3 3-3"/><path d="M16.5 19.5v-15"/><path d="m13.5 7.5 3-3 3 3"/>',
+  // Status
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.75v.01"/>',
+  warn: '<path d="M10.3 4.6a2 2 0 0 1 3.4 0l7.1 12.4a2 2 0 0 1-1.7 3H4.9a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4"/><path d="M12 16.75v.01"/>',
+  alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><path d="M12 16.25v.01"/>',
+  okc: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/>',
+  xc: '<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/>',
+  sparkle:
+    '<path d="M12 3.5c.7 4.6 2.6 6.6 7.5 8.5-4.9 1.9-6.8 3.9-7.5 8.5-.7-4.6-2.6-6.6-7.5-8.5 4.9-1.9 6.8-3.9 7.5-8.5z"/>',
+  bolt: '<path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/>',
+  // Objects
+  search: '<circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.5 15.5 4 4"/>',
+  bin: '<path d="M4.5 7h15"/><path d="M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 11a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9L17.5 7"/><path d="M10.25 11v5"/><path d="M13.75 11v5"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5A1.5 1.5 0 0 0 14 4.5H6.5a2 2 0 0 0-2 2V14a1.5 1.5 0 0 0 1 1.5"/>',
+  edit: '<path d="M14.5 5.5 18.5 9.5"/><path d="M5 19l.8-3.8L16.2 4.8a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L8.8 18.2z"/>',
+  bell: '<path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 1.5H5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+  bellOff:
+    '<path d="M8.6 6.4A5.5 5.5 0 0 1 17.5 11v4"/><path d="M6.5 10.5v6L5 18h12"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/><path d="m4 4 16 16"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff:
+    '<path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.6 3.4"/><path d="M6.6 7.3C4 9.1 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m4 4 16 16"/>',
+  send: '<path d="M20 4 10.5 13.5"/><path d="M20 4l-5.8 16-3.7-6.5L4 9.8z"/>',
+  pin: '<path d="M9 4h6l-1 5.5 3.5 3.5h-11L10 9.5z"/><path d="M12 13v7"/>',
+  mapPin:
+    '<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.25"/>',
+  star: '<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4L12 16.3l-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>',
+  heart:
+    '<path d="M12 19.5S4 14.8 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2c0 5.6-8 10.3-8 10.3z"/>',
+  thumb:
+    '<path d="M7.5 11v8.5H5a1 1 0 0 1-1-1V12a1 1 0 0 1 1-1z"/><path d="M7.5 11 11 4.5a2 2 0 0 1 3 2.2l-.8 3.8h4.9a2 2 0 0 1 2 2.4l-1.3 5.6a2 2 0 0 1-2 1.5H7.5"/>',
+  bookmark: '<path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-4-6 4v-14a1 1 0 0 1 1-1z"/>',
+  book: '<path d="M4.5 5.5c2.5-1 5-1 7.5.5v14c-2.5-1.5-5-1.5-7.5-.5z"/><path d="M19.5 5.5c-2.5-1-5-1-7.5.5v14c2.5-1.5 5-1.5 7.5-.5z"/>',
+  file: '<path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/>',
+  folder:
+    '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+  clip: '<path d="m19.5 11.5-7.4 7.4a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.6 1.6 0 0 1-2.2-2.2l7.2-7.2"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  chat: '<path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5v-9A1.5 1.5 0 0 1 5.5 5z"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+  user: '<circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+  users:
+    '<circle cx="9" cy="9" r="3.25"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.9a3.25 3.25 0 0 1 0 6.2"/><path d="M17.5 14a6 6 0 0 1 3.5 5.5"/>',
+  spk: '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/>',
+  vol: '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute: '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/>',
+  mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v2.5"/>',
+  play: '<path d="M7.5 5.3v13.4a.8.8 0 0 0 1.2.7l10.7-6.7a.8.8 0 0 0 0-1.4L8.7 4.6a.8.8 0 0 0-1.2.7z"/>',
+  pause: '<path d="M8.5 5v14"/><path d="M15.5 5v14"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2.5"/>',
+  img: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.75"/><path d="m20.5 15.5-4.5-4.5-8.5 8.5"/>',
+  camera:
+    '<path d="M4.5 8h2.8l1.5-2.5h6.4L16.7 8h2.8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.25"/>',
+  cloud: '<path d="M7.5 18.5a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.6 1.4 3.8 3.8 0 0 1-.7 7.6z"/>',
+  upload:
+    '<path d="M12 15V4.5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M4.5 15v3.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V15"/>',
+  download:
+    '<path d="M12 4.5V15"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15v3.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V15"/>',
+  share:
+    '<circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.7 10.8 6.6-3.6"/><path d="m8.7 13.2 6.6 3.6"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  unlock:
+    '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/>',
+  key: '<circle cx="8" cy="15" r="3.75"/><path d="m10.7 12.3 8.3-8.3"/><path d="m16 7 2.5 2.5"/>',
+  calendar:
+    '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16"/><path d="M8.5 3.5v4"/><path d="M15.5 3.5v4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  tag: '<path d="M4 5v5.6a1.5 1.5 0 0 0 .4 1l7.6 7.6a1.5 1.5 0 0 0 2.1 0l5.1-5.1a1.5 1.5 0 0 0 0-2.1L11.6 4.4a1.5 1.5 0 0 0-1-.4H5a1 1 0 0 0-1 1z"/><path d="M8.25 8.25h.01"/>',
+  flag: '<path d="M5.5 20.5V4.5"/><path d="M5.5 5c4-2 7 2 11 0v8.5c-4 2-7-2-11 0"/>',
+  globe:
+    '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/>',
+  cart: '<path d="M3.5 4.5h2l2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.4-1.1l1.6-6.1H6.4"/><circle cx="9.5" cy="19.75" r="1"/><circle cx="17" cy="19.75" r="1"/>',
+  code: '<path d="m8.5 7-5 5 5 5"/><path d="m15.5 7 5 5-5 5"/><path d="m13.5 4.5-3 15"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  list: '<path d="M9 7h11"/><path d="M9 12h11"/><path d="M9 17h11"/><path d="M4.5 7h.01"/><path d="M4.5 12h.01"/><path d="M4.5 17h.01"/>',
+  layers:
+    '<path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>',
+  moon: '<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>',
+  sun: '<circle cx="12" cy="12" r="3.75"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/>',
+  smile:
+    '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0"/><path d="M9 9.75v.01"/><path d="M15 9.75v.01"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/>',
+  logout:
+    '<path d="M14.5 4.5h3a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-3"/><path d="M10 8 6 12l4 4"/><path d="M6 12h9"/>',
+  phone:
+    '<path d="M5.5 4h3l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4z"/>',
+  wifi: '<path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.5 12.7a7.7 7.7 0 0 1 11 0"/><path d="M9.5 15.8a3.5 3.5 0 0 1 5 0"/><path d="M12 19h.01"/>',
+  micOff:
+    '<path d="M15 10.5V6.5a3 3 0 0 0-5.6-1.5"/><path d="M9 9v2a3 3 0 0 0 4.6 2.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.6 5"/><path d="M18.4 13a6.5 6.5 0 0 0 .1-1.5"/><path d="M12 18v2.5"/><path d="m4 4 16 16"/>',
+  cameraOff:
+    '<path d="M9 5.5h6l1.5 2.5h2a1.5 1.5 0 0 1 1.5 1.5v7.5"/><path d="M17.5 19.5h-12A1.5 1.5 0 0 1 4 18V9.5A1.5 1.5 0 0 1 5.5 8"/><path d="M10 10.8a3.5 3.5 0 0 0 4.4 5"/><path d="m4 4 16 16"/>',
+  plane:
+    '<path d="M12 3.5c.9 0 1.5 1.2 1.5 2.5v4l6.5 4v1.8l-6.5-1.8V18l2 1.5v1L12 19.5l-3.5 1v-1l2-1.5v-4l-6.5 1.8V14l6.5-4V6c0-1.3.6-2.5 1.5-2.5z"/>',
+  power: '<path d="M12 3.5v8"/><path d="M7.2 6.8a7 7 0 1 0 9.6 0"/>',
+  bulb: '<path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1.2-1 2v1h-5v-1c0-.8-.4-1.5-1-2z"/>',
+};
+const ICONS = Object.keys(P);
+
+/* Small helpers shared by every component. UI collects the components in the order they load. */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const UI = [];
+const q = (r, s) => r.querySelector(s),
+  qa = (r, s) => [...r.querySelectorAll(s)];
+const later = (ms, f) => setTimeout(f, ms);
+const replay = (el, c) => {
+  el.classList.remove(c);
+  void el.offsetWidth;
+  el.classList.add(c);
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// Icons come from src/icons.js (the P map). w is the stroke width; 1.75 suits most sizes.
+const ic = (k, s = 20, w = 1.75) =>
+  `<svg class="ic" data-ic="${k}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+// Swap an icon for another: the old strokes draw off, the new ones draw on.
+const icSwap = (svg, k) => {
+  if (!svg || svg.dataset.ic == k) return;
+  svg.dataset.ic = k;
+  if (RM) return void (svg.innerHTML = P[k]);
+  const old = [...svg.children];
+  old.forEach((p) => p.setAttribute('pathLength', 1));
+  old.forEach((p) =>
+    p.animate(
+      { strokeDashoffset: [0, 1], opacity: [1, 0] },
+      { duration: 140, easing: 'ease-in', fill: 'forwards' },
+    ),
+  );
+  later(130, () => {
+    svg.innerHTML = P[k];
+    [...svg.children].forEach((p, i) => {
+      p.setAttribute('pathLength', 1);
+      p.style.strokeDasharray = 1;
+      p.animate(
+        { strokeDashoffset: [1, 0] },
+        { duration: 260, delay: i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' },
+      );
+    });
+  });
+};
+const drag = (el, { down, move, up }) => {
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    let o = down && down(e);
+    if (o === false) return;
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    const mv = (ev) => move && move(ev),
+      u = (ev) => {
+        el.removeEventListener('pointermove', mv);
+        el.removeEventListener('pointerup', u);
+        el.removeEventListener('pointercancel', u);
+        up && up(ev);
+      };
+    el.addEventListener('pointermove', mv);
+    el.addEventListener('pointerup', u);
+    el.addEventListener('pointercancel', u);
+  });
+};
+const outside = (root, f) =>
+  document.addEventListener('pointerdown', (e) => {
+    if (!root.contains(e.target)) f();
+  });
+const slider = (w, { min = 0, max = 100, val = 50, step = 1, on, kn }) => {
+  const k = kn || q(w, '.kn');
+  let v = val;
+  const o = () => w.getBoundingClientRect();
+  const set = (nv, src) => {
+    nv = clamp(Math.round(nv / step) * step, min, max);
+    const ch = nv != v;
+    v = nv;
+    on(v, ch, src);
+  };
+  drag(w, {
+    down: (e) => {
+      k.classList.add('ac');
+      w.classList.add('dr');
+      const b = o();
+      set(min + ((e.clientX - b.left) / b.width) * (max - min), 'p');
+    },
+    move: (e) => {
+      const b = o();
+      set(min + ((e.clientX - b.left) / b.width) * (max - min), 'p');
+    },
+    up: () => {
+      k.classList.remove('ac');
+      w.classList.remove('dr');
+    },
+  });
+  k.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d) {
+      e.preventDefault();
+      set(v + d * step, 'k');
+    }
+    if (e.key == 'Home') {
+      e.preventDefault();
+      set(min, 'k');
+    }
+    if (e.key == 'End') {
+      e.preventDefault();
+      set(max, 'k');
+    }
+  });
+  set(val, 'i');
+  return {
+    get v() {
+      return v;
+    },
+    set,
+  };
+};
+const escH = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+
+// Scroll a list so an item is visible, moving only that list (never the stage or the page).
+const keepInView = (list, item) => {
+  if (!list || !item) return;
+  const l = list.getBoundingClientRect(),
+    r = item.getBoundingClientRect();
+  if (r.top < l.top) list.scrollTop -= l.top - r.top;
+  else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom;
+};
+
+/* The lifecycle. Every element moves through the same states:
+     idle, hover, focus, press              set by real pointer and keyboard use
+     loading, success, error, disabled      set by the design with set()
+     enter, leave                            played with enter() and leave()
+   The current one is written to data-state, so CSS styles each state once.
+   Held states (loading, success, error, disabled) outrank the passing ones.
+   force() lets the gallery's state chips show any state on demand. */
+const STATES = [
+  'idle',
+  'hover',
+  'focus',
+  'press',
+  'loading',
+  'success',
+  'error',
+  'disabled',
+  'enter',
+  'leave',
+];
+const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => {
+  let held = null,
+    passing = 'idle',
+    forced = null,
+    t;
+  const write = () => {
+    const s = forced || held || passing;
+    if (el.dataset.state == s) return;
+    const from = el.dataset.state || 'idle';
+    el.dataset.state = s;
+    el.toggleAttribute('aria-busy', s == 'loading');
+    if (el.matches('button, input, select, textarea')) el.disabled = s == 'disabled';
+    else el.toggleAttribute('aria-disabled', s == 'disabled');
+    onState && onState(s, from);
+  };
+  const pass = (s) => ((passing = s), write());
+  el.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && pass('hover'));
+  el.addEventListener('pointerleave', () =>
+    pass(el.matches(':focus-visible, :has(:focus-visible)') ? 'focus' : 'idle'),
+  );
+  el.addEventListener('pointerdown', (e) => e.button < 1 && pass('press'));
+  el.addEventListener('pointerup', (e) => pass(e.pointerType == 'mouse' ? 'hover' : 'idle'));
+  el.addEventListener('pointercancel', () => pass('idle'));
+  el.addEventListener(
+    'keydown',
+    (e) => (e.key == ' ' || e.key == 'Enter') && e.target == el && pass('press'),
+  );
+  el.addEventListener('keyup', () => passing == 'press' && pass('focus'));
+  el.addEventListener(
+    'focusin',
+    () => el.matches(':focus-visible, :has(:focus-visible)') && pass('focus'),
+  );
+  el.addEventListener('focusout', () => passing == 'focus' && pass('idle'));
+  const api = {
+    get state() {
+      return el.dataset.state;
+    },
+    set(s) {
+      clearTimeout(t);
+      held = s && s != 'idle' ? s : null;
+      write();
+      if (settle[s]) t = later(settle[s], () => held == s && api.set(null));
+    },
+    force(s) {
+      forced = s && s != 'live' ? s : null;
+      write();
+    },
+    enter(cb) {
+      el.dataset.state = 'enter';
+      later(RM ? 0 : 400, () => (write(), cb && cb()));
+    },
+    leave(cb) {
+      el.dataset.state = 'leave';
+      later(RM ? 0 : 320, () => cb && cb());
+    },
+  };
+  el.__life = api;
+  el.dataset.life = '';
+  write();
+  return api;
+};
+
+// The rows under a design. The first lists Live and each declared state; pressing one holds
+// every lifecycle element on the stage in that state. The second lists the looks a design
+// offers for the chosen state (for example several hover treatments); pressing one applies it.
+const lifeBar = (bar, stage, states, looks = {}) => {
+  bar.innerHTML = `<div class="st">${['live', ...states]
+    .map(
+      (s) => `<button type="button" data-force="${s}" aria-pressed="${s == 'live'}">${s}</button>`,
+    )
+    .join('')}</div><div class="lk" aria-live="polite"></div>`;
+  const st = q(bar, '.st'),
+    lk = q(bar, '.lk'),
+    els = () => qa(stage, '[data-life]');
+  const showLooks = (s) => {
+    const L = looks[s] || [];
+    const cur = els()[0]?.getAttribute('data-' + s) || L[0];
+    lk.innerHTML = L.length
+      ? `<span>${L.length} looks</span>` +
+        L.map(
+          (l) => `<button type="button" data-look="${l}" aria-pressed="${l == cur}">${l}</button>`,
+        ).join('')
+      : `<span>${s == 'live' ? 'Use it, or pick a state above' : 'One look for this state'}</span>`;
+  };
+  st.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-force]');
+    if (!b) return;
+    qa(st, 'button').forEach((x) => x.setAttribute('aria-pressed', x == b));
+    els().forEach((el) => el.__life && el.__life.force(b.dataset.force));
+    showLooks(b.dataset.force);
+  });
+  lk.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-look]'),
+      s = q(st, '[aria-pressed=true]').dataset.force;
+    if (!b) return;
+    qa(lk, 'button').forEach((x) => x.setAttribute('aria-pressed', x == b));
+    els().forEach((el) => {
+      el.setAttribute('data-' + s, b.dataset.look);
+      // Replay the state so the new look plays from the start
+      el.__life.force('idle');
+      requestAnimationFrame(() => requestAnimationFrame(() => el.__life.force(s)));
+    });
+  });
+  showLooks('live');
+};
+// Default look for every state that offers several
+const lookDefaults = (el, looks = {}) =>
+  Object.entries(looks).forEach(
+    ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
+  );
+
+</script>
+<script>
+/* Switch */
+UI.push({
+  id: 'switch',
+  title: 'Switch',
+  desc: 'One on and off switch through its whole life. Pick a state above it, then try each look; the on looks restyle the whole switch.',
+  states: ['hover', 'focus', 'press', 'on', 'loading', 'error', 'disabled', 'enter', 'leave'],
+  looks: {
+    hover: ['glow', 'grow', 'tint', 'peek', 'ring'],
+    focus: ['ring', 'halo'],
+    press: ['squash', 'sink', 'stretch'],
+    on: [
+      'slide',
+      'squash',
+      'icon',
+      'day',
+      'words',
+      'goo',
+      'soft',
+      'mood',
+      'coin',
+      'liquid',
+      'plane',
+      'lock',
+      'bell',
+      'wifi',
+      'eye',
+      'mic',
+      'camera',
+      'power',
+      'neon',
+      'stripes',
+    ],
+    loading: ['spinner', 'pulse', 'half'],
+    error: ['shake', 'snap'],
+  },
+  html: `<div class="switch"><div class="row"><span class="lbl">Wi-Fi</span><button class="s" type="button" role="switch" aria-checked="false" aria-label="Wi-Fi"><span class="tr"><span class="fill"></span><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><b class="w1" aria-hidden="true">ON</b><b class="w0" aria-hidden="true">OFF</b></span><span class="kn"><span class="ki">${ic('x', 16, 2.25)}</span><span class="fc" aria-hidden="true"><i></i><i></i><u></u></span><span class="sp"></span></span></button></div><p class="note" aria-live="polite">Every fifth change fails to save</p></div>`,
+  init(r) {
+    const s = q(r, '.s'),
+      svg = q(r, '.ki svg'),
+      lbl = q(r, '.lbl'),
+      note = q(r, '.note');
+    lookDefaults(s, this.looks);
+    // Icon and label for each on look: [off icon, on icon, label]
+    const K = {
+      icon: ['x', 'check', 'Wi-Fi'],
+      day: ['sun', 'moon', 'Dark mode'],
+      plane: ['plane', 'plane', 'Flight mode'],
+      lock: ['unlock', 'lock', 'Lock'],
+      bell: ['bellOff', 'bell', 'Alerts'],
+      wifi: ['wifi', 'wifi', 'Wi-Fi'],
+      eye: ['eyeOff', 'eye', 'Show balance'],
+      mic: ['micOff', 'mic', 'Microphone'],
+      camera: ['cameraOff', 'camera', 'Camera'],
+      power: ['power', 'power', 'Power'],
+      mood: ['x', 'x', 'Mood'],
+    };
+    const on = () => s.getAttribute('aria-checked') == 'true';
+    const sync = () => {
+      const k = K[s.dataset.on] || ['x', 'check', 'Wi-Fi'];
+      icSwap(svg, k[+on()]);
+      lbl.textContent = k[2];
+      s.setAttribute('aria-label', k[2]);
+    };
+    new MutationObserver(sync).observe(s, { attributeFilter: ['aria-checked', 'data-on'] });
+    sync();
+    const flip = (v = !on()) => s.setAttribute('aria-checked', v);
+    let n = 0;
+    const L = life(s, {
+      settle: { error: 900 },
+      onState: (st) => {
+        // Play the on look from the off side each time it is shown
+        if (st == 'on') {
+          flip(false);
+          requestAnimationFrame(() => requestAnimationFrame(() => flip(true)));
+        }
+        note.textContent =
+          { loading: 'Saving…', error: 'Could not save, so it switched back' }[st] ||
+          'Every fifth change fails to save';
+      },
+    });
+    s.addEventListener('click', () => {
+      if (L.state == 'loading' || L.state == 'disabled') return;
+      if (++n % 5) return flip();
+      L.set('loading');
+      later(RM ? 200 : 900, () => L.set('error'));
+    });
+  },
+});
+
+</script>
+<script>
+// Put the component on the stage and start it.
+{
+  const c = UI[0], stage = document.querySelector('.stage');
+  stage.innerHTML = c.html;
+  c.init && c.init(stage);
+  if (c.states) { const b = document.querySelector('.states'); b.hidden = false; lifeBar(b, stage, c.states, c.looks); }
+  stage.dispatchEvent(new Event('seen'));
+}
+</script>
+</body>
+</html>

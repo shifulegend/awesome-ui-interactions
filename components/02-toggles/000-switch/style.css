@@ -1,0 +1,642 @@
+/* Switch: one element through its whole lifecycle. The value is aria-checked; the state is
+   data-state, set by life(); each state's look is data-<state> on .s. The on looks restyle
+   the track and knob for both sides, so they show when it is off as well. */
+.switch {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+}
+.switch .row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font: 500 var(--fs-4) / 1 var(--font);
+  color: var(--c-text);
+}
+.switch .lbl {
+  width: 110px;
+  text-align: right;
+}
+.switch .note {
+  height: 18px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+}
+.switch .s {
+  --on: var(--c-positive);
+  --off: var(--c-fill-2);
+  --k: 0;
+  --w: 64px;
+  --h: 36px;
+  --p: 4px;
+  --d: calc(var(--h) - 2 * var(--p));
+  --run: calc(var(--k) * (var(--w) - var(--h)));
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-offset var(--t-2) var(--ease-out);
+}
+.switch .s[aria-checked='true'] {
+  --k: 1;
+}
+.switch .tr {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--off);
+  overflow: hidden;
+  transition:
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.switch .s[aria-checked='true'] .tr {
+  background: var(--on);
+}
+.switch .kn {
+  position: absolute;
+  top: var(--p);
+  left: var(--p);
+  width: var(--d);
+  height: var(--d);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text-3);
+  box-shadow: var(--e-1);
+  display: grid;
+  place-items: center;
+  translate: var(--run) 0;
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    width var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-4) var(--ease-spring),
+    background-color var(--t-3) var(--ease-out),
+    color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+/* Decorations, each shown by its look */
+.switch .ki,
+.switch .fc,
+.switch .sp,
+.switch .fill,
+.switch .st,
+.switch .w1,
+.switch .w0 {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-4) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring);
+}
+.switch .ki {
+  display: grid;
+  place-items: center;
+}
+.switch .ki svg {
+  transition: rotate var(--t-4) var(--ease-spring);
+}
+
+/* ---------- on: how the switch looks and changes ---------- */
+/* squash: the knob stretches into an oval mid-slide */
+.switch .s[data-on='squash'] .kn {
+  animation: switch-sq0 var(--t-4) var(--ease-out);
+}
+.switch .s[data-on='squash'][aria-checked='true'] .kn {
+  animation-name: switch-sq1;
+}
+@keyframes switch-sq0 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+@keyframes switch-sq1 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+/* icon: a cross on the knob draws off and a tick draws on */
+.switch .s[data-on='icon'] .ki,
+.switch .s[data-on='day'] .ki,
+.switch .s[data-on='plane'] .ki,
+.switch .s[data-on='lock'] .ki,
+.switch .s[data-on='bell'] .ki,
+.switch .s[data-on='wifi'] .ki,
+.switch .s[data-on='eye'] .ki,
+.switch .s[data-on='mic'] .ki,
+.switch .s[data-on='camera'] .ki,
+.switch .s[data-on='power'] .ki {
+  opacity: 1;
+}
+.switch .s[data-on='icon'][aria-checked='true'] .kn {
+  color: var(--on);
+}
+/* day: a sun on a sky turns into a moon on a night with stars */
+.switch .s[data-on='day'] {
+  --off: var(--c-accent-soft);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='day'] .kn {
+  background: var(--c-warning);
+  color: var(--c-on-status);
+  rotate: calc(var(--k) * 360deg);
+}
+.switch .s[data-on='day'][aria-checked='true'] .kn {
+  background: var(--c-on-inverse);
+  color: var(--c-warning);
+}
+.switch .s[data-on='day'] .st {
+  inset: 0;
+  opacity: 1;
+}
+.switch .st i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-on-inverse);
+  scale: 0;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.switch .st i:nth-child(1) {
+  left: 10px;
+  top: 9px;
+}
+.switch .st i:nth-child(2) {
+  left: 20px;
+  top: 21px;
+  transition-delay: 60ms;
+}
+.switch .st i:nth-child(3) {
+  left: 28px;
+  top: 11px;
+  transition-delay: 120ms;
+}
+.switch .s[data-on='day'][aria-checked='true'] .st i {
+  scale: 1;
+}
+/* words: the track spells ON or OFF on the side the knob leaves empty */
+.switch .w1,
+.switch .w0 {
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 var(--fs-1) / 1 var(--font);
+  letter-spacing: 0.04em;
+}
+.switch .w1 {
+  left: 10px;
+  color: var(--c-on-status);
+}
+.switch .w0 {
+  right: 8px;
+  color: var(--c-text-2);
+}
+.switch .s[data-on='words'] .w0,
+.switch .s[data-on='words'][aria-checked='true'] .w1 {
+  opacity: 1;
+}
+.switch .s[data-on='words'][aria-checked='true'] .w0 {
+  opacity: 0;
+  translate: 8px -50%;
+}
+.switch .s[data-on='words']:not([aria-checked='true']) .w1 {
+  translate: -8px -50%;
+}
+/* goo: the knob pulls out like a drop of liquid, then gathers itself back */
+.switch .s[data-on='goo'] .kn {
+  animation: switch-goo0 var(--t-5) var(--ease-out);
+}
+.switch .s[data-on='goo'][aria-checked='true'] .kn {
+  animation-name: switch-goo1;
+}
+@keyframes switch-goo1 {
+  0% {
+    translate: 0 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: var(--r-full) 40% 40% var(--r-full);
+  }
+  70% {
+    translate: calc(var(--w) - var(--h) - 4px) 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+@keyframes switch-goo0 {
+  0% {
+    translate: calc(var(--w) - var(--h)) 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: 40% var(--r-full) var(--r-full) 40%;
+  }
+  70% {
+    translate: 0 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+/* soft: a pressed-in track, a raised knob and a small light that glows when on */
+.switch .s[data-on='soft'] {
+  --off: var(--c-fill);
+  --on: var(--c-fill);
+}
+.switch .s[data-on='soft'] .tr {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.18),
+    inset 0 -1px 1px rgb(255 255 255 / 0.5);
+}
+.switch .s[data-on='soft'] .kn {
+  box-shadow: var(--e-2);
+}
+.switch .s[data-on='soft'] .kn::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--c-fill-2);
+  transition:
+    background-color var(--t-3),
+    box-shadow var(--t-3);
+}
+.switch .s[data-on='soft'][aria-checked='true'] .kn::after {
+  background: var(--c-positive);
+  box-shadow: 0 0 8px var(--c-positive);
+}
+/* mood: the knob frowns when off and smiles when on */
+.switch .s[data-on='mood'] .fc {
+  inset: 0;
+  opacity: 1;
+}
+.switch .fc i {
+  position: absolute;
+  top: 9px;
+  width: 3px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+.switch .fc i:first-child {
+  left: 8px;
+}
+.switch .fc i:nth-child(2) {
+  right: 8px;
+}
+.switch .fc u {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 12px;
+  height: 6px;
+  translate: -50% 0;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  transition:
+    border-radius var(--t-3) var(--ease-spring),
+    top var(--t-3) var(--ease-spring);
+}
+.switch .s[data-on='mood'] .kn {
+  color: var(--c-text-2);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  color: var(--c-text);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .fc u {
+  top: 13px;
+  border: 2px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+/* coin: the knob flips over as it rolls, from a grey face to a gold one */
+.switch .s[data-on='coin'] .kn {
+  background: var(--c-fill-2);
+  box-shadow: inset 0 0 0 3px var(--c-text-3);
+  rotate: y calc(var(--k) * 360deg);
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    rotate var(--t-5) var(--ease-out),
+    background-color 0s var(--t-2),
+    box-shadow 0s var(--t-2);
+}
+.switch .s[data-on='coin'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  box-shadow: inset 0 0 0 3px var(--c-warning-soft);
+}
+.switch .s[data-on='coin'] {
+  --on: var(--c-warning-soft);
+}
+/* liquid: switching on floods the track from below with a rolling wave */
+.switch .fill {
+  inset: 0;
+  top: 100%;
+  background: var(--on);
+  transition: top var(--t-5) var(--ease-out);
+}
+.switch .fill::before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: -6px;
+  width: 200%;
+  height: 12px;
+  background: radial-gradient(10px 7px at 10px 0, transparent 70%, var(--on) 72%) 0 0 / 20px 100%;
+  animation: switch-wave 1.2s linear infinite;
+}
+@keyframes switch-wave {
+  to {
+    translate: 20px 0;
+  }
+}
+.switch .s[data-on='liquid'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='liquid'] .fill {
+  opacity: 1;
+}
+.switch .s[data-on='liquid'] .tr,
+.switch .s[data-on='liquid'][aria-checked='true'] .tr {
+  background: var(--off);
+}
+.switch .s[data-on='liquid'][aria-checked='true'] .fill {
+  top: 0;
+}
+/* plane: the knob carries a plane that turns to face the way it flies */
+.switch .s[data-on='plane'] {
+  --on: var(--c-warning);
+}
+.switch .s[data-on='plane'] .ki svg {
+  rotate: -90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .ki svg {
+  rotate: 90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .kn {
+  color: var(--c-warning);
+}
+/* lock, bell, eye, mic and camera: the knob swaps its icon, drawing the new one on */
+.switch .s[data-on='lock'] {
+  --on: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .kn {
+  color: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .ki svg {
+  animation: switch-clunk var(--t-4) var(--ease-spring);
+}
+@keyframes switch-clunk {
+  40% {
+    translate: 0 2px;
+    scale: 1.1 0.9;
+  }
+}
+.switch .s[data-on='bell'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .ki svg {
+  transform-origin: 50% 15%;
+  animation: switch-ring 0.7s var(--ease-out) 0.15s;
+}
+@keyframes switch-ring {
+  15%,
+  45%,
+  75% {
+    rotate: 18deg;
+  }
+  30%,
+  60%,
+  90% {
+    rotate: -14deg;
+  }
+}
+.switch .s[data-on='eye'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='eye'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='mic'] {
+  --off: var(--c-danger-soft);
+}
+.switch .s[data-on='mic'] .kn {
+  color: var(--c-danger);
+}
+.switch .s[data-on='mic'][aria-checked='true'] .kn {
+  color: var(--c-positive);
+}
+.switch .s[data-on='camera'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='camera'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+/* wifi: the signal arcs light one by one from the dot outwards */
+.switch .s[data-on='wifi'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='wifi'] .ki path {
+  opacity: 0.3;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path {
+  opacity: 1;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(3) {
+  transition-delay: 120ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(2) {
+  transition-delay: 240ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(1) {
+  transition-delay: 360ms;
+}
+/* power: the knob lights up with a halo when on */
+.switch .s[data-on='power'][aria-checked='true'] .kn {
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  box-shadow:
+    0 0 0 4px var(--c-positive-soft),
+    0 0 16px var(--c-positive);
+}
+/* neon: a dark track whose knob and edge glow in the accent colour */
+.switch .s[data-on='neon'] {
+  --off: var(--c-inverse);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='neon'] .kn {
+  background: var(--c-text-2);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .kn {
+  background: var(--c-accent);
+  box-shadow:
+    0 0 10px var(--c-accent),
+    0 0 22px var(--c-accent);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .tr {
+  box-shadow: inset 0 0 0 1.5px var(--c-accent);
+}
+/* stripes: when on, the track runs with moving stripes */
+.switch .s[data-on='stripes'][aria-checked='true'] .tr {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgb(255 255 255 / 0.22) 6px 12px) 0 0 /
+      17px 17px,
+    var(--on);
+  animation: switch-march 0.8s linear infinite;
+}
+@keyframes switch-march {
+  to {
+    background-position: 17px 0;
+  }
+}
+
+/* ---------- hover ---------- */
+.switch .s[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--on) 22%, transparent);
+}
+.switch .s[data-state='hover'][data-hover='grow'] .kn {
+  scale: 1.12;
+}
+.switch .s[data-state='hover'][data-hover='tint'] .tr {
+  background: color-mix(in srgb, var(--on) 35%, var(--off));
+}
+.switch .s[data-state='hover'][data-hover='tint'][aria-checked='true'] .tr {
+  background: color-mix(in srgb, var(--on) 80%, var(--c-text));
+}
+.switch .s[data-state='hover'][data-hover='peek'] .kn {
+  translate: calc(var(--run) + 6px - var(--k) * 12px) 0;
+}
+.switch .s[data-state='hover'][data-hover='ring'] {
+  outline: 2px solid var(--c-line);
+  outline-offset: 3px;
+}
+
+/* ---------- focus ---------- */
+.switch .s[data-state='focus'] {
+  outline: none;
+}
+.switch .s[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.switch .s[data-state='focus'][data-focus='halo'] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 35%, transparent);
+}
+
+/* ---------- press ---------- */
+.switch .s[data-state='press'][data-press='squash'] .kn {
+  width: calc(var(--d) + 8px);
+  translate: calc(var(--run) - var(--k) * 8px) 0;
+}
+.switch .s[data-state='press'][data-press='sink'] {
+  scale: 0.92;
+}
+.switch .s[data-state='press'][data-press='stretch'] .kn {
+  scale: 1.18 0.84;
+}
+
+/* ---------- loading ---------- */
+.switch .sp {
+  inset: 5px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--c-accent);
+}
+.switch .s[data-state='loading'] {
+  cursor: progress;
+}
+.switch .s[data-state='loading'][data-loading='spinner'] .sp,
+.switch .s[data-state='loading'][data-loading='half'] .sp {
+  opacity: 1;
+  animation: switch-spin 0.7s linear infinite;
+}
+.switch .s[data-state='loading'] .ki,
+.switch .s[data-state='loading'] .fc {
+  opacity: 0;
+}
+@keyframes switch-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.switch .s[data-state='loading'][data-loading='half'] .kn {
+  translate: calc((var(--w) - var(--h)) / 2) 0;
+}
+.switch .s[data-state='loading'][data-loading='pulse'] .tr {
+  animation: switch-pulse 0.9s var(--ease-in-out) infinite alternate;
+}
+@keyframes switch-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- error ---------- */
+.switch .s[data-state='error'] .tr {
+  box-shadow: inset 0 0 0 2px var(--c-danger);
+}
+.switch .s[data-state='error'][data-error='shake'] {
+  animation: switch-shake 0.4s var(--ease-out);
+}
+@keyframes switch-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.switch .s[data-state='error'][data-error='snap'] .kn {
+  animation: switch-snap var(--t-5) var(--ease-spring);
+  background: var(--c-danger);
+}
+@keyframes switch-snap {
+  35% {
+    translate: calc(var(--run) + (1 - 2 * var(--k)) * 20px) 0;
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.switch .s[data-state='disabled'] {
+  opacity: 0.4;
+  filter: saturate(0.2);
+  cursor: not-allowed;
+}
+.switch .s[data-state='enter'] {
+  animation: switch-in var(--t-4) var(--ease-spring);
+}
+@keyframes switch-in {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+.switch .s[data-state='leave'] {
+  scale: 0.5;
+  opacity: 0;
+}

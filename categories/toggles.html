@@ -6,7 +6,7 @@
     <title>Switches and toggles · Awesome UI interactions</title>
     <meta
       name="description"
-      content="35 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="73 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -813,7 +813,651 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 26. Toggle squash */
+/* 26. Switch */
+/* Switch: one element through its whole lifecycle. The value is aria-checked; the state is
+   data-state, set by life(); each state's look is data-<state> on .s. The on looks restyle
+   the track and knob for both sides, so they show when it is off as well. */
+.switch {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+}
+.switch .row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font: 500 var(--fs-4) / 1 var(--font);
+  color: var(--c-text);
+}
+.switch .lbl {
+  width: 110px;
+  text-align: right;
+}
+.switch .note {
+  height: 18px;
+  font-size: var(--fs-2);
+  color: var(--c-text-3);
+}
+.switch .s {
+  --on: var(--c-positive);
+  --off: var(--c-fill-2);
+  --k: 0;
+  --w: 64px;
+  --h: 36px;
+  --p: 4px;
+  --d: calc(var(--h) - 2 * var(--p));
+  --run: calc(var(--k) * (var(--w) - var(--h)));
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--t-3) var(--ease-spring),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-offset var(--t-2) var(--ease-out);
+}
+.switch .s[aria-checked='true'] {
+  --k: 1;
+}
+.switch .tr {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--off);
+  overflow: hidden;
+  transition:
+    background-color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.switch .s[aria-checked='true'] .tr {
+  background: var(--on);
+}
+.switch .kn {
+  position: absolute;
+  top: var(--p);
+  left: var(--p);
+  width: var(--d);
+  height: var(--d);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text-3);
+  box-shadow: var(--e-1);
+  display: grid;
+  place-items: center;
+  translate: var(--run) 0;
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    width var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-4) var(--ease-spring),
+    background-color var(--t-3) var(--ease-out),
+    color var(--t-3) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+/* Decorations, each shown by its look */
+.switch .ki,
+.switch .fc,
+.switch .sp,
+.switch .fill,
+.switch .st,
+.switch .w1,
+.switch .w0 {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-4) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring);
+}
+.switch .ki {
+  display: grid;
+  place-items: center;
+}
+.switch .ki svg {
+  transition: rotate var(--t-4) var(--ease-spring);
+}
+
+/* ---------- on: how the switch looks and changes ---------- */
+/* squash: the knob stretches into an oval mid-slide */
+.switch .s[data-on='squash'] .kn {
+  animation: switch-sq0 var(--t-4) var(--ease-out);
+}
+.switch .s[data-on='squash'][aria-checked='true'] .kn {
+  animation-name: switch-sq1;
+}
+@keyframes switch-sq0 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+@keyframes switch-sq1 {
+  45% {
+    scale: 1.4 0.8;
+  }
+}
+/* icon: a cross on the knob draws off and a tick draws on */
+.switch .s[data-on='icon'] .ki,
+.switch .s[data-on='day'] .ki,
+.switch .s[data-on='plane'] .ki,
+.switch .s[data-on='lock'] .ki,
+.switch .s[data-on='bell'] .ki,
+.switch .s[data-on='wifi'] .ki,
+.switch .s[data-on='eye'] .ki,
+.switch .s[data-on='mic'] .ki,
+.switch .s[data-on='camera'] .ki,
+.switch .s[data-on='power'] .ki {
+  opacity: 1;
+}
+.switch .s[data-on='icon'][aria-checked='true'] .kn {
+  color: var(--on);
+}
+/* day: a sun on a sky turns into a moon on a night with stars */
+.switch .s[data-on='day'] {
+  --off: var(--c-accent-soft);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='day'] .kn {
+  background: var(--c-warning);
+  color: var(--c-on-status);
+  rotate: calc(var(--k) * 360deg);
+}
+.switch .s[data-on='day'][aria-checked='true'] .kn {
+  background: var(--c-on-inverse);
+  color: var(--c-warning);
+}
+.switch .s[data-on='day'] .st {
+  inset: 0;
+  opacity: 1;
+}
+.switch .st i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-on-inverse);
+  scale: 0;
+  transition: scale var(--t-3) var(--ease-spring);
+}
+.switch .st i:nth-child(1) {
+  left: 10px;
+  top: 9px;
+}
+.switch .st i:nth-child(2) {
+  left: 20px;
+  top: 21px;
+  transition-delay: 60ms;
+}
+.switch .st i:nth-child(3) {
+  left: 28px;
+  top: 11px;
+  transition-delay: 120ms;
+}
+.switch .s[data-on='day'][aria-checked='true'] .st i {
+  scale: 1;
+}
+/* words: the track spells ON or OFF on the side the knob leaves empty */
+.switch .w1,
+.switch .w0 {
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 var(--fs-1) / 1 var(--font);
+  letter-spacing: 0.04em;
+}
+.switch .w1 {
+  left: 10px;
+  color: var(--c-on-status);
+}
+.switch .w0 {
+  right: 8px;
+  color: var(--c-text-2);
+}
+.switch .s[data-on='words'] .w0,
+.switch .s[data-on='words'][aria-checked='true'] .w1 {
+  opacity: 1;
+}
+.switch .s[data-on='words'][aria-checked='true'] .w0 {
+  opacity: 0;
+  translate: 8px -50%;
+}
+.switch .s[data-on='words']:not([aria-checked='true']) .w1 {
+  translate: -8px -50%;
+}
+/* goo: the knob pulls out like a drop of liquid, then gathers itself back */
+.switch .s[data-on='goo'] .kn {
+  animation: switch-goo0 var(--t-5) var(--ease-out);
+}
+.switch .s[data-on='goo'][aria-checked='true'] .kn {
+  animation-name: switch-goo1;
+}
+@keyframes switch-goo1 {
+  0% {
+    translate: 0 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: var(--r-full) 40% 40% var(--r-full);
+  }
+  70% {
+    translate: calc(var(--w) - var(--h) - 4px) 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+@keyframes switch-goo0 {
+  0% {
+    translate: calc(var(--w) - var(--h)) 0;
+    width: var(--d);
+  }
+  40% {
+    translate: 0 0;
+    width: calc(var(--w) - 2 * var(--p));
+    border-radius: 40% var(--r-full) var(--r-full) 40%;
+  }
+  70% {
+    translate: 0 0;
+    width: calc(var(--d) + 4px);
+  }
+}
+/* soft: a pressed-in track, a raised knob and a small light that glows when on */
+.switch .s[data-on='soft'] {
+  --off: var(--c-fill);
+  --on: var(--c-fill);
+}
+.switch .s[data-on='soft'] .tr {
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.18),
+    inset 0 -1px 1px rgb(255 255 255 / 0.5);
+}
+.switch .s[data-on='soft'] .kn {
+  box-shadow: var(--e-2);
+}
+.switch .s[data-on='soft'] .kn::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--c-fill-2);
+  transition:
+    background-color var(--t-3),
+    box-shadow var(--t-3);
+}
+.switch .s[data-on='soft'][aria-checked='true'] .kn::after {
+  background: var(--c-positive);
+  box-shadow: 0 0 8px var(--c-positive);
+}
+/* mood: the knob frowns when off and smiles when on */
+.switch .s[data-on='mood'] .fc {
+  inset: 0;
+  opacity: 1;
+}
+.switch .fc i {
+  position: absolute;
+  top: 9px;
+  width: 3px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: currentColor;
+}
+.switch .fc i:first-child {
+  left: 8px;
+}
+.switch .fc i:nth-child(2) {
+  right: 8px;
+}
+.switch .fc u {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  width: 12px;
+  height: 6px;
+  translate: -50% 0;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  transition:
+    border-radius var(--t-3) var(--ease-spring),
+    top var(--t-3) var(--ease-spring);
+}
+.switch .s[data-on='mood'] .kn {
+  color: var(--c-text-2);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  color: var(--c-text);
+}
+.switch .s[data-on='mood'][aria-checked='true'] .fc u {
+  top: 13px;
+  border: 2px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+/* coin: the knob flips over as it rolls, from a grey face to a gold one */
+.switch .s[data-on='coin'] .kn {
+  background: var(--c-fill-2);
+  box-shadow: inset 0 0 0 3px var(--c-text-3);
+  rotate: y calc(var(--k) * 360deg);
+  transition:
+    translate var(--t-4) var(--ease-spring),
+    rotate var(--t-5) var(--ease-out),
+    background-color 0s var(--t-2),
+    box-shadow 0s var(--t-2);
+}
+.switch .s[data-on='coin'][aria-checked='true'] .kn {
+  background: var(--c-warning);
+  box-shadow: inset 0 0 0 3px var(--c-warning-soft);
+}
+.switch .s[data-on='coin'] {
+  --on: var(--c-warning-soft);
+}
+/* liquid: switching on floods the track from below with a rolling wave */
+.switch .fill {
+  inset: 0;
+  top: 100%;
+  background: var(--on);
+  transition: top var(--t-5) var(--ease-out);
+}
+.switch .fill::before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: -6px;
+  width: 200%;
+  height: 12px;
+  background: radial-gradient(10px 7px at 10px 0, transparent 70%, var(--on) 72%) 0 0 / 20px 100%;
+  animation: switch-wave 1.2s linear infinite;
+}
+@keyframes switch-wave {
+  to {
+    translate: 20px 0;
+  }
+}
+.switch .s[data-on='liquid'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='liquid'] .fill {
+  opacity: 1;
+}
+.switch .s[data-on='liquid'] .tr,
+.switch .s[data-on='liquid'][aria-checked='true'] .tr {
+  background: var(--off);
+}
+.switch .s[data-on='liquid'][aria-checked='true'] .fill {
+  top: 0;
+}
+/* plane: the knob carries a plane that turns to face the way it flies */
+.switch .s[data-on='plane'] {
+  --on: var(--c-warning);
+}
+.switch .s[data-on='plane'] .ki svg {
+  rotate: -90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .ki svg {
+  rotate: 90deg;
+}
+.switch .s[data-on='plane'][aria-checked='true'] .kn {
+  color: var(--c-warning);
+}
+/* lock, bell, eye, mic and camera: the knob swaps its icon, drawing the new one on */
+.switch .s[data-on='lock'] {
+  --on: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .kn {
+  color: var(--c-text);
+}
+.switch .s[data-on='lock'][aria-checked='true'] .ki svg {
+  animation: switch-clunk var(--t-4) var(--ease-spring);
+}
+@keyframes switch-clunk {
+  40% {
+    translate: 0 2px;
+    scale: 1.1 0.9;
+  }
+}
+.switch .s[data-on='bell'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='bell'][aria-checked='true'] .ki svg {
+  transform-origin: 50% 15%;
+  animation: switch-ring 0.7s var(--ease-out) 0.15s;
+}
+@keyframes switch-ring {
+  15%,
+  45%,
+  75% {
+    rotate: 18deg;
+  }
+  30%,
+  60%,
+  90% {
+    rotate: -14deg;
+  }
+}
+.switch .s[data-on='eye'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='eye'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='mic'] {
+  --off: var(--c-danger-soft);
+}
+.switch .s[data-on='mic'] .kn {
+  color: var(--c-danger);
+}
+.switch .s[data-on='mic'][aria-checked='true'] .kn {
+  color: var(--c-positive);
+}
+.switch .s[data-on='camera'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='camera'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+/* wifi: the signal arcs light one by one from the dot outwards */
+.switch .s[data-on='wifi'] {
+  --on: var(--c-accent);
+}
+.switch .s[data-on='wifi'] .ki path {
+  opacity: 0.3;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .kn {
+  color: var(--c-accent);
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path {
+  opacity: 1;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(3) {
+  transition-delay: 120ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(2) {
+  transition-delay: 240ms;
+}
+.switch .s[data-on='wifi'][aria-checked='true'] .ki path:nth-child(1) {
+  transition-delay: 360ms;
+}
+/* power: the knob lights up with a halo when on */
+.switch .s[data-on='power'][aria-checked='true'] .kn {
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  box-shadow:
+    0 0 0 4px var(--c-positive-soft),
+    0 0 16px var(--c-positive);
+}
+/* neon: a dark track whose knob and edge glow in the accent colour */
+.switch .s[data-on='neon'] {
+  --off: var(--c-inverse);
+  --on: var(--c-inverse);
+}
+.switch .s[data-on='neon'] .kn {
+  background: var(--c-text-2);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .kn {
+  background: var(--c-accent);
+  box-shadow:
+    0 0 10px var(--c-accent),
+    0 0 22px var(--c-accent);
+}
+.switch .s[data-on='neon'][aria-checked='true'] .tr {
+  box-shadow: inset 0 0 0 1.5px var(--c-accent);
+}
+/* stripes: when on, the track runs with moving stripes */
+.switch .s[data-on='stripes'][aria-checked='true'] .tr {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgb(255 255 255 / 0.22) 6px 12px) 0 0 /
+      17px 17px,
+    var(--on);
+  animation: switch-march 0.8s linear infinite;
+}
+@keyframes switch-march {
+  to {
+    background-position: 17px 0;
+  }
+}
+
+/* ---------- hover ---------- */
+.switch .s[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--on) 22%, transparent);
+}
+.switch .s[data-state='hover'][data-hover='grow'] .kn {
+  scale: 1.12;
+}
+.switch .s[data-state='hover'][data-hover='tint'] .tr {
+  background: color-mix(in srgb, var(--on) 35%, var(--off));
+}
+.switch .s[data-state='hover'][data-hover='tint'][aria-checked='true'] .tr {
+  background: color-mix(in srgb, var(--on) 80%, var(--c-text));
+}
+.switch .s[data-state='hover'][data-hover='peek'] .kn {
+  translate: calc(var(--run) + 6px - var(--k) * 12px) 0;
+}
+.switch .s[data-state='hover'][data-hover='ring'] {
+  outline: 2px solid var(--c-line);
+  outline-offset: 3px;
+}
+
+/* ---------- focus ---------- */
+.switch .s[data-state='focus'] {
+  outline: none;
+}
+.switch .s[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.switch .s[data-state='focus'][data-focus='halo'] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 35%, transparent);
+}
+
+/* ---------- press ---------- */
+.switch .s[data-state='press'][data-press='squash'] .kn {
+  width: calc(var(--d) + 8px);
+  translate: calc(var(--run) - var(--k) * 8px) 0;
+}
+.switch .s[data-state='press'][data-press='sink'] {
+  scale: 0.92;
+}
+.switch .s[data-state='press'][data-press='stretch'] .kn {
+  scale: 1.18 0.84;
+}
+
+/* ---------- loading ---------- */
+.switch .sp {
+  inset: 5px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--c-accent);
+}
+.switch .s[data-state='loading'] {
+  cursor: progress;
+}
+.switch .s[data-state='loading'][data-loading='spinner'] .sp,
+.switch .s[data-state='loading'][data-loading='half'] .sp {
+  opacity: 1;
+  animation: switch-spin 0.7s linear infinite;
+}
+.switch .s[data-state='loading'] .ki,
+.switch .s[data-state='loading'] .fc {
+  opacity: 0;
+}
+@keyframes switch-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.switch .s[data-state='loading'][data-loading='half'] .kn {
+  translate: calc((var(--w) - var(--h)) / 2) 0;
+}
+.switch .s[data-state='loading'][data-loading='pulse'] .tr {
+  animation: switch-pulse 0.9s var(--ease-in-out) infinite alternate;
+}
+@keyframes switch-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- error ---------- */
+.switch .s[data-state='error'] .tr {
+  box-shadow: inset 0 0 0 2px var(--c-danger);
+}
+.switch .s[data-state='error'][data-error='shake'] {
+  animation: switch-shake 0.4s var(--ease-out);
+}
+@keyframes switch-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.switch .s[data-state='error'][data-error='snap'] .kn {
+  animation: switch-snap var(--t-5) var(--ease-spring);
+  background: var(--c-danger);
+}
+@keyframes switch-snap {
+  35% {
+    translate: calc(var(--run) + (1 - 2 * var(--k)) * 20px) 0;
+  }
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.switch .s[data-state='disabled'] {
+  opacity: 0.4;
+  filter: saturate(0.2);
+  cursor: not-allowed;
+}
+.switch .s[data-state='enter'] {
+  animation: switch-in var(--t-4) var(--ease-spring);
+}
+@keyframes switch-in {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+.switch .s[data-state='leave'] {
+  scale: 0.5;
+  opacity: 0;
+}
+
+/* 27. Toggle squash */
 .toggle-squash {
   width: 64px;
   height: 36px;
@@ -855,7 +1499,7 @@ main {
   transform: scale(1.6);
 }
 
-/* 27. Icon knob switch */
+/* 28. Icon knob switch */
 .icon-knob-switch {
   width: 72px;
   height: 40px;
@@ -910,7 +1554,7 @@ main {
   scale: 0.4;
 }
 
-/* 28. Day and night switch */
+/* 29. Day and night switch */
 .day-and-night-switch {
   width: 96px;
   height: 48px;
@@ -999,7 +1643,7 @@ main {
   opacity: 1;
 }
 
-/* 29. Three-way switch */
+/* 30. Three-way switch */
 .three-way-switch {
   display: flex;
   flex-direction: column;
@@ -1056,7 +1700,7 @@ main {
   color: var(--mute);
 }
 
-/* 30. Pin chat */
+/* 31. Pin chat */
 .pin-chat {
   width: min(250px, 100%);
   display: flex;
@@ -1126,7 +1770,7 @@ main {
   }
 }
 
-/* 31. Bell mute */
+/* 32. Bell mute */
 .bell-mute {
   width: 64px;
   height: 64px;
@@ -1178,7 +1822,7 @@ main {
   color: var(--mute);
 }
 
-/* 32. Worded switch */
+/* 33. Worded switch */
 .worded-switch {
   position: relative;
   width: 86px;
@@ -1232,7 +1876,7 @@ main {
   opacity: 0;
 }
 
-/* 33. Pull-cord lamp */
+/* 34. Pull-cord lamp */
 .pull-cord-lamp {
   position: relative;
   width: 200px;
@@ -1287,7 +1931,7 @@ main {
   touch-action: none;
 }
 
-/* 34. Rocker switch */
+/* 35. Rocker switch */
 .rocker-switch {
   width: 70px;
   height: 96px;
@@ -1327,7 +1971,7 @@ main {
   background: linear-gradient(var(--s2) 50%, var(--s1) 50%);
 }
 
-/* 35. Power ring */
+/* 36. Power ring */
 .power-ring {
   width: 84px;
   height: 84px;
@@ -1356,7 +2000,7 @@ main {
     0 0 30px rgb(0 160 90/0.55);
 }
 
-/* 36. Padlock toggle */
+/* 37. Padlock toggle */
 .padlock-toggle {
   display: flex;
   flex-direction: column;
@@ -1392,7 +2036,7 @@ main {
   animation: refuse 0s;
 }
 
-/* 37. Signal arcs */
+/* 38. Signal arcs */
 .signal-arcs {
   display: flex;
   align-items: center;
@@ -1451,7 +2095,7 @@ main {
   translate: 20px 0;
 }
 
-/* 38. Flight mode */
+/* 39. Flight mode */
 .flight-mode {
   position: relative;
   width: 110px;
@@ -1517,7 +2161,7 @@ main {
   }
 }
 
-/* 39. Gooey switch */
+/* 40. Gooey switch */
 .gooey-switch {
   position: relative;
   width: 96px;
@@ -1571,7 +2215,7 @@ main {
   height: 0;
 }
 
-/* 40. Soft switch */
+/* 41. Soft switch */
 .soft-switch {
   position: relative;
   width: 96px;
@@ -1616,7 +2260,7 @@ main {
   box-shadow: 0 0 10px var(--green);
 }
 
-/* 41. Mood knob */
+/* 42. Mood knob */
 .mood-knob {
   position: relative;
   width: 100px;
@@ -1656,7 +2300,7 @@ main {
   d: path('M14 23 Q20 29 26 23');
 }
 
-/* 42. Rotary switch */
+/* 43. Rotary switch */
 .rotary-switch {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -1695,7 +2339,7 @@ main {
   color: var(--green);
 }
 
-/* 43. Pending switch */
+/* 44. Pending switch */
 .pending-switch {
   display: flex;
   align-items: center;
@@ -1753,7 +2397,7 @@ main {
   min-width: 96px;
 }
 
-/* 44. Grid and list switch */
+/* 45. Grid and list switch */
 .view-switch {
   display: flex;
   flex-direction: column;
@@ -1805,7 +2449,7 @@ main {
   height: 16px;
 }
 
-/* 45. Light bulb */
+/* 46. Light bulb */
 .light-bulb {
   border: 0;
   background: none;
@@ -1834,7 +2478,7 @@ main {
   opacity: 1;
 }
 
-/* 46. Fan speed */
+/* 47. Fan speed */
 .fan-spin {
   display: flex;
   flex-direction: column;
@@ -1876,7 +2520,7 @@ main {
   color: var(--onpri);
 }
 
-/* 47. Mic mute */
+/* 48. Mic mute */
 .mic-mute {
   width: 64px;
   height: 64px;
@@ -1903,7 +2547,7 @@ main {
   stroke-dashoffset: 0;
 }
 
-/* 48. Camera toggle */
+/* 49. Camera toggle */
 .camera-toggle {
   display: flex;
   flex-direction: column;
@@ -1958,7 +2602,7 @@ main {
   stroke-dashoffset: 0;
 }
 
-/* 49. Blinking eye */
+/* 50. Blinking eye */
 .eye-visibility {
   display: flex;
   align-items: center;
@@ -1999,7 +2643,7 @@ main {
   opacity: 0;
 }
 
-/* 50. Format toggles */
+/* 51. Format toggles */
 .format-toolbar {
   display: flex;
   flex-direction: column;
@@ -2041,7 +2685,7 @@ main {
   transition: all 0.2s;
 }
 
-/* 51. Master toggle */
+/* 52. Master toggle */
 .master-toggle {
   width: 240px;
   border-radius: 14px;
@@ -2094,7 +2738,7 @@ main {
   translate: 8px 0;
 }
 
-/* 52. Lever switch */
+/* 53. Lever switch */
 .lever-switch {
   display: flex;
   align-items: center;
@@ -2155,7 +2799,7 @@ main {
   color: var(--mute);
 }
 
-/* 53. Theme reveal */
+/* 54. Theme reveal */
 .theme-reveal {
   position: relative;
   width: 220px;
@@ -2208,7 +2852,7 @@ main {
   z-index: 2;
 }
 
-/* 54. Privacy blur */
+/* 55. Privacy blur */
 .blur-privacy {
   width: 240px;
   padding: 14px;
@@ -2253,7 +2897,7 @@ main {
   align-items: center;
 }
 
-/* 55. Liquid fill switch */
+/* 56. Liquid fill switch */
 .liquid-fill-switch {
   position: relative;
   width: 96px;
@@ -2296,7 +2940,7 @@ main {
   background: #fff;
 }
 
-/* 56. DIP switches */
+/* 57. DIP switches */
 .dip-switches {
   display: flex;
   flex-direction: column;
@@ -2352,7 +2996,7 @@ main {
     monospace;
 }
 
-/* 57. Repeat cycle */
+/* 58. Repeat cycle */
 .repeat-cycle {
   display: flex;
   flex-direction: column;
@@ -2401,7 +3045,7 @@ main {
   scale: 1;
 }
 
-/* 58. Billing period */
+/* 59. Billing period */
 .billing-period {
   display: flex;
   flex-direction: column;
@@ -2468,7 +3112,7 @@ main {
   color: var(--mute);
 }
 
-/* 59. Coin flip switch */
+/* 60. Coin flip switch */
 .coin-flip-switch {
   position: relative;
   width: 100px;
@@ -2516,7 +3160,7 @@ main {
   rotate: y 180deg;
 }
 
-/* 60. Guarded switch */
+/* 61. Guarded switch */
 .guarded-switch {
   display: flex;
   flex-direction: column;
@@ -2574,7 +3218,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Switches and toggles</h1>
       <p class="lede">
-        Numbers 26 to 60. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 26 to 61. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2731,6 +3375,14 @@ const P = {
   phone:
     '<path d="M5.5 4h3l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7L16 14l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4z"/>',
   wifi: '<path d="M3.5 9.5a12 12 0 0 1 17 0"/><path d="M6.5 12.7a7.7 7.7 0 0 1 11 0"/><path d="M9.5 15.8a3.5 3.5 0 0 1 5 0"/><path d="M12 19h.01"/>',
+  micOff:
+    '<path d="M15 10.5V6.5a3 3 0 0 0-5.6-1.5"/><path d="M9 9v2a3 3 0 0 0 4.6 2.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.6 5"/><path d="M18.4 13a6.5 6.5 0 0 0 .1-1.5"/><path d="M12 18v2.5"/><path d="m4 4 16 16"/>',
+  cameraOff:
+    '<path d="M9 5.5h6l1.5 2.5h2a1.5 1.5 0 0 1 1.5 1.5v7.5"/><path d="M17.5 19.5h-12A1.5 1.5 0 0 1 4 18V9.5A1.5 1.5 0 0 1 5.5 8"/><path d="M10 10.8a3.5 3.5 0 0 0 4.4 5"/><path d="m4 4 16 16"/>',
+  plane:
+    '<path d="M12 3.5c.9 0 1.5 1.2 1.5 2.5v4l6.5 4v1.8l-6.5-1.8V18l2 1.5v1L12 19.5l-3.5 1v-1l2-1.5v-4l-6.5 1.8V14l6.5-4V6c0-1.3.6-2.5 1.5-2.5z"/>',
+  power: '<path d="M12 3.5v8"/><path d="M7.2 6.8a7 7 0 1 0 9.6 0"/>',
+  bulb: '<path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1.2-1 2v1h-5v-1c0-.8-.4-1.5-1-2z"/>',
 };
 const ICONS = Object.keys(P);
 
@@ -2992,7 +3644,100 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 26. Toggle squash */
+/* 26. Switch */
+{
+UI.push({
+  id: 'switch',
+  title: 'Switch',
+  desc: 'One on and off switch through its whole life. Pick a state above it, then try each look; the on looks restyle the whole switch.',
+  states: ['hover', 'focus', 'press', 'on', 'loading', 'error', 'disabled', 'enter', 'leave'],
+  looks: {
+    hover: ['glow', 'grow', 'tint', 'peek', 'ring'],
+    focus: ['ring', 'halo'],
+    press: ['squash', 'sink', 'stretch'],
+    on: [
+      'slide',
+      'squash',
+      'icon',
+      'day',
+      'words',
+      'goo',
+      'soft',
+      'mood',
+      'coin',
+      'liquid',
+      'plane',
+      'lock',
+      'bell',
+      'wifi',
+      'eye',
+      'mic',
+      'camera',
+      'power',
+      'neon',
+      'stripes',
+    ],
+    loading: ['spinner', 'pulse', 'half'],
+    error: ['shake', 'snap'],
+  },
+  html: `<div class="switch"><div class="row"><span class="lbl">Wi-Fi</span><button class="s" type="button" role="switch" aria-checked="false" aria-label="Wi-Fi"><span class="tr"><span class="fill"></span><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><b class="w1" aria-hidden="true">ON</b><b class="w0" aria-hidden="true">OFF</b></span><span class="kn"><span class="ki">${ic('x', 16, 2.25)}</span><span class="fc" aria-hidden="true"><i></i><i></i><u></u></span><span class="sp"></span></span></button></div><p class="note" aria-live="polite">Every fifth change fails to save</p></div>`,
+  init(r) {
+    const s = q(r, '.s'),
+      svg = q(r, '.ki svg'),
+      lbl = q(r, '.lbl'),
+      note = q(r, '.note');
+    lookDefaults(s, this.looks);
+    // Icon and label for each on look: [off icon, on icon, label]
+    const K = {
+      icon: ['x', 'check', 'Wi-Fi'],
+      day: ['sun', 'moon', 'Dark mode'],
+      plane: ['plane', 'plane', 'Flight mode'],
+      lock: ['unlock', 'lock', 'Lock'],
+      bell: ['bellOff', 'bell', 'Alerts'],
+      wifi: ['wifi', 'wifi', 'Wi-Fi'],
+      eye: ['eyeOff', 'eye', 'Show balance'],
+      mic: ['micOff', 'mic', 'Microphone'],
+      camera: ['cameraOff', 'camera', 'Camera'],
+      power: ['power', 'power', 'Power'],
+      mood: ['x', 'x', 'Mood'],
+    };
+    const on = () => s.getAttribute('aria-checked') == 'true';
+    const sync = () => {
+      const k = K[s.dataset.on] || ['x', 'check', 'Wi-Fi'];
+      icSwap(svg, k[+on()]);
+      lbl.textContent = k[2];
+      s.setAttribute('aria-label', k[2]);
+    };
+    new MutationObserver(sync).observe(s, { attributeFilter: ['aria-checked', 'data-on'] });
+    sync();
+    const flip = (v = !on()) => s.setAttribute('aria-checked', v);
+    let n = 0;
+    const L = life(s, {
+      settle: { error: 900 },
+      onState: (st) => {
+        // Play the on look from the off side each time it is shown
+        if (st == 'on') {
+          flip(false);
+          requestAnimationFrame(() => requestAnimationFrame(() => flip(true)));
+        }
+        note.textContent =
+          { loading: 'Saving…', error: 'Could not save, so it switched back' }[st] ||
+          'Every fifth change fails to save';
+      },
+    });
+    s.addEventListener('click', () => {
+      if (L.state == 'loading' || L.state == 'disabled') return;
+      if (++n % 5) return flip();
+      L.set('loading');
+      later(RM ? 200 : 900, () => L.set('error'));
+    });
+  },
+});
+
+}
+UI.at(-1).n = 26;
+UI.at(-1).path = '../components/02-toggles/000-switch/demo.html';
+/* 27. Toggle squash */
 {
 UI.push({
   id: 'toggle-squash',
@@ -3009,9 +3754,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 26;
+UI.at(-1).n = 27;
 UI.at(-1).path = '../components/02-toggles/010-toggle-squash/demo.html';
-/* 27. Icon knob switch */
+/* 28. Icon knob switch */
 {
 UI.push({
   id: 'icon-knob-switch',
@@ -3025,9 +3770,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 27;
+UI.at(-1).n = 28;
 UI.at(-1).path = '../components/02-toggles/020-icon-knob-switch/demo.html';
-/* 28. Day and night switch */
+/* 29. Day and night switch */
 {
 UI.push({
   id: 'day-and-night-switch',
@@ -3048,9 +3793,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 28;
+UI.at(-1).n = 29;
 UI.at(-1).path = '../components/02-toggles/030-day-and-night-switch/demo.html';
-/* 29. Three-way switch */
+/* 30. Three-way switch */
 {
 UI.push({
   id: 'three-way-switch',
@@ -3087,9 +3832,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 29;
+UI.at(-1).n = 30;
 UI.at(-1).path = '../components/02-toggles/040-three-way-switch/demo.html';
-/* 30. Pin chat */
+/* 31. Pin chat */
 {
 UI.push({
   id: 'pin-chat',
@@ -3108,9 +3853,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 30;
+UI.at(-1).n = 31;
 UI.at(-1).path = '../components/02-toggles/050-pin-chat/demo.html';
-/* 31. Bell mute */
+/* 32. Bell mute */
 {
 UI.push({
   id: 'bell-mute',
@@ -3130,9 +3875,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 31;
+UI.at(-1).n = 32;
 UI.at(-1).path = '../components/02-toggles/060-bell-mute/demo.html';
-/* 32. Worded switch */
+/* 33. Worded switch */
 {
 UI.push({
   id: 'worded-switch',
@@ -3146,9 +3891,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 32;
+UI.at(-1).n = 33;
 UI.at(-1).path = '../components/02-toggles/070-worded-switch/demo.html';
-/* 33. Pull-cord lamp */
+/* 34. Pull-cord lamp */
 {
 UI.push({
   id: 'pull-cord-lamp',
@@ -3192,9 +3937,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 33;
+UI.at(-1).n = 34;
 UI.at(-1).path = '../components/02-toggles/080-pull-cord-lamp/demo.html';
-/* 34. Rocker switch */
+/* 35. Rocker switch */
 {
 UI.push({
   id: 'rocker-switch',
@@ -3208,9 +3953,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 34;
+UI.at(-1).n = 35;
 UI.at(-1).path = '../components/02-toggles/090-rocker-switch/demo.html';
-/* 35. Power ring */
+/* 36. Power ring */
 {
 UI.push({
   id: 'power-ring',
@@ -3224,9 +3969,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 35;
+UI.at(-1).n = 36;
 UI.at(-1).path = '../components/02-toggles/100-power-ring/demo.html';
-/* 36. Padlock toggle */
+/* 37. Padlock toggle */
 {
 UI.push({
   id: 'padlock-toggle',
@@ -3246,9 +3991,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 36;
+UI.at(-1).n = 37;
 UI.at(-1).path = '../components/02-toggles/110-padlock-toggle/demo.html';
-/* 37. Signal arcs */
+/* 38. Signal arcs */
 {
 UI.push({
   id: 'signal-arcs',
@@ -3269,9 +4014,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 37;
+UI.at(-1).n = 38;
 UI.at(-1).path = '../components/02-toggles/120-signal-arcs/demo.html';
-/* 38. Flight mode */
+/* 39. Flight mode */
 {
 UI.push({
   id: 'flight-mode',
@@ -3285,9 +4030,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 38;
+UI.at(-1).n = 39;
 UI.at(-1).path = '../components/02-toggles/130-flight-mode/demo.html';
-/* 39. Gooey switch */
+/* 40. Gooey switch */
 {
 UI.push({
   id: 'gooey-switch',
@@ -3301,9 +4046,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 39;
+UI.at(-1).n = 40;
 UI.at(-1).path = '../components/02-toggles/140-gooey-switch/demo.html';
-/* 40. Soft switch */
+/* 41. Soft switch */
 {
 UI.push({
   id: 'soft-switch',
@@ -3317,9 +4062,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 40;
+UI.at(-1).n = 41;
 UI.at(-1).path = '../components/02-toggles/150-soft-switch/demo.html';
-/* 41. Mood knob */
+/* 42. Mood knob */
 {
 UI.push({
   id: 'mood-knob',
@@ -3333,9 +4078,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 41;
+UI.at(-1).n = 42;
 UI.at(-1).path = '../components/02-toggles/160-mood-knob/demo.html';
-/* 42. Rotary switch */
+/* 43. Rotary switch */
 {
 UI.push({
   id: 'rotary-switch',
@@ -3356,9 +4101,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 42;
+UI.at(-1).n = 43;
 UI.at(-1).path = '../components/02-toggles/170-rotary-switch/demo.html';
-/* 43. Pending switch */
+/* 44. Pending switch */
 {
 UI.push({
   id: 'pending-switch',
@@ -3383,9 +4128,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 43;
+UI.at(-1).n = 44;
 UI.at(-1).path = '../components/02-toggles/180-pending-switch/demo.html';
-/* 44. Grid and list switch */
+/* 45. Grid and list switch */
 {
 UI.push({
   id: 'view-switch',
@@ -3422,9 +4167,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 44;
+UI.at(-1).n = 45;
 UI.at(-1).path = '../components/02-toggles/190-view-switch/demo.html';
-/* 45. Light bulb */
+/* 46. Light bulb */
 {
 UI.push({
   id: 'light-bulb',
@@ -3438,9 +4183,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 45;
+UI.at(-1).n = 46;
 UI.at(-1).path = '../components/02-toggles/200-light-bulb/demo.html';
-/* 46. Fan speed */
+/* 47. Fan speed */
 {
 UI.push({
   id: 'fan-spin',
@@ -3461,9 +4206,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 46;
+UI.at(-1).n = 47;
 UI.at(-1).path = '../components/02-toggles/210-fan-spin/demo.html';
-/* 47. Mic mute */
+/* 48. Mic mute */
 {
 UI.push({
   id: 'mic-mute',
@@ -3477,9 +4222,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 47;
+UI.at(-1).n = 48;
 UI.at(-1).path = '../components/02-toggles/220-mic-mute/demo.html';
-/* 48. Camera toggle */
+/* 49. Camera toggle */
 {
 UI.push({
   id: 'camera-toggle',
@@ -3499,9 +4244,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 48;
+UI.at(-1).n = 49;
 UI.at(-1).path = '../components/02-toggles/230-camera-toggle/demo.html';
-/* 49. Blinking eye */
+/* 50. Blinking eye */
 {
 UI.push({
   id: 'eye-visibility',
@@ -3521,9 +4266,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 49;
+UI.at(-1).n = 50;
 UI.at(-1).path = '../components/02-toggles/240-eye-visibility/demo.html';
-/* 50. Format toggles */
+/* 51. Format toggles */
 {
 UI.push({
   id: 'format-toolbar',
@@ -3549,9 +4294,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 50;
+UI.at(-1).n = 51;
 UI.at(-1).path = '../components/02-toggles/250-format-toolbar/demo.html';
-/* 51. Master toggle */
+/* 52. Master toggle */
 {
 UI.push({
   id: 'master-toggle',
@@ -3581,9 +4326,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 51;
+UI.at(-1).n = 52;
 UI.at(-1).path = '../components/02-toggles/260-master-toggle/demo.html';
-/* 52. Lever switch */
+/* 53. Lever switch */
 {
 UI.push({
   id: 'lever-switch',
@@ -3602,9 +4347,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 52;
+UI.at(-1).n = 53;
 UI.at(-1).path = '../components/02-toggles/270-lever-switch/demo.html';
-/* 53. Theme reveal */
+/* 54. Theme reveal */
 {
 UI.push({
   id: 'theme-reveal',
@@ -3624,9 +4369,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 53;
+UI.at(-1).n = 54;
 UI.at(-1).path = '../components/02-toggles/280-theme-reveal/demo.html';
-/* 54. Privacy blur */
+/* 55. Privacy blur */
 {
 UI.push({
   id: 'blur-privacy',
@@ -3647,9 +4392,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 54;
+UI.at(-1).n = 55;
 UI.at(-1).path = '../components/02-toggles/290-blur-privacy/demo.html';
-/* 55. Liquid fill switch */
+/* 56. Liquid fill switch */
 {
 UI.push({
   id: 'liquid-fill-switch',
@@ -3663,9 +4408,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 55;
+UI.at(-1).n = 56;
 UI.at(-1).path = '../components/02-toggles/300-liquid-fill-switch/demo.html';
-/* 56. DIP switches */
+/* 57. DIP switches */
 {
 UI.push({
   id: 'dip-switches',
@@ -3693,9 +4438,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 56;
+UI.at(-1).n = 57;
 UI.at(-1).path = '../components/02-toggles/310-dip-switches/demo.html';
-/* 57. Repeat cycle */
+/* 58. Repeat cycle */
 {
 UI.push({
   id: 'repeat-cycle',
@@ -3718,9 +4463,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 57;
+UI.at(-1).n = 58;
 UI.at(-1).path = '../components/02-toggles/320-repeat-cycle/demo.html';
-/* 58. Billing period */
+/* 59. Billing period */
 {
 UI.push({
   id: 'billing-period',
@@ -3757,9 +4502,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 58;
+UI.at(-1).n = 59;
 UI.at(-1).path = '../components/02-toggles/330-billing-period/demo.html';
-/* 59. Coin flip switch */
+/* 60. Coin flip switch */
 {
 UI.push({
   id: 'coin-flip-switch',
@@ -3773,9 +4518,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 59;
+UI.at(-1).n = 60;
 UI.at(-1).path = '../components/02-toggles/340-coin-flip-switch/demo.html';
-/* 60. Guarded switch */
+/* 61. Guarded switch */
 {
 UI.push({
   id: 'guarded-switch',
@@ -3806,7 +4551,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 60;
+UI.at(-1).n = 61;
 UI.at(-1).path = '../components/02-toggles/350-guarded-switch/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
