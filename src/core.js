@@ -46,8 +46,19 @@ const drag = (el, { down, move, up }) => {
     try {
       el.setPointerCapture(e.pointerId);
     } catch (_) {}
+    // A drag never selects or drags text, wherever the piece is mounted (the stage's
+    // user-select:none covers only pieces inside a stage). Drop what is already selected and
+    // refuse new selection and native drags until the pointer is released.
+    getSelection()?.removeAllRanges();
+    const stop = (ev) => ev.preventDefault();
+    document.addEventListener('selectstart', stop);
+    document.addEventListener('dragstart', stop);
+    el.setAttribute('data-dragging', '');
     const mv = (ev) => move && move(ev),
       u = (ev) => {
+        document.removeEventListener('selectstart', stop);
+        document.removeEventListener('dragstart', stop);
+        el.removeAttribute('data-dragging');
         el.removeEventListener('pointermove', mv);
         el.removeEventListener('pointerup', u);
         el.removeEventListener('pointercancel', u);
@@ -158,7 +169,9 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
     el.toggleAttribute('aria-busy', s == 'loading');
     if (el.matches('button, input, select, textarea')) el.disabled = s == 'disabled';
     else el.toggleAttribute('aria-disabled', s == 'disabled');
-    onState && onState(s, from);
+    // demo is true only while a state chip or the home tour holds the state (force), so a piece
+    // can run tour-only behaviour without a flag of its own and never run it for real use
+    onState && onState(s, from, !!forced);
   };
   const pass = (s) => ((passing = s), write());
   el.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && pass('hover'));

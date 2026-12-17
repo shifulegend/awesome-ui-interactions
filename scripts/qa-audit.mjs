@@ -359,6 +359,58 @@ const auditPage = async ([w, h], path, useFile) => {
   await ctx.close();
 };
 
+// The home page's Kitchen speaker, driven the way a person does: each step must leave the card
+// saying what they did. (A wrong code stays on show; the switch keeps its words; the room shown
+// is the room ticked is the room clicked; dragging the volume selects no text.)
+const heroReplay = async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const fail = (what, got) => problem({ page: 'index.html', kind: 'hero-replay', what, got });
+  await page.goto(base + 'index.html', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  await page.$eval('.app', (e) => e.scrollIntoView({ block: 'center' }));
+  await page.click('.app .code .in').catch(() => {});
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Control+A');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.type('242421', { delay: 60 });
+  await page.waitForTimeout(3500);
+  const ms = (await page.textContent('.app .code .ms')).trim();
+  if (!/didn.t work/.test(ms)) fail('wrong-code message still visible after 3 s', ms);
+  const sw = '.app .switch .s';
+  for (let i = 0; i < 2; i++) {
+    await page.click(sw);
+    await page.waitForTimeout(1300);
+    const lbl = (await page.textContent('.app .switch .lbl')).trim();
+    if (lbl != 'Wake word') fail(`switch label after toggle ${i + 1}`, lbl);
+  }
+  for (const room of ['Office', 'Living room']) {
+    await page.click('.app .menu .t');
+    await page.waitForTimeout(400);
+    await page.click(`.app .menu .o:has-text("${room}")`);
+    await page.waitForTimeout(900);
+    const got = await page.evaluate(() => ({
+      shown: document.querySelector('.app .menu .v1')?.textContent.trim(),
+      ticked: [...document.querySelectorAll('.app .menu .o')]
+        .filter((o) => o.getAttribute('aria-checked') == 'true')
+        .map((o) => o.textContent.trim()),
+    }));
+    if (got.shown != room || got.ticked.join() != room) fail(`room after clicking ${room}`, got);
+  }
+  const w = await (await page.$('.app .slider')).boundingBox();
+  await page.mouse.move(w.x + w.width * 0.6, w.y + w.height / 2);
+  await page.mouse.down();
+  const sel = [];
+  for (let i = 0; i <= 12; i++) {
+    await page.mouse.move(w.x + w.width * (0.6 + i * 0.05), w.y + w.height / 2 + i * 8);
+    sel.push(await page.evaluate(() => getSelection().toString()));
+  }
+  await page.mouse.up();
+  if (sel.some(Boolean)) fail('text selected while dragging the volume', [...new Set(sel)]);
+  await ctx.close();
+};
+await heroReplay();
+
 const queue = [
   ...WIDTHS.flatMap((wh) => pages.map((p) => [wh, p, false])),
   ...pages

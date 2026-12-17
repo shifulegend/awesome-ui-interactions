@@ -314,3 +314,10 @@ button {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* While a piece is being dragged, nothing inside it can be selected (see drag() in core.js) */
+[data-dragging],
+[data-dragging] * {
+  user-select: none;
+  -webkit-user-select: none;
+}

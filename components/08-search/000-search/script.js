@@ -14,11 +14,16 @@ UI.push({
     empty: ['note', 'tilt', 'nudge'],
   },
   html: `<div class="search"><div class="k"><div class="f">${ic('search', 18)}<span class="sp" aria-hidden="true"></span><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span><input class="in" type="search" placeholder="Search the shop" aria-label="Search the shop" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-ls" aria-autocomplete="list" /><button class="cl" type="button" aria-label="Clear search">${ic('x', 14, 2.25)}</button><i class="br" aria-hidden="true"></i></div><div class="ls" id="search-ls" role="listbox" aria-label="Results"><span class="hl" aria-hidden="true"></span><div class="rs"></div><p class="no">Nothing matches <b></b>. Try a shorter word.</p></div></div></div>`,
-  init(r) {
+  // opts.placeholder: the field's prompt and name (a page re-wording the piece)
+  init(r, opts = {}) {
     const k = q(r, '.k'),
       i = q(r, '.in'),
       rs = q(r, '.rs'),
       no = q(r, '.no b');
+    if (opts.placeholder) {
+      i.placeholder = opts.placeholder;
+      i.setAttribute('aria-label', opts.placeholder);
+    }
     const ALL = [
       'Linen overshirt',
       'Linen trousers',

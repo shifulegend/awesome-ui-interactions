@@ -490,6 +490,13 @@ button {
   pointer-events: none;
 }
 
+/* While a piece is being dragged, nothing inside it can be selected (see drag() in core.js) */
+[data-dragging],
+[data-dragging] * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Layout of the gallery page only. Components never depend on this file. */
 html {
   scroll-padding-top: 150px;
@@ -10201,8 +10208,19 @@ const drag = (el, { down, move, up }) => {
     try {
       el.setPointerCapture(e.pointerId);
     } catch (_) {}
+    // A drag never selects or drags text, wherever the piece is mounted (the stage's
+    // user-select:none covers only pieces inside a stage). Drop what is already selected and
+    // refuse new selection and native drags until the pointer is released.
+    getSelection()?.removeAllRanges();
+    const stop = (ev) => ev.preventDefault();
+    document.addEventListener('selectstart', stop);
+    document.addEventListener('dragstart', stop);
+    el.setAttribute('data-dragging', '');
     const mv = (ev) => move && move(ev),
       u = (ev) => {
+        document.removeEventListener('selectstart', stop);
+        document.removeEventListener('dragstart', stop);
+        el.removeAttribute('data-dragging');
         el.removeEventListener('pointermove', mv);
         el.removeEventListener('pointerup', u);
         el.removeEventListener('pointercancel', u);
@@ -10313,7 +10331,9 @@ const life = (el, { onState, settle = { success: 1400, error: 1400 } } = {}) => 
     el.toggleAttribute('aria-busy', s == 'loading');
     if (el.matches('button, input, select, textarea')) el.disabled = s == 'disabled';
     else el.toggleAttribute('aria-disabled', s == 'disabled');
-    onState && onState(s, from);
+    // demo is true only while a state chip or the home tour holds the state (force), so a piece
+    // can run tour-only behaviour without a flag of its own and never run it for real use
+    onState && onState(s, from, !!forced);
   };
   const pass = (s) => ((passing = s), write());
   el.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && pass('hover'));
@@ -10511,7 +10531,8 @@ UI.push({
       settle: { type: 260, fill: 520 },
       onState: (s) => {
         say(s);
-        inp.readOnly = ['checking', 'wrong', 'success'].includes(s);
+        // A wrong code stays on show, but can be typed over
+        inp.readOnly = ['checking', 'success'].includes(s);
         if (real) return;
         // A state chip was pressed: show it with example digits, or the real value again
         if (s in DEMO) {
@@ -10533,11 +10554,19 @@ UI.push({
           L.set('success');
           at(2600, reset);
         } else {
+          // The wrong code, its digits and the message stay until the next key
           L.set('wrong');
-          at(900, () => (reset(), inp.focus()));
+          inp.focus();
         }
       });
     };
+    // The next key after a wrong code starts a new one: clear the old digits first
+    inp.addEventListener('beforeinput', () => {
+      if (k.dataset.state != 'wrong' || L0.forced) return;
+      inp.value = '';
+      paint('');
+      L.set(null);
+    });
     inp.addEventListener('input', () => {
       if (inp.readOnly) return;
       const v = inp.value.replace(/\D/g, '').slice(0, 6),
@@ -10588,7 +10617,12 @@ UI.push({
         `<button class="o" type="button" role="menuitemradio" aria-checked="${!i}" tabindex="-1" style="--n:${i}">${ic(k, 16)}<span>${t}</span><i class="rp"></i></button>`,
     ).join('')}</div></div></div>`;
   })(),
-  init(r) {
+  // opts.items: the four options' words (a page re-wording the piece)
+  init(r, opts = {}) {
+    if (opts.items) {
+      qa(r, '.o span').forEach((s, i) => (s.textContent = opts.items[i]));
+      qa(r, '.tl span').forEach((s) => (s.textContent = opts.items[0]));
+    }
     const m = q(r, '.m'),
       t = q(r, '.t'),
       O = qa(r, '.o'),
@@ -10611,10 +10645,12 @@ UI.push({
     m.style.setProperty('--i', 0);
     const L = life(m, {
       settle: { select: 600, close: 420 },
-      onState: (s, from) => {
+      onState: (s, from, demo) => {
         t.setAttribute('aria-expanded', ['open', 'item', 'select'].includes(s));
         if (s == 'open' || s == 'item') hi(s == 'item' ? (cur + 1) % 4 : -1);
-        if (s == 'select') choose((cur + 1) % 4);
+        // Picking the next option is the chip tour's way of showing 'select'; a real click has
+        // already chosen the option that was clicked
+        if (s == 'select' && demo) choose((cur + 1) % 4);
         if (from == 'select' && s != 'close' && L) L.set('close');
       },
     });
@@ -10691,14 +10727,15 @@ UI.push({
     error: ['shake', 'snap'],
   },
   html: `<div class="switch"><div class="row"><span class="lbl">Wi-Fi</span><button class="s" type="button" role="switch" aria-checked="false" aria-label="Wi-Fi"><span class="tr"><span class="fill"></span><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><b class="w1" aria-hidden="true">ON</b><b class="w0" aria-hidden="true">OFF</b></span><span class="kn"><span class="ki">${ic('x', 16, 2.25)}</span><span class="fc" aria-hidden="true"><i></i><i></i><u></u></span><span class="sp"></span></span></button></div><p class="note" aria-live="polite">Every fifth change fails to save</p></div>`,
-  init(r) {
+  // opts.label: the words beside the switch (a page re-wording the piece)
+  init(r, opts = {}) {
     const s = q(r, '.s'),
       svg = q(r, '.ki svg'),
       lbl = q(r, '.lbl'),
       note = q(r, '.note'),
       // The label as written in the markup (or re-worded by the page before this starts); a look
       // that has its own label overrides it, any other look puts it back
-      own = lbl.textContent;
+      own = opts.label || lbl.textContent;
     lookDefaults(s, this.looks);
     // Icon and label for each on look: [off icon, on icon, label]; a null label keeps the own one
     const K = {
@@ -10727,9 +10764,9 @@ UI.push({
     let n = 0;
     const L = life(s, {
       settle: { error: 900 },
-      onState: (st) => {
-        // Play the on look from the off side each time it is shown
-        if (st == 'on') {
+      onState: (st, from, demo) => {
+        // Play the on look from the off side each time a state chip shows it
+        if (demo && st == 'on') {
           flip(false);
           requestAnimationFrame(() => requestAnimationFrame(() => flip(true)));
         }
@@ -10860,10 +10897,16 @@ UI.push({
     const t = 'Save changes';
     return `<div class="button"><button class="b" type="button"><span class="fx"></span><span class="ly lb"><span class="tx">${t}</span><span class="rl">${t}</span><span class="lt" aria-hidden="true">${[...t].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</span>${ic('arR', 18, 2)}</span><span class="ly ld" aria-hidden="true"><span class="dt"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span><span class="sp"></span></span><span class="ly ok" aria-hidden="true">${ic('check', 20, 2.25)} Saved</span><span class="ly er" aria-hidden="true">${ic('refresh', 18, 2)} Try again</span></button><span class="cf" aria-hidden="true"></span><p class="note" aria-live="polite">Every third save fails, to show the error</p></div>`;
   })(),
-  init(r) {
+  // opts (a page re-wording the piece): text is the button's words, doneText follows the tick
+  init(r, opts = {}) {
     const b = q(r, '.b'),
       cf = q(r, '.cf'),
       note = q(r, '.note');
+    if (opts.text) {
+      q(r, '.tx').textContent = q(r, '.rl').textContent = opts.text;
+      q(r, '.lt').innerHTML = [...opts.text].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
+    }
+    if (opts.doneText) q(r, '.ok').lastChild.textContent = ' ' + opts.doneText;
     qa(b, '.ok path').forEach((p) => p.setAttribute('pathLength', 1));
     lookDefaults(b, this.looks);
     let n = 0;
@@ -10967,9 +11010,9 @@ UI.push({
     qa(c, '.bs i').forEach((i, k) => i.style.setProperty('--a', k * 45 + 'deg'));
     const set = (v) => c.setAttribute('aria-checked', v);
     life(c, {
-      onState: (s) => {
-        // Play the tick from empty each time a look is shown
-        if (s == 'on' || s == 'mixed') {
+      onState: (s, from, demo) => {
+        // Play the tick from empty each time a look is shown from a state chip
+        if (demo && (s == 'on' || s == 'mixed')) {
           set('false');
           requestAnimationFrame(() =>
             requestAnimationFrame(() => set(s == 'on' ? 'true' : 'mixed')),
@@ -11085,7 +11128,9 @@ UI.push({
     let tries = 0;
     const L = life(l, {
       settle: { error: 900 },
-      onState: (s) => {
+      onState: (s, from, demo) => {
+        // The tour's moves; a real click never reaches these states
+        if (!demo) return;
         if (s == 'on') {
           set(false);
           l.classList.remove('unliked');
@@ -11342,11 +11387,16 @@ UI.push({
     empty: ['note', 'tilt', 'nudge'],
   },
   html: `<div class="search"><div class="k"><div class="f">${ic('search', 18)}<span class="sp" aria-hidden="true"></span><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span><input class="in" type="search" placeholder="Search the shop" aria-label="Search the shop" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-ls" aria-autocomplete="list" /><button class="cl" type="button" aria-label="Clear search">${ic('x', 14, 2.25)}</button><i class="br" aria-hidden="true"></i></div><div class="ls" id="search-ls" role="listbox" aria-label="Results"><span class="hl" aria-hidden="true"></span><div class="rs"></div><p class="no">Nothing matches <b></b>. Try a shorter word.</p></div></div></div>`,
-  init(r) {
+  // opts.placeholder: the field's prompt and name (a page re-wording the piece)
+  init(r, opts = {}) {
     const k = q(r, '.k'),
       i = q(r, '.in'),
       rs = q(r, '.rs'),
       no = q(r, '.no b');
+    if (opts.placeholder) {
+      i.placeholder = opts.placeholder;
+      i.setAttribute('aria-label', opts.placeholder);
+    }
     const ALL = [
       'Linen overshirt',
       'Linen trousers',
@@ -12722,31 +12772,14 @@ run();
 
 // ---------- live pieces ----------
 const PART = Object.fromEntries(UI.map((x) => [x.key, x]));
-// The checkout reuses pieces under its own words; each change runs before (pre) or after
-// (post) the piece starts.
-const TWEAK = {
-  '01-buttons/000-button': {
-    pre(el, t = 'Finish setup') {
-      q(el, '.tx').textContent = q(el, '.rl').textContent = t;
-      q(el, '.lt').innerHTML = [...t].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
-      q(el, '.ok').lastChild.textContent = ' All set';
-    },
-  },
-  '02-toggles/000-switch': {
-    pre(el) {
-      q(el, '.lbl').textContent = 'Wake word';
-      q(el, '.s').setAttribute('aria-label', 'Wake word');
-    },
-  },
-  '07-menus/000-menu': {
-    pre(el) {
-      const S = ['Kitchen', 'Living room', 'Bedroom', 'Office'];
-      qa(el, '.o span').forEach((s, i) => (s.textContent = S[i]));
-      qa(el, '.tl span').forEach((s) => (s.textContent = S[0]));
-    },
-  },
+// The checkout re-words some pieces through the options their init() takes (their own words,
+// items and prompts), never by editing their markup from outside.
+const OPTS = {
+  '01-buttons/000-button': { text: 'Finish setup', doneText: 'All set' },
+  '02-toggles/000-switch': { label: 'Wake word' },
+  '07-menus/000-menu': { items: ['Kitchen', 'Living room', 'Bedroom', 'Office'] },
 };
-const mount = (x, el, { sfx, tweak } = {}) => {
+const mount = (x, el, { sfx, opts } = {}) => {
   el.innerHTML = x.html;
   // A piece shown twice on the page gets its own ids the second time
   if (sfx)
@@ -12755,18 +12788,15 @@ const mount = (x, el, { sfx, tweak } = {}) => {
       n.id = o + sfx;
       qa(el, `[for="${o}"]`).forEach((l) => (l.htmlFor = n.id));
     });
-  const tw = (tweak && TWEAK[x.key]) || {};
-  tw.pre && tw.pre(el);
   try {
-    x.init && x.init(el);
+    x.init && x.init(el, opts);
   } catch (e) {
     console.error(`${x.title} failed to start`, e);
   }
-  tw.post && tw.post(el);
 };
 qa(document, '.app [data-part]').forEach((p) => {
   const x = PART[p.dataset.part];
-  if (x) mount(x, q(p, '.slot'), { tweak: true });
+  if (x) mount(x, q(p, '.slot'), { opts: OPTS[x.key] });
 });
 
 // Once, after the opening, the code entry types its own code so a visitor sees what the panel

@@ -24,7 +24,12 @@ UI.push({
         `<button class="o" type="button" role="menuitemradio" aria-checked="${!i}" tabindex="-1" style="--n:${i}">${ic(k, 16)}<span>${t}</span><i class="rp"></i></button>`,
     ).join('')}</div></div></div>`;
   })(),
-  init(r) {
+  // opts.items: the four options' words (a page re-wording the piece)
+  init(r, opts = {}) {
+    if (opts.items) {
+      qa(r, '.o span').forEach((s, i) => (s.textContent = opts.items[i]));
+      qa(r, '.tl span').forEach((s) => (s.textContent = opts.items[0]));
+    }
     const m = q(r, '.m'),
       t = q(r, '.t'),
       O = qa(r, '.o'),
@@ -47,10 +52,12 @@ UI.push({
     m.style.setProperty('--i', 0);
     const L = life(m, {
       settle: { select: 600, close: 420 },
-      onState: (s, from) => {
+      onState: (s, from, demo) => {
         t.setAttribute('aria-expanded', ['open', 'item', 'select'].includes(s));
         if (s == 'open' || s == 'item') hi(s == 'item' ? (cur + 1) % 4 : -1);
-        if (s == 'select') choose((cur + 1) % 4);
+        // Picking the next option is the chip tour's way of showing 'select'; a real click has
+        // already chosen the option that was clicked
+        if (s == 'select' && demo) choose((cur + 1) % 4);
         if (from == 'select' && s != 'close' && L) L.set('close');
       },
     });

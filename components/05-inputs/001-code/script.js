@@ -49,7 +49,8 @@ UI.push({
       settle: { type: 260, fill: 520 },
       onState: (s) => {
         say(s);
-        inp.readOnly = ['checking', 'wrong', 'success'].includes(s);
+        // A wrong code stays on show, but can be typed over
+        inp.readOnly = ['checking', 'success'].includes(s);
         if (real) return;
         // A state chip was pressed: show it with example digits, or the real value again
         if (s in DEMO) {
@@ -71,11 +72,19 @@ UI.push({
           L.set('success');
           at(2600, reset);
         } else {
+          // The wrong code, its digits and the message stay until the next key
           L.set('wrong');
-          at(900, () => (reset(), inp.focus()));
+          inp.focus();
         }
       });
     };
+    // The next key after a wrong code starts a new one: clear the old digits first
+    inp.addEventListener('beforeinput', () => {
+      if (k.dataset.state != 'wrong' || L0.forced) return;
+      inp.value = '';
+      paint('');
+      L.set(null);
+    });
     inp.addEventListener('input', () => {
       if (inp.readOnly) return;
       const v = inp.value.replace(/\D/g, '').slice(0, 6),

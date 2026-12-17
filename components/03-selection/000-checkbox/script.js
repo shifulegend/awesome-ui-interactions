@@ -34,9 +34,9 @@ UI.push({
     qa(c, '.bs i').forEach((i, k) => i.style.setProperty('--a', k * 45 + 'deg'));
     const set = (v) => c.setAttribute('aria-checked', v);
     life(c, {
-      onState: (s) => {
-        // Play the tick from empty each time a look is shown
-        if (s == 'on' || s == 'mixed') {
+      onState: (s, from, demo) => {
+        // Play the tick from empty each time a look is shown from a state chip
+        if (demo && (s == 'on' || s == 'mixed')) {
           set('false');
           requestAnimationFrame(() =>
             requestAnimationFrame(() => set(s == 'on' ? 'true' : 'mixed')),

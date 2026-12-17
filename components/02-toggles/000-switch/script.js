@@ -33,14 +33,15 @@ UI.push({
     error: ['shake', 'snap'],
   },
   html: `<div class="switch"><div class="row"><span class="lbl">Wi-Fi</span><button class="s" type="button" role="switch" aria-checked="false" aria-label="Wi-Fi"><span class="tr"><span class="fill"></span><span class="st" aria-hidden="true"><i></i><i></i><i></i></span><b class="w1" aria-hidden="true">ON</b><b class="w0" aria-hidden="true">OFF</b></span><span class="kn"><span class="ki">${ic('x', 16, 2.25)}</span><span class="fc" aria-hidden="true"><i></i><i></i><u></u></span><span class="sp"></span></span></button></div><p class="note" aria-live="polite">Every fifth change fails to save</p></div>`,
-  init(r) {
+  // opts.label: the words beside the switch (a page re-wording the piece)
+  init(r, opts = {}) {
     const s = q(r, '.s'),
       svg = q(r, '.ki svg'),
       lbl = q(r, '.lbl'),
       note = q(r, '.note'),
       // The label as written in the markup (or re-worded by the page before this starts); a look
       // that has its own label overrides it, any other look puts it back
-      own = lbl.textContent;
+      own = opts.label || lbl.textContent;
     lookDefaults(s, this.looks);
     // Icon and label for each on look: [off icon, on icon, label]; a null label keeps the own one
     const K = {
@@ -69,9 +70,9 @@ UI.push({
     let n = 0;
     const L = life(s, {
       settle: { error: 900 },
-      onState: (st) => {
-        // Play the on look from the off side each time it is shown
-        if (st == 'on') {
+      onState: (st, from, demo) => {
+        // Play the on look from the off side each time a state chip shows it
+        if (demo && st == 'on') {
           flip(false);
           requestAnimationFrame(() => requestAnimationFrame(() => flip(true)));
         }

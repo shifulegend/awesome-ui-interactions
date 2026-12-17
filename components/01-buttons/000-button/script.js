@@ -34,10 +34,16 @@ UI.push({
     const t = 'Save changes';
     return `<div class="button"><button class="b" type="button"><span class="fx"></span><span class="ly lb"><span class="tx">${t}</span><span class="rl">${t}</span><span class="lt" aria-hidden="true">${[...t].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</span>${ic('arR', 18, 2)}</span><span class="ly ld" aria-hidden="true"><span class="dt"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span><span class="sp"></span></span><span class="ly ok" aria-hidden="true">${ic('check', 20, 2.25)} Saved</span><span class="ly er" aria-hidden="true">${ic('refresh', 18, 2)} Try again</span></button><span class="cf" aria-hidden="true"></span><p class="note" aria-live="polite">Every third save fails, to show the error</p></div>`;
   })(),
-  init(r) {
+  // opts (a page re-wording the piece): text is the button's words, doneText follows the tick
+  init(r, opts = {}) {
     const b = q(r, '.b'),
       cf = q(r, '.cf'),
       note = q(r, '.note');
+    if (opts.text) {
+      q(r, '.tx').textContent = q(r, '.rl').textContent = opts.text;
+      q(r, '.lt').innerHTML = [...opts.text].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
+    }
+    if (opts.doneText) q(r, '.ok').lastChild.textContent = ' ' + opts.doneText;
     qa(b, '.ok path').forEach((p) => p.setAttribute('pathLength', 1));
     lookDefaults(b, this.looks);
     let n = 0;

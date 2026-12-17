@@ -86,7 +86,9 @@ UI.push({
     let tries = 0;
     const L = life(l, {
       settle: { error: 900 },
-      onState: (s) => {
+      onState: (s, from, demo) => {
+        // The tour's moves; a real click never reaches these states
+        if (!demo) return;
         if (s == 'on') {
           set(false);
           l.classList.remove('unliked');

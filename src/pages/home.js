@@ -36,31 +36,14 @@ run();
 
 // ---------- live pieces ----------
 const PART = Object.fromEntries(UI.map((x) => [x.key, x]));
-// The checkout reuses pieces under its own words; each change runs before (pre) or after
-// (post) the piece starts.
-const TWEAK = {
-  '01-buttons/000-button': {
-    pre(el, t = 'Finish setup') {
-      q(el, '.tx').textContent = q(el, '.rl').textContent = t;
-      q(el, '.lt').innerHTML = [...t].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
-      q(el, '.ok').lastChild.textContent = ' All set';
-    },
-  },
-  '02-toggles/000-switch': {
-    pre(el) {
-      q(el, '.lbl').textContent = 'Wake word';
-      q(el, '.s').setAttribute('aria-label', 'Wake word');
-    },
-  },
-  '07-menus/000-menu': {
-    pre(el) {
-      const S = ['Kitchen', 'Living room', 'Bedroom', 'Office'];
-      qa(el, '.o span').forEach((s, i) => (s.textContent = S[i]));
-      qa(el, '.tl span').forEach((s) => (s.textContent = S[0]));
-    },
-  },
+// The checkout re-words some pieces through the options their init() takes (their own words,
+// items and prompts), never by editing their markup from outside.
+const OPTS = {
+  '01-buttons/000-button': { text: 'Finish setup', doneText: 'All set' },
+  '02-toggles/000-switch': { label: 'Wake word' },
+  '07-menus/000-menu': { items: ['Kitchen', 'Living room', 'Bedroom', 'Office'] },
 };
-const mount = (x, el, { sfx, tweak } = {}) => {
+const mount = (x, el, { sfx, opts } = {}) => {
   el.innerHTML = x.html;
   // A piece shown twice on the page gets its own ids the second time
   if (sfx)
@@ -69,18 +52,15 @@ const mount = (x, el, { sfx, tweak } = {}) => {
       n.id = o + sfx;
       qa(el, `[for="${o}"]`).forEach((l) => (l.htmlFor = n.id));
     });
-  const tw = (tweak && TWEAK[x.key]) || {};
-  tw.pre && tw.pre(el);
   try {
-    x.init && x.init(el);
+    x.init && x.init(el, opts);
   } catch (e) {
     console.error(`${x.title} failed to start`, e);
   }
-  tw.post && tw.post(el);
 };
 qa(document, '.app [data-part]').forEach((p) => {
   const x = PART[p.dataset.part];
-  if (x) mount(x, q(p, '.slot'), { tweak: true });
+  if (x) mount(x, q(p, '.slot'), { opts: OPTS[x.key] });
 });
 
 // Once, after the opening, the code entry types its own code so a visitor sees what the panel

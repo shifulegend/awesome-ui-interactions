@@ -51,9 +51,9 @@ UI.push({
     };
     pick(0);
     life(g, {
-      onState: (s) => {
-        // Show the choice moving each time the on look is picked
-        if (s == 'on') pick((cur + 1) % 3);
+      onState: (s, from, demo) => {
+        // Show the choice moving each time the on look is picked from a state chip
+        if (s == 'on' && demo) pick((cur + 1) % 3);
       },
     });
     g.addEventListener('pointerover', (e) => {
