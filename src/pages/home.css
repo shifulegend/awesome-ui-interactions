@@ -384,7 +384,7 @@
   }
   .app .part {
     flex: 0 0 min(84%, 340px);
-    min-height: 300px;
+    min-height: 260px;
     padding: var(--sp-4);
     border: 1px solid var(--c-line);
     border-radius: 20px;
@@ -392,7 +392,10 @@
     scroll-snap-align: start;
   }
   .app .head {
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
+    justify-items: start;
+    gap: var(--sp-5);
     border-bottom: 1px solid var(--c-line);
   }
   .sect {
