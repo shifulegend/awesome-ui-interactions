@@ -62,7 +62,8 @@ if (ONLY) pages = ONLY.split(',');
 mkdirSync(join(OUT, 'shots'), { recursive: true });
 const browser = await chromium.launch();
 const report = { base, widths: WIDTHS, pages: [], problems: [] };
-const problem = (o) => report.problems.push(o);
+// Each problem also goes to the log, so a CI run shows what failed without the artifact
+const problem = (o) => (report.problems.push(o), console.log('PROBLEM ' + JSON.stringify(o)));
 
 const auditPage = async ([w, h], path) => {
   const ctx = await browser.newContext({
