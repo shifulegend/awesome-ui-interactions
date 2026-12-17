@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dot bounce · UI micro-interactions</title>
+<title>Slider · UI micro-interactions</title>
 <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
    here, so the whole collection reads as one family. Components must not hard-code these.
@@ -478,38 +478,291 @@ body {
 
 </style>
 <style>
-/* Dot bounce */
-.dot-bounce {
+/* Slider */
+/* Slider: one element through its whole lifecycle. The state is data-state on .k, set by
+   life(); each state's look is data-<state> on .k. --p is the value as a percentage. .w is
+   the whole hit area, taller than the track, so the knob is easy to catch. .snap is replayed
+   when the knob lands on a step and .go on the number when the value changes. */
+.slider {
+  width: var(--frame-w);
+  display: grid;
+}
+.slider .k {
+  --p: 60%;
+  --kn: 22px;
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-2);
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.slider .hd {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--fs-4);
+  color: var(--c-text-2);
 }
-.dot-bounce i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--ink);
-  animation: dot-bounce 1.1s ease-in-out infinite;
+.slider .vl {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  color: var(--c-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    scale var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out);
 }
-.dot-bounce i:nth-child(2) {
-  animation-delay: 0.15s;
+.slider .n {
+  display: inline-block;
+  font-size: var(--fs-6);
 }
-.dot-bounce i:nth-child(3) {
-  animation-delay: 0.3s;
+.slider .w {
+  position: relative;
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
 }
-@keyframes dot-bounce {
-  0%,
-  60%,
-  100% {
-    translate: 0 0;
-    scale: 1 1;
+.slider .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: var(--r-full);
+  background: var(--c-fill-2);
+  overflow: hidden;
+  transition:
+    height var(--t-2) var(--ease-out),
+    margin var(--t-2) var(--ease-out);
+}
+.slider .fi {
+  width: var(--p);
+  height: 100%;
+  background: var(--c-accent);
+}
+.slider .tc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 10px);
+  height: 6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.slider .tc i {
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--c-fill-2);
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.slider .kn {
+  position: absolute;
+  left: var(--p);
+  top: 50%;
+  width: var(--kn);
+  height: var(--kn);
+  margin: calc(var(--kn) / -2);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    var(--e-1);
+  outline: none;
+  transition:
+    left var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.slider .w.dr .kn {
+  transition-property: scale, box-shadow;
+}
+.slider .w.dr .fi {
+  transition: none;
+}
+.slider .fi {
+  transition:
+    width var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
+}
+.slider .bb {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  min-width: 34px;
+  padding: 3px 6px;
+  border-radius: var(--r-s);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 600 var(--fs-2) / 1.2 var(--font);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  translate: -50% 4px;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.slider .rp {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--c-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- hover and focus ---------- */
+.slider .k[data-state='hover'][data-hover='grow'] .kn {
+  scale: 1.1;
+}
+.slider .k[data-state='hover'][data-hover='halo'] .kn {
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 0 0 7px color-mix(in srgb, var(--c-accent) 14%, transparent);
+}
+.slider .k[data-state='hover'][data-hover='track'] .tk {
+  height: 8px;
+  margin-top: -4px;
+}
+.slider .k[data-focus='ring']:is([data-state='focus'], :has(.kn:focus-visible)) .kn {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.slider .k[data-focus='halo']:is([data-state='focus'], :has(.kn:focus-visible)) .kn {
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 0 0 6px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+
+/* ---------- press: grabbing the knob ---------- */
+.slider .k[data-state='press'][data-press='grow'] .kn {
+  scale: 1.2;
+}
+.slider .k[data-state='press'][data-press='shrink'] .kn {
+  scale: 0.9;
+}
+.slider .k[data-state='press'][data-press='glow'] .kn {
+  box-shadow:
+    0 0 0 1px var(--c-accent),
+    0 0 14px color-mix(in srgb, var(--c-accent) 50%, transparent);
+}
+
+/* ---------- drag: moving the knob ---------- */
+.slider .k[data-state='drag'] .kn {
+  scale: 1.1;
+}
+.slider .k[data-state='drag'][data-drag='bubble'] .bb {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+.slider .k[data-state='drag'][data-drag='fill'] .tk {
+  height: 10px;
+  margin-top: -5px;
+}
+.slider .k[data-state='drag'][data-drag='fill'] .fi {
+  background: color-mix(in srgb, var(--c-accent) 80%, var(--c-text));
+}
+.slider .k[data-state='drag'][data-drag='stretch'] .kn {
+  scale: 1.3 0.9;
+}
+.slider .k[data-state='drag'][data-drag='ticks'] .tc i {
+  opacity: 1;
+}
+.slider .k[data-state='drag'][data-drag='number'] .vl {
+  scale: 1.15;
+  color: var(--c-accent);
+}
+
+/* ---------- release: landing on a step ---------- */
+.slider .k[data-release='settle'].snap .kn {
+  animation: slider-settle var(--t-4) var(--ease-spring);
+}
+@keyframes slider-settle {
+  from {
+    scale: 1.2;
   }
-  25% {
-    translate: 0 -18px;
-    scale: 0.9 1.1;
+}
+.slider .k[data-state='release'][data-release='tick'] .tc i.on {
+  opacity: 1;
+  background: var(--c-accent);
+  animation: slider-tick var(--t-4) var(--ease-out);
+}
+@keyframes slider-tick {
+  from {
+    scale: 1 2;
   }
-  50% {
-    translate: 0 0;
-    scale: 1.2 0.8;
+}
+.slider .k[data-release='pulse'].snap .rp {
+  animation: slider-pulse var(--t-4) var(--ease-out);
+}
+@keyframes slider-pulse {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+/* ---------- value: the number changing ---------- */
+.slider .vl {
+  overflow: hidden;
+}
+.slider .k[data-value='roll'] .vl.go .n {
+  animation: slider-roll var(--t-3) var(--ease-out);
+}
+@keyframes slider-roll {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+.slider .k[data-value='pop'] .vl.go .n {
+  animation: slider-pop var(--t-3) var(--ease-out);
+}
+@keyframes slider-pop {
+  from {
+    scale: 1.2;
+    color: var(--c-accent);
+  }
+}
+.slider .k[data-value='fade'] .vl.go .n {
+  animation: slider-fade var(--t-3) var(--ease-out);
+}
+@keyframes slider-fade {
+  from {
+    opacity: 0.2;
+  }
+}
+.slider .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+.slider .k[data-state='disabled'] .w {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider .kn,
+  .slider .fi,
+  .slider .tk,
+  .slider .bb,
+  .slider .rp,
+  .slider .tc i,
+  .slider .n,
+  .slider .vl {
+    transition: none;
+    animation: none;
   }
 }
 
@@ -520,9 +773,9 @@ body {
   <div class="stage"></div>
   <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
-    <h1>Dot bounce</h1>
-    <p>Three dots hop in a wave, squashing as they land.</p>
-    <nav><a href="../../../categories/loaders.html#i245">See the rest of this category</a></nav>
+    <h1>Slider</h1>
+    <p>One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look.</p>
+    <nav><a href="../../../categories/sliders.html#i239">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -913,12 +1166,71 @@ const lookDefaults = (el, looks = {}) =>
 
 </script>
 <script>
-/* Dot bounce */
+/* Slider */
 UI.push({
-  id: 'dot-bounce',
-  title: 'Dot bounce',
-  desc: 'Three dots hop in a wave, squashing as they land.',
-  html: `<div class="dot-bounce" role="img" aria-label="Loading"><i></i><i></i><i></i></div>`,
+  id: 'slider',
+  title: 'Slider',
+  desc: 'One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look.',
+  states: ['hover', 'focus', 'press', 'drag', 'release', 'value', 'disabled'],
+  looks: {
+    hover: ['grow', 'halo', 'track'],
+    focus: ['ring', 'halo'],
+    press: ['grow', 'shrink', 'glow'],
+    drag: ['bubble', 'fill', 'stretch', 'ticks', 'number'],
+    release: ['settle', 'tick', 'pulse'],
+    value: ['roll', 'pop', 'fade'],
+  },
+  html: `<div class="slider"><div class="k"><div class="hd"><span class="lb" id="slider-lb">Volume</span><span class="vl"><b class="n">60</b>%</span></div><div class="w"><div class="tk"><div class="fi"></div></div><div class="tc" aria-hidden="true">${'<i></i>'.repeat(11)}</div><div class="kn" role="slider" tabindex="0" aria-labelledby="slider-lb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%"><span class="bb" aria-hidden="true">60</span><i class="rp"></i></div></div></div></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      w = q(r, '.w'),
+      kn = q(r, '.kn'),
+      n = q(r, '.n'),
+      vl = q(r, '.vl'),
+      bb = q(r, '.bb'),
+      T = qa(r, '.tc i');
+    lookDefaults(k, this.looks);
+    let real = 0;
+    const S = slider(w, {
+      val: 60,
+      step: 10,
+      kn,
+      on: (v, ch, src) => {
+        k.style.setProperty('--p', v + '%');
+        n.textContent = bb.textContent = v;
+        kn.setAttribute('aria-valuenow', v);
+        kn.setAttribute('aria-valuetext', v + '%');
+        T.forEach((t, i) => t.classList.toggle('on', i * 10 == v));
+        if (ch) replay(vl, 'go');
+        if (ch && src == 'k') L.set('value');
+      },
+    });
+    const L0 = life(k, {
+      settle: { release: 480, value: 420 },
+      onState: (s) => {
+        kn.toggleAttribute('aria-disabled', s == 'disabled');
+        kn.tabIndex = s == 'disabled' ? -1 : 0;
+        if (real) return;
+        // Move the knob only when a state is picked above the demo, not while in use
+        if (s == 'drag') S.set(80, 'f');
+        if (s == 'release') (S.set(S.v == 40 ? 60 : 40, 'f'), replay(k, 'snap'));
+        if (s == 'value') S.set(S.v >= 100 ? 50 : S.v + 10, 'f');
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    w.addEventListener(
+      'pointermove',
+      () => w.classList.contains('dr') && k.dataset.state != 'drag' && L.set('drag'),
+    );
+    const up = () => k.dataset.state == 'drag' && (L.set('release'), replay(k, 'snap'));
+    w.addEventListener('pointerup', up);
+    w.addEventListener('pointercancel', up);
+    w.addEventListener(
+      'pointerdown',
+      (e) => k.dataset.state == 'disabled' && (e.stopImmediatePropagation(), e.preventDefault()),
+      true,
+    );
+  },
 });
 
 </script>

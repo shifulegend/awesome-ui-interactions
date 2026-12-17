@@ -1,0 +1,286 @@
+/* Slider: one element through its whole lifecycle. The state is data-state on .k, set by
+   life(); each state's look is data-<state> on .k. --p is the value as a percentage. .w is
+   the whole hit area, taller than the track, so the knob is easy to catch. .snap is replayed
+   when the knob lands on a step and .go on the number when the value changes. */
+.slider {
+  width: var(--frame-w);
+  display: grid;
+}
+.slider .k {
+  --p: 60%;
+  --kn: 22px;
+  display: grid;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-2);
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.slider .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--fs-4);
+  color: var(--c-text-2);
+}
+.slider .vl {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  color: var(--c-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    scale var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out);
+}
+.slider .n {
+  display: inline-block;
+  font-size: var(--fs-6);
+}
+.slider .w {
+  position: relative;
+  height: 44px;
+  touch-action: none;
+  cursor: pointer;
+}
+.slider .tk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: var(--r-full);
+  background: var(--c-fill-2);
+  overflow: hidden;
+  transition:
+    height var(--t-2) var(--ease-out),
+    margin var(--t-2) var(--ease-out);
+}
+.slider .fi {
+  width: var(--p);
+  height: 100%;
+  background: var(--c-accent);
+}
+.slider .tc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 10px);
+  height: 6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.slider .tc i {
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--c-fill-2);
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.slider .kn {
+  position: absolute;
+  left: var(--p);
+  top: 50%;
+  width: var(--kn);
+  height: var(--kn);
+  margin: calc(var(--kn) / -2);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    var(--e-1);
+  outline: none;
+  transition:
+    left var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.slider .w.dr .kn {
+  transition-property: scale, box-shadow;
+}
+.slider .w.dr .fi {
+  transition: none;
+}
+.slider .fi {
+  transition:
+    width var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
+}
+.slider .bb {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  min-width: 34px;
+  padding: 3px 6px;
+  border-radius: var(--r-s);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 600 var(--fs-2) / 1.2 var(--font);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  translate: -50% 4px;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.slider .rp {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--c-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- hover and focus ---------- */
+.slider .k[data-state='hover'][data-hover='grow'] .kn {
+  scale: 1.1;
+}
+.slider .k[data-state='hover'][data-hover='halo'] .kn {
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 0 0 7px color-mix(in srgb, var(--c-accent) 14%, transparent);
+}
+.slider .k[data-state='hover'][data-hover='track'] .tk {
+  height: 8px;
+  margin-top: -4px;
+}
+.slider .k[data-focus='ring']:is([data-state='focus'], :has(.kn:focus-visible)) .kn {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.slider .k[data-focus='halo']:is([data-state='focus'], :has(.kn:focus-visible)) .kn {
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 0 0 6px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+
+/* ---------- press: grabbing the knob ---------- */
+.slider .k[data-state='press'][data-press='grow'] .kn {
+  scale: 1.2;
+}
+.slider .k[data-state='press'][data-press='shrink'] .kn {
+  scale: 0.9;
+}
+.slider .k[data-state='press'][data-press='glow'] .kn {
+  box-shadow:
+    0 0 0 1px var(--c-accent),
+    0 0 14px color-mix(in srgb, var(--c-accent) 50%, transparent);
+}
+
+/* ---------- drag: moving the knob ---------- */
+.slider .k[data-state='drag'] .kn {
+  scale: 1.1;
+}
+.slider .k[data-state='drag'][data-drag='bubble'] .bb {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+.slider .k[data-state='drag'][data-drag='fill'] .tk {
+  height: 10px;
+  margin-top: -5px;
+}
+.slider .k[data-state='drag'][data-drag='fill'] .fi {
+  background: color-mix(in srgb, var(--c-accent) 80%, var(--c-text));
+}
+.slider .k[data-state='drag'][data-drag='stretch'] .kn {
+  scale: 1.3 0.9;
+}
+.slider .k[data-state='drag'][data-drag='ticks'] .tc i {
+  opacity: 1;
+}
+.slider .k[data-state='drag'][data-drag='number'] .vl {
+  scale: 1.15;
+  color: var(--c-accent);
+}
+
+/* ---------- release: landing on a step ---------- */
+.slider .k[data-release='settle'].snap .kn {
+  animation: slider-settle var(--t-4) var(--ease-spring);
+}
+@keyframes slider-settle {
+  from {
+    scale: 1.2;
+  }
+}
+.slider .k[data-state='release'][data-release='tick'] .tc i.on {
+  opacity: 1;
+  background: var(--c-accent);
+  animation: slider-tick var(--t-4) var(--ease-out);
+}
+@keyframes slider-tick {
+  from {
+    scale: 1 2;
+  }
+}
+.slider .k[data-release='pulse'].snap .rp {
+  animation: slider-pulse var(--t-4) var(--ease-out);
+}
+@keyframes slider-pulse {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+/* ---------- value: the number changing ---------- */
+.slider .vl {
+  overflow: hidden;
+}
+.slider .k[data-value='roll'] .vl.go .n {
+  animation: slider-roll var(--t-3) var(--ease-out);
+}
+@keyframes slider-roll {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+.slider .k[data-value='pop'] .vl.go .n {
+  animation: slider-pop var(--t-3) var(--ease-out);
+}
+@keyframes slider-pop {
+  from {
+    scale: 1.2;
+    color: var(--c-accent);
+  }
+}
+.slider .k[data-value='fade'] .vl.go .n {
+  animation: slider-fade var(--t-3) var(--ease-out);
+}
+@keyframes slider-fade {
+  from {
+    opacity: 0.2;
+  }
+}
+.slider .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+.slider .k[data-state='disabled'] .w {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider .kn,
+  .slider .fi,
+  .slider .tk,
+  .slider .bb,
+  .slider .rp,
+  .slider .tc i,
+  .slider .n,
+  .slider .vl {
+    transition: none;
+    animation: none;
+  }
+}

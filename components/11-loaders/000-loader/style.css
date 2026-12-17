@@ -1,0 +1,424 @@
+/* Loader: one element through its whole lifecycle. The state is data-state on .k, set by
+   life(); each state's look is data-<state> on .k. .ld holds four faces: the resting icon,
+   the spinner (one of six, picked by data-loading), the tick and the cross. Only the face
+   for the current state shows. .go is replayed on the message when it changes. */
+.loader {
+  width: var(--frame-w);
+  display: grid;
+}
+.loader .k {
+  --ink: var(--c-accent);
+  --spd: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+}
+.loader .ld {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+}
+.loader .ld > * {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.loader .ico {
+  color: var(--c-text-3);
+}
+.loader
+  .k:not(
+    [data-state='enter'],
+    [data-state='loading'],
+    [data-state='slow'],
+    [data-state='success'],
+    [data-state='error'],
+    [data-state='leave']
+  )
+  .ico,
+.loader .k:is([data-state='enter'], [data-state='loading'], [data-state='slow']) .sp,
+.loader .k:is([data-state='success'], [data-state='leave']) .ok,
+.loader .k[data-state='error'] .er {
+  opacity: 1;
+}
+.loader .sp {
+  width: 40px;
+  height: 40px;
+}
+.loader .sp > * {
+  grid-area: 1 / 1;
+  display: none;
+}
+.loader .ms {
+  margin: 0;
+  min-height: 40px;
+  max-width: 220px;
+  color: var(--c-text-2);
+  font-size: var(--fs-4);
+  line-height: 1.4;
+  text-align: center;
+}
+.loader .ms.go {
+  animation: loader-msg var(--t-3) var(--ease-out);
+}
+@keyframes loader-msg {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.loader .b {
+  position: relative;
+  height: 40px;
+  padding: 0 var(--sp-5);
+  display: grid;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 38px var(--font);
+  cursor: pointer;
+  transition:
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out);
+}
+.loader .b > span {
+  grid-area: 1 / 1;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.loader .b2 {
+  opacity: 0;
+}
+.loader .b:active:not(:disabled) {
+  scale: 0.97;
+}
+.loader .b:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+@media (hover: hover) {
+  .loader .b:hover:not(:disabled) {
+    border-color: var(--c-fill-2);
+  }
+}
+.loader .pb {
+  width: 120px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat var(--c-fill);
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+/* ---------- loading: six spinners ---------- */
+.loader .k[data-loading='ring'] .rg,
+.loader .k[data-loading='arc'] .rg,
+.loader .k[data-loading='dots'] .dt,
+.loader .k[data-loading='bars'] .bs,
+.loader .k[data-loading='pulse'] .pl,
+.loader .k[data-loading='orbit'] .ob {
+  display: grid;
+  place-items: center;
+}
+.loader .rg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  animation: spin calc(0.8s / var(--spd)) linear infinite;
+}
+.loader .rg .tr {
+  stroke: var(--c-fill);
+}
+.loader .rg .ar {
+  stroke: var(--ink);
+  stroke-dasharray: 28 100;
+}
+.loader .k[data-loading='arc'] .rg {
+  animation-duration: calc(1.4s / var(--spd));
+}
+.loader .k[data-loading='arc'] .rg .tr {
+  stroke: none;
+}
+.loader .k[data-loading='arc'] .rg .ar {
+  animation: loader-arc calc(1.4s / var(--spd)) var(--ease-in-out) infinite;
+}
+@keyframes loader-arc {
+  0% {
+    stroke-dasharray: 2 100;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 60 100;
+    stroke-dashoffset: -15;
+  }
+  100% {
+    stroke-dasharray: 2 100;
+    stroke-dashoffset: -98;
+  }
+}
+.loader .dt,
+.loader .bs {
+  grid-auto-flow: column;
+  gap: 5px;
+}
+.loader .dt i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  animation: loader-dot calc(0.9s / var(--spd)) var(--ease-in-out) infinite;
+}
+.loader .dt i:nth-child(2),
+.loader .bs i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.loader .dt i:nth-child(3),
+.loader .bs i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.loader .bs i:nth-child(4) {
+  animation-delay: 0.36s;
+}
+@keyframes loader-dot {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  30% {
+    translate: 0 -8px;
+    opacity: 0.5;
+  }
+}
+.loader .bs i {
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--ink);
+  animation: loader-bar calc(0.9s / var(--spd)) var(--ease-in-out) infinite;
+}
+@keyframes loader-bar {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+  40% {
+    scale: 1 1;
+  }
+}
+.loader .pl {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  animation: loader-pulse calc(1.1s / var(--spd)) var(--ease-out) infinite;
+}
+@keyframes loader-pulse {
+  from {
+    scale: 0.5;
+    opacity: 1;
+  }
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+.loader .ob {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 2px var(--c-fill);
+  animation: spin calc(1s / var(--spd)) linear infinite;
+}
+.loader .ob i {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+.loader .ob i + i {
+  top: auto;
+  bottom: -3px;
+  opacity: 0.4;
+}
+
+/* ---------- enter: how the spinner appears ---------- */
+.loader .k[data-state='enter'] .sp {
+  animation: var(--loader-in, loader-fade) var(--t-3) var(--ease-out) backwards;
+}
+.loader .k[data-enter='wait'] {
+  --loader-in: loader-fade;
+}
+/* Waiting a moment first means a quick sync never flashes a spinner */
+.loader .k[data-enter='wait'][data-state='enter'] .sp {
+  animation-delay: 200ms;
+}
+.loader .k[data-enter='scale'] {
+  --loader-in: loader-scale;
+}
+@keyframes loader-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes loader-scale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- slow: taking longer than usual ---------- */
+.loader .k[data-state='slow'][data-slow='note'] .ms {
+  color: var(--c-text);
+}
+.loader .k[data-state='slow'][data-slow='bar'] .pb {
+  opacity: 1;
+  animation: loader-creep 6s var(--ease-out) forwards;
+}
+@keyframes loader-creep {
+  from {
+    background-size: 10% 100%;
+  }
+  to {
+    background-size: 90% 100%;
+  }
+}
+.loader .k[data-state='slow'][data-slow='breathe'] {
+  --spd: 0.5;
+}
+.loader .k[data-state='slow'][data-slow='breathe'] .sp {
+  animation: loader-breathe 1.6s var(--ease-in-out) infinite;
+}
+@keyframes loader-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- success ---------- */
+.loader .ok {
+  width: 44px;
+  height: 44px;
+  fill: none;
+}
+.loader .ok .bg {
+  fill: var(--c-positive-soft);
+  transition: fill var(--t-3) var(--ease-out);
+}
+.loader .ok path {
+  stroke: var(--c-positive);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.loader .k[data-state='success'][data-success='tick'] .ok path {
+  animation: loader-draw var(--t-4) var(--ease-out) 60ms backwards;
+}
+@keyframes loader-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.loader .k[data-success='fill'] .ok .bg {
+  fill: var(--c-positive);
+}
+.loader .k[data-success='fill'] .ok path {
+  stroke: var(--c-on-status);
+}
+.loader .k[data-state='success'][data-success='fill'] .ok {
+  animation: loader-scale var(--t-3) var(--ease-spring);
+}
+.loader .k[data-state='success'][data-success='fade'] .ok {
+  animation: loader-fade var(--t-4) var(--ease-out);
+}
+
+/* ---------- error ---------- */
+.loader .er {
+  color: var(--c-danger);
+}
+.loader .k[data-state='error'][data-error='cross'] .er {
+  animation: loader-scale var(--t-3) var(--ease-out);
+}
+.loader .k[data-state='error'][data-error='shake'] .ld {
+  animation: loader-shake var(--t-4) var(--ease-out);
+}
+@keyframes loader-shake {
+  20% {
+    translate: -5px 0;
+  }
+  45% {
+    translate: 4px 0;
+  }
+  70% {
+    translate: -2px 0;
+  }
+}
+.loader .k[data-state='error'][data-error='retry'] .b {
+  border-color: var(--c-danger);
+  color: var(--c-danger);
+}
+.loader .k[data-state='error'][data-error='retry'] .b1 {
+  opacity: 0;
+}
+.loader .k[data-state='error'][data-error='retry'] .b2 {
+  opacity: 1;
+}
+
+/* ---------- leave: the result goes away ---------- */
+.loader .k[data-state='leave'] .ok {
+  animation: var(--loader-out, loader-out) var(--t-3) var(--ease-out) forwards;
+}
+.loader .k[data-leave='shrink'] {
+  --loader-out: loader-shrink;
+}
+.loader .k[data-leave='lift'] {
+  --loader-out: loader-lift;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes loader-shrink {
+  to {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes loader-lift {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader .ld,
+  .loader .ld > *,
+  .loader .ms,
+  .loader .pb,
+  .loader .ok path {
+    transition: none;
+    animation: none;
+  }
+  /* Spinners keep turning slowly so the wait still reads as work in progress */
+  .loader .sp * {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
