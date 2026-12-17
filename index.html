@@ -1187,6 +1187,10 @@ main {
 }
 .app .menu .ls {
   top: 58px;
+  background: var(--c-raised);
+  box-shadow:
+    0 12px 28px rgb(0 0 0 / 0.12),
+    0 2px 6px rgb(0 0 0 / 0.08);
   z-index: 5;
 }
 
@@ -2058,7 +2062,7 @@ main {
 /* ---------- close: how the menu leaves ---------- */
 .menu .m[data-state='close'] .ls {
   visibility: visible;
-  animation: var(--menu-out, menu-fade) var(--t-3) var(--ease-in) forwards;
+  animation: var(--menu-out, menu-fade) var(--menu-out-t, 120ms) var(--ease-in) forwards;
 }
 .menu .m[data-close='fade'] {
   --menu-out: menu-fade;
