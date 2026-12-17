@@ -6,7 +6,7 @@
     <title>Cards · Awesome UI interactions</title>
     <meta
       name="description"
-      content="5 cards interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="27 cards interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -805,121 +805,503 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 263. Tilt card */
-.tilt-card {
-  width: 200px;
-  height: 170px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #0a5cff, #062a7a);
-  color: #fff;
-  padding: 16px;
+/* 263. Content card */
+/* Content card: one card through its whole lifecycle. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. Selection is its own
+   attribute (data-on) so a card can be selected and hovered or open at once. The detail sits
+   over the card rather than pushing it taller, so opening never reflows the page. */
+.content-card {
   position: relative;
-  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s var(--out);
-  box-shadow: 0 14px 30px rgb(10 40 120/0.35);
+  width: min(var(--frame-w), 300px);
+  display: grid;
+}
+.content-card .k {
+  position: relative;
+  display: grid;
+  grid-template-rows: 128px auto;
   overflow: hidden;
-  touch-action: none;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: 0 1px 2px var(--c-scrim);
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    transform var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
 }
-.tilt-card.mv {
-  transition: transform 0.08s linear;
+.content-card .im {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--c-accent-soft), var(--c-fill));
+  color: var(--c-accent);
 }
-.tilt-card b {
-  display: block;
-  font-size: 20px;
-  line-height: 1.1;
+.content-card .bd {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
 }
-.tilt-card small {
-  opacity: 0.8;
-  font-size: 13px;
+.content-card .tg {
+  color: var(--c-accent);
+  font: 600 var(--fs-2) / 1.3 var(--font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
-.tilt-card .ch {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  width: 40px;
-  height: 30px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #ffe08a, #c99a2e);
+.content-card h3 {
+  margin: 0;
+  font: 600 var(--fs-5) / 1.3 var(--font);
 }
-.tilt-card .gl {
+.content-card .op {
+  all: unset;
+  color: var(--c-text);
+  cursor: pointer;
+}
+/* The title's button covers the whole card, so the card is one big target */
+.content-card .op::after {
+  content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at var(--gx, 50%) var(--gy, 50%),
-    rgb(255 255 255/0.35),
-    transparent 55%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
+  z-index: 1;
 }
-.tilt-card.mv .gl {
-  opacity: 1;
+.content-card .op:focus-visible {
+  outline: none;
+}
+.content-card .mt {
+  margin: 0;
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.4 var(--font);
 }
 
-/* 264. Cursor spotlight */
-.cursor-spotlight {
-  position: relative;
-  width: min(250px, 100%);
-  height: 170px;
-  border-radius: 18px;
-  background: var(--s1);
-  border: 1px solid var(--line);
-  padding: 18px;
-  overflow: hidden;
-  isolation: isolate;
+/* The two small buttons sit above the big target; their hit area is 44px */
+.content-card .sl,
+.content-card .dm {
+  position: absolute;
+  top: var(--sp-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text-2);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
 }
-.cursor-spotlight::before {
+.content-card .sl {
+  left: var(--sp-2);
+}
+.content-card .dm {
+  right: var(--sp-2);
+}
+.content-card .sl::before,
+.content-card .dm::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    240px circle at var(--x, 50%) var(--y, 50%),
-    color-mix(in srgb, var(--blue) 22%, transparent),
-    transparent 60%
-  );
+  inset: -6px;
+}
+.content-card .sl svg {
   opacity: 0;
-  transition: opacity 0.3s;
-  z-index: -1;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
 }
-.cursor-spotlight::after {
+.content-card .sl:active,
+.content-card .dm:active {
+  scale: 0.97;
+}
+.content-card .sl:focus-visible,
+.content-card .dm:focus-visible,
+.content-card .un:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .content-card .sl:hover,
+  .content-card .dm:hover {
+    background: var(--c-fill);
+    color: var(--c-text);
+  }
+  .content-card .sl:hover svg {
+    opacity: 0.4;
+    scale: 1;
+  }
+}
+
+/* The detail that opens over the card */
+.content-card .dt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--c-panel);
+  color: var(--c-text);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out),
+    scale var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.content-card .dt b {
+  font: 600 var(--fs-5) / 1.3 var(--font);
+}
+.content-card .dt p {
+  margin: 0;
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.5 var(--font);
+}
+.content-card .dt small {
+  color: var(--c-text-3);
+  font: 400 var(--fs-2) / 1.3 var(--font);
+}
+
+/* The skeleton shown while loading */
+.content-card .sk {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: 128px auto auto auto;
+  align-content: start;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-4);
+  background: var(--c-raised);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.content-card .sk i {
+  border-radius: var(--r-s);
+  background: var(--c-fill);
+  height: 12px;
+  margin: 0 var(--sp-4);
+}
+.content-card .sk i:first-child {
+  height: auto;
+  margin: 0 0 var(--sp-2);
+  border-radius: 0;
+}
+.content-card .sk i:nth-child(2) {
+  width: 64px;
+}
+.content-card .sk i:nth-child(3) {
+  width: 70%;
+  height: 16px;
+}
+.content-card .sk i:nth-child(4) {
+  width: 45%;
+}
+
+/* The undo row left after a dismiss */
+.content-card .ud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin: 0;
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-l);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.content-card .un {
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  transition: scale var(--t-1) var(--ease-out);
+}
+.content-card .un:active {
+  scale: 0.97;
+}
+.content-card[data-gone] .k {
+  visibility: hidden;
+}
+.content-card[data-gone] .ud {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+
+/* ---------- Loading ---------- */
+.content-card .k[data-state='loading'] .sk {
+  opacity: 1;
+}
+.content-card .k[data-state='loading'][data-loading='shimmer'] .sk i {
+  background: linear-gradient(90deg, var(--c-fill) 30%, var(--c-fill-2) 50%, var(--c-fill) 70%) 0
+    0 / 300% 100%;
+  animation: content-card-shimmer 1.3s linear infinite;
+}
+.content-card .k[data-state='loading'][data-loading='pulse'] .sk i {
+  animation: content-card-pulse 1.1s ease-in-out infinite alternate;
+}
+.content-card .k[data-state='loading'][data-loading='blocks'] .sk i {
+  animation: content-card-block var(--t-4) var(--ease-out) both;
+}
+.content-card .k[data-state='loading'][data-loading='blocks'] .sk i:nth-child(2) {
+  animation-delay: 90ms;
+}
+.content-card .k[data-state='loading'][data-loading='blocks'] .sk i:nth-child(3) {
+  animation-delay: 180ms;
+}
+.content-card .k[data-state='loading'][data-loading='blocks'] .sk i:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+/* ---------- Enter ---------- */
+.content-card .k[data-state='enter'][data-enter='rise'] {
+  animation: content-card-rise var(--t-3) var(--ease-out) both;
+}
+.content-card .k[data-state='enter'][data-enter='scale'] {
+  animation: content-card-scale var(--t-3) var(--ease-out) both;
+}
+.content-card .k[data-state='enter'][data-enter='fade'] {
+  animation: content-card-fade var(--t-3) var(--ease-out) both;
+}
+
+/* ---------- Hover (lifecycle states, not wrapped in the hover query: life() only sets hover
+   for a mouse) ---------- */
+.content-card .k[data-state='hover'][data-hover='lift'] {
+  translate: 0 -3px;
+  box-shadow: 0 10px 24px -8px var(--c-scrim);
+}
+.content-card .k[data-state='hover'][data-hover='tilt'] {
+  box-shadow: 0 8px 20px -8px var(--c-scrim);
+  transition-duration: var(--t-2), var(--t-1), 60ms;
+}
+.content-card .k::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 18px;
-  padding: 1.5px;
+  z-index: 1;
+  pointer-events: none;
   background: radial-gradient(
-    160px circle at var(--x, 50%) var(--y, 50%),
-    var(--blue),
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    var(--c-accent-soft),
     transparent 70%
   );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
   opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
+  transition: opacity var(--t-3) var(--ease-out);
 }
-.cursor-spotlight:hover::before,
-.cursor-spotlight:hover::after {
-  opacity: 1;
+.content-card .k[data-state='hover'][data-hover='spotlight']::before {
+  opacity: 0.8;
 }
-.cursor-spotlight b {
-  display: block;
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-.cursor-spotlight p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--mute);
+.content-card .k[data-state='hover'][data-hover='edge'] {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
 }
 
-/* 265. Flip card */
+/* ---------- Press ---------- */
+.content-card .k[data-state='press'][data-press='sink'] {
+  translate: 0 1px;
+  box-shadow: 0 0 0 var(--c-scrim);
+}
+.content-card .k[data-state='press'][data-press='shrink'] {
+  scale: 0.97;
+}
+.content-card .k[data-state='press'][data-press='dim'] {
+  background: var(--c-fill);
+}
+.content-card .k[data-state='press'][data-press='dim'] .im {
+  opacity: 0.75;
+}
+
+/* ---------- Focus ---------- */
+.content-card .k[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.content-card .k[data-state='focus'][data-focus='glow'] {
+  border-color: var(--c-focus);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.content-card .k[data-state='focus'][data-focus='inset'] {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+
+/* ---------- Open ---------- */
+.content-card .k[data-state='open'] .dt {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out),
+    scale var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out);
+}
+.content-card .k[data-open='grow'] .dt {
+  scale: 0.95;
+  transform-origin: 50% 70%;
+}
+.content-card .k[data-open='grow'][data-state='open'] .dt {
+  scale: 1;
+}
+.content-card .k[data-open='reveal'] .dt {
+  opacity: 1;
+  clip-path: inset(100% 0 0 0);
+}
+.content-card .k[data-open='reveal'][data-state='open'] .dt {
+  clip-path: inset(0 0 0 0);
+}
+.content-card .k[data-open='sheet'] .dt {
+  translate: 0 40%;
+  top: 30%;
+  border-top: 1px solid var(--c-line);
+  border-radius: var(--r-l) var(--r-l) 0 0;
+}
+.content-card .k[data-open='sheet'][data-state='open'] .dt {
+  translate: 0 0;
+}
+
+/* ---------- Selected (forced, or data-on after a real tick) ---------- */
+.content-card .k:is([data-state='selected'], [data-on]) .sl {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.content-card .k:is([data-state='selected'], [data-on]) .sl svg {
+  opacity: 1;
+  scale: 1;
+}
+.content-card .k:is([data-state='selected'], [data-on])[data-selected='check'] .sl svg {
+  animation: content-card-check var(--t-3) var(--ease-out);
+}
+.content-card .k:is([data-state='selected'], [data-on])[data-selected='tint'] {
+  background: var(--c-accent-soft);
+}
+.content-card .k:is([data-state='selected'], [data-on])[data-selected='outline'] {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+}
+
+/* ---------- Leave ---------- */
+.content-card .k[data-state='leave'][data-leave='slide'] {
+  animation: content-card-slide var(--t-3) var(--ease-out) both;
+}
+.content-card .k[data-state='leave'][data-leave='shrink'] {
+  animation: content-card-shrink var(--t-3) var(--ease-out) both;
+}
+.content-card .k[data-state='leave'][data-leave='fade'] {
+  animation: content-card-out var(--t-3) var(--ease-out) both;
+}
+
+@keyframes content-card-shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes content-card-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes content-card-block {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes content-card-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes content-card-scale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes content-card-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes content-card-check {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes content-card-slide {
+  to {
+    opacity: 0;
+    translate: 48px 0;
+  }
+}
+@keyframes content-card-shrink {
+  to {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes content-card-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-card .k,
+  .content-card .k .sk i,
+  .content-card .k .dt,
+  .content-card .k .sl svg {
+    animation: none !important;
+    transform: none;
+    translate: 0 0 !important;
+    scale: 1 !important;
+  }
+  .content-card .k {
+    transition:
+      opacity var(--t-2) linear,
+      box-shadow var(--t-2) linear,
+      border-color var(--t-2) linear,
+      background-color var(--t-2) linear;
+  }
+  .content-card .k[data-state='leave'] {
+    opacity: 0;
+  }
+  .content-card .k[data-open='reveal'] .dt {
+    clip-path: none;
+    opacity: 0;
+  }
+  .content-card .k[data-state='open'] .dt {
+    opacity: 1;
+  }
+}
+
+/* 264. Flip card */
 .flip-card {
   width: 190px;
   height: 180px;
@@ -973,93 +1355,7 @@ main {
   margin-bottom: 4px;
 }
 
-/* 266. Expand card */
-.expand-card {
-  position: absolute;
-  inset: 0;
-}
-.expand-card .cd {
-  position: absolute;
-  left: calc(50% - 90px);
-  top: calc(50% - 60px);
-  width: 180px;
-  height: 120px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--s1);
-  box-shadow: var(--sh);
-  padding: 12px;
-  text-align: left;
-  overflow: hidden;
-  transition:
-    left 0.4s var(--out),
-    top 0.4s var(--out),
-    width 0.4s var(--out),
-    height 0.4s var(--out),
-    border-radius 0.4s;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.expand-card .cd .im {
-  height: 52px;
-  border-radius: 10px;
-  background: linear-gradient(120deg, #00a05a, #0a5cff);
-  flex: none;
-  transition: height 0.4s var(--out);
-}
-.expand-card .cd b {
-  font-size: 15px;
-}
-.expand-card .cd .ds {
-  display: block;
-  font-size: 13px;
-  color: var(--mute);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.expand-card.op .cd {
-  left: 12px;
-  top: 12px;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
-  border-radius: 20px;
-  cursor: default;
-}
-.expand-card.op .cd .im {
-  height: 90px;
-}
-.expand-card.op .cd .ds {
-  opacity: 1;
-  transition-delay: 0.25s;
-}
-.expand-card .cl {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(0 0 0/0.45);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  scale: 0.5;
-  pointer-events: none;
-  transition: 0.25s var(--spring);
-  z-index: 2;
-}
-.expand-card.op .cl {
-  opacity: 1;
-  scale: 1;
-  pointer-events: auto;
-  transition-delay: 0.2s;
-}
-
-/* 267. Card deck */
+/* 265. Card deck */
 .card-deck {
   position: relative;
   width: 180px;
@@ -1114,7 +1410,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Cards</h1>
       <p class="lede">
-        Numbers 263 to 267. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 263 to 265. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1540,59 +1836,113 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 263. Tilt card */
+/* 263. Content card */
 {
 UI.push({
-  id: 'tilt-card',
-  title: 'Tilt card',
-  desc: 'The card leans towards the pointer in 3D and a glare follows it.',
-  html: `<div class="tilt-card"><b>Studio Pro</b><small>Member since 2026</small><span class="ch"></span><span class="gl"></span></div>`,
+  id: 'content-card',
+  title: 'Content card',
+  desc: 'A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look.',
+  states: ['loading', 'enter', 'hover', 'press', 'focus', 'open', 'selected', 'leave'],
+  looks: {
+    loading: ['shimmer', 'pulse', 'blocks'],
+    enter: ['rise', 'scale', 'fade'],
+    hover: ['lift', 'tilt', 'spotlight', 'edge'],
+    press: ['sink', 'shrink', 'dim'],
+    focus: ['ring', 'glow', 'inset'],
+    open: ['grow', 'reveal', 'sheet'],
+    selected: ['check', 'tint', 'outline'],
+    leave: ['slide', 'shrink', 'fade'],
+  },
+  html: `<div class="content-card"><article class="k"><div class="im">${ic('plane', 30)}</div><div class="bd"><small class="tg">Trip plan</small><h3><button class="op" type="button" aria-expanded="false">Weekend in Lisbon</button></h3><p class="mt">6 places, 3 days</p></div><div class="dt" aria-hidden="true"><b>3 days, 6 places</b><p>Day 1: Alfama and the castle. Day 2: Belém by tram. Day 3: Sintra by train.</p><small>Press again to close</small></div><button class="sl" type="button" aria-pressed="false" aria-label="Select Weekend in Lisbon">${ic('check', 16)}</button><button class="dm" type="button" aria-label="Dismiss Weekend in Lisbon">${ic('x', 16)}</button><span class="sk" aria-hidden="true"><i></i><i></i><i></i><i></i></span></article><p class="ud"><span>Card dismissed</span><button class="un" type="button">Undo</button></p><span class="sr" role="status"></span></div>`,
   init(r) {
-    const c = q(r, '.tilt-card');
-    const mv = (e) => {
-      if (RM) return;
-      const o = c.getBoundingClientRect(),
+    const w = q(r, '.content-card'),
+      k = q(r, '.k'),
+      op = q(r, '.op'),
+      sl = q(r, '.sl'),
+      dm = q(r, '.dm'),
+      un = q(r, '.un'),
+      dt = q(r, '.dt'),
+      sr = q(r, '.sr');
+    lookDefaults(k, this.looks);
+    const LOAD = 900,
+      ENTER = 420,
+      LEAVE = 320,
+      GONE = 4000,
+      TILT = 8;
+    let real = 0,
+      tm;
+    const say = (t) => (sr.textContent = t);
+    const L0 = life(k, {
+      settle: { enter: ENTER },
+      onState: (s) => {
+        const o = s == 'open';
+        op.setAttribute('aria-expanded', o);
+        dt.setAttribute('aria-hidden', !o);
+        if (s != 'hover') (k.style.removeProperty('--rx'), k.style.removeProperty('--ry'));
+        if (real) return;
+        // A forced state shows the card as it would be; the undo row only follows a real dismiss
+        w.removeAttribute('data-gone');
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const arrive = () => {
+      L.set('loading');
+      clearTimeout(tm);
+      tm = later(RM ? 0 : LOAD, () => L.set('enter'));
+    };
+    op.addEventListener('click', () => {
+      const o = k.dataset.state != 'open';
+      L.set(o ? 'open' : null);
+      say(o ? 'Details shown' : 'Details hidden');
+    });
+    sl.addEventListener('click', () => {
+      const on = sl.getAttribute('aria-pressed') != 'true';
+      sl.setAttribute('aria-pressed', on);
+      k.toggleAttribute('data-on', on);
+      say(on ? 'Selected' : 'Not selected');
+    });
+    dm.addEventListener('click', () => {
+      L.set('leave');
+      say('Card dismissed');
+      clearTimeout(tm);
+      tm = later(RM ? 0 : LEAVE, () => {
+        w.dataset.gone = '';
+        un.focus({ preventScroll: true });
+        tm = later(GONE, back);
+      });
+    });
+    const back = () => {
+      w.removeAttribute('data-gone');
+      say('Card restored');
+      arrive();
+      op.focus({ preventScroll: true });
+    };
+    un.addEventListener('click', () => (clearTimeout(tm), back()));
+    // The small buttons are their own targets, so pressing them doesn't press the card
+    [sl, dm].forEach((b) => b.addEventListener('pointerdown', (e) => e.stopPropagation()));
+    k.addEventListener('keydown', (e) => {
+      if (e.key == 'Escape' && k.dataset.state == 'open')
+        (L.set(null), say('Details hidden'), op.focus({ preventScroll: true }));
+    });
+    k.addEventListener('pointermove', (e) => {
+      if (e.pointerType != 'mouse') return;
+      const o = k.getBoundingClientRect(),
         x = (e.clientX - o.left) / o.width,
         y = (e.clientY - o.top) / o.height;
-      c.classList.add('mv');
-      c.style.setProperty('--ry', (x - 0.5) * 22 + 'deg');
-      c.style.setProperty('--rx', -(y - 0.5) * 22 + 'deg');
-      c.style.setProperty('--gx', x * 100 + '%');
-      c.style.setProperty('--gy', y * 100 + '%');
-    };
-    c.addEventListener('pointermove', mv);
-    c.addEventListener('pointerleave', () => {
-      c.classList.remove('mv');
-      c.style.setProperty('--rx', '0deg');
-      c.style.setProperty('--ry', '0deg');
+      k.style.setProperty('--mx', x * 100 + '%');
+      k.style.setProperty('--my', y * 100 + '%');
+      if (RM || k.dataset.hover != 'tilt' || k.dataset.state != 'hover') return;
+      k.style.setProperty('--ry', (x - 0.5) * TILT + 'deg');
+      k.style.setProperty('--rx', -(y - 0.5) * TILT + 'deg');
     });
+    arrive();
   },
 });
 
 }
 UI.at(-1).n = 263;
-UI.at(-1).path = '../components/16-cards/010-tilt-card/demo.html';
-/* 264. Cursor spotlight */
-{
-UI.push({
-  id: 'cursor-spotlight',
-  title: 'Cursor spotlight',
-  desc: 'A soft light and a glowing edge follow the pointer across the card.',
-  html: `<div class="cursor-spotlight"><b>Local first</b><p>Your chats and their vector index live in one SQLite file on your own disk.</p></div>`,
-  init(r) {
-    const c = q(r, '.cursor-spotlight');
-    c.addEventListener('pointermove', (e) => {
-      const o = c.getBoundingClientRect();
-      c.style.setProperty('--x', e.clientX - o.left + 'px');
-      c.style.setProperty('--y', e.clientY - o.top + 'px');
-    });
-  },
-});
-
-}
-UI.at(-1).n = 264;
-UI.at(-1).path = '../components/16-cards/020-cursor-spotlight/demo.html';
-/* 265. Flip card */
+UI.at(-1).path = '../components/16-cards/000-content-card/demo.html';
+/* 264. Flip card */
 {
 UI.push({
   id: 'flip-card',
@@ -1606,36 +1956,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 265;
+UI.at(-1).n = 264;
 UI.at(-1).path = '../components/16-cards/030-flip-card/demo.html';
-/* 266. Expand card */
-{
-UI.push({
-  id: 'expand-card',
-  title: 'Expand card',
-  desc: 'A small card grows to fill its space with more detail, then shrinks back.',
-  html: `<div class="expand-card"><button class="cd" aria-expanded="false"><span class="im"></span><b>Weekly digest</b><span class="ds">12 chats, 3 compactions and 41 files indexed this week. Your busiest day was Tuesday.</span></button><button class="cl" aria-label="Close">${ic('x', 18, 2.6)}</button></div>`,
-  init(r) {
-    const w = q(r, '.expand-card'),
-      c = q(r, '.cd'),
-      x = q(r, '.cl');
-    const op = (v) => {
-      w.classList.toggle('op', v);
-      c.setAttribute('aria-expanded', v);
-      (v ? x : c).focus({ preventScroll: true });
-    };
-    c.onclick = () => !w.classList.contains('op') && op(true);
-    x.onclick = () => op(false);
-    w.addEventListener('keydown', (e) => {
-      if (e.key == 'Escape') op(false);
-    });
-  },
-});
-
-}
-UI.at(-1).n = 266;
-UI.at(-1).path = '../components/16-cards/040-expand-card/demo.html';
-/* 267. Card deck */
+/* 265. Card deck */
 {
 UI.push({
   id: 'card-deck',
@@ -1725,7 +2048,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 267;
+UI.at(-1).n = 265;
 UI.at(-1).path = '../components/16-cards/050-card-deck/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
