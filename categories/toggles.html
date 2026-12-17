@@ -6,7 +6,7 @@
     <title>Switches and toggles · Awesome UI interactions</title>
     <meta
       name="description"
-      content="73 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="55 switches and toggles interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1457,193 +1457,7 @@ main {
   opacity: 0;
 }
 
-/* 27. Toggle squash */
-.toggle-squash {
-  width: 64px;
-  height: 36px;
-  border-radius: 99px;
-  border: 0;
-  padding: 0;
-  background: light-dark(#dbdbe3, #3b424e);
-  position: relative;
-  transition: background-color 0.3s;
-}
-.toggle-squash .k {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 30px;
-  height: 30px;
-  border-radius: 99px;
-  background: #fff;
-  box-shadow:
-    0 2px 5px rgb(0 0 0/0.22),
-    0 1px 1px rgb(0 0 0/0.08);
-  transition: translate 0.3s cubic-bezier(0.35, 0.75, 0.3, 1);
-}
-.toggle-squash[aria-checked='true'] {
-  background: #21b152;
-}
-.toggle-squash[aria-checked='true'] .k {
-  translate: 28px 0;
-}
-.toggle-squash.go .k {
-  animation: toggle-squash-s 0.3s ease-in-out;
-}
-@keyframes toggle-squash-s {
-  45% {
-    scale: 1.5 0.86;
-  }
-}
-.toggle-squash-w {
-  transform: scale(1.6);
-}
-
-/* 28. Icon knob switch */
-.icon-knob-switch {
-  width: 72px;
-  height: 40px;
-  border-radius: 99px;
-  border: 0;
-  padding: 0;
-  background: var(--s3);
-  position: relative;
-  transition: background-color 0.25s;
-}
-.icon-knob-switch .k {
-  position: absolute;
-  left: 4px;
-  top: 4px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 5px rgb(0 0 0/0.2);
-  transition: translate 0.3s var(--spring);
-  display: grid;
-  place-items: center;
-  color: #8a8f9a;
-}
-.icon-knob-switch svg {
-  position: absolute;
-  transition:
-    opacity 0.2s,
-    rotate 0.3s,
-    scale 0.3s;
-}
-.icon-knob-switch .c {
-  opacity: 0;
-  rotate: -90deg;
-  scale: 0.4;
-  color: var(--blue);
-}
-.icon-knob-switch[aria-checked='true'] {
-  background: var(--blue);
-}
-.icon-knob-switch[aria-checked='true'] .k {
-  translate: 32px 0;
-}
-.icon-knob-switch[aria-checked='true'] .c {
-  opacity: 1;
-  rotate: 0deg;
-  scale: 1;
-}
-.icon-knob-switch[aria-checked='true'] .o {
-  opacity: 0;
-  rotate: 90deg;
-  scale: 0.4;
-}
-
-/* 29. Day and night switch */
-.day-and-night-switch {
-  width: 96px;
-  height: 48px;
-  border-radius: 99px;
-  border: 0;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
-  background: #69b7ff;
-  transition: background-color 0.5s;
-  isolation: isolate;
-}
-.day-and-night-switch .sn {
-  position: absolute;
-  left: 6px;
-  top: 6px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #ffc93c;
-  box-shadow: 0 0 0 6px rgb(255 255 255/0.25);
-  transition:
-    translate 0.5s var(--spring),
-    background-color 0.5s;
-  overflow: hidden;
-}
-.day-and-night-switch .sn::after {
-  content: '';
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #1d2b5c;
-  left: 30px;
-  top: -8px;
-  transition: translate 0.5s var(--out);
-}
-.day-and-night-switch .cl {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 34px;
-  height: 14px;
-  border-radius: 8px;
-  background: #fff;
-  transition:
-    translate 0.45s var(--out),
-    opacity 0.3s;
-}
-.day-and-night-switch .cl::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  top: -8px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #fff;
-}
-.day-and-night-switch .stz i {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  transition:
-    opacity 0.4s 0.15s,
-    translate 0.5s;
-}
-.day-and-night-switch[aria-checked='true'] {
-  background: #1d2b5c;
-}
-.day-and-night-switch[aria-checked='true'] .sn {
-  translate: 48px 0;
-  background: #e9eefc;
-}
-.day-and-night-switch[aria-checked='true'] .sn::after {
-  translate: -16px 6px;
-}
-.day-and-night-switch[aria-checked='true'] .cl {
-  translate: 20px 30px;
-  opacity: 0;
-}
-.day-and-night-switch[aria-checked='true'] .stz i {
-  opacity: 1;
-}
-
-/* 30. Three-way switch */
+/* 27. Three-way switch */
 .three-way-switch {
   display: flex;
   flex-direction: column;
@@ -1700,7 +1514,7 @@ main {
   color: var(--mute);
 }
 
-/* 31. Pin chat */
+/* 28. Pin chat */
 .pin-chat {
   width: min(250px, 100%);
   display: flex;
@@ -1770,113 +1584,7 @@ main {
   }
 }
 
-/* 32. Bell mute */
-.bell-mute {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  border: 0;
-  background: var(--s2);
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  position: relative;
-}
-.bell-mute svg {
-  overflow: visible;
-}
-.bell-mute .sl {
-  stroke-dasharray: 26;
-  stroke-dashoffset: 26;
-  transition: stroke-dashoffset 0.3s var(--out);
-}
-.bell-mute[aria-pressed='true'] .sl {
-  stroke-dashoffset: 0;
-}
-.bell-mute[aria-pressed='true'] {
-  color: var(--mute);
-}
-.bell-mute.ring svg {
-  animation: bell-mute-s 0.6s ease;
-  transform-origin: 50% 10%;
-}
-@keyframes bell-mute-s {
-  15% {
-    rotate: 16deg;
-  }
-  30% {
-    rotate: -14deg;
-  }
-  45% {
-    rotate: 10deg;
-  }
-  60% {
-    rotate: -6deg;
-  }
-  75% {
-    rotate: 3deg;
-  }
-}
-.bell-mute-s {
-  font-size: 14px;
-  color: var(--mute);
-}
-
-/* 33. Worded switch */
-.worded-switch {
-  position: relative;
-  width: 86px;
-  height: 36px;
-  border: 0;
-  border-radius: 18px;
-  padding: 0;
-  background: var(--s3);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  transition: background-color 0.3s;
-}
-.worded-switch .k {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 4px rgb(0 0 0/0.25);
-  transition: translate 0.3s var(--out);
-}
-.worded-switch .on,
-.worded-switch .of {
-  position: absolute;
-  top: 0;
-  line-height: 36px;
-  transition: opacity 0.2s;
-}
-.worded-switch .on {
-  left: 13px;
-  color: #fff;
-  opacity: 0;
-}
-.worded-switch .of {
-  right: 12px;
-  color: var(--mute);
-}
-.worded-switch[aria-checked='true'] {
-  background: var(--green);
-}
-.worded-switch[aria-checked='true'] .k {
-  translate: 50px 0;
-}
-.worded-switch[aria-checked='true'] .on {
-  opacity: 1;
-}
-.worded-switch[aria-checked='true'] .of {
-  opacity: 0;
-}
-
-/* 34. Pull-cord lamp */
+/* 29. Pull-cord lamp */
 .pull-cord-lamp {
   position: relative;
   width: 200px;
@@ -1931,7 +1639,7 @@ main {
   touch-action: none;
 }
 
-/* 35. Rocker switch */
+/* 30. Rocker switch */
 .rocker-switch {
   width: 70px;
   height: 96px;
@@ -1971,336 +1679,7 @@ main {
   background: linear-gradient(var(--s2) 50%, var(--s1) 50%);
 }
 
-/* 36. Power ring */
-.power-ring {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--s2);
-  color: var(--mute);
-  display: grid;
-  place-items: center;
-  transition:
-    color 0.3s,
-    box-shadow 0.4s,
-    background-color 0.3s;
-}
-.power-ring svg {
-  transition: scale 0.2s;
-}
-.power-ring:active svg {
-  scale: 0.9;
-}
-.power-ring[aria-pressed='true'] {
-  color: #fff;
-  background: var(--green);
-  box-shadow:
-    0 0 0 6px rgb(0 160 90/0.18),
-    0 0 30px rgb(0 160 90/0.55);
-}
-
-/* 37. Padlock toggle */
-.padlock-toggle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--mute);
-}
-.padlock-toggle button {
-  width: 70px;
-  height: 70px;
-  border: 0;
-  border-radius: 18px;
-  background: var(--s2);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-}
-.padlock-toggle .sh {
-  transition:
-    translate 0.3s var(--spring),
-    rotate 0.3s var(--spring);
-  transform-origin: 16px 11px;
-}
-.padlock-toggle button[aria-pressed='false'] .sh {
-  translate: 0 -3px;
-  rotate: 30deg;
-}
-.padlock-toggle button[aria-pressed='false'] {
-  color: var(--amber);
-}
-.padlock-toggle button.no {
-  animation: refuse 0s;
-}
-
-/* 38. Signal arcs */
-.signal-arcs {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--s1);
-  border: 1px solid var(--line);
-}
-.signal-arcs svg path {
-  transition:
-    opacity 0.25s calc(var(--i) * 90ms),
-    stroke 0.25s;
-}
-.signal-arcs svg path {
-  opacity: 0.18;
-}
-.signal-arcs.on svg path {
-  opacity: 1;
-  stroke: var(--blue);
-}
-.signal-arcs b {
-  display: block;
-  font-size: 15px;
-}
-.signal-arcs small {
-  color: var(--mute);
-  font-size: 13px;
-}
-.signal-arcs button {
-  margin-left: 6px;
-  width: 48px;
-  height: 28px;
-  border-radius: 14px;
-  border: 0;
-  background: var(--s3);
-  position: relative;
-  padding: 0;
-  transition: background-color 0.25s;
-}
-.signal-arcs button::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  transition: translate 0.25s var(--out);
-}
-.signal-arcs.on button {
-  background: var(--blue);
-}
-.signal-arcs.on button::after {
-  translate: 20px 0;
-}
-
-/* 39. Flight mode */
-.flight-mode {
-  position: relative;
-  width: 110px;
-  height: 44px;
-  border: 0;
-  border-radius: 22px;
-  padding: 0;
-  background: var(--s3);
-  overflow: hidden;
-  transition: background-color 0.35s;
-}
-.flight-mode .k {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  color: var(--mute);
-  transition:
-    translate 0.45s var(--out),
-    color 0.3s;
-}
-.flight-mode .k svg {
-  transition: rotate 0.45s var(--out);
-}
-.flight-mode i {
-  position: absolute;
-  top: 21px;
-  height: 2px;
-  border-radius: 1px;
-  background: rgb(255 255 255/0.7);
-  width: 14px;
-  opacity: 0;
-}
-.flight-mode[aria-checked='true'] {
-  background: var(--amber);
-}
-.flight-mode[aria-checked='true'] .k {
-  translate: 66px 0;
-  color: var(--amber);
-}
-.flight-mode[aria-checked='true'] .k svg {
-  rotate: 90deg;
-}
-.flight-mode[aria-checked='true'] i {
-  animation: flight-mode-t 0.45s var(--out);
-}
-@keyframes flight-mode-t {
-  0% {
-    left: 10px;
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    left: 70px;
-    opacity: 0;
-  }
-}
-
-/* 40. Gooey switch */
-.gooey-switch {
-  position: relative;
-  width: 96px;
-  height: 44px;
-  border: 0;
-  padding: 0;
-  background: none;
-}
-.gooey-switch .g {
-  position: absolute;
-  inset: 0;
-  filter: url(#gooey-switch-f);
-}
-.gooey-switch .g i {
-  position: absolute;
-  top: 4px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--mute);
-  transition:
-    left 0.5s var(--out),
-    background-color 0.3s;
-}
-.gooey-switch .g i:first-child {
-  left: 4px;
-}
-.gooey-switch .g i:last-child {
-  left: 4px;
-  transition-delay: 0.08s;
-}
-.gooey-switch .tr {
-  position: absolute;
-  inset: 0;
-  border-radius: 22px;
-  border: 2px solid var(--s3);
-}
-.gooey-switch[aria-checked='true'] .g i {
-  left: 56px;
-  background: var(--blue);
-}
-.gooey-switch[aria-checked='true'] .g i:first-child {
-  transition-delay: 0.08s;
-}
-.gooey-switch[aria-checked='true'] .g i:last-child {
-  transition-delay: 0s;
-}
-.gooey-switch svg {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-/* 41. Soft switch */
-.soft-switch {
-  position: relative;
-  width: 96px;
-  height: 46px;
-  border: 0;
-  border-radius: 23px;
-  padding: 0;
-  background: var(--card);
-  box-shadow:
-    inset 4px 4px 8px light-dark(#d4d4dc, #080a0e),
-    inset -4px -4px 8px light-dark(#fff, #1f242d);
-}
-.soft-switch .k {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow:
-    4px 4px 8px light-dark(#cfcfd7, #06080b),
-    -3px -3px 6px light-dark(#fff, #232a34);
-  display: grid;
-  place-items: center;
-  transition: translate 0.35s var(--out);
-}
-.soft-switch .k i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--s3);
-  transition:
-    background-color 0.3s,
-    box-shadow 0.3s;
-}
-.soft-switch[aria-checked='true'] .k {
-  translate: 50px 0;
-}
-.soft-switch[aria-checked='true'] .k i {
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green);
-}
-
-/* 42. Mood knob */
-.mood-knob {
-  position: relative;
-  width: 100px;
-  height: 48px;
-  border: 0;
-  border-radius: 24px;
-  padding: 0;
-  background: #ffd2d2;
-  transition: background-color 0.35s;
-}
-.mood-knob .k {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #ff6b6b;
-  transition:
-    translate 0.4s var(--spring),
-    background-color 0.35s;
-}
-.mood-knob .k svg {
-  display: block;
-}
-.mood-knob .m {
-  transition: d 0.35s;
-}
-.mood-knob[aria-checked='true'] {
-  background: #c9f2d9;
-}
-.mood-knob[aria-checked='true'] .k {
-  translate: 52px 0;
-  background: #2bb673;
-}
-.mood-knob[aria-checked='true'] .m {
-  d: path('M14 23 Q20 29 26 23');
-}
-
-/* 43. Rotary switch */
+/* 31. Rotary switch */
 .rotary-switch {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -2339,65 +1718,7 @@ main {
   color: var(--green);
 }
 
-/* 44. Pending switch */
-.pending-switch {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.pending-switch button {
-  position: relative;
-  width: 56px;
-  height: 32px;
-  border: 0;
-  border-radius: 16px;
-  padding: 0;
-  background: var(--s3);
-  transition: background-color 0.25s;
-}
-.pending-switch .k {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  transition: translate 0.25s var(--out);
-}
-.pending-switch .k i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--blue);
-  border-right-color: transparent;
-  animation: spin 0.7s linear infinite;
-  display: none;
-}
-.pending-switch button[aria-checked='true'] {
-  background: var(--blue);
-}
-.pending-switch button[aria-checked='true'] .k {
-  translate: 24px 0;
-}
-.pending-switch button[aria-busy='true'] .k {
-  translate: 12px 0;
-}
-.pending-switch button[aria-busy='true'] .k i {
-  display: block;
-}
-.pending-switch button[aria-busy='true'] {
-  background: var(--s2);
-}
-.pending-switch small {
-  font-size: 13px;
-  color: var(--mute);
-  min-width: 96px;
-}
-
-/* 45. Grid and list switch */
+/* 32. Grid and list switch */
 .view-switch {
   display: flex;
   flex-direction: column;
@@ -2449,7 +1770,7 @@ main {
   height: 16px;
 }
 
-/* 46. Light bulb */
+/* 33. Light bulb */
 .light-bulb {
   border: 0;
   background: none;
@@ -2478,7 +1799,7 @@ main {
   opacity: 1;
 }
 
-/* 47. Fan speed */
+/* 34. Fan speed */
 .fan-spin {
   display: flex;
   flex-direction: column;
@@ -2520,130 +1841,7 @@ main {
   color: var(--onpri);
 }
 
-/* 48. Mic mute */
-.mic-mute {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--s2);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  transition:
-    background-color 0.25s,
-    color 0.25s;
-}
-.mic-mute .sl {
-  stroke-dasharray: 26;
-  stroke-dashoffset: 26;
-  transition: stroke-dashoffset 0.3s var(--out);
-}
-.mic-mute[aria-pressed='true'] {
-  background: var(--red);
-  color: #fff;
-}
-.mic-mute[aria-pressed='true'] .sl {
-  stroke-dashoffset: 0;
-}
-
-/* 49. Camera toggle */
-.camera-toggle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.camera-toggle .v {
-  width: 180px;
-  height: 110px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #3a6ff7, #8a5cf6);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-weight: 700;
-  transition:
-    filter 0.35s,
-    opacity 0.35s;
-}
-.camera-toggle .v i {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgb(255 255 255/0.85);
-}
-.camera-toggle.off .v {
-  filter: grayscale(1) brightness(0.35);
-}
-.camera-toggle.off .v i {
-  opacity: 0;
-}
-.camera-toggle button {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--s2);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-}
-.camera-toggle .sl {
-  stroke-dasharray: 28;
-  stroke-dashoffset: 28;
-  transition: stroke-dashoffset 0.3s;
-}
-.camera-toggle.off button {
-  background: var(--red);
-  color: #fff;
-}
-.camera-toggle.off .sl {
-  stroke-dashoffset: 0;
-}
-
-/* 50. Blinking eye */
-.eye-visibility {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--s1);
-  border: 1px solid var(--line);
-  font:
-    600 16px ui-monospace,
-    monospace;
-}
-.eye-visibility code {
-  min-width: 150px;
-  letter-spacing: 0.08em;
-  transition: filter 0.3s;
-}
-.eye-visibility.hid code {
-  filter: blur(6px);
-}
-.eye-visibility button {
-  border: 0;
-  background: none;
-  color: var(--mute);
-  padding: 6px;
-  border-radius: 8px;
-}
-.eye-visibility .lid {
-  transition: d 0.25s;
-}
-.eye-visibility.hid .lid {
-  d: path('M2 12c3 3 6.5 4.5 10 4.5s7-1.5 10-4.5');
-}
-.eye-visibility .pu {
-  transition: opacity 0.15s;
-}
-.eye-visibility.hid .pu {
-  opacity: 0;
-}
-
-/* 51. Format toggles */
+/* 35. Format toggles */
 .format-toolbar {
   display: flex;
   flex-direction: column;
@@ -2685,7 +1883,7 @@ main {
   transition: all 0.2s;
 }
 
-/* 52. Master toggle */
+/* 36. Master toggle */
 .master-toggle {
   width: 240px;
   border-radius: 14px;
@@ -2738,7 +1936,7 @@ main {
   translate: 8px 0;
 }
 
-/* 53. Lever switch */
+/* 37. Lever switch */
 .lever-switch {
   display: flex;
   align-items: center;
@@ -2799,7 +1997,7 @@ main {
   color: var(--mute);
 }
 
-/* 54. Theme reveal */
+/* 38. Theme reveal */
 .theme-reveal {
   position: relative;
   width: 220px;
@@ -2852,7 +2050,7 @@ main {
   z-index: 2;
 }
 
-/* 55. Privacy blur */
+/* 39. Privacy blur */
 .blur-privacy {
   width: 240px;
   padding: 14px;
@@ -2897,50 +2095,7 @@ main {
   align-items: center;
 }
 
-/* 56. Liquid fill switch */
-.liquid-fill-switch {
-  position: relative;
-  width: 96px;
-  height: 44px;
-  border: 2px solid var(--blue);
-  border-radius: 22px;
-  padding: 0;
-  background: var(--card);
-  overflow: hidden;
-}
-.liquid-fill-switch .w {
-  position: absolute;
-  left: -10%;
-  bottom: -100%;
-  width: 220%;
-  height: 200%;
-  background: var(--blue);
-  border-radius: 42%;
-  transition: bottom 0.7s var(--out);
-  animation: spin 5s linear infinite;
-}
-.liquid-fill-switch[aria-checked='true'] .w {
-  bottom: -58%;
-}
-.liquid-fill-switch .k {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 2px var(--card);
-  transition:
-    translate 0.4s var(--out),
-    background-color 0.3s;
-}
-.liquid-fill-switch[aria-checked='true'] .k {
-  translate: 52px 0;
-  background: #fff;
-}
-
-/* 57. DIP switches */
+/* 40. DIP switches */
 .dip-switches {
   display: flex;
   flex-direction: column;
@@ -2996,7 +2151,7 @@ main {
     monospace;
 }
 
-/* 58. Repeat cycle */
+/* 41. Repeat cycle */
 .repeat-cycle {
   display: flex;
   flex-direction: column;
@@ -3045,7 +2200,7 @@ main {
   scale: 1;
 }
 
-/* 59. Billing period */
+/* 42. Billing period */
 .billing-period {
   display: flex;
   flex-direction: column;
@@ -3112,55 +2267,7 @@ main {
   color: var(--mute);
 }
 
-/* 60. Coin flip switch */
-.coin-flip-switch {
-  position: relative;
-  width: 100px;
-  height: 46px;
-  border: 0;
-  border-radius: 23px;
-  padding: 0;
-  background: var(--s3);
-  perspective: 200px;
-  transition: background-color 0.3s;
-}
-.coin-flip-switch .c {
-  position: absolute;
-  top: 5px;
-  left: 5px;
-  width: 36px;
-  height: 36px;
-  transform-style: preserve-3d;
-  transition:
-    translate 0.5s var(--out),
-    rotate 0.5s var(--out);
-}
-.coin-flip-switch .c i {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 800 13px system-ui;
-  font-style: normal;
-  backface-visibility: hidden;
-  background: #d9d9d9;
-  color: #555;
-}
-.coin-flip-switch .c i + i {
-  rotate: y 180deg;
-  background: #ffcd3c;
-  color: #8a5a00;
-}
-.coin-flip-switch[aria-checked='true'] {
-  background: #ffe9a8;
-}
-.coin-flip-switch[aria-checked='true'] .c {
-  translate: 54px 0;
-  rotate: y 180deg;
-}
-
-/* 61. Guarded switch */
+/* 43. Guarded switch */
 .guarded-switch {
   display: flex;
   flex-direction: column;
@@ -3218,7 +2325,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Switches and toggles</h1>
       <p class="lede">
-        Numbers 26 to 61. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 26 to 43. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3737,65 +2844,7 @@ UI.push({
 }
 UI.at(-1).n = 26;
 UI.at(-1).path = '../components/02-toggles/000-switch/demo.html';
-/* 27. Toggle squash */
-{
-UI.push({
-  id: 'toggle-squash',
-  title: 'Toggle squash',
-  desc: 'The knob stretches into an oval mid-slide while the track fades to green.',
-  html: `<div class="toggle-squash-w"><button class="toggle-squash" role="switch" aria-checked="false" aria-label="Toggle squash"><span class="k"></span></button></div>`,
-  init(r) {
-    const b = q(r, '.toggle-squash');
-    b.onclick = () => {
-      b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-      replay(b, 'go');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 27;
-UI.at(-1).path = '../components/02-toggles/010-toggle-squash/demo.html';
-/* 28. Icon knob switch */
-{
-UI.push({
-  id: 'icon-knob-switch',
-  title: 'Icon knob switch',
-  desc: 'A cross on the knob spins away and a tick spins in as it slides.',
-  html: `<button class="icon-knob-switch" role="switch" aria-checked="false" aria-label="Notifications"><span class="k">${ic('x', 16, 2.6).replace('<svg', '<svg class="o"')}${ic('check', 16, 2.8).replace('<svg', '<svg class="c"')}</span></button>`,
-  init(r) {
-    const b = q(r, '.icon-knob-switch');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 28;
-UI.at(-1).path = '../components/02-toggles/020-icon-knob-switch/demo.html';
-/* 29. Day and night switch */
-{
-UI.push({
-  id: 'day-and-night-switch',
-  title: 'Day and night switch',
-  desc: 'The sun slides over and turns into a moon while stars come out.',
-  html: `<button class="day-and-night-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="stz">${[
-    [14, 12],
-    [26, 30],
-    [36, 10],
-    [20, 36],
-  ]
-    .map(([x, y]) => `<i style="left:${x}px;top:${y}px"></i>`)
-    .join('')}</span><span class="cl"></span><span class="sn"></span></button>`,
-  init(r) {
-    const b = q(r, '.day-and-night-switch');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 29;
-UI.at(-1).path = '../components/02-toggles/030-day-and-night-switch/demo.html';
-/* 30. Three-way switch */
+/* 27. Three-way switch */
 {
 UI.push({
   id: 'three-way-switch',
@@ -3832,9 +2881,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 30;
+UI.at(-1).n = 27;
 UI.at(-1).path = '../components/02-toggles/040-three-way-switch/demo.html';
-/* 31. Pin chat */
+/* 28. Pin chat */
 {
 UI.push({
   id: 'pin-chat',
@@ -3853,47 +2902,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 31;
+UI.at(-1).n = 28;
 UI.at(-1).path = '../components/02-toggles/050-pin-chat/demo.html';
-/* 32. Bell mute */
-{
-UI.push({
-  id: 'bell-mute',
-  title: 'Bell mute',
-  desc: 'Turning alerts on rings the bell; muting draws a slash through it.',
-  html: `<div class="col"><button class="bell-mute" aria-pressed="false" aria-label="Mute alerts"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P.bell}<path class="sl" d="M3 3l18 18"/></svg></button><span class="bell-mute-s">Alerts on</span></div>`,
-  init(r) {
-    const b = q(r, '.bell-mute'),
-      s = q(r, '.bell-mute-s');
-    b.onclick = () => {
-      const m = b.getAttribute('aria-pressed') != 'true';
-      b.setAttribute('aria-pressed', m);
-      s.textContent = m ? 'Alerts muted' : 'Alerts on';
-      if (!m) replay(b, 'ring');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 32;
-UI.at(-1).path = '../components/02-toggles/060-bell-mute/demo.html';
-/* 33. Worded switch */
-{
-UI.push({
-  id: 'worded-switch',
-  title: 'Worded switch',
-  desc: 'The track spells out ON or OFF on the side the knob leaves empty.',
-  html: `<div class="row"><span>Auto-save</span><button class="worded-switch" role="switch" aria-checked="false" aria-label="Auto-save"><span class="on" aria-hidden="true">ON</span><span class="of" aria-hidden="true">OFF</span><span class="k"></span></button></div>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 33;
-UI.at(-1).path = '../components/02-toggles/070-worded-switch/demo.html';
-/* 34. Pull-cord lamp */
+/* 29. Pull-cord lamp */
 {
 UI.push({
   id: 'pull-cord-lamp',
@@ -3937,9 +2948,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 34;
+UI.at(-1).n = 29;
 UI.at(-1).path = '../components/02-toggles/080-pull-cord-lamp/demo.html';
-/* 35. Rocker switch */
+/* 30. Rocker switch */
 {
 UI.push({
   id: 'rocker-switch',
@@ -3953,134 +2964,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 35;
+UI.at(-1).n = 30;
 UI.at(-1).path = '../components/02-toggles/090-rocker-switch/demo.html';
-/* 36. Power ring */
-{
-UI.push({
-  id: 'power-ring',
-  title: 'Power ring',
-  desc: 'A round power button that lights up green with a halo when it is on.',
-  html: `<button class="power-ring" aria-pressed="false" aria-label="Power"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 36;
-UI.at(-1).path = '../components/02-toggles/100-power-ring/demo.html';
-/* 37. Padlock toggle */
-{
-UI.push({
-  id: 'padlock-toggle',
-  title: 'Padlock toggle',
-  desc: 'The shackle springs up and swings open when you unlock, and clicks shut again.',
-  html: `<div class="padlock-toggle"><button aria-pressed="true" aria-label="Locked"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span aria-live="polite">Editing locked</span></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      s = q(r, 'span');
-    b.onclick = () => {
-      const on = b.getAttribute('aria-pressed') != 'true';
-      b.setAttribute('aria-pressed', on);
-      b.setAttribute('aria-label', on ? 'Locked' : 'Unlocked');
-      s.textContent = on ? 'Editing locked' : 'Anyone can edit';
-    };
-  },
-});
-
-}
-UI.at(-1).n = 37;
-UI.at(-1).path = '../components/02-toggles/110-padlock-toggle/demo.html';
-/* 38. Signal arcs */
-{
-UI.push({
-  id: 'signal-arcs',
-  title: 'Signal arcs',
-  desc: 'Turning Wi-Fi on lights the signal arcs one by one from the dot outwards.',
-  html: `<div class="signal-arcs"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path style="--i:0" d="M12 19h.01"/><path style="--i:1" d="M8.5 15.5a5 5 0 0 1 7 0"/><path style="--i:2" d="M5 12a10 10 0 0 1 14 0"/><path style="--i:3" d="M1.5 8.5a15 15 0 0 1 21 0"/></svg><div><b>Wi-Fi</b><small aria-live="polite">Off</small></div><button role="switch" aria-checked="false" aria-label="Wi-Fi"></button></div>`,
-  init(r) {
-    const w = q(r, '.signal-arcs'),
-      b = q(w, 'button'),
-      s = q(w, 'small');
-    b.onclick = () => {
-      const on = !w.classList.contains('on');
-      w.classList.toggle('on', on);
-      b.setAttribute('aria-checked', on);
-      s.textContent = on ? 'Home network' : 'Off';
-    };
-  },
-});
-
-}
-UI.at(-1).n = 38;
-UI.at(-1).path = '../components/02-toggles/120-signal-arcs/demo.html';
-/* 39. Flight mode */
-{
-UI.push({
-  id: 'flight-mode',
-  title: 'Flight mode',
-  desc: 'The knob carries a little plane across the track, which turns to face the way it flies.',
-  html: `<button class="flight-mode" role="switch" aria-checked="false" aria-label="Flight mode"><i style="top:14px"></i><i style="top:28px;animation-delay:.05s"></i><span class="k"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 39;
-UI.at(-1).path = '../components/02-toggles/130-flight-mode/demo.html';
-/* 40. Gooey switch */
-{
-UI.push({
-  id: 'gooey-switch',
-  title: 'Gooey switch',
-  desc: 'The knob stretches like a drop of liquid as it slides, then pulls itself back into a ball.',
-  html: `<button class="gooey-switch" role="switch" aria-checked="false" aria-label="Notifications"><span class="tr"></span><span class="g"><i></i><i></i></span><svg aria-hidden="true"><filter id="gooey-switch-f"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 40;
-UI.at(-1).path = '../components/02-toggles/140-gooey-switch/demo.html';
-/* 41. Soft switch */
-{
-UI.push({
-  id: 'soft-switch',
-  title: 'Soft switch',
-  desc: 'A pressed-in track and a raised knob, with a small light that glows when on.',
-  html: `<button class="soft-switch" role="switch" aria-checked="false" aria-label="Night light"><span class="k"><i></i></span></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 41;
-UI.at(-1).path = '../components/02-toggles/150-soft-switch/demo.html';
-/* 42. Mood knob */
-{
-UI.push({
-  id: 'mood-knob',
-  title: 'Mood knob',
-  desc: 'The knob has a face that frowns when off and smiles once you switch it on.',
-  html: `<button class="mood-knob" role="switch" aria-checked="false" aria-label="Happy mode"><span class="k"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M14 15v2M26 15v2"/><path class="m" d="M14 27 Q20 21 26 27"/></svg></span></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 42;
-UI.at(-1).path = '../components/02-toggles/160-mood-knob/demo.html';
-/* 43. Rotary switch */
+/* 31. Rotary switch */
 {
 UI.push({
   id: 'rotary-switch',
@@ -4101,36 +2987,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 43;
+UI.at(-1).n = 31;
 UI.at(-1).path = '../components/02-toggles/170-rotary-switch/demo.html';
-/* 44. Pending switch */
-{
-UI.push({
-  id: 'pending-switch',
-  title: 'Pending switch',
-  desc: 'The knob waits halfway with a spinner until the change is saved, then finishes the slide.',
-  html: `<div class="pending-switch"><span>Public profile</span><button role="switch" aria-checked="false" aria-label="Public profile"><span class="k"><i></i></span></button><small aria-live="polite"></small></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      s = q(r, 'small');
-    b.onclick = () => {
-      if (b.getAttribute('aria-busy') == 'true') return;
-      const to = b.getAttribute('aria-checked') != 'true';
-      b.setAttribute('aria-busy', 'true');
-      s.textContent = 'Saving…';
-      later(1100, () => {
-        b.removeAttribute('aria-busy');
-        b.setAttribute('aria-checked', to);
-        s.textContent = to ? 'Visible to all' : 'Only you';
-      });
-    };
-  },
-});
-
-}
-UI.at(-1).n = 44;
-UI.at(-1).path = '../components/02-toggles/180-pending-switch/demo.html';
-/* 45. Grid and list switch */
+/* 32. Grid and list switch */
 {
 UI.push({
   id: 'view-switch',
@@ -4167,9 +3026,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 45;
+UI.at(-1).n = 32;
 UI.at(-1).path = '../components/02-toggles/190-view-switch/demo.html';
-/* 46. Light bulb */
+/* 33. Light bulb */
 {
 UI.push({
   id: 'light-bulb',
@@ -4183,9 +3042,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 46;
+UI.at(-1).n = 33;
 UI.at(-1).path = '../components/02-toggles/200-light-bulb/demo.html';
-/* 47. Fan speed */
+/* 34. Fan speed */
 {
 UI.push({
   id: 'fan-spin',
@@ -4206,69 +3065,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 47;
+UI.at(-1).n = 34;
 UI.at(-1).path = '../components/02-toggles/210-fan-spin/demo.html';
-/* 48. Mic mute */
-{
-UI.push({
-  id: 'mic-mute',
-  title: 'Mic mute',
-  desc: 'Muting draws a slash across the microphone and turns the button red.',
-  html: `<button class="mic-mute" aria-pressed="false" aria-label="Mute microphone"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 3l17 18"/></svg></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 48;
-UI.at(-1).path = '../components/02-toggles/220-mic-mute/demo.html';
-/* 49. Camera toggle */
-{
-UI.push({
-  id: 'camera-toggle',
-  title: 'Camera toggle',
-  desc: 'Turning the camera off fades the preview to dark and strikes through the icon.',
-  html: `<div class="camera-toggle"><div class="v"><i></i></div><button aria-pressed="false" aria-label="Turn camera off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/><path class="sl" d="M2 3l20 18"/></svg></button></div>`,
-  init(r) {
-    const w = q(r, '.camera-toggle'),
-      b = q(w, 'button');
-    b.onclick = () => {
-      const off = !w.classList.contains('off');
-      w.classList.toggle('off', off);
-      b.setAttribute('aria-pressed', off);
-      b.setAttribute('aria-label', off ? 'Turn camera on' : 'Turn camera off');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 49;
-UI.at(-1).path = '../components/02-toggles/230-camera-toggle/demo.html';
-/* 50. Blinking eye */
-{
-UI.push({
-  id: 'eye-visibility',
-  title: 'Blinking eye',
-  desc: 'The eye closes its lid as it hides a secret, and opens again to show it.',
-  html: `<div class="eye-visibility hid"><code>sk_live_4f9a2c</code><button aria-pressed="false" aria-label="Show key"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="lid" d="M2 12c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5"/><path d="M2 12c3 3 6.5 4.5 10 4.5s7-1.5 10-4.5"/><circle class="pu" cx="12" cy="11.5" r="3"/></svg></button></div>`,
-  init(r) {
-    const w = q(r, '.eye-visibility'),
-      b = q(w, 'button');
-    b.onclick = () => {
-      const show = w.classList.contains('hid');
-      w.classList.toggle('hid', !show);
-      b.setAttribute('aria-pressed', show);
-      b.setAttribute('aria-label', show ? 'Hide key' : 'Show key');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 50;
-UI.at(-1).path = '../components/02-toggles/240-eye-visibility/demo.html';
-/* 51. Format toggles */
+/* 35. Format toggles */
 {
 UI.push({
   id: 'format-toolbar',
@@ -4294,9 +3093,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 51;
+UI.at(-1).n = 35;
 UI.at(-1).path = '../components/02-toggles/250-format-toolbar/demo.html';
-/* 52. Master toggle */
+/* 36. Master toggle */
 {
 UI.push({
   id: 'master-toggle',
@@ -4326,9 +3125,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 52;
+UI.at(-1).n = 36;
 UI.at(-1).path = '../components/02-toggles/260-master-toggle/demo.html';
-/* 53. Lever switch */
+/* 37. Lever switch */
 {
 UI.push({
   id: 'lever-switch',
@@ -4347,9 +3146,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 53;
+UI.at(-1).n = 37;
 UI.at(-1).path = '../components/02-toggles/270-lever-switch/demo.html';
-/* 54. Theme reveal */
+/* 38. Theme reveal */
 {
 UI.push({
   id: 'theme-reveal',
@@ -4369,9 +3168,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 54;
+UI.at(-1).n = 38;
 UI.at(-1).path = '../components/02-toggles/280-theme-reveal/demo.html';
-/* 55. Privacy blur */
+/* 39. Privacy blur */
 {
 UI.push({
   id: 'blur-privacy',
@@ -4392,25 +3191,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 55;
+UI.at(-1).n = 39;
 UI.at(-1).path = '../components/02-toggles/290-blur-privacy/demo.html';
-/* 56. Liquid fill switch */
-{
-UI.push({
-  id: 'liquid-fill-switch',
-  title: 'Liquid fill switch',
-  desc: 'Switching on floods the track from below with a slowly turning wave of colour.',
-  html: `<button class="liquid-fill-switch" role="switch" aria-checked="false" aria-label="Sync"><span class="w"></span><span class="k"></span></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 56;
-UI.at(-1).path = '../components/02-toggles/300-liquid-fill-switch/demo.html';
-/* 57. DIP switches */
+/* 40. DIP switches */
 {
 UI.push({
   id: 'dip-switches',
@@ -4438,9 +3221,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 57;
+UI.at(-1).n = 40;
 UI.at(-1).path = '../components/02-toggles/310-dip-switches/demo.html';
-/* 58. Repeat cycle */
+/* 41. Repeat cycle */
 {
 UI.push({
   id: 'repeat-cycle',
@@ -4463,9 +3246,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 58;
+UI.at(-1).n = 41;
 UI.at(-1).path = '../components/02-toggles/320-repeat-cycle/demo.html';
-/* 59. Billing period */
+/* 42. Billing period */
 {
 UI.push({
   id: 'billing-period',
@@ -4502,25 +3285,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 59;
+UI.at(-1).n = 42;
 UI.at(-1).path = '../components/02-toggles/330-billing-period/demo.html';
-/* 60. Coin flip switch */
-{
-UI.push({
-  id: 'coin-flip-switch',
-  title: 'Coin flip switch',
-  desc: 'The knob is a coin that flips over as it rolls, from a grey face to a gold one.',
-  html: `<button class="coin-flip-switch" role="switch" aria-checked="false" aria-label="Rewards"><span class="c"><i>OFF</i><i>ON</i></span></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 60;
-UI.at(-1).path = '../components/02-toggles/340-coin-flip-switch/demo.html';
-/* 61. Guarded switch */
+/* 43. Guarded switch */
 {
 UI.push({
   id: 'guarded-switch',
@@ -4551,7 +3318,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 61;
+UI.at(-1).n = 43;
 UI.at(-1).path = '../components/02-toggles/350-guarded-switch/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
