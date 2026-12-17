@@ -487,6 +487,12 @@ body {
 </style>
 <style>
 /* Morph spinner */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.morph-spinner-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .morph-spinner {
   width: 48px;
   height: 48px;
@@ -930,7 +936,7 @@ UI.push({
   id: 'morph-spinner',
   title: 'Morph spinner',
   desc: 'One shape turns while it shifts between square, circle and leaf, changing colour.',
-  html: `<div class="morph-spinner" role="img" aria-label="Loading"></div>`,
+  html: `<div class="morph-spinner-box"><div class="morph-spinner" role="img" aria-label="Loading"></div></div>`,
 });
 
 </script>

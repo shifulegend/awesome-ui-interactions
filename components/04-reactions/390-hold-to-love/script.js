@@ -2,7 +2,7 @@ UI.push({
   id: 'hold-to-love',
   title: 'Tap to like, hold to love',
   desc: 'A quick tap gives a thumbs up; keep holding and it swells into a heart.',
-  html: `<div class="hold-to-love"><button aria-label="Like. Hold for love">🤍</button><span aria-live="polite">Tap to like, hold to love</span></div>`,
+  html: `<div class="hold-to-love-box"><div class="hold-to-love"><button aria-label="Like. Hold for love">🤍</button><span aria-live="polite">Tap to like, hold to love</span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');

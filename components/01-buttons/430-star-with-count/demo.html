@@ -487,6 +487,12 @@ body {
 </style>
 <style>
 /* Star with count */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.star-with-count-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .star-with-count {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -944,7 +950,7 @@ UI.push({
   id: 'star-with-count',
   title: 'Star with count',
   desc: 'Starring spins the star gold and the number beside it slides to the new total.',
-  html: `<div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div>`,
+  html: `<div class="star-with-count-box"><div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');

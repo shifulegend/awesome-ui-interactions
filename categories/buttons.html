@@ -1801,6 +1801,12 @@ main {
 }
 
 /* 7. Download drop */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.download-drop-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .download-drop {
   position: relative;
   border: 0;
@@ -2087,6 +2093,12 @@ main {
 }
 
 /* 13. Round button to pill */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.fab-to-pill-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .fab-to-pill {
   border: 0;
   height: 56px;
@@ -2221,6 +2233,12 @@ main {
 }
 
 /* 16. Spin to refresh */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.spin-refresh-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .spin-refresh {
   display: flex;
   flex-direction: column;
@@ -2240,6 +2258,12 @@ main {
 }
 
 /* 17. Calling rings */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.calling-rings-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .calling-rings {
   position: relative;
   width: 76px;
@@ -2338,6 +2362,12 @@ main {
 }
 
 /* 19. Star with count */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.star-with-count-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .star-with-count {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -2387,6 +2417,12 @@ main {
 }
 
 /* 20. Button to field */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.button-to-field-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .button-to-field {
   position: relative;
   height: 52px;
@@ -3379,7 +3415,7 @@ UI.push({
   id: 'download-drop',
   title: 'Download drop',
   desc: 'The arrow keeps dropping while a bar fills along the bottom, then the button turns green.',
-  html: `<button class="download-drop"><span class="ic"><span class="ar">${ic('arD', 20, 2.4)}</span></span><span class="t">Download</span><span class="bar"></span></button>`,
+  html: `<div class="download-drop-box"><button class="download-drop"><span class="ic"><span class="ar">${ic('arD', 20, 2.4)}</span></span><span class="t">Download</span><span class="bar"></span></button></div>`,
   init(r) {
     const b = q(r, '.download-drop'),
       t = q(b, '.t'),
@@ -3584,7 +3620,7 @@ UI.push({
   id: 'fab-to-pill',
   title: 'Round button to pill',
   desc: 'A round plus button stretches into a labelled pill when you point at it.',
-  html: `<button class="fab-to-pill" aria-label="New chat">${ic('plus', 24, 2.4)}<span>New chat</span></button>`,
+  html: `<div class="fab-to-pill-box"><button class="fab-to-pill" aria-label="New chat">${ic('plus', 24, 2.4)}<span>New chat</span></button></div>`,
 });
 
 }
@@ -3650,7 +3686,7 @@ UI.push({
   id: 'spin-refresh',
   title: 'Spin to refresh',
   desc: 'The refresh icon makes one full turn, then the timestamp under it updates.',
-  html: `<div class="spin-refresh"><button class="ib" aria-label="Refresh">${ic('refresh', 22)}</button><span aria-live="polite">Updated 5 minutes ago</span></div>`,
+  html: `<div class="spin-refresh-box"><div class="spin-refresh"><button class="ib" aria-label="Refresh">${ic('refresh', 22)}</button><span aria-live="polite">Updated 5 minutes ago</span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');
@@ -3677,7 +3713,7 @@ UI.push({
   id: 'calling-rings',
   title: 'Calling rings',
   desc: 'Rings ripple out from a call button while it rings; answer and it turns into a red hang-up.',
-  html: `<div class="col"><button class="calling-rings" aria-pressed="false" aria-label="Answer call"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button><span class="hint" style="position:static" aria-live="polite">Incoming call</span></div>`,
+  html: `<div class="calling-rings-box"><div class="col"><button class="calling-rings" aria-pressed="false" aria-label="Answer call"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button><span class="hint" style="position:static" aria-live="polite">Incoming call</span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, '.hint');
@@ -3749,7 +3785,7 @@ UI.push({
   id: 'star-with-count',
   title: 'Star with count',
   desc: 'Starring spins the star gold and the number beside it slides to the new total.',
-  html: `<div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div>`,
+  html: `<div class="star-with-count-box"><div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');
@@ -3774,7 +3810,7 @@ UI.push({
   id: 'button-to-field',
   title: 'Button to field',
   desc: 'A Subscribe button widens into an email box with its own send button.',
-  html: `<div class="button-to-field"><button class="go">Subscribe</button><form><input type="email" placeholder="you@example.com" aria-label="Email address" required><button aria-label="Send">${ic('arR', 18, 2.4)}</button></form></div>`,
+  html: `<div class="button-to-field-box"><div class="button-to-field"><button class="go">Subscribe</button><form><input type="email" placeholder="you@example.com" aria-label="Email address" required><button aria-label="Send">${ic('arR', 18, 2.4)}</button></form></div></div>`,
   init(r) {
     const w = q(r, '.button-to-field'),
       g = q(w, '.go'),

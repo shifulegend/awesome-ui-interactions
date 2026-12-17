@@ -1896,6 +1896,12 @@ main {
 }
 
 /* 68. Thumbs feedback */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.thumbs-feedback-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .thumbs-feedback {
   display: flex;
   flex-direction: column;
@@ -2896,6 +2902,12 @@ main {
 }
 
 /* 87. Rocket boost */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.rocket-boost-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .rocket-boost {
   display: flex;
   flex-direction: column;
@@ -3253,6 +3265,12 @@ main {
 }
 
 /* 94. Tap to like, hold to love */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.hold-to-love-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .hold-to-love {
   display: flex;
   flex-direction: column;
@@ -4014,7 +4032,7 @@ UI.push({
   id: 'thumbs-feedback',
   title: 'Thumbs feedback',
   desc: 'Pick up or down: the icon gives a little nod and the other one steps back.',
-  html: `<div class="thumbs-feedback"><div class="bs"><button class="up" aria-pressed="false" aria-label="Good answer">${ic('thumb', 22)}</button><button class="dn" aria-pressed="false" aria-label="Bad answer">${ic('thumb', 22)}</button></div><p aria-live="polite">&nbsp;</p></div>`,
+  html: `<div class="thumbs-feedback-box"><div class="thumbs-feedback"><div class="bs"><button class="up" aria-pressed="false" aria-label="Good answer">${ic('thumb', 22)}</button><button class="dn" aria-pressed="false" aria-label="Bad answer">${ic('thumb', 22)}</button></div><p aria-live="polite">&nbsp;</p></div></div>`,
   init(r) {
     const w = q(r, '.thumbs-feedback'),
       bs = qa(r, 'button'),
@@ -4733,7 +4751,7 @@ UI.push({
   id: 'rocket-boost',
   title: 'Rocket boost',
   desc: 'Boosting a post shakes the rocket on the launch pad, then fires it off the top of the screen.',
-  html: `<div class="rocket-boost"><button><span aria-hidden="true">🚀</span><b>Boost post</b></button><small aria-live="polite">Reaches about 2× more people</small></div>`,
+  html: `<div class="rocket-boost-box"><div class="rocket-boost"><button><span aria-hidden="true">🚀</span><b>Boost post</b></button><small aria-live="polite">Reaches about 2× more people</small></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       t = q(b, 'b'),
@@ -5015,7 +5033,7 @@ UI.push({
   id: 'hold-to-love',
   title: 'Tap to like, hold to love',
   desc: 'A quick tap gives a thumbs up; keep holding and it swells into a heart.',
-  html: `<div class="hold-to-love"><button aria-label="Like. Hold for love">🤍</button><span aria-live="polite">Tap to like, hold to love</span></div>`,
+  html: `<div class="hold-to-love-box"><div class="hold-to-love"><button aria-label="Like. Hold for love">🤍</button><span aria-live="polite">Tap to like, hold to love</span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');

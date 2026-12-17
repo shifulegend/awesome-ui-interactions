@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.download-drop-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .download-drop {
   position: relative;
   border: 0;

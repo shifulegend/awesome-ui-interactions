@@ -2,7 +2,7 @@ UI.push({
   id: 'download-drop',
   title: 'Download drop',
   desc: 'The arrow keeps dropping while a bar fills along the bottom, then the button turns green.',
-  html: `<button class="download-drop"><span class="ic"><span class="ar">${ic('arD', 20, 2.4)}</span></span><span class="t">Download</span><span class="bar"></span></button>`,
+  html: `<div class="download-drop-box"><button class="download-drop"><span class="ic"><span class="ar">${ic('arD', 20, 2.4)}</span></span><span class="t">Download</span><span class="bar"></span></button></div>`,
   init(r) {
     const b = q(r, '.download-drop'),
       t = q(b, '.t'),

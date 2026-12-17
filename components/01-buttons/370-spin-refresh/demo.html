@@ -487,6 +487,12 @@ body {
 </style>
 <style>
 /* Spin to refresh */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.spin-refresh-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .spin-refresh {
   display: flex;
   flex-direction: column;
@@ -914,7 +920,7 @@ UI.push({
   id: 'spin-refresh',
   title: 'Spin to refresh',
   desc: 'The refresh icon makes one full turn, then the timestamp under it updates.',
-  html: `<div class="spin-refresh"><button class="ib" aria-label="Refresh">${ic('refresh', 22)}</button><span aria-live="polite">Updated 5 minutes ago</span></div>`,
+  html: `<div class="spin-refresh-box"><div class="spin-refresh"><button class="ib" aria-label="Refresh">${ic('refresh', 22)}</button><span aria-live="polite">Updated 5 minutes ago</span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');

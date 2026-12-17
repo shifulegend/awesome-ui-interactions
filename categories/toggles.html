@@ -1839,6 +1839,12 @@ main {
 }
 
 /* 35. Format toggles */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.format-toolbar-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .format-toolbar {
   display: flex;
   flex-direction: column;
@@ -1934,6 +1940,12 @@ main {
 }
 
 /* 37. Lever switch */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.lever-switch-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .lever-switch {
   display: flex;
   align-items: center;
@@ -2149,6 +2161,12 @@ main {
 }
 
 /* 41. Repeat cycle */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.repeat-cycle-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .repeat-cycle {
   display: flex;
   flex-direction: column;
@@ -2265,6 +2283,12 @@ main {
 }
 
 /* 43. Guarded switch */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.guarded-switch-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .guarded-switch {
   display: flex;
   flex-direction: column;
@@ -3074,7 +3098,7 @@ UI.push({
   id: 'format-toolbar',
   title: 'Format toggles',
   desc: 'Bold, italic, underline and strike each switch on independently and restyle the sample text.',
-  html: `<div class="format-toolbar"><div role="toolbar" aria-label="Text format"><button aria-pressed="false" data-k="b" aria-label="Bold"><b>B</b></button><button aria-pressed="false" data-k="i" aria-label="Italic"><i>I</i></button><button aria-pressed="false" data-k="u" aria-label="Underline"><u>U</u></button><button aria-pressed="false" data-k="s" aria-label="Strikethrough"><s>S</s></button></div><p>The quick brown fox</p></div>`,
+  html: `<div class="format-toolbar-box"><div class="format-toolbar"><div role="toolbar" aria-label="Text format"><button aria-pressed="false" data-k="b" aria-label="Bold"><b>B</b></button><button aria-pressed="false" data-k="i" aria-label="Italic"><i>I</i></button><button aria-pressed="false" data-k="u" aria-label="Underline"><u>U</u></button><button aria-pressed="false" data-k="s" aria-label="Strikethrough"><s>S</s></button></div><p>The quick brown fox</p></div></div>`,
   init(r) {
     const p = q(r, 'p'),
       st = { b: 'fontWeight:800', i: 'fontStyle:italic' };
@@ -3134,7 +3158,7 @@ UI.push({
   id: 'lever-switch',
   title: 'Lever switch',
   desc: 'A metal lever with a ball on the end that throws up or down with a springy overshoot.',
-  html: `<div class="lever-switch"><button role="switch" aria-checked="false" aria-label="Main power"><span class="arm"></span></button><b aria-live="polite">Power off</b></div>`,
+  html: `<div class="lever-switch-box"><div class="lever-switch"><button role="switch" aria-checked="false" aria-label="Main power"><span class="arm"></span></button><b aria-live="polite">Power off</b></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'b');
@@ -3230,7 +3254,7 @@ UI.push({
   id: 'repeat-cycle',
   title: 'Repeat cycle',
   desc: 'One button steps through repeat off, repeat all and repeat one, with a small badge for the last.',
-  html: `<div class="repeat-cycle" data-m="0"><button aria-label="Repeat: off"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 0 1 4-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 0 1-4 4H4"/></svg><b aria-hidden="true">1</b></button><span aria-live="polite">Repeat off</span></div>`,
+  html: `<div class="repeat-cycle-box"><div class="repeat-cycle" data-m="0"><button aria-label="Repeat: off"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 0 1 4-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 0 1-4 4H4"/></svg><b aria-hidden="true">1</b></button><span aria-live="polite">Repeat off</span></div></div>`,
   init(r) {
     const w = q(r, '.repeat-cycle'),
       b = q(w, 'button'),
@@ -3294,7 +3318,7 @@ UI.push({
   id: 'guarded-switch',
   title: 'Guarded switch',
   desc: 'Lift the red safety cover first, then flip the switch underneath. Closing the cover turns it off.',
-  html: `<div class="guarded-switch"><div class="base"><button class="tg" role="switch" aria-checked="false" aria-label="Launch mode" tabindex="-1" disabled></button><button class="cov" aria-expanded="false" aria-label="Lift safety cover">COVER</button></div><span aria-live="polite">Cover closed</span></div>`,
+  html: `<div class="guarded-switch-box"><div class="guarded-switch"><div class="base"><button class="tg" role="switch" aria-checked="false" aria-label="Launch mode" tabindex="-1" disabled></button><button class="cov" aria-expanded="false" aria-label="Lift safety cover">COVER</button></div><span aria-live="polite">Cover closed</span></div></div>`,
   init(r) {
     const w = q(r, '.guarded-switch'),
       c = q(w, '.cov'),

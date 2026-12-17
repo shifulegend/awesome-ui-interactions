@@ -2,7 +2,7 @@ UI.push({
   id: 'voice-bars',
   title: 'Voice bars',
   desc: 'Tap record and the bars dance like a live voice level; tap again to stop.',
-  html: `<div class="voice-bars"><div class="bs">${[30, 48, 22, 56, 38, 52, 26, 44, 34].map((h, i) => `<i style="--h:${h}px;animation-delay:${i * -0.13}s"></i>`).join('')}</div><button aria-label="Start recording" aria-pressed="false">${ic('mic', 22)}</button><span class="t">Tap to record</span></div>`,
+  html: `<div class="voice-bars-box"><div class="voice-bars"><div class="bs">${[30, 48, 22, 56, 38, 52, 26, 44, 34].map((h, i) => `<i style="--h:${h}px;animation-delay:${i * -0.13}s"></i>`).join('')}</div><button aria-label="Start recording" aria-pressed="false">${ic('mic', 22)}</button><span class="t">Tap to record</span></div></div>`,
   init(r) {
     const w = q(r, '.voice-bars'),
       b = q(r, 'button'),

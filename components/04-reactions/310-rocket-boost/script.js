@@ -2,7 +2,7 @@ UI.push({
   id: 'rocket-boost',
   title: 'Rocket boost',
   desc: 'Boosting a post shakes the rocket on the launch pad, then fires it off the top of the screen.',
-  html: `<div class="rocket-boost"><button><span aria-hidden="true">🚀</span><b>Boost post</b></button><small aria-live="polite">Reaches about 2× more people</small></div>`,
+  html: `<div class="rocket-boost-box"><div class="rocket-boost"><button><span aria-hidden="true">🚀</span><b>Boost post</b></button><small aria-live="polite">Reaches about 2× more people</small></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       t = q(b, 'b'),

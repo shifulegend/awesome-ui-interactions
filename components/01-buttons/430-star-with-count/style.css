@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.star-with-count-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .star-with-count {
   display: inline-flex;
   border: 1px solid var(--line);

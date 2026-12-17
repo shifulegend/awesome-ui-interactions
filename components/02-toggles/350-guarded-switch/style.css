@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.guarded-switch-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .guarded-switch {
   display: flex;
   flex-direction: column;

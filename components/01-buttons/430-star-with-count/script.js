@@ -2,7 +2,7 @@ UI.push({
   id: 'star-with-count',
   title: 'Star with count',
   desc: 'Starring spins the star gold and the number beside it slides to the new total.',
-  html: `<div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div>`,
+  html: `<div class="star-with-count-box"><div class="star-with-count"><button aria-pressed="false">${ic('star', 16)}Star</button><span aria-live="polite"><b>1,283</b></span></div></div>`,
   init(r) {
     const b = q(r, 'button'),
       s = q(r, 'span');

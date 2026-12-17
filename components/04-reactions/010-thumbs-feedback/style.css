@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.thumbs-feedback-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .thumbs-feedback {
   display: flex;
   flex-direction: column;

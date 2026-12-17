@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.rocket-boost-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .rocket-boost {
   display: flex;
   flex-direction: column;

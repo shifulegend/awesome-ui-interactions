@@ -1,3 +1,9 @@
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.calling-rings-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .calling-rings {
   position: relative;
   width: 76px;

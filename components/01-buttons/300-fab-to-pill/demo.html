@@ -487,6 +487,12 @@ body {
 </style>
 <style>
 /* Round button to pill */
+/* A box as wide as the frame, so the design can change size inside it without moving */
+.fab-to-pill-box {
+  width: var(--frame-w);
+  display: grid;
+  justify-items: center;
+}
 .fab-to-pill {
   border: 0;
   height: 56px;
@@ -938,7 +944,7 @@ UI.push({
   id: 'fab-to-pill',
   title: 'Round button to pill',
   desc: 'A round plus button stretches into a labelled pill when you point at it.',
-  html: `<button class="fab-to-pill" aria-label="New chat">${ic('plus', 24, 2.4)}<span>New chat</span></button>`,
+  html: `<div class="fab-to-pill-box"><button class="fab-to-pill" aria-label="New chat">${ic('plus', 24, 2.4)}<span>New chat</span></button></div>`,
 });
 
 </script>
