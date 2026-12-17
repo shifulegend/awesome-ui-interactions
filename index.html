@@ -892,15 +892,24 @@ main {
   min-height: min(820px, calc(100svh - 68px));
   padding-block: var(--sp-6) var(--sp-8);
 }
+/* The text column measures itself, so the headline's longest line always fits it */
+.hero .intro {
+  container-type: inline-size;
+}
 .hero h1 {
   margin: 0;
-  max-width: 12ch;
-  font-size: clamp(46px, 6.4vw, 92px);
+  font-size: clamp(40px, 12cqi, 92px);
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.05em;
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+/* Three set lines on wide screens; on a phone the words wrap where they fit */
+@media (min-width: 821px) {
+  .hero h1 .l {
+    display: block;
+  }
 }
 .hero .lede {
   margin: var(--sp-6) 0 0;
@@ -1258,10 +1267,10 @@ main {
     background: var(--c-raised);
     scroll-snap-align: start;
   }
+  /* The swipe row opens on the code entry, the piece to play with first; the panel's title
+     card would only push it off screen */
   .app .head {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    display: none;
   }
   .app .lab:first-child {
     margin-bottom: var(--sp-4);
@@ -7599,7 +7608,10 @@ main {
     </header>
     <section class="band hero" aria-labelledby="h">
       <div class="intro">
-        <h1 id="h">UI interactions you can try here, then copy.</h1>
+        <h1 id="h">
+          <span class="l">UI interactions</span> <span class="l">to try here,</span>
+          <span class="l">then copy.</span>
+        </h1>
         <p class="lede">
           Every button, switch, menu and field here is built through its whole life, from hover to
           loading to a wrong code. Plain HTML, CSS and JavaScript, no framework.
