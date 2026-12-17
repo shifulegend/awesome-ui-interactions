@@ -49,6 +49,18 @@ test('every component registers itself once, under the id its folder names', () 
   assert.deepEqual(bad, []);
 });
 
+// Split a selector list at its top-level commas: commas inside :is() or :has() don't count
+const splitList = (sel) => {
+  const out = [''];
+  let d = 0;
+  for (const ch of sel) {
+    if (ch == '(') d++;
+    else if (ch == ')') d--;
+    if (ch == ',' && !d) out.push('');
+    else out[out.length - 1] += ch;
+  }
+  return out;
+};
 test('every component styles only itself, so it can be copied without clashing', () => {
   const bad = [];
   for (const { cat, name, id } of all) {
@@ -63,8 +75,7 @@ test('every component styles only itself, so it can be copied without clashing',
       .replace(/@property[^{]*\{[^{}]*\}/g, '')
       .replace(/@(media|supports|container)[^{]*\{/g, '');
     for (const [, sel] of css.matchAll(/([^{}]+)\{[^{}]*\}/g))
-      for (const s of sel
-        .split(',')
+      for (const s of splitList(sel)
         .map((x) => x.trim())
         .filter(Boolean))
         if (!own.test(s)) bad.push(`${name}: selector "${s}" does not include .${id}`);

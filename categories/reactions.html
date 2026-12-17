@@ -1472,18 +1472,18 @@ main {
   opacity: 1;
   inset: -5px;
   border-color: transparent;
-  background: conic-gradient(var(--ink) var(--c, 0%), transparent 0) border-box;
+  background: conic-gradient(var(--ink) var(--like-c, 0%), transparent 0) border-box;
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   animation: like-charge 1s linear forwards;
 }
-@property --c {
+@property --like-c {
   syntax: '<percentage>';
   inherits: false;
   initial-value: 0%;
 }
 @keyframes like-charge {
   to {
-    --c: 100%;
+    --like-c: 100%;
   }
 }
 

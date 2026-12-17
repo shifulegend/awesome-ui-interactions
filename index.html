@@ -858,7 +858,7 @@ main {
 /* ---------- first screen ---------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
+  grid-template-columns: minmax(0, 1fr) 480px;
   align-items: center;
   gap: clamp(32px, 6vw, 88px);
   min-height: min(860px, calc(100svh - 64px));
@@ -909,17 +909,20 @@ main {
 .app {
   position: relative;
   display: grid;
-  padding: var(--sp-2) var(--sp-5);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-5) var(--sp-4);
+  padding: var(--sp-5);
   border: 1px solid var(--c-line);
   border-radius: 24px;
   background: var(--c-raised);
   box-shadow: var(--e-3);
 }
-.app .part {
-  padding-block: var(--sp-4);
+.app .wide {
+  grid-column: 1 / -1;
 }
-.app .part + .part {
-  border-top: 1px solid var(--c-line);
+.app .head {
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--c-line);
 }
 .app .part:has(.menu) {
   position: relative;
@@ -982,11 +985,6 @@ main {
   color: var(--c-text-2);
   font-size: var(--fs-3);
 }
-.app .pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-4);
-}
 /* Fit the pieces to the panel: no demo notes, full width */
 .app .slot > * {
   width: 100%;
@@ -1003,6 +1001,19 @@ main {
 .app .switch,
 .app .checkbox {
   justify-items: start;
+}
+.app .switch .row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.app .checkbox .c {
+  width: 100%;
+}
+.app .radio .g,
+.app .radio .o {
+  width: 100%;
 }
 .app .button {
   justify-items: stretch;
@@ -1178,8 +1189,7 @@ main {
   .app::-webkit-scrollbar {
     display: none;
   }
-  .app .part,
-  .app .part + .part {
+  .app .part {
     flex: 0 0 min(84%, 340px);
     min-height: 300px;
     padding: var(--sp-4);
@@ -1190,10 +1200,7 @@ main {
   }
   .app .head {
     align-content: center;
-  }
-  .app .pair {
-    grid-template-columns: 1fr;
-    align-content: start;
+    border-bottom: 1px solid var(--c-line);
   }
   .sect {
     padding-top: var(--sp-7);
@@ -1870,18 +1877,18 @@ main {
   opacity: 1;
   inset: -5px;
   border-color: transparent;
-  background: conic-gradient(var(--ink) var(--c, 0%), transparent 0) border-box;
+  background: conic-gradient(var(--ink) var(--like-c, 0%), transparent 0) border-box;
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   animation: like-charge 1s linear forwards;
 }
-@property --c {
+@property --like-c {
   syntax: '<percentage>';
   inherits: false;
   initial-value: 0%;
 }
 @keyframes like-charge {
   to {
-    --c: 100%;
+    --like-c: 100%;
   }
 }
 
@@ -5804,7 +5811,7 @@ main {
         </p>
       </div>
       <div class="app" aria-label="A checkout built only from pieces in this collection">
-        <div class="part head" data-part="04-reactions/000-like">
+        <div class="part head wide" data-part="04-reactions/000-like">
           <div class="prod">
             <span class="sw" aria-hidden="true"></span>
             <span><b>Linen overshirt</b><small>$48, in sand</small></span>
@@ -5820,21 +5827,19 @@ main {
           <p class="lab">Receipt<a class="src" href="categories/inputs.html#i99">Text field</a></p>
           <div class="slot"></div>
         </div>
-        <div class="part" data-part="03-selection/001-radio">
+        <div class="part wide" data-part="03-selection/001-radio">
           <p class="lab">Delivery<a class="src" href="categories/selection.html#i45">Radio group</a></p>
           <div class="slot"></div>
         </div>
-        <div class="part pair">
-          <div data-part="02-toggles/000-switch">
-            <p class="lab">Extras<a class="src" href="categories/toggles.html#i26">Switch</a></p>
-            <div class="slot"></div>
-          </div>
-          <div data-part="03-selection/000-checkbox">
-            <p class="lab"><span></span><a class="src" href="categories/selection.html#i44">Checkbox</a></p>
-            <div class="slot"></div>
-          </div>
+        <div class="part" data-part="02-toggles/000-switch">
+          <p class="lab">Extras<a class="src" href="categories/toggles.html#i26">Switch</a></p>
+          <div class="slot"></div>
         </div>
-        <div class="part" data-part="01-buttons/000-button">
+        <div class="part" data-part="03-selection/000-checkbox">
+          <p class="lab">Next time<a class="src" href="categories/selection.html#i44">Checkbox</a></p>
+          <div class="slot"></div>
+        </div>
+        <div class="part wide" data-part="01-buttons/000-button">
           <div class="slot"></div>
           <p class="lab end"><a class="src" href="categories/buttons.html#i1">Button</a></p>
         </div>
