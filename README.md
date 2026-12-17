@@ -6,7 +6,7 @@ It's also a way to get the AI slop out of your UI. Ask a coding agent for an int
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
-<!-- count -->935 interactions in 20 categories so far.<!-- /count -->
+<!-- count -->956 interactions in 20 categories so far.<!-- /count -->
 
 ## Why this exists
 
@@ -107,7 +107,7 @@ Class names are prefixed with the card's id (`.button`, `.button .b`), so they w
 | 10 | [Sliders, dials and steppers](https://shifulegend.github.io/awesome-ui-interactions/categories/sliders.html) | 25 | 235 to 240 |
 | 11 | [Spinners and loaders](https://shifulegend.github.io/awesome-ui-interactions/categories/loaders.html) | 24 | 241 to 244 |
 | 12 | [Progress and steps](https://shifulegend.github.io/awesome-ui-interactions/categories/progress.html) | 22 | 245 to 248 |
-| 13 | [Toasts, alerts and badges](https://shifulegend.github.io/awesome-ui-interactions/categories/feedback.html) | 44 | 249 to 253 |
+| 13 | [Toasts, alerts and badges](https://shifulegend.github.io/awesome-ui-interactions/categories/feedback.html) | 65 | 249 to 253 |
 | 14 | [Dialogs, sheets and drawers](https://shifulegend.github.io/awesome-ui-interactions/categories/overlays.html) | 40 | 254 to 256 |
 | 15 | [Tooltips, hints and tours](https://shifulegend.github.io/awesome-ui-interactions/categories/tooltips.html) | 19 | 257 to 257 |
 | 16 | [Cards](https://shifulegend.github.io/awesome-ui-interactions/categories/cards.html) | 27 | 258 to 260 |

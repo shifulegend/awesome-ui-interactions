@@ -1,6 +1,6 @@
 # Catalogue
 
-All 935 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 956 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -290,7 +290,7 @@ All 935 interactions, grouped by category. Each folder holds a `style.css` and a
 
 - **249. Toast**: One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look. `components/13-feedback/000-toast/`
 - **250. Notification badge**: A count badge through its whole life: appearing, counting up, passing 99, a mention that keeps pulsing, hover on its bell, and being read. Use the buttons to send messages, then open the bell to read them; then pick a state above to try each look. `components/13-feedback/001-badge/`
-- **251. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
+- **251. Banner**: A banner across the top of a page through its whole life: arriving, a warning that asks for attention, hover and focus holding its timer, its action working, done, and leaving. Show either banner, act on it or close it, or pick a state above to try each look. `components/13-feedback/002-banner/`
 - **252. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
 - **253. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
 
