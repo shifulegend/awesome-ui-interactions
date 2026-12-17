@@ -141,20 +141,27 @@ const play = (tile) => {
   }
 };
 const tiles = qa(document, '.tile');
-const tio = new IntersectionObserver(
+// Start a tile's piece a little before it comes into view, and play it once it is half in view
+const start = (t) => {
+  if (t.started) return;
+  t.started = 1;
+  mount(PART[t.dataset.tile], q(t, '.fr'), { sfx: '-tile' });
+};
+const near = new IntersectionObserver(
+  (es) => es.forEach((e) => e.isIntersecting && start(e.target)),
+  { rootMargin: '300px' },
+);
+const seen = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {
-      const t = e.target;
       if (!e.isIntersecting) return;
-      if (!t.started) {
-        t.started = 1;
-        mount(PART[t.dataset.tile], q(t, '.fr'), { sfx: '-tile' });
-      }
-      later(250, () => play(t));
+      start(e.target);
+      later(250, () => play(e.target));
     }),
   { threshold: 0.5 },
 );
 tiles.forEach((t) => {
-  tio.observe(t);
+  near.observe(t);
+  seen.observe(t);
   t.addEventListener('pointerenter', (e) => e.pointerType == 'mouse' && play(t));
 });

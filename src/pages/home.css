@@ -179,7 +179,8 @@
 .app .slot > * {
   width: 100%;
 }
-.app .note {
+.app .note,
+.tile .note {
   display: none;
 }
 .app .head .like {
@@ -193,10 +194,12 @@
   justify-items: start;
 }
 .app .switch .row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--sp-3);
+  width: 100%;
+  min-height: 50px;
+  justify-content: space-between;
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
 }
 .app .checkbox .c {
   width: 100%;
@@ -277,7 +280,7 @@
   box-shadow: var(--e-2);
 }
 .tile .stage {
-  height: 184px;
+  flex: 1 0 184px;
   display: grid;
   place-items: center;
   overflow: hidden;
