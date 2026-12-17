@@ -1,0 +1,439 @@
+/* Chat composer: a message box through a whole exchange. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. data-has says the box holds
+   text. The log has a fixed height and keeps its newest bubbles at the bottom, so sending and
+   streaming never change the size of the frame. */
+.chat-composer {
+  width: min(var(--frame-w), 380px);
+  display: grid;
+}
+.chat-composer .k {
+  display: grid;
+  gap: var(--sp-3);
+}
+.chat-composer .lg {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  height: 176px;
+  overflow: hidden;
+  margin: 0;
+  mask-image: linear-gradient(transparent, black 24px);
+}
+.chat-composer .b {
+  position: relative;
+  max-width: 82%;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-l);
+  font: 400 var(--fs-3) / 1.45 var(--font);
+  flex: none;
+}
+.chat-composer .b.a {
+  align-self: flex-start;
+  background: var(--c-fill);
+  color: var(--c-text);
+  border-bottom-left-radius: var(--r-s);
+}
+.chat-composer .b.u {
+  align-self: flex-end;
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-bottom-right-radius: var(--r-s);
+}
+/* The tick that marks a finished reply */
+.chat-composer .b.a::after {
+  content: '✓';
+  position: absolute;
+  right: -20px;
+  bottom: 4px;
+  color: var(--c-positive);
+  font: 700 var(--fs-3) / 1 var(--font);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+
+/* The box */
+.chat-composer .cp {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-xl);
+  background: var(--c-raised);
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
+}
+.chat-composer .at {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.chat-composer .at:empty {
+  display: none;
+}
+.chat-composer .fc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 2px 2px var(--sp-2);
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  font: 500 var(--fs-2) / 1 var(--font);
+}
+.chat-composer .fc b {
+  font-weight: 500;
+  color: var(--c-text);
+}
+.chat-composer .fc button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text-2);
+  cursor: pointer;
+  position: relative;
+}
+.chat-composer .fc button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.chat-composer .tx {
+  width: 100%;
+  min-height: 0;
+  padding: var(--sp-1) 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-4) / 1.45 var(--font);
+  resize: none;
+  outline: none;
+}
+.chat-composer .tx::placeholder {
+  color: var(--c-text-3);
+}
+.chat-composer .er {
+  display: none;
+  margin: 0;
+  color: var(--c-danger);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+.chat-composer .br {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.chat-composer .ct {
+  margin-left: auto;
+  color: var(--c-text-3);
+  font: 400 var(--fs-2) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.chat-composer .cl,
+.chat-composer .sd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.chat-composer .cl::before,
+.chat-composer .sd::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+.chat-composer .cl {
+  background: none;
+  color: var(--c-text-2);
+}
+.chat-composer .sd {
+  background: var(--c-fill);
+  color: var(--c-text-3);
+}
+.chat-composer .sd svg,
+.chat-composer .sd .sq {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.chat-composer .sq {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0;
+  scale: 0.6;
+}
+.chat-composer .cl:active,
+.chat-composer .sd:active {
+  scale: 0.97;
+}
+.chat-composer .cl:focus-visible,
+.chat-composer .sd:focus-visible,
+.chat-composer .fc button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chat-composer .cl:hover,
+  .chat-composer .fc button:hover {
+    background: var(--c-fill);
+    color: var(--c-text);
+  }
+}
+/* With text in the box, send is ready */
+.chat-composer .k:is([data-has], [data-state='typing']) .sd,
+.chat-composer .k[data-state='stream'] .sd {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* ---------- Focus ---------- */
+.chat-composer .k[data-state='focus'][data-focus='ring'] .cp {
+  border-color: var(--c-focus);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+.chat-composer .k[data-state='focus'][data-focus='lift'] .cp {
+  translate: 0 -2px;
+  box-shadow: 0 10px 24px -10px var(--c-scrim);
+}
+.chat-composer .k[data-state='focus'][data-focus='line'] .cp {
+  border-color: var(--c-line);
+  box-shadow: inset 0 -2px 0 var(--c-accent);
+}
+
+/* ---------- Typing: the box holds text ---------- */
+.chat-composer .k[data-state='typing'][data-typing='glow'] .sd {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.chat-composer .k[data-state='typing'][data-typing='grow'] .sd svg {
+  animation: chat-composer-grow var(--t-3) var(--ease-out);
+}
+.chat-composer .k[data-state='typing'][data-typing='count'] .ct {
+  opacity: 1;
+}
+.chat-composer
+  .k[data-typing='slide']:not([data-state='typing'], [data-has], [data-state='stream'])
+  .sd {
+  opacity: 0;
+  translate: 8px 0;
+}
+
+/* ---------- Attach: a file chip arrives ---------- */
+.chat-composer .k[data-state='attach'][data-attach='pop'] .fc:last-child {
+  animation: chat-composer-pop var(--t-3) var(--ease-out);
+}
+.chat-composer .k[data-state='attach'][data-attach='slide'] .fc:last-child {
+  animation: chat-composer-slide var(--t-3) var(--ease-out);
+}
+.chat-composer .k[data-state='attach'][data-attach='fade'] .fc:last-child {
+  animation: chat-composer-fade var(--t-3) var(--ease-out);
+}
+.chat-composer .k[data-state='attach'] .cl {
+  color: var(--c-accent);
+}
+
+/* ---------- Send: the new bubble lands ---------- */
+.chat-composer .k[data-state='send'][data-send='fly'] .nu {
+  animation: chat-composer-fly var(--t-4) var(--ease-out) both;
+}
+.chat-composer .k[data-state='send'][data-send='rise'] .nu {
+  animation: chat-composer-rise var(--t-3) var(--ease-out) both;
+}
+.chat-composer .k[data-state='send'][data-send='pulse'] .sd {
+  animation: chat-composer-pulse var(--t-4) var(--ease-out);
+}
+.chat-composer .k[data-state='send'][data-send='pulse'] .nu {
+  animation: chat-composer-fade var(--t-3) var(--ease-out) both;
+}
+
+/* ---------- Stream: the reply arrives; send turns to stop ---------- */
+.chat-composer .k[data-state='stream'] .sd svg {
+  opacity: 0;
+  scale: 0.6;
+}
+.chat-composer .k[data-state='stream'] .sq {
+  opacity: 1;
+  scale: 1;
+}
+.chat-composer .k[data-state='stream'][data-stream='caret'] .live::after {
+  content: '';
+  position: static;
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--c-accent);
+  opacity: 1;
+  scale: 1;
+  animation: chat-composer-blink 900ms steps(1) infinite;
+}
+.chat-composer .k[data-state='stream'][data-stream='dots'] .live::after {
+  content: '•••';
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-left: 4px;
+  background: none;
+  color: var(--c-text-3);
+  letter-spacing: 2px;
+  opacity: 1;
+  scale: 1;
+  animation: chat-composer-dots 1.2s ease-in-out infinite;
+}
+.chat-composer .k[data-state='stream'][data-stream='shimmer'] .live {
+  background: linear-gradient(90deg, var(--c-fill) 30%, var(--c-fill-2) 50%, var(--c-fill) 70%) 0
+    0 / 300% 100%;
+  animation: chat-composer-shimmer 1.4s linear infinite;
+}
+
+/* ---------- Error: not sent ---------- */
+.chat-composer .k[data-state='error'] .er {
+  display: block;
+}
+.chat-composer .k[data-state='error'] .sd {
+  background: var(--c-danger);
+  color: var(--c-on-status);
+}
+.chat-composer .k[data-state='error'][data-error='shake'] .cp {
+  animation: chat-composer-shake var(--t-4) var(--ease-out);
+}
+.chat-composer .k[data-state='error'][data-error='red'] .cp {
+  border-color: var(--c-danger);
+  box-shadow: 0 0 0 3px var(--c-danger-soft);
+}
+.chat-composer .k[data-state='error'][data-error='note'] .er {
+  animation: chat-composer-rise var(--t-3) var(--ease-out);
+}
+
+/* ---------- Done: the reply has finished ---------- */
+.chat-composer .k[data-state='done'][data-done='tick'] .b.a:last-child::after {
+  opacity: 1;
+  scale: 1;
+}
+.chat-composer .k[data-state='done'][data-done='tick'] .b.a:last-child {
+  margin-right: 22px;
+}
+.chat-composer .k[data-state='done'][data-done='flash'] .b.a:last-child {
+  animation: chat-composer-flash var(--t-5) var(--ease-out);
+}
+.chat-composer .k[data-state='done'][data-done='quiet'] .sd {
+  animation: chat-composer-fade var(--t-3) var(--ease-out);
+}
+
+@keyframes chat-composer-grow {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes chat-composer-pop {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes chat-composer-slide {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+@keyframes chat-composer-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes chat-composer-fly {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+    scale: 0.95;
+  }
+}
+@keyframes chat-composer-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes chat-composer-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--c-accent-soft);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@keyframes chat-composer-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chat-composer-dots {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes chat-composer-shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes chat-composer-shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+@keyframes chat-composer-flash {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-composer .k[data-state] :is(.cp, .b, .fc, .sd, .sd svg, .er) {
+    animation-name: chat-composer-fade !important;
+  }
+  .chat-composer .k[data-state] .live::after,
+  .chat-composer .k[data-state] .live {
+    animation: none !important;
+  }
+  .chat-composer .cp,
+  .chat-composer .sd {
+    translate: 0 0 !important;
+  }
+}
