@@ -802,7 +802,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 255. Running bar */
+/* 250. Running bar */
 .running-bar {
   width: min(250px, 100%);
   height: 6px;
@@ -845,7 +845,7 @@ main {
   color: var(--mute);
 }
 
-/* 256. Ring progress */
+/* 251. Ring progress */
 .ring-progress {
   position: relative;
   width: 130px;
@@ -874,7 +874,7 @@ main {
   stroke: var(--green);
 }
 
-/* 257. Step tracker */
+/* 252. Step tracker */
 .step-tracker {
   display: flex;
   align-items: flex-start;
@@ -973,7 +973,7 @@ main {
   }
 }
 
-/* 258. Reading progress */
+/* 253. Reading progress */
 .reading-progress {
   position: relative;
   width: min(250px, 100%);
@@ -1029,7 +1029,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Progress and steps</h1>
       <p class="lede">
-        Numbers 255 to 258. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 250 to 253. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1455,7 +1455,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 255. Running bar */
+/* 250. Running bar */
 {
 UI.push({
   id: 'running-bar',
@@ -1465,9 +1465,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 255;
+UI.at(-1).n = 250;
 UI.at(-1).path = '../components/12-progress/010-running-bar/demo.html';
-/* 256. Ring progress */
+/* 251. Ring progress */
 {
 UI.push({
   id: 'ring-progress',
@@ -1500,9 +1500,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 256;
+UI.at(-1).n = 251;
 UI.at(-1).path = '../components/12-progress/020-ring-progress/demo.html';
-/* 257. Step tracker */
+/* 252. Step tracker */
 {
 UI.push({
   id: 'step-tracker',
@@ -1535,9 +1535,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 257;
+UI.at(-1).n = 252;
 UI.at(-1).path = '../components/12-progress/030-step-tracker/demo.html';
-/* 258. Reading progress */
+/* 253. Reading progress */
 {
 UI.push({
   id: 'reading-progress',
@@ -1561,7 +1561,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 258;
+UI.at(-1).n = 253;
 UI.at(-1).path = '../components/12-progress/040-reading-progress/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

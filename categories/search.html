@@ -6,7 +6,7 @@
     <title>Search and commands · Awesome UI interactions</title>
     <meta
       name="description"
-      content="17 search and commands interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="40 search and commands interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -802,146 +802,424 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 220. Search expand */
-.search-expand {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 22px;
-  background: var(--s2);
-  transition: width 0.45s var(--spring);
-  overflow: hidden;
-}
-.search-expand.op {
-  width: min(270px, calc(100vw - 80px));
-}
-.search-expand button {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 22px;
-  background: none;
+/* 220. Search field */
+/* Search field: one element through its whole lifecycle. The state is data-state on .k, set by
+   life(); each state's look is data-<state> on .k. .has says the field holds text, --h is the
+   highlighted result and .wipe is replayed when the field is cleared. Result rows touch, so
+   moving between them never leaves a gap with no row under the pointer. */
+.search {
+  width: var(--frame-w);
+  height: 204px;
   display: grid;
-  place-items: center;
-  color: var(--ink);
-  padding: 0;
-  transition: translate 0.35s var(--out);
+  align-content: start;
 }
-.search-expand.op button {
-  translate: 2px 0;
-}
-.search-expand input {
-  position: absolute;
-  left: 42px;
-  right: 52px;
-  top: 0;
-  height: 44px;
-  border: 0;
-  background: none;
-  outline: 0;
-  font-size: 16px;
-  opacity: 0;
-  transition: opacity 0.2s;
-  color: var(--ink);
-  caret-color: var(--blue);
-}
-.search-expand kbd {
-  position: absolute;
-  right: 10px;
-  top: 11px;
-  font:
-    600 12px Figtree,
-    sans-serif;
-  background: var(--s1);
-  border-radius: 6px;
-  padding: 2px 6px;
-  color: var(--mute);
-  opacity: 0;
-  transition: opacity 0.2s;
-  box-shadow: 0 1px 0 var(--line);
-}
-.search-expand.op input,
-.search-expand.op kbd {
-  opacity: 1;
-  transition-delay: 0.15s;
-}
-
-/* 221. Live highlight search */
-.live-highlight-search {
-  width: min(270px, 100%);
-}
-.live-highlight-search .f {
+.search .k {
+  --h: -1;
+  --row: 36px;
   position: relative;
+  display: grid;
+  justify-items: center;
+  transition: opacity var(--t-3) var(--ease-out);
 }
-.live-highlight-search input {
+.search .f {
+  position: relative;
   width: 100%;
-  height: 46px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--s1);
-  padding: 0 44px 0 38px;
-  font-size: 16px;
-  color: var(--ink);
-  outline: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text-3);
+  overflow: hidden;
+  transition:
+    width var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
 }
-.live-highlight-search input:focus {
-  border-color: var(--blue);
+.search .f > .ic {
+  flex: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    rotate var(--t-3) var(--ease-out);
 }
-.live-highlight-search .f > svg {
-  position: absolute;
-  left: 12px;
-  top: 14px;
-  color: var(--mute);
-}
-.live-highlight-search .cl {
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  width: 38px;
-  height: 38px;
+.search .in {
+  flex: auto;
+  height: 100%;
   border: 0;
-  border-radius: 9px;
   background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-5) / 1 var(--font);
+  outline: none;
+  appearance: none;
+}
+.search .in::-webkit-search-cancel-button {
+  appearance: none;
+}
+.search .in::placeholder {
+  color: var(--c-text-3);
+}
+.search .cl {
+  flex: none;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  color: var(--mute);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  cursor: pointer;
   opacity: 0;
-  scale: 0.5;
+  scale: 0.95;
   pointer-events: none;
-  transition: 0.2s var(--spring);
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-3) var(--ease-out);
 }
-.live-highlight-search.has .cl {
+.search .k.has .cl {
   opacity: 1;
   scale: 1;
   pointer-events: auto;
 }
-.live-highlight-search ul {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  font-size: 14px;
-  display: grid;
-  gap: 2px;
+.search .sp,
+.search .dt,
+.search .br {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
-.live-highlight-search li {
-  padding: 4px 8px;
-  border-radius: 7px;
-  transition: opacity 0.2s;
+.search .sp {
+  left: 13px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--c-accent);
+  border-radius: var(--r-full);
 }
-.live-highlight-search li.no {
-  opacity: 0.3;
+.search .dt {
+  right: 12px;
+  display: flex;
+  gap: 4px;
 }
-.live-highlight-search mark {
-  background: color-mix(in srgb, var(--amber) 55%, transparent);
+.search .dt i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.search .br {
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: var(--c-accent);
+}
+.search .ls {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: var(--e-2);
+  transform-origin: top center;
+  visibility: hidden;
+  opacity: 0;
+}
+.search
+  .k:is([data-state='results'], [data-state='item'], [data-state='match'], [data-state='empty'])
+  .ls {
+  visibility: visible;
+  opacity: 1;
+}
+.search .rs {
+  position: relative;
+  z-index: 1;
+}
+.search .k[data-state='empty'] .rs,
+.search .no {
+  display: none;
+}
+.search .k[data-state='empty'] .no {
+  display: block;
+}
+.search .o {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-s);
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  white-space: pre;
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.search mark {
+  background: none;
   color: inherit;
   border-radius: 3px;
-  padding: 0 1px;
+}
+.search .hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: calc(6px + var(--h) * var(--row));
+  height: var(--row);
+  border-radius: var(--r-s);
+  background: var(--c-fill);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top var(--t-3) var(--ease-spring),
+    opacity var(--t-2);
+}
+.search .no {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  line-height: 1.45;
+}
+.search .no b {
+  color: var(--c-text);
 }
 
-/* 222. Command palette */
+/* ---------- hover and focus: the field ---------- */
+.search .k[data-state='hover'][data-hover='tint'] .f {
+  background: var(--c-panel);
+}
+.search .k[data-state='hover'][data-hover='lift'] .f {
+  box-shadow: var(--e-1);
+}
+.search .k[data-state='hover'][data-hover='ring'] .f {
+  box-shadow: 0 0 0 3px var(--c-fill);
+}
+.search .k:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  border-color: var(--c-accent);
+}
+.search .k[data-focus='ring']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.search .k[data-focus='glow']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 25%, transparent);
+}
+.search .k[data-focus='widen'] .f {
+  width: 86%;
+}
+.search .k[data-focus='widen']:is([data-state='focus'], :has(.in:focus)) .f {
+  width: 100%;
+}
+.search .k[data-focus='lift']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  translate: 0 -2px;
+  box-shadow: var(--e-1);
+}
+
+/* ---------- loading: waiting for a pause in typing ---------- */
+.search .k[data-state='loading'][data-loading='spinner'] .f > .ic {
+  opacity: 0;
+}
+.search .k[data-state='loading'][data-loading='spinner'] .sp {
+  opacity: 1;
+  animation: spin 0.7s linear infinite;
+}
+.search .k[data-state='loading'][data-loading='bar'] .br {
+  opacity: 1;
+  animation: search-bar 0.9s var(--ease-in-out) infinite;
+}
+@keyframes search-bar {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+.search .k[data-state='loading'][data-loading='dots'] .cl {
+  opacity: 0;
+}
+.search .k[data-state='loading'][data-loading='dots'] .dt {
+  opacity: 1;
+}
+.search .k[data-state='loading'][data-loading='dots'] .dt i {
+  animation: search-dot 0.8s var(--ease-in-out) infinite;
+}
+.search .dt i:nth-child(2) {
+  animation-delay: 0.12s !important;
+}
+.search .dt i:nth-child(3) {
+  animation-delay: 0.24s !important;
+}
+@keyframes search-dot {
+  50% {
+    opacity: 0.25;
+    translate: 0 -3px;
+  }
+}
+
+/* ---------- results: how the list arrives ---------- */
+.search .k:is([data-state='results'], [data-state='match'], [data-state='empty']) .ls {
+  animation: var(--search-in, search-drop) var(--t-3) var(--ease-out);
+}
+.search .k[data-results='fade'] {
+  --search-in: search-fade;
+}
+.search .k[data-results='stagger'] {
+  --search-in: search-fade;
+}
+.search .k[data-results='stagger']:is([data-state='results'], [data-state='match']) .o {
+  animation: search-row var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--n) * 40ms);
+}
+.search .k[data-results='slide'] {
+  --search-in: search-slide;
+}
+.search .k[data-results='grow'] {
+  --search-in: search-grow;
+}
+@keyframes search-drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes search-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes search-row {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes search-slide {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+@keyframes search-grow {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- item: the highlighted result ---------- */
+.search .k[data-item='tint'] .o.hv {
+  background: var(--c-fill);
+}
+.search .k[data-item='bar'] .o.hv {
+  background: var(--c-panel);
+  box-shadow: inset 3px 0 0 var(--c-accent);
+}
+.search .k[data-item='glide'] .hl {
+  opacity: calc(var(--h) + 1);
+}
+
+/* ---------- match: the typed letters inside each result ---------- */
+.search .k[data-match='bold'] mark {
+  font-weight: 700;
+}
+.search .k[data-match='mark'] mark {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.search .k[data-match='underline'] mark {
+  text-decoration: underline 2px var(--c-accent);
+  text-underline-offset: 3px;
+}
+
+/* ---------- clear: emptying the field ---------- */
+.search .k[data-state='clear'][data-clear='spin'] .cl {
+  rotate: 90deg;
+}
+.search .k[data-state='clear'][data-clear='spin'] .in,
+.search .k[data-state='clear'][data-clear='fade'] .in {
+  animation: search-out var(--t-3) var(--ease-out) forwards;
+}
+.search .k[data-state='clear'][data-clear='fade'] .cl {
+  opacity: 0;
+}
+@keyframes search-out {
+  to {
+    opacity: 0;
+  }
+}
+.search .k[data-state='clear'][data-clear='sweep'] .in {
+  animation: search-sweep var(--t-3) var(--ease-out) forwards;
+}
+@keyframes search-sweep {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* ---------- empty: no results ---------- */
+.search .k[data-state='empty'][data-empty='note'] .no {
+  animation: search-row var(--t-3) var(--ease-out) 60ms backwards;
+}
+.search .k[data-state='empty'][data-empty='tilt'] .f > .ic {
+  animation: search-tilt var(--t-4) var(--ease-out);
+  color: var(--c-text-2);
+}
+@keyframes search-tilt {
+  40% {
+    rotate: -18deg;
+  }
+}
+.search .k[data-state='empty'][data-empty='nudge'] .f {
+  animation: search-nudge var(--t-4) var(--ease-out);
+}
+@keyframes search-nudge {
+  25% {
+    translate: -4px 0;
+  }
+  60% {
+    translate: 3px 0;
+  }
+}
+.search .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search .f,
+  .search .f > .ic,
+  .search .cl,
+  .search .hl,
+  .search .ls,
+  .search .o,
+  .search .no,
+  .search .in {
+    transition: none;
+    animation: none;
+  }
+  .search .k[data-state='loading'] .sp,
+  .search .k[data-state='loading'] .dt i,
+  .search .k[data-state='loading'] .br {
+    animation: none;
+  }
+}
+
+/* 221. Command palette */
 .command-palette {
   position: absolute;
   inset: 12px;
@@ -1026,7 +1304,7 @@ main {
   font-size: 14px;
 }
 
-/* 223. Recent searches */
+/* 222. Recent searches */
 .recent-searches {
   position: relative;
   width: 270px;
@@ -1138,7 +1416,7 @@ main {
   }
 }
 
-/* 224. Search inside a scope */
+/* 223. Search inside a scope */
 .scoped-search {
   width: 280px;
   font-size: 13px;
@@ -1219,7 +1497,7 @@ main {
   }
 }
 
-/* 225. Ghost text completion */
+/* 224. Ghost text completion */
 .ghost-complete {
   width: 280px;
   font-size: 13px;
@@ -1277,7 +1555,7 @@ main {
   display: none;
 }
 
-/* 226. Filters typed as tokens */
+/* 225. Filters typed as tokens */
 .search-tokens {
   width: 290px;
   font-size: 13px;
@@ -1359,77 +1637,7 @@ main {
   }
 }
 
-/* 227. Helpful no-results state */
-.no-results {
-  width: 280px;
-  font-size: 13px;
-}
-.no-results input {
-  width: 100%;
-  height: 40px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  padding: 0 12px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--ink);
-}
-.no-results ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-}
-.no-results li {
-  padding: 7px 4px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-}
-.no-results .e {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 16px 8px;
-  text-align: center;
-  color: var(--mute);
-  animation: no-results-in 0.3s var(--out);
-}
-.no-results .e i {
-  font-size: 28px;
-  font-style: normal;
-}
-.no-results .e b {
-  color: var(--ink);
-}
-.no-results .e button {
-  border: 0;
-  background: none;
-  color: var(--blue);
-  font: 600 13px system-ui;
-  padding: 2px;
-}
-.no-results .e .alt {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.no-results .e .alt button {
-  padding: 3px 10px;
-  border-radius: 12px;
-  background: var(--s1);
-  color: var(--ink);
-  font-weight: 500;
-}
-@keyframes no-results-in {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
-}
-
-/* 228. Grouped search results */
+/* 226. Grouped search results */
 .grouped-results {
   width: 290px;
   border-radius: 14px;
@@ -1509,7 +1717,7 @@ main {
   color: var(--mute);
 }
 
-/* 229. Fuzzy file search */
+/* 227. Fuzzy file search */
 .fuzzy-search {
   width: 270px;
   font-size: 13px;
@@ -1559,81 +1767,7 @@ main {
   }
 }
 
-/* 230. Search after a pause */
-.debounced-search {
-  width: 270px;
-  font-size: 13px;
-}
-.debounced-search .f {
-  position: relative;
-}
-.debounced-search input {
-  width: 100%;
-  height: 42px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  padding: 0 40px 0 12px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--ink);
-}
-.debounced-search .sp {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--s2);
-  border-top-color: var(--blue);
-  animation: spin 0.7s linear infinite;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-.debounced-search .f.busy .sp {
-  opacity: 1;
-}
-.debounced-search .pause {
-  position: absolute;
-  left: 12px;
-  right: 40px;
-  bottom: 5px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--blue);
-  transform-origin: left;
-  scale: 0 1;
-}
-.debounced-search .pause.go {
-  animation: debounced-search-w 0.35s linear forwards;
-}
-.debounced-search ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  transition: opacity 0.2s;
-}
-.debounced-search .f.busy + ul {
-  opacity: 0.45;
-}
-.debounced-search li {
-  padding: 6px 4px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-}
-.debounced-search small {
-  display: block;
-  margin-top: 6px;
-  color: var(--mute);
-}
-@keyframes debounced-search-w {
-  to {
-    scale: 1 1;
-  }
-}
-
-/* 231. Voice search */
+/* 228. Voice search */
 .voice-search {
   display: flex;
   flex-direction: column;
@@ -1708,7 +1842,7 @@ main {
   }
 }
 
-/* 232. Find in page bar */
+/* 229. Find in page bar */
 .find-in-page {
   width: 290px;
   font-size: 13px;
@@ -1773,7 +1907,7 @@ main {
   box-shadow: 0 0 0 2px #ff9632;
 }
 
-/* 233. Trending searches */
+/* 230. Trending searches */
 .trending-searches {
   width: 270px;
   font-size: 13px;
@@ -1849,7 +1983,7 @@ main {
   }
 }
 
-/* 234. Results with a preview pane */
+/* 231. Results with a preview pane */
 .result-preview {
   display: flex;
   width: 300px;
@@ -1918,71 +2052,7 @@ main {
   }
 }
 
-/* 235. Clear button that spins in */
-.clear-search {
-  width: 260px;
-}
-.clear-search .f {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 42px;
-  padding: 0 6px 0 12px;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  color: var(--mute);
-  gap: 8px;
-}
-.clear-search .f:focus-within {
-  border-color: var(--blue);
-}
-.clear-search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ink);
-}
-.clear-search input::-webkit-search-cancel-button {
-  display: none;
-}
-.clear-search .x {
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--s2);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  padding: 0;
-  scale: 0;
-  rotate: -90deg;
-  transition:
-    scale 0.25s var(--spring),
-    rotate 0.25s var(--out);
-}
-.clear-search .f.has .x {
-  scale: 1;
-  rotate: 0deg;
-}
-.clear-search input.wipe {
-  animation: clear-search-w 0.25s var(--out);
-}
-@keyframes clear-search-w {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  50% {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-/* 236. Press / to search */
+/* 232. Press / to search */
 .search-hotkey {
   width: 270px;
   font-size: 13px;
@@ -2046,7 +2116,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Search and commands</h1>
       <p class="lede">
-        Numbers 220 to 236. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 220 to 232. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -2472,87 +2542,139 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 220. Search expand */
+/* 220. Search field */
 {
 UI.push({
-  id: 'search-expand',
-  title: 'Search expand',
-  desc: 'A round search button widens into a field with a slight overshoot.',
-  html: `<div class="search-expand"><button aria-label="Open search" aria-expanded="false">${ic('search', 20)}</button><input type="text" placeholder="Search products" aria-label="Search products" tabindex="-1"><kbd>⌘K</kbd></div>`,
+  id: 'search',
+  title: 'Search field',
+  desc: 'One search field through its whole life: hover, focus, waiting for you to stop typing, results arriving, moving through them, matches marked, clearing and no results. Pick a state above it, then try each look.',
+  states: ['hover', 'focus', 'loading', 'results', 'item', 'match', 'clear', 'empty', 'disabled'],
+  looks: {
+    hover: ['tint', 'lift', 'ring'],
+    focus: ['ring', 'glow', 'widen', 'lift'],
+    loading: ['spinner', 'bar', 'dots'],
+    results: ['drop', 'fade', 'stagger', 'slide', 'grow'],
+    item: ['tint', 'bar', 'glide'],
+    match: ['bold', 'mark', 'underline'],
+    clear: ['spin', 'fade', 'sweep'],
+    empty: ['note', 'tilt', 'nudge'],
+  },
+  html: `<div class="search"><div class="k"><div class="f">${ic('search', 18)}<span class="sp" aria-hidden="true"></span><span class="dt" aria-hidden="true"><i></i><i></i><i></i></span><input class="in" type="search" placeholder="Search the shop" aria-label="Search the shop" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-ls" aria-autocomplete="list" /><button class="cl" type="button" aria-label="Clear search">${ic('x', 14, 2.25)}</button><i class="br" aria-hidden="true"></i></div><div class="ls" id="search-ls" role="listbox" aria-label="Results"><span class="hl" aria-hidden="true"></span><div class="rs"></div><p class="no">Nothing matches <b></b>. Try a shorter word.</p></div></div></div>`,
   init(r) {
-    const w = q(r, '.search-expand'),
-      b = q(r, 'button'),
-      i = q(r, 'input');
-    const set = (v) => {
-      w.classList.toggle('op', v);
-      b.setAttribute('aria-expanded', v);
-      i.tabIndex = v ? 0 : -1;
-      if (v) later(RM ? 0 : 180, () => i.focus({ preventScroll: true }));
-      else i.value = '';
+    const k = q(r, '.k'),
+      i = q(r, '.in'),
+      rs = q(r, '.rs'),
+      no = q(r, '.no b');
+    const ALL = [
+      'Linen overshirt',
+      'Linen trousers',
+      'Linen shorts',
+      'Cotton tee',
+      'Wool sweater',
+      'Denim jacket',
+      'Canvas tote',
+      'Leather belt',
+    ];
+    lookDefaults(k, this.looks);
+    let hits = [],
+      h = -1,
+      real = 0,
+      t;
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    const hi = (n) => {
+      h = n;
+      k.style.setProperty('--h', n);
+      qa(rs, '.o').forEach((o, m) => o.classList.toggle('hv', m == n));
+      i.setAttribute('aria-activedescendant', n < 0 ? '' : 'search-o' + n);
     };
-    b.onclick = () => set(!w.classList.contains('op'));
+    const show = () => {
+      const v = i.value.trim().toLowerCase();
+      hits = v ? ALL.filter((x) => x.toLowerCase().includes(v)).slice(0, 4) : [];
+      rs.innerHTML = hits
+        .map((x, n) => {
+          const a = x.toLowerCase().indexOf(v);
+          return `<div class="o" id="search-o${n}" role="option" style="--n:${n}">${esc(x.slice(0, a))}<mark>${esc(x.slice(a, a + v.length))}</mark>${esc(x.slice(a + v.length))}</div>`;
+        })
+        .join('');
+      no.textContent = i.value.trim();
+      hi(-1);
+      return hits.length ? 'results' : 'empty';
+    };
+    const sync = () => {
+      k.classList.toggle('has', !!i.value);
+      i.setAttribute('aria-expanded', ['results', 'item', 'match'].includes(k.dataset.state));
+    };
+    const L0 = life(k, {
+      settle: { clear: 420 },
+      onState: (s, from) => {
+        i.disabled = s == 'disabled';
+        // Fill in example text only when a state is picked above the demo, not while in use
+        if (real) return sync();
+        if (['loading', 'results', 'item', 'match', 'clear'].includes(s) && !i.value)
+          i.value = 'lin';
+        if (s == 'empty') i.value = 'velvet';
+        if (['results', 'item', 'match', 'empty'].includes(s)) show();
+        if (s == 'item') hi(1);
+        if (s == 'clear') replay(k, 'wipe');
+        if (from == 'clear' && s != 'clear') ((i.value = ''), show());
+        sync();
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    i.addEventListener('input', () => {
+      clearTimeout(t);
+      sync();
+      if (!i.value.trim()) return (L.set(null), show(), sync());
+      // Wait for a short pause in typing before searching
+      L.set('loading');
+      t = later(RM ? 0 : 450, () => (L.set(show()), sync()));
+    });
     i.addEventListener('keydown', (e) => {
+      const st = k.dataset.state;
       if (e.key == 'Escape') {
-        set(false);
-        b.focus();
+        if (i.value) (e.preventDefault(), L.set('clear'));
+        return;
+      }
+      if (!['results', 'item', 'match'].includes(st) || !hits.length) return;
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        hi((h + d + hits.length) % hits.length);
+        L.set('item');
+      }
+      if (e.key == 'Enter' && h > -1) {
+        i.value = hits[h];
+        L.set(null);
+        show();
+        sync();
       }
     });
-    i.addEventListener('blur', () => {
-      if (!i.value)
-        later(120, () => {
-          if (document.activeElement != b) set(false);
-        });
+    rs.addEventListener('pointermove', (e) => {
+      const o = e.target.closest('.o');
+      if (o && qa(rs, '.o').indexOf(o) != h) (hi(qa(rs, '.o').indexOf(o)), L.set('item'));
     });
+    rs.addEventListener('click', (e) => {
+      const o = e.target.closest('.o');
+      if (!o) return;
+      i.value = o.textContent;
+      L.set(null);
+      show();
+      sync();
+      i.focus();
+    });
+    q(r, '.cl').addEventListener('click', () => (L.set('clear'), i.focus()));
+    outside(
+      k,
+      () =>
+        ['results', 'item', 'match', 'empty'].includes(k.dataset.state) && (L.set(null), sync()),
+    );
   },
 });
 
 }
 UI.at(-1).n = 220;
-UI.at(-1).path = '../components/08-search/010-search-expand/demo.html';
-/* 221. Live highlight search */
-{
-UI.push({
-  id: 'live-highlight-search',
-  title: 'Live highlight search',
-  desc: 'Matches light up as you type, other rows fade, and a clear button pops in.',
-  html: `<div class="live-highlight-search"><div class="f">${ic('search', 18)}<input type="text" placeholder="Filter models" aria-label="Filter models"><button class="cl" aria-label="Clear">${ic('x', 16, 2.6)}</button></div><ul>${['Llama 3.3 70B', 'Qwen 3 32B', 'Mistral Small', 'Gemma 3 27B', 'Phi 4 mini'].map((t) => `<li>${t}</li>`).join('')}</ul></div>`,
-  init(r) {
-    const w = q(r, '.live-highlight-search'),
-      i = q(r, 'input'),
-      c = q(r, '.cl'),
-      L = qa(r, 'li'),
-      T = L.map((l) => l.textContent);
-    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-    const run = () => {
-      const v = i.value.trim().toLowerCase();
-      w.classList.toggle('has', !!i.value);
-      L.forEach((l, k) => {
-        const t = T[k],
-          p = v ? t.toLowerCase().indexOf(v) : -1;
-        l.classList.toggle('no', !!v && p < 0);
-        l.innerHTML =
-          p >= 0
-            ? esc(t.slice(0, p)) +
-              '<mark>' +
-              esc(t.slice(p, p + v.length)) +
-              '</mark>' +
-              esc(t.slice(p + v.length))
-            : esc(t);
-      });
-    };
-    i.addEventListener('input', run);
-    c.onclick = () => {
-      i.value = '';
-      run();
-      i.focus();
-    };
-  },
-});
-
-}
-UI.at(-1).n = 221;
-UI.at(-1).path = '../components/08-search/020-live-highlight-search/demo.html';
-/* 222. Command palette */
+UI.at(-1).path = '../components/08-search/000-search/demo.html';
+/* 221. Command palette */
 {
 UI.push({
   id: 'command-palette',
@@ -2649,9 +2771,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 222;
+UI.at(-1).n = 221;
 UI.at(-1).path = '../components/08-search/030-command-palette/demo.html';
-/* 223. Recent searches */
+/* 222. Recent searches */
 {
 UI.push({
   id: 'recent-searches',
@@ -2737,9 +2859,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 223;
+UI.at(-1).n = 222;
 UI.at(-1).path = '../components/08-search/040-recent-searches/demo.html';
-/* 224. Search inside a scope */
+/* 223. Search inside a scope */
 {
 UI.push({
   id: 'scoped-search',
@@ -2787,9 +2909,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 224;
+UI.at(-1).n = 223;
 UI.at(-1).path = '../components/08-search/050-scoped-search/demo.html';
-/* 225. Ghost text completion */
+/* 224. Ghost text completion */
 {
 UI.push({
   id: 'ghost-complete',
@@ -2838,9 +2960,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 225;
+UI.at(-1).n = 224;
 UI.at(-1).path = '../components/08-search/060-ghost-complete/demo.html';
-/* 226. Filters typed as tokens */
+/* 225. Filters typed as tokens */
 {
 UI.push({
   id: 'search-tokens',
@@ -2889,71 +3011,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 226;
+UI.at(-1).n = 225;
 UI.at(-1).path = '../components/08-search/070-search-tokens/demo.html';
-/* 227. Helpful no-results state */
-{
-UI.push({
-  id: 'no-results',
-  title: 'Helpful no-results state',
-  desc: 'When nothing matches, it says what was searched, offers a close spelling, and suggests nearby searches instead of a blank list.',
-  html: `<div class="no-results"><input aria-label="Search the help centre" placeholder="Search the help centre" value="refnud" autocomplete="off"><div class="o" aria-live="polite"></div></div>`,
-  init(r) {
-    const A = [
-        'refund a payment',
-        'refund status',
-        'reset password',
-        'change billing date',
-        'cancel subscription',
-        'download invoice',
-      ],
-      i = q(r, 'input'),
-      o = q(r, '.o');
-    const lev = (a, b) => {
-      const d = [...Array(b.length + 1).keys()];
-      for (let x = 1; x <= a.length; x++) {
-        let p = d[0];
-        d[0] = x;
-        for (let y = 1; y <= b.length; y++) {
-          const t = d[y];
-          d[y] = Math.min(d[y] + 1, d[y - 1] + 1, p + (a[x - 1] == b[y - 1] ? 0 : 1));
-          p = t;
-        }
-      }
-      return d[b.length];
-    };
-    const run = () => {
-      const v = i.value.trim().toLowerCase();
-      const hit = A.filter((a) => v && a.includes(v));
-      if (!v) {
-        o.innerHTML = '';
-        return;
-      }
-      if (hit.length) {
-        o.innerHTML = `<ul>${hit.map((h) => `<li>${h}</li>`).join('')}</ul>`;
-        return;
-      }
-      const words = [...new Set(A.flatMap((a) => a.split(' ')))];
-      const best = words.map((w) => [w, lev(v, w)]).sort((x, y) => x[1] - y[1])[0];
-      o.innerHTML = `<div class="e"><i aria-hidden="true">🔍</i><span>No results for <b>“${escH(i.value.trim())}”</b></span>${best && best[1] <= 3 ? `<span>Did you mean <button class="dym">${best[0]}</button>?</span>` : ''}<div class="alt">${['refund status', 'reset password', 'download invoice'].map((x) => `<button>${x}</button>`).join('')}</div></div>`;
-      qa(o, 'button').forEach(
-        (b) =>
-          (b.onclick = () => {
-            i.value = b.textContent;
-            run();
-            i.focus();
-          }),
-      );
-    };
-    i.oninput = run;
-    run();
-  },
-});
-
-}
-UI.at(-1).n = 227;
-UI.at(-1).path = '../components/08-search/080-no-results/demo.html';
-/* 228. Grouped search results */
+/* 226. Grouped search results */
 {
 UI.push({
   id: 'grouped-results',
@@ -3036,9 +3096,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 228;
+UI.at(-1).n = 226;
 UI.at(-1).path = '../components/08-search/090-grouped-results/demo.html';
-/* 229. Fuzzy file search */
+/* 227. Fuzzy file search */
 {
 UI.push({
   id: 'fuzzy-search',
@@ -3096,66 +3156,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 229;
+UI.at(-1).n = 227;
 UI.at(-1).path = '../components/08-search/100-fuzzy-search/demo.html';
-/* 230. Search after a pause */
-{
-UI.push({
-  id: 'debounced-search',
-  title: 'Search after a pause',
-  desc: 'A thin line fills while you type and the search runs only once you pause; old results dim rather than vanish while new ones load.',
-  html: `<div class="debounced-search"><div class="f"><input aria-label="Search books" placeholder="Search books" autocomplete="off"><i class="pause"></i><i class="sp" aria-hidden="true"></i></div><ul aria-live="polite"></ul><small>0 requests sent</small></div>`,
-  init(r) {
-    const B = [
-        'The Overstory',
-        'The Hobbit',
-        'Thinking, Fast and Slow',
-        'The Midnight Library',
-        'Atomic Habits',
-        'Educated',
-        'The Body',
-        'Project Hail Mary',
-        'Circe',
-        'The Dispossessed',
-      ],
-      f = q(r, '.f'),
-      i = q(r, 'input'),
-      pz = q(r, '.pause'),
-      ul = q(r, 'ul'),
-      s = q(r, 'small');
-    let t,
-      n = 0,
-      req = 0;
-    i.oninput = () => {
-      clearTimeout(t);
-      pz.classList.remove('go');
-      void pz.offsetWidth;
-      pz.classList.add('go');
-      t = setTimeout(() => {
-        const v = i.value.trim().toLowerCase(),
-          id = ++req;
-        n++;
-        s.textContent = `${n} request${n > 1 ? 's' : ''} sent`;
-        f.classList.add('busy');
-        later(RM ? 100 : 450, () => {
-          if (id != req) return;
-          f.classList.remove('busy');
-          pz.classList.remove('go');
-          ul.innerHTML = v
-            ? B.filter((b) => b.toLowerCase().includes(v))
-                .map((b) => `<li>${b}</li>`)
-                .join('') || '<li style="color:var(--mute)">No books found</li>'
-            : '';
-        });
-      }, 350);
-    };
-  },
-});
-
-}
-UI.at(-1).n = 230;
-UI.at(-1).path = '../components/08-search/110-debounced-search/demo.html';
-/* 231. Voice search */
+/* 228. Voice search */
 {
 UI.push({
   id: 'voice-search',
@@ -3197,9 +3200,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 231;
+UI.at(-1).n = 228;
 UI.at(-1).path = '../components/08-search/120-voice-search/demo.html';
-/* 232. Find in page bar */
+/* 229. Find in page bar */
 {
 UI.push({
   id: 'find-in-page',
@@ -3257,9 +3260,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 232;
+UI.at(-1).n = 229;
 UI.at(-1).path = '../components/08-search/130-find-in-page/demo.html';
-/* 233. Trending searches */
+/* 230. Trending searches */
 {
 UI.push({
   id: 'trending-searches',
@@ -3296,9 +3299,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 233;
+UI.at(-1).n = 230;
 UI.at(-1).path = '../components/08-search/140-trending-searches/demo.html';
-/* 234. Results with a preview pane */
+/* 231. Results with a preview pane */
 {
 UI.push({
   id: 'result-preview',
@@ -3370,49 +3373,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 234;
+UI.at(-1).n = 231;
 UI.at(-1).path = '../components/08-search/150-result-preview/demo.html';
-/* 235. Clear button that spins in */
-{
-UI.push({
-  id: 'clear-search',
-  title: 'Clear button that spins in',
-  desc: 'The clear button only appears once there’s text, spinning in; pressing it wipes the text away and puts the cursor back. Escape clears too.',
-  html: `<div class="clear-search"><div class="f">${ic('search', 16, 2)}<input type="search" aria-label="Search" placeholder="Search" value="wireless earbuds" autocomplete="off"><button class="x" aria-label="Clear search" tabindex="-1">${ic('x', 12, 3)}</button></div></div>`,
-  init(r) {
-    const f = q(r, '.f'),
-      i = q(r, 'input'),
-      x = q(r, '.x');
-    const up = () => {
-      f.classList.toggle('has', !!i.value);
-      x.tabIndex = i.value ? 0 : -1;
-    };
-    const clr = () => {
-      i.classList.remove('wipe');
-      void i.offsetWidth;
-      i.classList.add('wipe');
-      later(RM ? 0 : 120, () => {
-        i.value = '';
-        up();
-        i.focus();
-      });
-    };
-    i.oninput = up;
-    x.onclick = clr;
-    i.onkeydown = (e) => {
-      if (e.key == 'Escape' && i.value) {
-        e.preventDefault();
-        clr();
-      }
-    };
-    up();
-  },
-});
-
-}
-UI.at(-1).n = 235;
-UI.at(-1).path = '../components/08-search/160-clear-search/demo.html';
-/* 236. Press / to search */
+/* 232. Press / to search */
 {
 UI.push({
   id: 'search-hotkey',
@@ -3439,7 +3402,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 236;
+UI.at(-1).n = 232;
 UI.at(-1).path = '../components/08-search/170-search-hotkey/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

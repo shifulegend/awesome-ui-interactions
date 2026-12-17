@@ -1,0 +1,415 @@
+/* Search field: one element through its whole lifecycle. The state is data-state on .k, set by
+   life(); each state's look is data-<state> on .k. .has says the field holds text, --h is the
+   highlighted result and .wipe is replayed when the field is cleared. Result rows touch, so
+   moving between them never leaves a gap with no row under the pointer. */
+.search {
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  align-content: start;
+}
+.search .k {
+  --h: -1;
+  --row: 36px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.search .f {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text-3);
+  overflow: hidden;
+  transition:
+    width var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out);
+}
+.search .f > .ic {
+  flex: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    rotate var(--t-3) var(--ease-out);
+}
+.search .in {
+  flex: auto;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-5) / 1 var(--font);
+  outline: none;
+  appearance: none;
+}
+.search .in::-webkit-search-cancel-button {
+  appearance: none;
+}
+.search .in::placeholder {
+  color: var(--c-text-3);
+}
+.search .cl {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  cursor: pointer;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    rotate var(--t-3) var(--ease-out);
+}
+.search .k.has .cl {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+.search .sp,
+.search .dt,
+.search .br {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.search .sp {
+  left: 13px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--c-accent);
+  border-radius: var(--r-full);
+}
+.search .dt {
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+.search .dt i {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.search .br {
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: var(--c-accent);
+}
+.search .ls {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: var(--e-2);
+  transform-origin: top center;
+  visibility: hidden;
+  opacity: 0;
+}
+.search
+  .k:is([data-state='results'], [data-state='item'], [data-state='match'], [data-state='empty'])
+  .ls {
+  visibility: visible;
+  opacity: 1;
+}
+.search .rs {
+  position: relative;
+  z-index: 1;
+}
+.search .k[data-state='empty'] .rs,
+.search .no {
+  display: none;
+}
+.search .k[data-state='empty'] .no {
+  display: block;
+}
+.search .o {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-s);
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  white-space: pre;
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.search mark {
+  background: none;
+  color: inherit;
+  border-radius: 3px;
+}
+.search .hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: calc(6px + var(--h) * var(--row));
+  height: var(--row);
+  border-radius: var(--r-s);
+  background: var(--c-fill);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top var(--t-3) var(--ease-spring),
+    opacity var(--t-2);
+}
+.search .no {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  line-height: 1.45;
+}
+.search .no b {
+  color: var(--c-text);
+}
+
+/* ---------- hover and focus: the field ---------- */
+.search .k[data-state='hover'][data-hover='tint'] .f {
+  background: var(--c-panel);
+}
+.search .k[data-state='hover'][data-hover='lift'] .f {
+  box-shadow: var(--e-1);
+}
+.search .k[data-state='hover'][data-hover='ring'] .f {
+  box-shadow: 0 0 0 3px var(--c-fill);
+}
+.search .k:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  border-color: var(--c-accent);
+}
+.search .k[data-focus='ring']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.search .k[data-focus='glow']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 25%, transparent);
+}
+.search .k[data-focus='widen'] .f {
+  width: 86%;
+}
+.search .k[data-focus='widen']:is([data-state='focus'], :has(.in:focus)) .f {
+  width: 100%;
+}
+.search .k[data-focus='lift']:is([data-state='focus'], :has(.in:focus-visible)) .f {
+  translate: 0 -2px;
+  box-shadow: var(--e-1);
+}
+
+/* ---------- loading: waiting for a pause in typing ---------- */
+.search .k[data-state='loading'][data-loading='spinner'] .f > .ic {
+  opacity: 0;
+}
+.search .k[data-state='loading'][data-loading='spinner'] .sp {
+  opacity: 1;
+  animation: spin 0.7s linear infinite;
+}
+.search .k[data-state='loading'][data-loading='bar'] .br {
+  opacity: 1;
+  animation: search-bar 0.9s var(--ease-in-out) infinite;
+}
+@keyframes search-bar {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+.search .k[data-state='loading'][data-loading='dots'] .cl {
+  opacity: 0;
+}
+.search .k[data-state='loading'][data-loading='dots'] .dt {
+  opacity: 1;
+}
+.search .k[data-state='loading'][data-loading='dots'] .dt i {
+  animation: search-dot 0.8s var(--ease-in-out) infinite;
+}
+.search .dt i:nth-child(2) {
+  animation-delay: 0.12s !important;
+}
+.search .dt i:nth-child(3) {
+  animation-delay: 0.24s !important;
+}
+@keyframes search-dot {
+  50% {
+    opacity: 0.25;
+    translate: 0 -3px;
+  }
+}
+
+/* ---------- results: how the list arrives ---------- */
+.search .k:is([data-state='results'], [data-state='match'], [data-state='empty']) .ls {
+  animation: var(--search-in, search-drop) var(--t-3) var(--ease-out);
+}
+.search .k[data-results='fade'] {
+  --search-in: search-fade;
+}
+.search .k[data-results='stagger'] {
+  --search-in: search-fade;
+}
+.search .k[data-results='stagger']:is([data-state='results'], [data-state='match']) .o {
+  animation: search-row var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--n) * 40ms);
+}
+.search .k[data-results='slide'] {
+  --search-in: search-slide;
+}
+.search .k[data-results='grow'] {
+  --search-in: search-grow;
+}
+@keyframes search-drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes search-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes search-row {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes search-slide {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+@keyframes search-grow {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- item: the highlighted result ---------- */
+.search .k[data-item='tint'] .o.hv {
+  background: var(--c-fill);
+}
+.search .k[data-item='bar'] .o.hv {
+  background: var(--c-panel);
+  box-shadow: inset 3px 0 0 var(--c-accent);
+}
+.search .k[data-item='glide'] .hl {
+  opacity: calc(var(--h) + 1);
+}
+
+/* ---------- match: the typed letters inside each result ---------- */
+.search .k[data-match='bold'] mark {
+  font-weight: 700;
+}
+.search .k[data-match='mark'] mark {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.search .k[data-match='underline'] mark {
+  text-decoration: underline 2px var(--c-accent);
+  text-underline-offset: 3px;
+}
+
+/* ---------- clear: emptying the field ---------- */
+.search .k[data-state='clear'][data-clear='spin'] .cl {
+  rotate: 90deg;
+}
+.search .k[data-state='clear'][data-clear='spin'] .in,
+.search .k[data-state='clear'][data-clear='fade'] .in {
+  animation: search-out var(--t-3) var(--ease-out) forwards;
+}
+.search .k[data-state='clear'][data-clear='fade'] .cl {
+  opacity: 0;
+}
+@keyframes search-out {
+  to {
+    opacity: 0;
+  }
+}
+.search .k[data-state='clear'][data-clear='sweep'] .in {
+  animation: search-sweep var(--t-3) var(--ease-out) forwards;
+}
+@keyframes search-sweep {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* ---------- empty: no results ---------- */
+.search .k[data-state='empty'][data-empty='note'] .no {
+  animation: search-row var(--t-3) var(--ease-out) 60ms backwards;
+}
+.search .k[data-state='empty'][data-empty='tilt'] .f > .ic {
+  animation: search-tilt var(--t-4) var(--ease-out);
+  color: var(--c-text-2);
+}
+@keyframes search-tilt {
+  40% {
+    rotate: -18deg;
+  }
+}
+.search .k[data-state='empty'][data-empty='nudge'] .f {
+  animation: search-nudge var(--t-4) var(--ease-out);
+}
+@keyframes search-nudge {
+  25% {
+    translate: -4px 0;
+  }
+  60% {
+    translate: 3px 0;
+  }
+}
+.search .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search .f,
+  .search .f > .ic,
+  .search .cl,
+  .search .hl,
+  .search .ls,
+  .search .o,
+  .search .no,
+  .search .in {
+    transition: none;
+    animation: none;
+  }
+  .search .k[data-state='loading'] .sp,
+  .search .k[data-state='loading'] .dt i,
+  .search .k[data-state='loading'] .br {
+    animation: none;
+  }
+}

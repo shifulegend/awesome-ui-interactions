@@ -90,7 +90,7 @@ qa(document, '.app [data-part]').forEach((p) => {
 
 // ---------- tiles: each plays its category's first piece when it scrolls in ----------
 // A piece with a lifecycle walks through these of its states; any other gets a tap.
-const TOUR = ['hover', 'focus', 'press', 'open', 'item', 'select', 'on', 'loading', 'success'];
+const TOUR = ['hover', 'focus', 'press', 'open', 'item', 'select', 'switch', 'on', 'loading', 'success'];
 const STEP = 700,
   HOLD = 1200;
 const tap = (b) => {

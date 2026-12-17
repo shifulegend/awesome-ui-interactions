@@ -6,7 +6,7 @@
     <title>Navigation and tabs · Awesome UI interactions</title>
     <meta
       name="description"
-      content="7 navigation and tabs interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="26 navigation and tabs interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -802,7 +802,259 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 237. Burger morph */
+/* 233. Tabs */
+/* Tabs: one element through its whole lifecycle. The state is data-state on .k, set by life();
+   each state's look is data-<state> on .k. --l and --r are the chosen tab's edges inside the
+   list, so the marker can move with plain transitions. .go is replayed on every change and
+   .fw or .bw says which way the choice moved. Tabs touch each other, so the gap between two
+   tabs is still part of a tab and hovering across them never flickers. */
+.tabs {
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  align-content: start;
+}
+.tabs .k {
+  --sel: var(--c-text);
+  --d: 1;
+  position: relative;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.tabs .k.bw {
+  --d: -1;
+}
+.tabs .tl {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: var(--r-full);
+}
+.tabs .tb {
+  position: relative;
+  z-index: 1;
+  flex: auto;
+  height: 34px;
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.tabs .tb[aria-selected='true'] {
+  color: var(--sel);
+  font-weight: 600;
+}
+.tabs .ind {
+  position: absolute;
+  z-index: 0;
+  left: var(--l, 4px);
+  right: var(--r, 220px);
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--r-full);
+  pointer-events: none;
+  transition:
+    left var(--t-3) var(--ease-spring),
+    right var(--t-3) var(--ease-spring);
+}
+.tabs .pn {
+  margin-top: var(--sp-3);
+  min-height: 104px;
+  padding: var(--sp-4);
+  border-radius: var(--r-l);
+  background: var(--c-panel);
+  outline: none;
+  overflow: hidden;
+}
+.tabs .pn:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+.tabs .pc {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  line-height: 1.5;
+}
+
+/* ---------- switch: the marker under the chosen tab ---------- */
+.tabs .k[data-switch='glide'],
+.tabs .k[data-switch='stretch'],
+.tabs .k[data-switch='fade'] {
+  --sel: var(--c-accent);
+}
+.tabs .k:is([data-switch='glide'], [data-switch='stretch'], [data-switch='fade']) .ind {
+  background: var(--c-accent-soft);
+}
+.tabs .k[data-switch='stretch'].fw .ind {
+  transition:
+    right var(--t-3) var(--ease-out),
+    left var(--t-3) var(--ease-out) 90ms;
+}
+.tabs .k[data-switch='stretch'].bw .ind {
+  transition:
+    left var(--t-3) var(--ease-out),
+    right var(--t-3) var(--ease-out) 90ms;
+}
+.tabs .k[data-switch='underline'] .tl,
+.tabs .k[data-switch='dot'] .tl {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--c-line);
+}
+.tabs .k[data-switch='underline'] .ind {
+  top: auto;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-text);
+}
+.tabs .k[data-switch='dot'] .ind {
+  top: auto;
+  bottom: 2px;
+  height: 6px;
+}
+.tabs .k[data-switch='dot'] .ind::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.tabs .k[data-switch='invert'] {
+  --sel: var(--c-on-inverse);
+}
+.tabs .k[data-switch='invert'] .ind {
+  background: var(--c-inverse);
+}
+.tabs .k[data-switch='outline'] .ind {
+  box-shadow: inset 0 0 0 1.5px var(--c-text);
+}
+.tabs .k[data-switch='segment'] .tl {
+  border-radius: var(--r-m);
+  background: var(--c-fill);
+}
+.tabs .k[data-switch='segment'] .tb,
+.tabs .k[data-switch='segment'] .ind {
+  border-radius: var(--r-s);
+}
+.tabs .k[data-switch='segment'] .ind {
+  background: var(--c-raised);
+  box-shadow: var(--e-1);
+}
+.tabs .k[data-switch='fade'] .ind {
+  transition: none;
+}
+.tabs .k[data-switch='fade'].go .ind {
+  animation: tabs-fade var(--t-3) var(--ease-out);
+}
+@keyframes tabs-fade {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- panel: how the new content arrives ---------- */
+.tabs .k.go .pc {
+  animation: var(--tabs-in, tabs-pfade) var(--t-3) var(--ease-out);
+}
+.tabs .k[data-panel='slide'] {
+  --tabs-in: tabs-pslide;
+}
+.tabs .k[data-panel='rise'] {
+  --tabs-in: tabs-prise;
+}
+.tabs .k[data-panel='blur'] {
+  --tabs-in: tabs-pblur;
+}
+.tabs .k[data-panel='scale'] {
+  --tabs-in: tabs-pscale;
+}
+@keyframes tabs-pfade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tabs-pslide {
+  from {
+    opacity: 0;
+    translate: calc(var(--d) * 16px) 0;
+  }
+}
+@keyframes tabs-prise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes tabs-pblur {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes tabs-pscale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- a tab: hover, focus and press ---------- */
+.tabs .k[data-state='hover'][data-hover='tint'] .tb.hv:not([aria-selected='true']) {
+  background: var(--c-fill);
+}
+.tabs .k[data-state='hover'][data-hover='ink'] .tb.hv {
+  color: var(--c-text);
+}
+.tabs .k[data-state='hover'][data-hover='hint'] .tb.hv:not([aria-selected='true']) {
+  box-shadow: inset 0 -2px 0 var(--c-fill-2);
+}
+.tabs .k[data-state='focus'][data-focus='ring'] .tb[aria-selected='true'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.tabs .k[data-state='focus'][data-focus='halo'] .tb[aria-selected='true'] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+.tabs .k[data-state='press'][data-press='sink'] .tb.hv {
+  scale: 0.97;
+  background: var(--c-fill);
+}
+.tabs .k[data-state='press'][data-press='dim'] .tb.hv {
+  opacity: 0.55;
+}
+.tabs .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+.tabs .k[data-state='disabled'] .tb {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs .ind,
+  .tabs .tb,
+  .tabs .k.go .pc,
+  .tabs .k.go .ind {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 234. Burger morph */
 .burger-morph {
   width: 56px;
   height: 56px;
@@ -851,95 +1103,7 @@ main {
   rotate: -45deg;
 }
 
-/* 238. Tab pill glide */
-.tab-pill-glide {
-  position: relative;
-  display: flex;
-  background: light-dark(#ececf0, #262b34);
-  border-radius: 14px;
-  padding: 4px;
-  width: min(300px, 100%);
-}
-.tab-pill-glide button {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  border: 0;
-  background: none;
-  height: 40px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--mute);
-  border-radius: 10px;
-  transition: color 0.25s;
-}
-.tab-pill-glide button[aria-selected='true'] {
-  color: var(--ink);
-  font-weight: 700;
-}
-.tab-pill-glide .pl {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  right: 4px;
-  background: var(--s1);
-  border-radius: 10px;
-  box-shadow:
-    0 1px 3px rgb(0 0 0/0.12),
-    0 4px 10px rgb(0 0 0/0.06);
-}
-.tab-pill-glide .pl.r {
-  transition:
-    right 0.22s var(--out),
-    left 0.26s var(--out) 0.1s;
-}
-.tab-pill-glide .pl.lf {
-  transition:
-    left 0.22s var(--out),
-    right 0.26s var(--out) 0.1s;
-}
-
-/* 239. Underline tabs */
-.underline-tabs {
-  position: relative;
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--line);
-  width: min(290px, 100%);
-}
-.underline-tabs button {
-  border: 0;
-  background: none;
-  height: 44px;
-  padding: 0 10px;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--mute);
-  transition: color 0.2s;
-}
-.underline-tabs button[aria-selected='true'] {
-  color: var(--ink);
-}
-.underline-tabs .u {
-  position: absolute;
-  bottom: -1px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--blue);
-  transition:
-    left 0.3s var(--out),
-    width 0.3s var(--out);
-}
-.underline-tabs-p {
-  margin-top: 14px;
-  font-size: 14px;
-  color: var(--mute);
-  width: min(290px, 100%);
-  min-height: 44px;
-}
-
-/* 240. Stretch dots */
+/* 235. Stretch dots */
 .stretch-dots {
   display: flex;
   flex-direction: column;
@@ -983,7 +1147,7 @@ main {
   background: var(--ink);
 }
 
-/* 241. Folding breadcrumbs */
+/* 236. Folding breadcrumbs */
 .folding-breadcrumbs {
   display: flex;
   align-items: center;
@@ -1036,7 +1200,7 @@ main {
   display: none;
 }
 
-/* 242. Smooth accordion */
+/* 237. Smooth accordion */
 .smooth-accordion {
   width: min(270px, 100%);
   display: grid;
@@ -1084,7 +1248,7 @@ main {
   grid-template-rows: 1fr;
 }
 
-/* 243. Collapsing rail */
+/* 238. Collapsing rail */
 .collapsing-rail {
   position: absolute;
   inset: 14px;
@@ -1163,7 +1327,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Navigation and tabs</h1>
       <p class="lede">
-        Numbers 237 to 243. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 233 to 238. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1589,7 +1753,102 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 237. Burger morph */
+/* 233. Tabs */
+{
+UI.push({
+  id: 'tabs',
+  title: 'Tabs',
+  desc: 'One set of tabs through its whole life: hovering a tab, focus, pressing, the marker moving to the new tab and the panel changing. Pick a state above it, then try each look.',
+  states: ['hover', 'focus', 'press', 'switch', 'panel', 'disabled'],
+  looks: {
+    hover: ['tint', 'ink', 'hint'],
+    focus: ['ring', 'halo'],
+    press: ['sink', 'dim'],
+    switch: ['glide', 'stretch', 'underline', 'dot', 'invert', 'outline', 'segment', 'fade'],
+    panel: ['fade', 'slide', 'rise', 'blur', 'scale'],
+  },
+  html: (() => {
+    const T = ['Overview', 'Specs', 'Reviews', 'Shipping'];
+    return `<div class="tabs"><div class="k"><div class="tl" role="tablist" aria-label="Product details"><span class="ind" aria-hidden="true"></span>${T.map(
+      (t, i) =>
+        `<button class="tb" type="button" role="tab" id="tabs-t${i}" aria-controls="tabs-p" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`,
+    ).join(
+      '',
+    )}</div><div class="pn" id="tabs-p" role="tabpanel" aria-labelledby="tabs-t0" tabindex="0"><p class="pc"></p></div></div></div>`;
+  })(),
+  init(r) {
+    const k = q(r, '.k'),
+      tl = q(r, '.tl'),
+      B = qa(r, '.tb'),
+      pn = q(r, '.pn'),
+      pc = q(r, '.pc');
+    const TXT = [
+      'Soft washed linen in a relaxed fit, made to be worn open over a tee.',
+      '100% linen, 180 gsm. Two chest pockets. Machine wash cold.',
+      '4.7 out of 5 from 212 people. Most say it runs a little large.',
+      'Free over $40. Arrives in 2 to 4 days, with free returns for 30 days.',
+    ];
+    lookDefaults(k, this.looks);
+    let cur = 0,
+      real = 0;
+    // The marker sits under the chosen tab; --l and --r are its edges inside the list.
+    const place = () => {
+      const b = B[cur];
+      k.style.setProperty('--l', b.offsetLeft + 'px');
+      k.style.setProperty('--r', tl.clientWidth - b.offsetLeft - b.offsetWidth + 'px');
+    };
+    const choose = (i) => {
+      if (i == cur) return;
+      k.classList.toggle('fw', i > cur);
+      k.classList.toggle('bw', i < cur);
+      cur = i;
+      B.forEach((b, n) => {
+        b.setAttribute('aria-selected', n == i);
+        b.tabIndex = n == i ? 0 : -1;
+      });
+      pn.setAttribute('aria-labelledby', B[i].id);
+      pc.textContent = TXT[i];
+      place();
+      replay(k, 'go');
+    };
+    const hv = (i) => B.forEach((b, n) => b.classList.toggle('hv', n == i));
+    pc.textContent = TXT[0];
+    const L0 = life(k, {
+      settle: { switch: 520, panel: 520 },
+      onState: (s) => {
+        if ((s == 'hover' || s == 'press') && !B.some((b) => b.classList.contains('hv')))
+          hv((cur + 1) % 4);
+        if (s == 'idle') hv(-1);
+        // Move to the next tab only when a state is picked above the demo, not while in use
+        if (!real && (s == 'switch' || s == 'panel')) choose((cur + 1) % 4);
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    B.forEach((b, i) => {
+      b.addEventListener('pointerenter', () => hv(i));
+      b.addEventListener('pointerleave', () => hv(-1));
+      b.addEventListener('click', () => {
+        if (k.dataset.state == 'disabled' || i == cur) return;
+        choose(i);
+        L.set('switch');
+      });
+    });
+    tl.addEventListener('keydown', (e) => {
+      const n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: 3 }[e.key];
+      if (n == null) return;
+      e.preventDefault();
+      choose((n + 4) % 4);
+      B[cur].focus();
+    });
+    new ResizeObserver(place).observe(tl);
+    place();
+  },
+});
+
+}
+UI.at(-1).n = 233;
+UI.at(-1).path = '../components/09-navigation/000-tabs/demo.html';
+/* 234. Burger morph */
 {
 UI.push({
   id: 'burger-morph',
@@ -1603,102 +1862,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 237;
+UI.at(-1).n = 234;
 UI.at(-1).path = '../components/09-navigation/010-burger-morph/demo.html';
-/* 238. Tab pill glide */
-{
-UI.push({
-  id: 'tab-pill-glide',
-  title: 'Tab pill glide',
-  desc: 'The pill stretches its front edge to the new tab, then the back edge catches up.',
-  html: `<div class="tab-pill-glide" role="tablist" aria-label="Period"><span class="pl"></span>${['Day', 'Week', 'Month', 'Year'].map((t, i) => `<button role="tab" aria-selected="${i == 1}" tabindex="${i == 1 ? 0 : -1}">${t}</button>`).join('')}</div>`,
-  init(r) {
-    const w = q(r, '.tab-pill-glide'),
-      pl = q(r, '.pl'),
-      bs = qa(r, 'button');
-    let cur = 1;
-    const place = (i, anim) => {
-      const b = bs[i],
-        L = b.offsetLeft,
-        R = w.clientWidth - L - b.offsetWidth;
-      if (anim) {
-        pl.classList.toggle('r', i > cur);
-        pl.classList.toggle('lf', i < cur);
-      } else pl.className = 'pl';
-      pl.style.left = L + 'px';
-      pl.style.right = R + 'px';
-      bs.forEach((x, k) => {
-        x.setAttribute('aria-selected', k == i);
-        x.tabIndex = k == i ? 0 : -1;
-      });
-      cur = i;
-    };
-    bs.forEach((b, i) => (b.onclick = () => i != cur && place(i, 1)));
-    w.addEventListener('keydown', (e) => {
-      const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      const n = (cur + d + 4) % 4;
-      place(n, 1);
-      bs[n].focus();
-    });
-    const ro4 = new ResizeObserver(() => place(cur, 0));
-    ro4.observe(w);
-    place(cur, 0);
-  },
-});
-
-}
-UI.at(-1).n = 238;
-UI.at(-1).path = '../components/09-navigation/020-tab-pill-glide/demo.html';
-/* 239. Underline tabs */
-{
-UI.push({
-  id: 'underline-tabs',
-  title: 'Underline tabs',
-  desc: 'A single underline slides and resizes to fit the tab you pick.',
-  html: `<div><div class="underline-tabs" role="tablist">${['Chat', 'Files', 'Memory', 'Logs'].map((t, i) => `<button role="tab" aria-selected="${i == 0}" tabindex="${i ? -1 : 0}">${t}</button>`).join('')}<span class="u"></span></div><p class="underline-tabs-p">Your recent conversations.</p></div>`,
-  init(r) {
-    const w = q(r, '.underline-tabs'),
-      u = q(r, '.u'),
-      bs = qa(r, 'button'),
-      p = q(r, '.underline-tabs-p'),
-      T = [
-        'Your recent conversations.',
-        'Files you attached to chats.',
-        'Facts the assistant keeps between sessions.',
-        'Timestamped request and reply logs.',
-      ];
-    let c = 0;
-    const set = (i) => {
-      c = i;
-      bs.forEach((b, k) => {
-        b.setAttribute('aria-selected', k == i);
-        b.tabIndex = k == i ? 0 : -1;
-      });
-      u.style.left = bs[i].offsetLeft + 'px';
-      u.style.width = bs[i].offsetWidth + 'px';
-      p.textContent = T[i];
-    };
-    bs.forEach((b, i) => (b.onclick = () => set(i)));
-    w.addEventListener('keydown', (e) => {
-      const d = e.key == 'ArrowRight' ? 1 : e.key == 'ArrowLeft' ? -1 : 0;
-      if (d) {
-        e.preventDefault();
-        set((c + d + 4) % 4);
-        bs[c].focus();
-      }
-    });
-    const ro37 = new ResizeObserver(() => set(c));
-    ro37.observe(w);
-    set(c);
-  },
-});
-
-}
-UI.at(-1).n = 239;
-UI.at(-1).path = '../components/09-navigation/030-underline-tabs/demo.html';
-/* 240. Stretch dots */
+/* 235. Stretch dots */
 {
 UI.push({
   id: 'stretch-dots',
@@ -1723,9 +1889,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 240;
+UI.at(-1).n = 235;
 UI.at(-1).path = '../components/09-navigation/040-stretch-dots/demo.html';
-/* 241. Folding breadcrumbs */
+/* 236. Folding breadcrumbs */
 {
 UI.push({
   id: 'folding-breadcrumbs',
@@ -1744,9 +1910,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 241;
+UI.at(-1).n = 236;
 UI.at(-1).path = '../components/09-navigation/050-folding-breadcrumbs/demo.html';
-/* 242. Smooth accordion */
+/* 237. Smooth accordion */
 {
 UI.push({
   id: 'smooth-accordion',
@@ -1778,9 +1944,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 242;
+UI.at(-1).n = 237;
 UI.at(-1).path = '../components/09-navigation/060-smooth-accordion/demo.html';
-/* 243. Collapsing rail */
+/* 238. Collapsing rail */
 {
 UI.push({
   id: 'collapsing-rail',
@@ -1818,7 +1984,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 243;
+UI.at(-1).n = 238;
 UI.at(-1).path = '../components/09-navigation/070-collapsing-rail/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

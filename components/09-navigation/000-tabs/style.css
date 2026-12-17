@@ -1,0 +1,250 @@
+/* Tabs: one element through its whole lifecycle. The state is data-state on .k, set by life();
+   each state's look is data-<state> on .k. --l and --r are the chosen tab's edges inside the
+   list, so the marker can move with plain transitions. .go is replayed on every change and
+   .fw or .bw says which way the choice moved. Tabs touch each other, so the gap between two
+   tabs is still part of a tab and hovering across them never flickers. */
+.tabs {
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  align-content: start;
+}
+.tabs .k {
+  --sel: var(--c-text);
+  --d: 1;
+  position: relative;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.tabs .k.bw {
+  --d: -1;
+}
+.tabs .tl {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: var(--r-full);
+}
+.tabs .tb {
+  position: relative;
+  z-index: 1;
+  flex: auto;
+  height: 34px;
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.tabs .tb[aria-selected='true'] {
+  color: var(--sel);
+  font-weight: 600;
+}
+.tabs .ind {
+  position: absolute;
+  z-index: 0;
+  left: var(--l, 4px);
+  right: var(--r, 220px);
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--r-full);
+  pointer-events: none;
+  transition:
+    left var(--t-3) var(--ease-spring),
+    right var(--t-3) var(--ease-spring);
+}
+.tabs .pn {
+  margin-top: var(--sp-3);
+  min-height: 104px;
+  padding: var(--sp-4);
+  border-radius: var(--r-l);
+  background: var(--c-panel);
+  outline: none;
+  overflow: hidden;
+}
+.tabs .pn:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+.tabs .pc {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  line-height: 1.5;
+}
+
+/* ---------- switch: the marker under the chosen tab ---------- */
+.tabs .k[data-switch='glide'],
+.tabs .k[data-switch='stretch'],
+.tabs .k[data-switch='fade'] {
+  --sel: var(--c-accent);
+}
+.tabs .k:is([data-switch='glide'], [data-switch='stretch'], [data-switch='fade']) .ind {
+  background: var(--c-accent-soft);
+}
+.tabs .k[data-switch='stretch'].fw .ind {
+  transition:
+    right var(--t-3) var(--ease-out),
+    left var(--t-3) var(--ease-out) 90ms;
+}
+.tabs .k[data-switch='stretch'].bw .ind {
+  transition:
+    left var(--t-3) var(--ease-out),
+    right var(--t-3) var(--ease-out) 90ms;
+}
+.tabs .k[data-switch='underline'] .tl,
+.tabs .k[data-switch='dot'] .tl {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--c-line);
+}
+.tabs .k[data-switch='underline'] .ind {
+  top: auto;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-text);
+}
+.tabs .k[data-switch='dot'] .ind {
+  top: auto;
+  bottom: 2px;
+  height: 6px;
+}
+.tabs .k[data-switch='dot'] .ind::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+.tabs .k[data-switch='invert'] {
+  --sel: var(--c-on-inverse);
+}
+.tabs .k[data-switch='invert'] .ind {
+  background: var(--c-inverse);
+}
+.tabs .k[data-switch='outline'] .ind {
+  box-shadow: inset 0 0 0 1.5px var(--c-text);
+}
+.tabs .k[data-switch='segment'] .tl {
+  border-radius: var(--r-m);
+  background: var(--c-fill);
+}
+.tabs .k[data-switch='segment'] .tb,
+.tabs .k[data-switch='segment'] .ind {
+  border-radius: var(--r-s);
+}
+.tabs .k[data-switch='segment'] .ind {
+  background: var(--c-raised);
+  box-shadow: var(--e-1);
+}
+.tabs .k[data-switch='fade'] .ind {
+  transition: none;
+}
+.tabs .k[data-switch='fade'].go .ind {
+  animation: tabs-fade var(--t-3) var(--ease-out);
+}
+@keyframes tabs-fade {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- panel: how the new content arrives ---------- */
+.tabs .k.go .pc {
+  animation: var(--tabs-in, tabs-pfade) var(--t-3) var(--ease-out);
+}
+.tabs .k[data-panel='slide'] {
+  --tabs-in: tabs-pslide;
+}
+.tabs .k[data-panel='rise'] {
+  --tabs-in: tabs-prise;
+}
+.tabs .k[data-panel='blur'] {
+  --tabs-in: tabs-pblur;
+}
+.tabs .k[data-panel='scale'] {
+  --tabs-in: tabs-pscale;
+}
+@keyframes tabs-pfade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tabs-pslide {
+  from {
+    opacity: 0;
+    translate: calc(var(--d) * 16px) 0;
+  }
+}
+@keyframes tabs-prise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes tabs-pblur {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes tabs-pscale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- a tab: hover, focus and press ---------- */
+.tabs .k[data-state='hover'][data-hover='tint'] .tb.hv:not([aria-selected='true']) {
+  background: var(--c-fill);
+}
+.tabs .k[data-state='hover'][data-hover='ink'] .tb.hv {
+  color: var(--c-text);
+}
+.tabs .k[data-state='hover'][data-hover='hint'] .tb.hv:not([aria-selected='true']) {
+  box-shadow: inset 0 -2px 0 var(--c-fill-2);
+}
+.tabs .k[data-state='focus'][data-focus='ring'] .tb[aria-selected='true'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.tabs .k[data-state='focus'][data-focus='halo'] .tb[aria-selected='true'] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+.tabs .k[data-state='press'][data-press='sink'] .tb.hv {
+  scale: 0.97;
+  background: var(--c-fill);
+}
+.tabs .k[data-state='press'][data-press='dim'] .tb.hv {
+  opacity: 0.55;
+}
+.tabs .k[data-state='disabled'] {
+  opacity: 0.45;
+}
+.tabs .k[data-state='disabled'] .tb {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs .ind,
+  .tabs .tb,
+  .tabs .k.go .pc,
+  .tabs .k.go .ind {
+    transition: none;
+    animation: none;
+  }
+}
