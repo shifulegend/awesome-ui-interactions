@@ -6,7 +6,7 @@
     <title>Likes, ratings and reactions · Awesome UI interactions</title>
     <meta
       name="description"
-      content="40 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="71 likes, ratings and reactions interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -813,7 +813,759 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 67. Thumbs feedback */
+/* 67. Like button */
+/* Like button: one element through its whole lifecycle. The value is aria-pressed; the
+   state is data-state, set by life(); each state's look is data-<state> on .l. The count
+   animates with .go on .ct, from the old number (.a) to the new one (.b). */
+.like {
+  width: var(--frame-w);
+  display: grid;
+  place-items: center;
+}
+.like .l {
+  --ink: var(--c-danger);
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-full);
+  background: var(--c-raised);
+  color: var(--c-text-2);
+  font: 600 var(--fs-4) / 1 var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--t-3) var(--ease-spring),
+    translate var(--t-3) var(--ease-spring),
+    background-color var(--t-3) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    filter var(--t-3) var(--ease-out);
+}
+.like .l[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 35%, var(--c-line));
+}
+.like .wd {
+  width: 70px;
+}
+.like .ik {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.like .ik > svg {
+  transition:
+    scale var(--t-3) var(--ease-spring),
+    rotate var(--t-4) var(--ease-spring),
+    fill var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out);
+}
+.like .l[aria-pressed='true'] .ik > svg {
+  fill: currentColor;
+}
+/* Layers inside the icon, each used by its look */
+.like .lq,
+.like .hb,
+.like .rg,
+.like .pt,
+.like .fh,
+.like .cb,
+.like .sp {
+  position: absolute;
+  pointer-events: none;
+}
+.like .lq {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.like .lq svg {
+  fill: var(--ink);
+  stroke: var(--ink);
+  clip-path: inset(100% 0 0 0);
+}
+.like .hb {
+  inset: 0;
+  display: none;
+}
+.like .hb i {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 24px;
+  overflow: hidden;
+}
+.like .hb i:first-child {
+  left: 0;
+}
+.like .hb i:last-child {
+  right: 0;
+}
+.like .hb i::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 24px;
+  height: 20px;
+  background: var(--ink);
+  mask:
+    radial-gradient(circle at 30% 35%, #000 34%, transparent 35%) 0 0 / 100% 100%,
+    radial-gradient(circle at 70% 35%, #000 34%, transparent 35%) 0 0 / 100% 100%,
+    conic-gradient(from 135deg at 50% 92%, #000 90deg, transparent 0);
+}
+.like .hb i:last-child::before {
+  right: 0;
+}
+.like .rg {
+  inset: -6px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--ink);
+  opacity: 0;
+}
+.like .pt {
+  inset: 0;
+}
+.like .pt i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  opacity: 0;
+}
+.like .pt i:nth-child(3n + 1) {
+  background: var(--c-warning);
+}
+.like .pt i:nth-child(3n + 2) {
+  background: var(--c-accent);
+}
+.like .fh {
+  inset: 0;
+}
+.like .fh i {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  clip-path: path('M6 11S0 7.5 0 3.5A3 3 0 0 1 6 2a3 3 0 0 1 6 1.5C12 7.5 6 11 6 11z');
+  opacity: 0;
+}
+.like .cb {
+  left: 50%;
+  top: -18px;
+  translate: -50% 0;
+  padding: 2px 6px;
+  border-radius: var(--r-full);
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+  font: 700 var(--fs-1) / 1.2 var(--font);
+  opacity: 0;
+}
+.like .sp {
+  inset: -4px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--c-fill-2);
+  border-top-color: var(--ink);
+  opacity: 0;
+}
+/* The count */
+.like .ct {
+  position: relative;
+  min-width: 34px;
+  height: 20px;
+  overflow: hidden;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+.like .ct i {
+  position: absolute;
+  inset: 0;
+  font-style: normal;
+  text-align: left;
+}
+.like .ct .a {
+  opacity: 0;
+}
+
+/* ---------- on: how a like lands ---------- */
+.like .l[data-on='burst'][aria-pressed='true'] .ik > svg,
+.like .l[data-on='pop'][aria-pressed='true'] .ik > svg {
+  animation: like-pop var(--t-5) var(--ease-out);
+}
+@keyframes like-pop {
+  0% {
+    scale: 0.2;
+  }
+  55% {
+    scale: 1.3;
+  }
+}
+.like .l[data-on='burst'][aria-pressed='true'] .rg {
+  animation: like-ring var(--t-5) var(--ease-out);
+}
+@keyframes like-ring {
+  0% {
+    opacity: 1;
+    scale: 0.3;
+    border-width: 10px;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.3;
+    border-width: 0;
+  }
+}
+.like .l[data-on='burst'][aria-pressed='true'] .pt i,
+.like .l[data-on='confetti'][aria-pressed='true'] .pt i {
+  animation: like-burst var(--t-5) var(--ease-out) 80ms;
+}
+@keyframes like-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translate(6px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate(26px) scale(0.3);
+  }
+}
+.like .l[data-on='confetti'][aria-pressed='true'] .pt i {
+  border-radius: 1px;
+  width: 4px;
+  height: 8px;
+  animation-name: like-confetti;
+  animation-duration: 0.9s;
+}
+@keyframes like-confetti {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translate(4px) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate(30px) rotate(360deg) translateY(10px);
+  }
+}
+/* liquid: red rises inside the outline, then the heart pops */
+.like .l[data-on='liquid'] .lq {
+  opacity: 1;
+}
+.like .l[data-on='liquid'][aria-pressed='true'] .ik > svg {
+  fill: none;
+  animation: like-pop var(--t-4) var(--ease-out) 0.6s;
+}
+.like .l[data-on='liquid'][aria-pressed='true'] .lq svg {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.6s var(--ease-in-out);
+}
+/* spin: the star spins most of a turn as it grows */
+.like .l[data-on='spin'] {
+  --ink: var(--c-warning);
+}
+.like .l[data-on='spin'][aria-pressed='true'] .ik > svg {
+  animation: like-spin var(--t-5) var(--ease-out);
+}
+@keyframes like-spin {
+  from {
+    rotate: -290deg;
+    scale: 0.4;
+  }
+}
+/* fold: the bookmark fills from the top and hops */
+.like .l[data-on='fold'] {
+  --ink: var(--c-accent);
+}
+.like .l[data-on='fold'] .lq {
+  opacity: 1;
+}
+.like .l[data-on='fold'] .lq svg {
+  clip-path: inset(0 0 100% 0);
+}
+.like .l[data-on='fold'][aria-pressed='true'] .lq svg {
+  clip-path: inset(0);
+  transition: clip-path var(--t-4) var(--ease-out);
+}
+.like .l[data-on='fold'][aria-pressed='true'] .ik {
+  animation: like-hop var(--t-4) var(--ease-out) var(--t-3);
+}
+@keyframes like-hop {
+  50% {
+    translate: 0 -6px;
+  }
+}
+/* nod: the thumb gives a little nod */
+.like .l[data-on='nod'] {
+  --ink: var(--c-accent);
+}
+.like .l[data-on='nod'][aria-pressed='true'] .ik > svg {
+  transform-origin: 25% 80%;
+  animation: like-nod var(--t-5) var(--ease-out);
+}
+@keyframes like-nod {
+  30% {
+    rotate: -25deg;
+    scale: 1.15;
+  }
+  60% {
+    rotate: 8deg;
+  }
+}
+/* float: hearts drift up and away, each on its own path */
+.like .l[data-on='float'][aria-pressed='true'] .fh i {
+  animation: like-float 1.1s var(--ease-out);
+}
+.like .fh i:nth-child(2) {
+  --dx: -14px;
+  animation-delay: 120ms !important;
+}
+.like .fh i:nth-child(3) {
+  --dx: 12px;
+  animation-delay: 240ms !important;
+}
+@keyframes like-float {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--dx, 2px) -46px;
+    scale: 1;
+  }
+}
+/* clap: a bubble floats up with +1 */
+.like .l[data-on='clap'][aria-pressed='true'] .cb {
+  animation: like-bubble 0.9s var(--ease-out);
+}
+@keyframes like-bubble {
+  0% {
+    opacity: 0;
+    translate: -50% 8px;
+    scale: 0.6;
+  }
+  25% {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% -14px;
+  }
+}
+.like .l[data-on='clap'][aria-pressed='true'] .ik > svg {
+  animation: like-pop var(--t-3) var(--ease-out);
+}
+/* sparkle: small sparks twinkle at the corners */
+.like .l[data-on='sparkle'][aria-pressed='true'] .pt i {
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background: var(--c-warning);
+  animation: like-twinkle 0.8s var(--ease-out);
+}
+.like .l[data-on='sparkle'] .pt i:nth-child(odd) {
+  display: none;
+}
+@keyframes like-twinkle {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate(16px) scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: rotate(var(--a)) translate(18px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translate(20px) scale(0);
+  }
+}
+/* ring: one ring spreads out from the heart */
+.like .l[data-on='ring'][aria-pressed='true'] .rg {
+  animation: like-ring2 0.7s var(--ease-out);
+}
+@keyframes like-ring2 {
+  0% {
+    opacity: 0.9;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+/* beat: the heart beats twice */
+.like .l[data-on='beat'][aria-pressed='true'] .ik > svg {
+  animation: like-beat 0.8s var(--ease-out);
+}
+@keyframes like-beat {
+  15%,
+  45% {
+    scale: 1.3;
+  }
+  30%,
+  60% {
+    scale: 0.95;
+  }
+}
+/* jelly: the whole button wobbles */
+.like .l[data-on='jelly'][aria-pressed='true'] {
+  animation: like-jelly var(--t-5) var(--ease-out);
+}
+@keyframes like-jelly {
+  25% {
+    scale: 1.12 0.9;
+  }
+  50% {
+    scale: 0.94 1.06;
+  }
+  75% {
+    scale: 1.03 0.98;
+  }
+}
+/* draw: the outline draws itself round before it fills */
+.like .l[data-on='draw'] .ik > svg path {
+  stroke-dasharray: 1;
+}
+.like .l[data-on='draw'][aria-pressed='true'] .ik > svg {
+  fill: none;
+  animation: like-fillin 0s linear 0.5s forwards;
+}
+.like .l[data-on='draw'][aria-pressed='true'] .ik > svg path {
+  animation: like-draw 0.5s var(--ease-in-out);
+}
+@keyframes like-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes like-fillin {
+  to {
+    fill: currentColor;
+  }
+}
+/* fill: the whole button floods with colour */
+.like .l[data-on='fill'][aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--c-on-status);
+}
+.like .l[data-on='fill'][aria-pressed='true'] .ct {
+  color: var(--c-on-status);
+}
+
+/* ---------- off: how an unlike leaves ---------- */
+.like .l[data-off='fade'].unliked .ik > svg {
+  animation: like-fade var(--t-4) var(--ease-out);
+}
+@keyframes like-fade {
+  from {
+    fill: var(--ink);
+    color: var(--ink);
+  }
+}
+.like .l[data-off='break'].unliked .hb {
+  display: block;
+}
+.like .l[data-off='break'].unliked .hb i {
+  animation: like-crack 0.7s var(--ease-in) forwards;
+}
+.like .l[data-off='break'].unliked .hb i:first-child {
+  --r: -24deg;
+  --dx: -5px;
+}
+.like .l[data-off='break'].unliked .hb i:last-child {
+  --r: 24deg;
+  --dx: 5px;
+}
+@keyframes like-crack {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+    rotate: calc(var(--r) / 3);
+    translate: calc(var(--dx) / 3) 0;
+  }
+  100% {
+    opacity: 0;
+    rotate: var(--r);
+    translate: var(--dx) 8px;
+  }
+}
+.like .l[data-off='break'].unliked .ik > svg {
+  animation: like-back 0.7s steps(1, end);
+}
+@keyframes like-back {
+  0% {
+    opacity: 0;
+  }
+}
+.like .l[data-off='shrink'].unliked .ik > svg {
+  animation: like-shrink var(--t-4) var(--ease-out);
+}
+@keyframes like-shrink {
+  0% {
+    fill: var(--ink);
+    color: var(--ink);
+  }
+  40% {
+    scale: 0.5;
+  }
+}
+.like .l[data-off='deflate'].unliked .ik > svg {
+  animation: like-deflate var(--t-5) var(--ease-out);
+}
+@keyframes like-deflate {
+  0% {
+    fill: var(--ink);
+    color: var(--ink);
+  }
+  35% {
+    scale: 1.2 0.6;
+    translate: 0 4px;
+  }
+  70% {
+    scale: 0.9 1.05;
+  }
+}
+
+/* ---------- count: how the number changes ---------- */
+.like .ct.go .a {
+  opacity: 1;
+}
+.like .l[data-count='roll'] .ct.go .a {
+  animation: like-up-out var(--t-4) var(--ease-out) forwards;
+}
+.like .l[data-count='roll'] .ct.go .b {
+  animation: like-up-in var(--t-4) var(--ease-out);
+}
+@keyframes like-up-out {
+  to {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+}
+@keyframes like-up-in {
+  from {
+    translate: 0 100%;
+  }
+}
+.like .l[data-count='flip'] .ct {
+  perspective: 80px;
+}
+.like .l[data-count='flip'] .ct.go .a {
+  animation: like-flip-out var(--t-3) var(--ease-in) forwards;
+}
+.like .l[data-count='flip'] .ct.go .b {
+  animation: like-flip-in var(--t-4) var(--ease-out);
+}
+@keyframes like-flip-out {
+  to {
+    rotate: x 90deg;
+    opacity: 0;
+  }
+}
+@keyframes like-flip-in {
+  0%,
+  40% {
+    rotate: x -90deg;
+    opacity: 0;
+  }
+}
+.like .l[data-count='slide'] .ct.go .a {
+  animation: like-left-out var(--t-4) var(--ease-out) forwards;
+}
+.like .l[data-count='slide'] .ct.go .b {
+  animation: like-left-in var(--t-4) var(--ease-out);
+}
+@keyframes like-left-out {
+  to {
+    translate: -100% 0;
+    opacity: 0;
+  }
+}
+@keyframes like-left-in {
+  from {
+    translate: 100% 0;
+    opacity: 0;
+  }
+}
+.like .l[data-count='bump'] .ct.go .a {
+  opacity: 0;
+}
+.like .l[data-count='bump'] .ct.go .b {
+  animation: like-bump var(--t-4) var(--ease-out);
+}
+@keyframes like-bump {
+  40% {
+    scale: 1.35;
+    color: var(--ink);
+  }
+}
+.like .ct i {
+  transform-origin: left center;
+}
+
+/* ---------- hover ---------- */
+.like .l[data-state='hover'][data-hover='tint'] {
+  background: color-mix(in srgb, var(--ink) 8%, var(--c-raised));
+}
+.like .l[data-state='hover'][data-hover='grow'] .ik > svg {
+  scale: 1.18;
+}
+.like .l[data-state='hover'][data-hover='wiggle'] .ik > svg {
+  animation: like-wiggle 0.5s var(--ease-out);
+}
+@keyframes like-wiggle {
+  25% {
+    rotate: -12deg;
+  }
+  50% {
+    rotate: 10deg;
+  }
+  75% {
+    rotate: -4deg;
+  }
+}
+.like .l[data-state='hover'][data-hover='glow'] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.like .l[data-state='hover'][data-hover='preview'][aria-pressed='false'] .ik > svg {
+  fill: color-mix(in srgb, var(--ink) 25%, transparent);
+  color: var(--ink);
+}
+
+/* ---------- focus ---------- */
+.like .l[data-state='focus'] {
+  outline: none;
+}
+.like .l[data-state='focus'][data-focus='ring'] {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+.like .l[data-state='focus'][data-focus='halo'] {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 35%, transparent);
+}
+
+/* ---------- press ---------- */
+.like .l[data-state='press'][data-press='squash'] .ik > svg {
+  scale: 0.75;
+}
+.like .l[data-state='press'][data-press='sink'] {
+  scale: 0.95;
+}
+.like .l[data-state='press'][data-press='charge'] .rg {
+  opacity: 1;
+  inset: -5px;
+  border-color: transparent;
+  background: conic-gradient(var(--ink) var(--c, 0%), transparent 0) border-box;
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: like-charge 1s linear forwards;
+}
+@property --c {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes like-charge {
+  to {
+    --c: 100%;
+  }
+}
+
+/* ---------- loading ---------- */
+.like .l[data-state='loading'] {
+  cursor: progress;
+}
+.like .l[data-state='loading'][data-loading='pulse'] .ik > svg {
+  animation: like-pulse 0.8s var(--ease-in-out) infinite alternate;
+}
+@keyframes like-pulse {
+  to {
+    opacity: 0.3;
+    scale: 0.85;
+  }
+}
+.like .l[data-state='loading'][data-loading='spinner'] .sp {
+  opacity: 1;
+  animation: like-spin 0.7s linear infinite;
+}
+.like .l[data-state='loading'][data-loading='spinner'] .sp {
+  animation-name: like-turn;
+}
+@keyframes like-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* ---------- error ---------- */
+.like .l[data-state='error'] {
+  border-color: var(--c-danger);
+}
+.like .l[data-state='error'][data-error='shake'] {
+  animation: like-shake 0.4s var(--ease-out);
+}
+@keyframes like-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.like .l[data-state='error'][data-error='revert'] .ik > svg {
+  animation: like-shrink var(--t-5) var(--ease-out);
+}
+
+/* ---------- disabled, enter and leave ---------- */
+.like .l[data-state='disabled'] {
+  opacity: 0.45;
+  filter: saturate(0.2);
+  cursor: not-allowed;
+}
+.like .l[data-state='enter'] {
+  animation: like-in var(--t-4) var(--ease-spring);
+}
+@keyframes like-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.like .l[data-state='leave'] {
+  opacity: 0;
+  scale: 0.6;
+}
+
+/* 68. Thumbs feedback */
 .thumbs-feedback {
   display: flex;
   flex-direction: column;
@@ -879,7 +1631,7 @@ main {
   translate: 0 0;
 }
 
-/* 68. Star rating */
+/* 69. Star rating */
 .star-rating {
   display: flex;
   flex-direction: column;
@@ -934,103 +1686,7 @@ main {
   min-height: 22px;
 }
 
-/* 69. Liquid heart */
-.liquid-heart {
-  border: 0;
-  background: none;
-  padding: 6px;
-  border-radius: 20px;
-}
-.liquid-heart svg {
-  width: 104px;
-  height: 104px;
-  display: block;
-  overflow: visible;
-}
-.liquid-heart .ol {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.3;
-  transition: stroke 0.3s;
-}
-.liquid-heart .lq {
-  transform: translateY(22px);
-  transition: transform 0.7s cubic-bezier(0.35, 0.1, 0.3, 1);
-}
-.liquid-heart.on .lq {
-  transform: translateY(2px);
-}
-.liquid-heart .wv {
-  animation: liquid-heart-w 0.8s linear infinite;
-}
-.liquid-heart.full .wv {
-  animation: none;
-}
-@keyframes liquid-heart-w {
-  to {
-    transform: translateX(-12px);
-  }
-}
-.liquid-heart .gl {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.liquid-heart.full .gl {
-  opacity: 0.75;
-}
-.liquid-heart.full .ol {
-  stroke: #a8141f;
-}
-.liquid-heart.pop svg {
-  animation: liquid-heart-p 0.4s var(--spring);
-}
-@keyframes liquid-heart-p {
-  50% {
-    transform: scale(1.14);
-  }
-}
-
-/* 70. Counter roll */
-.counter-roll {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  background: var(--s1);
-  border-radius: 99px;
-  height: 48px;
-  padding: 0 18px 0 14px;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--ink);
-}
-.counter-roll svg {
-  transition: color 0.2s;
-}
-.counter-roll[aria-pressed='true'] svg {
-  color: var(--red);
-  fill: var(--red);
-  animation: counter-roll-kp 0.4s var(--spring);
-}
-.counter-roll .n {
-  display: flex;
-  height: 24px;
-  overflow: hidden;
-  font-variant-numeric: tabular-nums;
-  line-height: 24px;
-}
-.counter-roll .d {
-  display: flex;
-  flex-direction: column;
-  transition: translate 0.45s var(--spring);
-}
-@keyframes counter-roll-kp {
-  50% {
-    transform: scale(1.14);
-  }
-}
-
-/* 71. Reaction picker */
+/* 70. Reaction picker */
 .reaction-picker {
   position: relative;
 }
@@ -1133,207 +1789,7 @@ main {
   }
 }
 
-/* 72. Bookmark fold */
-.bookmark-fold {
-  border: 0;
-  background: var(--s2);
-  border-radius: 14px;
-  height: 48px;
-  padding: 0 18px 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
-}
-.bookmark-fold .bk {
-  position: relative;
-  width: 22px;
-  height: 24px;
-}
-.bookmark-fold .bk svg {
-  position: absolute;
-  inset: 0;
-}
-.bookmark-fold .fl {
-  color: var(--amber);
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.35s var(--out);
-}
-.bookmark-fold .fl svg {
-  fill: currentColor;
-}
-.bookmark-fold[aria-pressed='true'] .fl {
-  clip-path: inset(0 0 0 0);
-}
-.bookmark-fold[aria-pressed='true'] .bk {
-  animation: bookmark-fold-b 0.5s var(--spring);
-}
-.bookmark-fold .lb {
-  display: grid;
-}
-.bookmark-fold .lb span {
-  grid-area: 1/1;
-  transition:
-    translate 0.3s var(--out),
-    opacity 0.2s;
-}
-.bookmark-fold .lb span + span {
-  translate: 0 12px;
-  opacity: 0;
-}
-.bookmark-fold[aria-pressed='true'] .lb span:first-child {
-  translate: 0 -12px;
-  opacity: 0;
-}
-.bookmark-fold[aria-pressed='true'] .lb span + span {
-  translate: 0 0;
-  opacity: 1;
-}
-@keyframes bookmark-fold-b {
-  40% {
-    translate: 0 -5px;
-    scale: 1 1.15;
-  }
-}
-
-/* 73. Heart burst */
-.heart-burst {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--mute);
-}
-.heart-burst svg {
-  position: relative;
-  z-index: 1;
-  transition: color 0.2s;
-}
-.heart-burst[aria-pressed='true'] {
-  color: #e0245e;
-}
-.heart-burst[aria-pressed='true'] svg {
-  animation: heart-burst-p 0.5s var(--spring);
-}
-.heart-burst .ring {
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  border: 3px solid #e0245e;
-  opacity: 0;
-}
-.heart-burst[aria-pressed='true'] .ring {
-  animation: heart-burst-r 0.45s var(--out);
-}
-.heart-burst i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px;
-  border-radius: 50%;
-  opacity: 0;
-}
-.heart-burst[aria-pressed='true'] i {
-  animation: heart-burst-d 0.6s 0.1s var(--out);
-}
-@keyframes heart-burst-p {
-  0% {
-    scale: 0;
-  }
-  60% {
-    scale: 1.25;
-  }
-  100% {
-    scale: 1;
-  }
-}
-@keyframes heart-burst-r {
-  0% {
-    scale: 0.2;
-    opacity: 1;
-  }
-  100% {
-    scale: 1.4;
-    opacity: 0;
-    border-width: 0;
-  }
-}
-@keyframes heart-burst-d {
-  0% {
-    opacity: 1;
-    transform: rotate(var(--a)) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--a)) translateY(-30px) scale(0.3);
-  }
-}
-
-/* 74. Clap counter */
-.clap-counter {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--mute);
-}
-.clap-counter button {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  font-size: 28px;
-  padding: 0;
-  transition:
-    scale 0.1s,
-    border-color 0.2s;
-}
-.clap-counter button:active {
-  scale: 0.9;
-}
-.clap-counter button.on {
-  border-color: var(--green);
-}
-.clap-counter .f {
-  position: absolute;
-  top: -6px;
-  padding: 4px 8px;
-  border-radius: 12px;
-  background: var(--green);
-  color: #fff;
-  font-weight: 800;
-  font-size: 13px;
-  opacity: 0;
-  pointer-events: none;
-}
-.clap-counter .f.go {
-  animation: clap-counter-f 0.6s var(--out);
-}
-@keyframes clap-counter-f {
-  0% {
-    opacity: 0;
-    translate: 0 10px;
-  }
-  30% {
-    opacity: 1;
-    translate: 0 -10px;
-  }
-  100% {
-    opacity: 0;
-    translate: 0 -30px;
-  }
-}
-
-/* 75. Mood slider */
+/* 71. Mood slider */
 .mood-slider {
   display: flex;
   flex-direction: column;
@@ -1352,7 +1808,7 @@ main {
   font-size: 15px;
 }
 
-/* 76. Up and down votes */
+/* 72. Up and down votes */
 .vote-arrows {
   display: flex;
   flex-direction: column;
@@ -1402,7 +1858,7 @@ main {
   }
 }
 
-/* 77. Half-star rating */
+/* 73. Half-star rating */
 .half-star-rating {
   display: flex;
   flex-direction: column;
@@ -1432,7 +1888,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* 78. Zero to ten scale */
+/* 74. Zero to ten scale */
 .nps-scale {
   display: flex;
   flex-direction: column;
@@ -1472,54 +1928,7 @@ main {
   min-height: 18px;
 }
 
-/* 79. Floating hearts */
-.floating-hearts {
-  position: relative;
-  width: 200px;
-  height: 220px;
-  border-radius: 16px;
-  background: linear-gradient(#222, #444);
-  overflow: hidden;
-}
-.floating-hearts button {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  background: #fff2;
-  color: #ff4d79;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  backdrop-filter: blur(4px);
-}
-.floating-hearts button:active {
-  scale: 0.9;
-}
-.floating-hearts i {
-  position: absolute;
-  right: 22px;
-  bottom: 50px;
-  font-style: normal;
-  font-size: 22px;
-  pointer-events: none;
-}
-.floating-hearts span {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--red);
-}
-
-/* 80. Liked by avatars */
+/* 75. Liked by avatars */
 .liked-by-avatars {
   display: flex;
   align-items: center;
@@ -1567,7 +1976,7 @@ main {
   border-color: var(--red);
 }
 
-/* 81. Face rating */
+/* 76. Face rating */
 .face-rating {
   display: flex;
   flex-direction: column;
@@ -1604,7 +2013,7 @@ main {
   min-height: 18px;
 }
 
-/* 82. Reaction tally */
+/* 77. Reaction tally */
 .reaction-tally {
   display: flex;
   flex-wrap: wrap;
@@ -1655,68 +2064,7 @@ main {
   }
 }
 
-/* 83. Heartbreak unlike */
-.heart-break {
-  border: 0;
-  background: none;
-  padding: 8px;
-  position: relative;
-  width: 70px;
-  height: 70px;
-}
-.heart-break svg {
-  position: absolute;
-  inset: 8px;
-  transition: color 0.2s;
-}
-.heart-break .l,
-.heart-break .r {
-  color: #e0245e;
-}
-.heart-break[aria-pressed='false'] .l,
-.heart-break[aria-pressed='false'] .r {
-  color: var(--s3);
-}
-.heart-break.br .l {
-  animation: heart-break-l 0.55s var(--out);
-}
-.heart-break.br .r {
-  animation: heart-break-r 0.55s var(--out);
-}
-@keyframes heart-break-l {
-  0% {
-    color: #e0245e;
-  }
-  40% {
-    transform: translate(-6px, 2px) rotate(-14deg);
-    color: #e0245e;
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes heart-break-r {
-  0% {
-    color: #e0245e;
-  }
-  40% {
-    transform: translate(6px, 2px) rotate(14deg);
-    color: #e0245e;
-  }
-  100% {
-    transform: none;
-  }
-}
-.heart-break[aria-pressed='true'] svg {
-  animation: heart-break-p 0.4s var(--spring);
-}
-@keyframes heart-break-p {
-  50% {
-    scale: 1.2;
-  }
-}
-
-/* 84. Save to a collection */
+/* 78. Save to a collection */
 .save-to-collection {
   position: relative;
   display: flex;
@@ -1776,87 +2124,7 @@ main {
   font-weight: 700;
 }
 
-/* 85. Charge-up super like */
-.charge-superlike {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--mute);
-}
-.charge-superlike button {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--s2);
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: #1da1f2;
-}
-.charge-superlike svg.ring {
-  position: absolute;
-  inset: 0;
-  rotate: -90deg;
-}
-.charge-superlike .ring circle {
-  fill: none;
-  stroke: #1da1f2;
-  stroke-width: 5;
-  stroke-dasharray: 239;
-  stroke-dashoffset: 239;
-}
-.charge-superlike button.done {
-  background: #1da1f2;
-  color: #fff;
-  animation: charge-superlike-b 0.5s var(--spring);
-}
-.charge-superlike button.done .ring {
-  opacity: 0;
-}
-@keyframes charge-superlike-b {
-  40% {
-    scale: 1.25;
-  }
-}
-
-/* 86. Spinning favourite */
-.spinning-star {
-  border: 0;
-  background: none;
-  padding: 10px;
-  color: var(--mute);
-}
-.spinning-star svg {
-  transition: color 0.2s;
-}
-.spinning-star[aria-pressed='true'] {
-  color: var(--amber);
-}
-.spinning-star[aria-pressed='true'] svg {
-  animation: spinning-star-s 0.6s var(--out);
-}
-.spinning-star[aria-pressed='true'] svg path {
-  fill: currentColor;
-}
-@keyframes spinning-star-s {
-  0% {
-    rotate: 0deg;
-    scale: 0.6;
-  }
-  60% {
-    scale: 1.3;
-  }
-  100% {
-    rotate: 216deg;
-    scale: 1;
-  }
-}
-
-/* 87. Emoji rain */
+/* 79. Emoji rain */
 .emoji-rain {
   position: relative;
   width: 240px;
@@ -1893,7 +2161,7 @@ main {
   pointer-events: none;
 }
 
-/* 88. Was this helpful? */
+/* 80. Was this helpful? */
 .helpful-feedback {
   width: 260px;
   padding: 14px;
@@ -1946,7 +2214,7 @@ main {
   font-size: 13px;
 }
 
-/* 89. Five-star confetti */
+/* 81. Five-star confetti */
 .five-star-confetti {
   position: relative;
   display: flex;
@@ -1988,7 +2256,7 @@ main {
   min-height: 16px;
 }
 
-/* 90. Fly to wishlist */
+/* 82. Fly to wishlist */
 .wishlist-fly {
   position: relative;
   width: 240px;
@@ -2069,7 +2337,7 @@ main {
   }
 }
 
-/* 91. Double-tap like */
+/* 83. Double-tap like */
 .double-tap-like {
   position: relative;
   width: 220px;
@@ -2145,7 +2413,7 @@ main {
   }
 }
 
-/* 92. Approval stamp */
+/* 84. Approval stamp */
 .approval-stamp {
   position: relative;
   width: 230px;
@@ -2209,7 +2477,7 @@ main {
   }
 }
 
-/* 93. Spice level */
+/* 85. Spice level */
 .chili-rating {
   display: flex;
   flex-direction: column;
@@ -2248,7 +2516,7 @@ main {
   }
 }
 
-/* 94. Thumb scale */
+/* 86. Thumb scale */
 .thumb-scale {
   display: flex;
   flex-direction: column;
@@ -2287,7 +2555,7 @@ main {
   min-height: 18px;
 }
 
-/* 95. Agree or disagree */
+/* 87. Agree or disagree */
 .likert-scale {
   width: 270px;
   font-size: 13px;
@@ -2334,7 +2602,7 @@ main {
   color: var(--mute);
 }
 
-/* 96. Sticker slap */
+/* 88. Sticker slap */
 .sticker-slap {
   position: relative;
   width: 240px;
@@ -2394,7 +2662,7 @@ main {
   }
 }
 
-/* 97. Rocket boost */
+/* 89. Rocket boost */
 .rocket-boost {
   display: flex;
   flex-direction: column;
@@ -2443,7 +2711,7 @@ main {
   }
 }
 
-/* 98. Rating with words */
+/* 90. Rating with words */
 .labelled-rating {
   display: flex;
   flex-direction: column;
@@ -2484,7 +2752,7 @@ main {
   }
 }
 
-/* 99. Reaction wheel */
+/* 91. Reaction wheel */
 .reaction-wheel {
   position: relative;
   width: 200px;
@@ -2547,7 +2815,7 @@ main {
   color: var(--mute);
 }
 
-/* 100. Kudos levels */
+/* 92. Kudos levels */
 .kudos-levels {
   display: flex;
   flex-direction: column;
@@ -2596,7 +2864,7 @@ main {
   }
 }
 
-/* 101. Streak flame */
+/* 93. Streak flame */
 .streak-flame {
   display: flex;
   flex-direction: column;
@@ -2641,7 +2909,7 @@ main {
   }
 }
 
-/* 102. Reaction summary */
+/* 94. Reaction summary */
 .reaction-summary {
   position: relative;
   font-size: 13px;
@@ -2730,7 +2998,7 @@ main {
   color: var(--mute);
 }
 
-/* 103. Love meter */
+/* 95. Love meter */
 .love-meter {
   display: flex;
   flex-direction: column;
@@ -2754,7 +3022,7 @@ main {
     height 0.35s var(--spring);
 }
 
-/* 104. Bar rating */
+/* 96. Bar rating */
 .bar-rating {
   display: flex;
   flex-direction: column;
@@ -2792,7 +3060,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* 105. Tap to like, hold to love */
+/* 97. Tap to like, hold to love */
 .hold-to-love {
   display: flex;
   flex-direction: column;
@@ -2824,7 +3092,7 @@ main {
   }
 }
 
-/* 106. Thumbs down with reasons */
+/* 98. Thumbs down with reasons */
 .thumbs-reasons {
   width: 260px;
   font-size: 14px;
@@ -2892,7 +3160,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Likes, ratings and reactions</h1>
       <p class="lede">
-        Numbers 67 to 106. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 67 to 98. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -3318,7 +3586,123 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 67. Thumbs feedback */
+/* 67. Like button */
+{
+UI.push({
+  id: 'like',
+  title: 'Like button',
+  desc: 'One like button and its count through their whole life. Pick a state above it, then try each look for liking, unliking and the number changing.',
+  states: [
+    'hover',
+    'focus',
+    'press',
+    'on',
+    'off',
+    'count',
+    'loading',
+    'error',
+    'disabled',
+    'enter',
+    'leave',
+  ],
+  looks: {
+    hover: ['tint', 'grow', 'wiggle', 'glow', 'preview'],
+    focus: ['ring', 'halo'],
+    press: ['squash', 'sink', 'charge'],
+    on: [
+      'burst',
+      'liquid',
+      'pop',
+      'spin',
+      'fold',
+      'nod',
+      'float',
+      'clap',
+      'confetti',
+      'sparkle',
+      'ring',
+      'beat',
+      'jelly',
+      'draw',
+      'fill',
+    ],
+    off: ['fade', 'break', 'shrink', 'deflate'],
+    count: ['roll', 'flip', 'slide', 'bump'],
+    loading: ['pulse', 'spinner'],
+    error: ['shake', 'revert'],
+  },
+  html: `<div class="like"><button class="l" type="button" aria-pressed="false"><span class="ik"><span class="lq" aria-hidden="true">${ic('heart', 24, 1.75)}</span>${ic('heart', 24, 1.75)}<span class="hb" aria-hidden="true"><i></i><i></i></span><span class="rg" aria-hidden="true"></span><span class="pt" aria-hidden="true">${'<i></i>'.repeat(8)}</span><span class="fh" aria-hidden="true"><i></i><i></i><i></i></span><b class="cb" aria-hidden="true">+1</b><span class="sp" aria-hidden="true"></span></span><span class="wd">Like</span><span class="ct" aria-live="polite"><i class="a">128</i><i class="b">128</i></span></button></div>`,
+  init(r) {
+    const l = q(r, '.l'),
+      main = q(r, '.ik > svg'),
+      fill = q(r, '.lq svg'),
+      wd = q(r, '.wd'),
+      a = q(r, '.ct .a'),
+      b = q(r, '.ct .b');
+    lookDefaults(l, this.looks);
+    qa(l, '.pt i').forEach((i, k) => i.style.setProperty('--a', k * 45 + 'deg'));
+    qa(main, 'path').forEach((p) => p.setAttribute('pathLength', 1));
+    // Icon and word for each on look
+    const K = {
+      spin: ['star', 'Favourite'],
+      fold: ['bookmark', 'Save'],
+      nod: ['thumb', 'Helpful'],
+    };
+    const sync = () => {
+      const [k, w] = K[l.dataset.on] || ['heart', 'Like'];
+      if (main.dataset.ic != k) {
+        main.dataset.ic = fill.dataset.ic = k;
+        main.innerHTML = fill.innerHTML = P[k];
+        qa(main, 'path').forEach((p) => p.setAttribute('pathLength', 1));
+      }
+      wd.textContent = w;
+    };
+    new MutationObserver(sync).observe(l, { attributeFilter: ['data-on'] });
+    sync();
+    let n = 128;
+    const count = (d) => {
+      a.textContent = n;
+      n += d;
+      b.textContent = n;
+      replay(q(l, '.ct'), 'go');
+    };
+    const liked = () => l.getAttribute('aria-pressed') == 'true';
+    const set = (v) => {
+      if (v == liked()) return;
+      l.setAttribute('aria-pressed', v);
+      l.classList.toggle('unliked', !v);
+      count(v ? 1 : -1);
+    };
+    let tries = 0;
+    const L = life(l, {
+      settle: { error: 900 },
+      onState: (s) => {
+        if (s == 'on') {
+          set(false);
+          l.classList.remove('unliked');
+          requestAnimationFrame(() => requestAnimationFrame(() => set(true)));
+        }
+        if (s == 'off') {
+          set(true);
+          requestAnimationFrame(() => requestAnimationFrame(() => set(false)));
+        }
+        if (s == 'count') count(1);
+      },
+    });
+    l.addEventListener('click', () => {
+      if (['loading', 'disabled'].includes(L.state)) return;
+      // Every sixth like fails to send, to show the error
+      if (++tries % 6) return set(!liked());
+      L.set('loading');
+      later(RM ? 200 : 800, () => L.set('error'));
+    });
+  },
+});
+
+}
+UI.at(-1).n = 67;
+UI.at(-1).path = '../components/04-reactions/000-like/demo.html';
+/* 68. Thumbs feedback */
 {
 UI.push({
   id: 'thumbs-feedback',
@@ -3343,9 +3727,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 67;
+UI.at(-1).n = 68;
 UI.at(-1).path = '../components/04-reactions/010-thumbs-feedback/demo.html';
-/* 68. Star rating */
+/* 69. Star rating */
 {
 UI.push({
   id: 'star-rating',
@@ -3394,71 +3778,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 68;
-UI.at(-1).path = '../components/04-reactions/020-star-rating/demo.html';
-/* 69. Liquid heart */
-{
-UI.push({
-  id: 'liquid-heart',
-  title: 'Liquid heart',
-  desc: 'Red liquid rises with a wavy surface, then the heart pops and turns glossy.',
-  html: `<button class="liquid-heart" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24"><defs><clipPath id="liquid-heart-c"><path d="M12 20.6s-7.6-4.6-9.4-9.3C1.2 7.7 3.3 4.2 6.8 4.2c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.5 4.2 7.1-1.8 4.7-9.4 9.3-9.4 9.3z"/></clipPath><linearGradient id="liquid-heart-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5961"/><stop offset=".6" stop-color="#f1484b"/></linearGradient></defs>
-<g clip-path="url(#liquid-heart-c)"><g class="lq"><path class="wv" fill="url(#liquid-heart-g)" d="M0 2.4q1.5-1.2 3 0t3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0V30H0z"/></g><ellipse class="gl" cx="7.3" cy="8.4" rx="1.9" ry="1.1" transform="rotate(-35 7.3 8.4)" fill="#fff"/></g>
-<path class="ol" d="M12 20.6s-7.6-4.6-9.4-9.3C1.2 7.7 3.3 4.2 6.8 4.2c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.5 4.2 7.1-1.8 4.7-9.4 9.3-9.4 9.3z"/></svg></button>`,
-  init(r) {
-    const b = q(r, '.liquid-heart');
-    let tm;
-    b.onclick = () => {
-      clearTimeout(tm);
-      const on = !b.classList.contains('on');
-      b.setAttribute('aria-pressed', on);
-      b.classList.remove('full', 'pop');
-      b.classList.toggle('on', on);
-      if (on)
-        tm = later(RM ? 0 : 720, () => {
-          b.classList.add('full');
-          replay(b, 'pop');
-        });
-    };
-  },
-});
-
-}
 UI.at(-1).n = 69;
-UI.at(-1).path = '../components/04-reactions/030-liquid-heart/demo.html';
-/* 70. Counter roll */
-{
-UI.push({
-  id: 'counter-roll',
-  title: 'Counter roll',
-  desc: 'Each digit of the like count rolls to its new number.',
-  html: `<button class="counter-roll" aria-pressed="false" aria-label="Like, 129 likes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6s-7.6-4.6-9.4-9.3C1.2 7.7 3.3 4.2 6.8 4.2c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.5 4.2 7.1-1.8 4.7-9.4 9.3-9.4 9.3z"/></svg><span class="n"></span></button>`,
-  init(r) {
-    const b = q(r, '.counter-roll'),
-      n = q(r, '.n');
-    let c = 129;
-    const col = `<span class="d">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<span>${d}</span>`).join('')}</span>`;
-    const draw = () => {
-      const s = String(c);
-      while (n.children.length < s.length) n.insertAdjacentHTML('afterbegin', col);
-      while (n.children.length > s.length) n.firstChild.remove();
-      [...s].forEach((d, i) => (n.children[i].style.translate = `0 ${-d * 24}px`));
-      b.setAttribute('aria-label', `Like, ${c} likes`);
-    };
-    draw();
-    b.onclick = () => {
-      const on = b.getAttribute('aria-pressed') != 'true';
-      b.setAttribute('aria-pressed', on);
-      c += on ? 1 : -1;
-      draw();
-    };
-  },
-});
-
-}
-UI.at(-1).n = 70;
-UI.at(-1).path = '../components/04-reactions/040-counter-roll/demo.html';
-/* 71. Reaction picker */
+UI.at(-1).path = '../components/04-reactions/020-star-rating/demo.html';
+/* 70. Reaction picker */
 {
 UI.push({
   id: 'reaction-picker',
@@ -3513,84 +3835,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 71;
+UI.at(-1).n = 70;
 UI.at(-1).path = '../components/04-reactions/050-reaction-picker/demo.html';
-/* 72. Bookmark fold */
-{
-UI.push({
-  id: 'bookmark-fold',
-  title: 'Bookmark fold',
-  desc: 'The bookmark fills from the top and hops, and the label flips to Saved.',
-  html: `<button class="bookmark-fold" aria-pressed="false"><span class="bk">${ic('book', 22)}<span class="fl">${ic('book', 22)}</span></span><span class="lb"><span>Save chat</span><span>Saved</span></span></button>`,
-  init(r) {
-    const b = q(r, '.bookmark-fold');
-    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 72;
-UI.at(-1).path = '../components/04-reactions/060-bookmark-fold/demo.html';
-/* 73. Heart burst */
-{
-UI.push({
-  id: 'heart-burst',
-  title: 'Heart burst',
-  desc: 'Liking pops the heart out of a fading ring with a scatter of coloured dots.',
-  html: `<button class="heart-burst" aria-pressed="false" aria-label="Like"><span class="ring"></span>${Array.from({ length: 8 }, (_, k) => `<i style="--a:${k * 45}deg;background:hsl(${k * 45} 80% 60%)"></i>`).join('')}<svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 73;
-UI.at(-1).path = '../components/04-reactions/070-heart-burst/demo.html';
-/* 74. Clap counter */
-{
-UI.push({
-  id: 'clap-counter',
-  title: 'Clap counter',
-  desc: 'Tap or hold to clap repeatedly; a bubble floats up with your running total, capped at 50.',
-  html: `<div class="clap-counter"><span class="f" aria-hidden="true">+1</span><button aria-label="Clap"><span aria-hidden="true">👏</span></button><span aria-live="polite">128 claps</span></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      f = q(r, '.f'),
-      s = q(r, 'span[aria-live]');
-    let mine = 0,
-      t;
-    const clap = () => {
-      if (mine >= 50) return;
-      mine++;
-      b.classList.add('on');
-      f.textContent = '+' + mine;
-      f.classList.remove('go');
-      void f.offsetWidth;
-      f.classList.add('go');
-      s.textContent = 128 + mine + ' claps';
-    };
-    b.addEventListener('pointerdown', () => {
-      clap();
-      clearInterval(t);
-      t = setInterval(clap, 150);
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) =>
-      b.addEventListener(e, () => clearInterval(t)),
-    );
-    b.addEventListener('keydown', (e) => {
-      if (e.key == ' ' || e.key == 'Enter') {
-        e.preventDefault();
-        clap();
-      }
-    });
-  },
-});
-
-}
-UI.at(-1).n = 74;
-UI.at(-1).path = '../components/04-reactions/080-clap-counter/demo.html';
-/* 75. Mood slider */
+/* 71. Mood slider */
 {
 UI.push({
   id: 'mood-slider',
@@ -3622,9 +3869,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 75;
+UI.at(-1).n = 71;
 UI.at(-1).path = '../components/04-reactions/090-mood-slider/demo.html';
-/* 76. Up and down votes */
+/* 72. Up and down votes */
 {
 UI.push({
   id: 'vote-arrows',
@@ -3660,9 +3907,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 76;
+UI.at(-1).n = 72;
 UI.at(-1).path = '../components/04-reactions/100-vote-arrows/demo.html';
-/* 77. Half-star rating */
+/* 73. Half-star rating */
 {
 UI.push({
   id: 'half-star-rating',
@@ -3708,9 +3955,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 77;
+UI.at(-1).n = 73;
 UI.at(-1).path = '../components/04-reactions/110-half-star-rating/demo.html';
-/* 78. Zero to ten scale */
+/* 74. Zero to ten scale */
 {
 UI.push({
   id: 'nps-scale',
@@ -3736,44 +3983,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 78;
+UI.at(-1).n = 74;
 UI.at(-1).path = '../components/04-reactions/120-nps-scale/demo.html';
-/* 79. Floating hearts */
-{
-UI.push({
-  id: 'floating-hearts',
-  title: 'Floating hearts',
-  desc: 'Each tap during a live stream sends a heart drifting up the screen on its own wavy path.',
-  html: `<div class="floating-hearts"><span>LIVE</span><button aria-label="Send a heart">${'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg>'}</button></div>`,
-  init(r) {
-    const w = q(r, '.floating-hearts'),
-      E = ['❤️', '💖', '💜', '💙', '🧡'];
-    q(w, 'button').onclick = () => {
-      const i = document.createElement('i');
-      i.textContent = E[Math.floor(Math.random() * 5)];
-      w.append(i);
-      const x = (Math.random() - 0.5) * 60;
-      if (!i.animate || RM) {
-        later(600, () => i.remove());
-        return;
-      }
-      i.animate(
-        [
-          { transform: 'translate(0,0) scale(.4)', opacity: 0 },
-          { transform: `translate(${x / 2}px,-50px) scale(1)`, opacity: 1, offset: 0.2 },
-          { transform: `translate(${-x / 2}px,-110px)`, offset: 0.6 },
-          { transform: `translate(${x}px,-160px) scale(.9)`, opacity: 0 },
-        ],
-        { duration: 1800, easing: 'ease-out' },
-      ).onfinish = () => i.remove();
-    };
-  },
-});
-
-}
-UI.at(-1).n = 79;
-UI.at(-1).path = '../components/04-reactions/130-floating-hearts/demo.html';
-/* 80. Liked by avatars */
+/* 75. Liked by avatars */
 {
 UI.push({
   id: 'liked-by-avatars',
@@ -3805,9 +4017,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 80;
+UI.at(-1).n = 75;
 UI.at(-1).path = '../components/04-reactions/140-liked-by-avatars/demo.html';
-/* 81. Face rating */
+/* 76. Face rating */
 {
 UI.push({
   id: 'face-rating',
@@ -3836,9 +4048,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 81;
+UI.at(-1).n = 76;
 UI.at(-1).path = '../components/04-reactions/150-face-rating/demo.html';
-/* 82. Reaction tally */
+/* 77. Reaction tally */
 {
 UI.push({
   id: 'reaction-tally',
@@ -3892,34 +4104,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 82;
+UI.at(-1).n = 77;
 UI.at(-1).path = '../components/04-reactions/160-reaction-tally/demo.html';
-/* 83. Heartbreak unlike */
-{
-UI.push({
-  id: 'heart-break',
-  title: 'Heartbreak unlike',
-  desc: 'Removing a like cracks the heart in two before it fades back to grey.',
-  html: `<button class="heart-break" aria-pressed="true" aria-label="Liked">${['l', 'r'].map((s) => `<svg class="${s}" viewBox="0 0 24 24" width="54" height="54" fill="currentColor" aria-hidden="true"><path d="${s == 'l' ? 'M12 21s-7.5-4.6-9.6-9.1C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6L12 8l-2 4 3 3-1.5 2 .5 4z' : 'M12 21s7.5-4.6 9.6-9.1C23.1 8.4 21 4.5 17.3 4.5c-2.1 0-3.6 1.1-4.6 2.6L12 8l-2 4 3 3-1.5 2 .5 4z'}"/></svg>`).join('')}</button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => {
-      const on = b.getAttribute('aria-pressed') != 'true';
-      b.classList.remove('br');
-      if (!on) {
-        void b.offsetWidth;
-        b.classList.add('br');
-      }
-      b.setAttribute('aria-pressed', on);
-      b.setAttribute('aria-label', on ? 'Liked' : 'Like');
-    };
-  },
-});
-
-}
-UI.at(-1).n = 83;
-UI.at(-1).path = '../components/04-reactions/170-heart-break/demo.html';
-/* 84. Save to a collection */
+/* 78. Save to a collection */
 {
 UI.push({
   id: 'save-to-collection',
@@ -3956,89 +4143,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 84;
+UI.at(-1).n = 78;
 UI.at(-1).path = '../components/04-reactions/180-save-to-collection/demo.html';
-/* 85. Charge-up super like */
-{
-UI.push({
-  id: 'charge-superlike',
-  title: 'Charge-up super like',
-  desc: 'Press and hold to fill the ring; let go early and it drains, hold to the end and it bursts into a super like.',
-  html: `<div class="charge-superlike"><button aria-label="Hold to super like"><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/></svg>${ic('star', 32, 2.2)}</button><span aria-live="polite">Hold to super like</span></div>`,
-  init(r) {
-    const b = q(r, 'button'),
-      c = q(b, 'circle'),
-      s = q(r, 'span');
-    let p = 0,
-      raf,
-      dir = 0,
-      last;
-    const tick = (t) => {
-      const dt = last ? t - last : 16;
-      last = t;
-      p = clamp(p + (dir * dt) / 900, 0, 1);
-      c.style.strokeDashoffset = 239 * (1 - p);
-      if (p >= 1) {
-        dir = 0;
-        b.classList.add('done');
-        s.textContent = 'Super liked!';
-        return;
-      }
-      if (p > 0 || dir > 0) raf = requestAnimationFrame(tick);
-    };
-    const go = (d) => {
-      if (b.classList.contains('done')) {
-        if (d > 0) {
-          b.classList.remove('done');
-          p = 0;
-          c.style.strokeDashoffset = 239;
-          s.textContent = 'Hold to super like';
-        }
-        return;
-      }
-      dir = d;
-      last = 0;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(tick);
-    };
-    b.addEventListener('pointerdown', () => go(1));
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach((e) =>
-      b.addEventListener(e, () => {
-        if (dir > 0) go(-2);
-      }),
-    );
-    b.addEventListener('keydown', (e) => {
-      if (e.key == ' ' && !e.repeat) {
-        e.preventDefault();
-        go(1);
-      }
-    });
-    b.addEventListener('keyup', (e) => {
-      if (e.key == ' ') go(-2);
-    });
-  },
-});
-
-}
-UI.at(-1).n = 85;
-UI.at(-1).path = '../components/04-reactions/190-charge-superlike/demo.html';
-/* 86. Spinning favourite */
-{
-UI.push({
-  id: 'spinning-star',
-  title: 'Spinning favourite',
-  desc: 'Favouriting spins the star most of a turn as it grows, settling on its points again.',
-  html: `<button class="spinning-star" aria-pressed="false" aria-label="Favourite"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg></button>`,
-  init(r) {
-    const b = q(r, 'button');
-    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true');
-  },
-});
-
-}
-UI.at(-1).n = 86;
-UI.at(-1).path = '../components/04-reactions/200-spinning-star/demo.html';
-/* 87. Emoji rain */
+/* 79. Emoji rain */
 {
 UI.push({
   id: 'emoji-rain',
@@ -4079,9 +4186,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 87;
+UI.at(-1).n = 79;
 UI.at(-1).path = '../components/04-reactions/210-emoji-rain/demo.html';
-/* 88. Was this helpful? */
+/* 80. Was this helpful? */
 {
 UI.push({
   id: 'helpful-feedback',
@@ -4114,9 +4221,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 88;
+UI.at(-1).n = 80;
 UI.at(-1).path = '../components/04-reactions/220-helpful-feedback/demo.html';
-/* 89. Five-star confetti */
+/* 81. Five-star confetti */
 {
 UI.push({
   id: 'five-star-confetti',
@@ -4165,9 +4272,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 89;
+UI.at(-1).n = 81;
 UI.at(-1).path = '../components/04-reactions/230-five-star-confetti/demo.html';
-/* 90. Fly to wishlist */
+/* 82. Fly to wishlist */
 {
 UI.push({
   id: 'wishlist-fly',
@@ -4229,9 +4336,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 90;
+UI.at(-1).n = 82;
 UI.at(-1).path = '../components/04-reactions/240-wishlist-fly/demo.html';
-/* 91. Double-tap like */
+/* 83. Double-tap like */
 {
 UI.push({
   id: 'double-tap-like',
@@ -4259,9 +4366,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 91;
+UI.at(-1).n = 83;
 UI.at(-1).path = '../components/04-reactions/250-double-tap-like/demo.html';
-/* 92. Approval stamp */
+/* 84. Approval stamp */
 {
 UI.push({
   id: 'approval-stamp',
@@ -4283,9 +4390,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 92;
+UI.at(-1).n = 84;
 UI.at(-1).path = '../components/04-reactions/260-approval-stamp/demo.html';
-/* 93. Spice level */
+/* 85. Spice level */
 {
 UI.push({
   id: 'chili-rating',
@@ -4309,9 +4416,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 93;
+UI.at(-1).n = 85;
 UI.at(-1).path = '../components/04-reactions/270-chili-rating/demo.html';
-/* 94. Thumb scale */
+/* 86. Thumb scale */
 {
 UI.push({
   id: 'thumb-scale',
@@ -4343,9 +4450,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 94;
+UI.at(-1).n = 86;
 UI.at(-1).path = '../components/04-reactions/280-thumb-scale/demo.html';
-/* 95. Agree or disagree */
+/* 87. Agree or disagree */
 {
 UI.push({
   id: 'likert-scale',
@@ -4372,9 +4479,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 95;
+UI.at(-1).n = 87;
 UI.at(-1).path = '../components/04-reactions/290-likert-scale/demo.html';
-/* 96. Sticker slap */
+/* 88. Sticker slap */
 {
 UI.push({
   id: 'sticker-slap',
@@ -4414,9 +4521,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 96;
+UI.at(-1).n = 88;
 UI.at(-1).path = '../components/04-reactions/300-sticker-slap/demo.html';
-/* 97. Rocket boost */
+/* 89. Rocket boost */
 {
 UI.push({
   id: 'rocket-boost',
@@ -4445,9 +4552,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 97;
+UI.at(-1).n = 89;
 UI.at(-1).path = '../components/04-reactions/310-rocket-boost/demo.html';
-/* 98. Rating with words */
+/* 90. Rating with words */
 {
 UI.push({
   id: 'labelled-rating',
@@ -4477,9 +4584,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 98;
+UI.at(-1).n = 90;
 UI.at(-1).path = '../components/04-reactions/320-labelled-rating/demo.html';
-/* 99. Reaction wheel */
+/* 91. Reaction wheel */
 {
 UI.push({
   id: 'reaction-wheel',
@@ -4549,9 +4656,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 99;
+UI.at(-1).n = 91;
 UI.at(-1).path = '../components/04-reactions/330-reaction-wheel/demo.html';
-/* 100. Kudos levels */
+/* 92. Kudos levels */
 {
 UI.push({
   id: 'kudos-levels',
@@ -4588,9 +4695,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 100;
+UI.at(-1).n = 92;
 UI.at(-1).path = '../components/04-reactions/340-kudos-levels/demo.html';
-/* 101. Streak flame */
+/* 93. Streak flame */
 {
 UI.push({
   id: 'streak-flame',
@@ -4629,9 +4736,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 101;
+UI.at(-1).n = 93;
 UI.at(-1).path = '../components/04-reactions/350-streak-flame/demo.html';
-/* 102. Reaction summary */
+/* 94. Reaction summary */
 {
 UI.push({
   id: 'reaction-summary',
@@ -4664,9 +4771,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 102;
+UI.at(-1).n = 94;
 UI.at(-1).path = '../components/04-reactions/360-reaction-summary/demo.html';
-/* 103. Love meter */
+/* 95. Love meter */
 {
 UI.push({
   id: 'love-meter',
@@ -4688,9 +4795,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 103;
+UI.at(-1).n = 95;
 UI.at(-1).path = '../components/04-reactions/370-love-meter/demo.html';
-/* 104. Bar rating */
+/* 96. Bar rating */
 {
 UI.push({
   id: 'bar-rating',
@@ -4728,9 +4835,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 104;
+UI.at(-1).n = 96;
 UI.at(-1).path = '../components/04-reactions/380-bar-rating/demo.html';
-/* 105. Tap to like, hold to love */
+/* 97. Tap to like, hold to love */
 {
 UI.push({
   id: 'hold-to-love',
@@ -4796,9 +4903,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 105;
+UI.at(-1).n = 97;
 UI.at(-1).path = '../components/04-reactions/390-hold-to-love/demo.html';
-/* 106. Thumbs down with reasons */
+/* 98. Thumbs down with reasons */
 {
 UI.push({
   id: 'thumbs-reasons',
@@ -4828,7 +4935,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 106;
+UI.at(-1).n = 98;
 UI.at(-1).path = '../components/04-reactions/400-thumbs-reasons/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
