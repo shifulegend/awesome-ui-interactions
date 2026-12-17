@@ -1,6 +1,6 @@
 # Catalogue
 
-All 656 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 692 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -285,7 +285,7 @@ All 656 interactions, grouped by category. Each folder holds a `style.css` and a
 
 ## Progress and steps
 
-- **249. Running bar**: Two segments chase each other along the track when the wait has no known end. `components/12-progress/010-running-bar/`
+- **249. Progress bar**: An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry. `components/12-progress/000-progress/`
 - **250. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
 - **251. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
 - **252. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
@@ -307,7 +307,7 @@ All 656 interactions, grouped by category. Each folder holds a `style.css` and a
 
 ## Tooltips, hints and tours
 
-- **262. Smart tooltip**: Tips wait a beat before showing, then switch instantly between neighbours. `components/15-tooltips/010-smart-tooltip/`
+- **262. Tooltip**: One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it. `components/15-tooltips/000-tooltip/`
 
 ## Cards
 

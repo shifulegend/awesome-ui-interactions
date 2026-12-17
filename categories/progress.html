@@ -6,7 +6,7 @@
     <title>Progress and steps · Awesome UI interactions</title>
     <meta
       name="description"
-      content="4 progress and steps interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="22 progress and steps interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -805,47 +805,299 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 249. Running bar */
-.running-bar {
-  width: min(250px, 100%);
-  height: 6px;
-  border-radius: 3px;
-  background: var(--s2);
-  overflow: hidden;
-  position: relative;
+/* 249. Progress bar */
+/* Progress bar: an upload through its whole lifecycle. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. --v (0 to 1) is how far it
+   has got; the fill is a full-width bar clipped to --v, so moving it never reflows. */
+.progress {
+  width: var(--frame-w);
+  display: grid;
 }
-.running-bar i {
+.progress .k {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+}
+.progress .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-text-2);
+}
+.progress .hd p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.progress .hd b {
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.3 var(--font);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.progress .ms {
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--t-2) var(--ease-out);
+}
+.progress .go {
+  flex: none;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.progress .go:active {
+  scale: 0.97;
+}
+.progress .go:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .progress .go:hover {
+    background: var(--c-fill);
+  }
+}
+
+/* The track */
+.progress .tr {
+  position: relative;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--c-fill);
+  container-type: inline-size;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    scale var(--t-3) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out);
+}
+.progress .fi {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c-accent);
+  clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round var(--r-full));
+  transition:
+    clip-path 110ms linear,
+    background-color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.progress .ch {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
-  background: var(--blue);
-  animation: running-bar 1.6s cubic-bezier(0.6, 0.1, 0.3, 0.9) infinite;
+  left: 0;
+  width: 30%;
+  border-radius: inherit;
+  background: var(--c-accent);
+  opacity: 0;
 }
-.running-bar i + i {
-  animation-delay: 0.8s;
-  background: var(--ink);
+.progress .pc {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  color: var(--c-text-2);
+  font: 600 var(--fs-2) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--t-2) var(--ease-out);
 }
-@keyframes running-bar {
-  0% {
-    left: -40%;
-    width: 30%;
-  }
-  60% {
-    left: 60%;
-    width: 50%;
-  }
-  100% {
-    left: 110%;
-    width: 20%;
+.progress .tr .ic {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.progress
+  .k:is([data-state='idle'], [data-state='hover'], [data-state='press'], [data-state='focus'])
+  .pc {
+  opacity: 0;
+}
+
+/* ---------- start: the wait before the first byte ---------- */
+.progress .k[data-state='start'] .pc {
+  opacity: 0;
+}
+.progress .k[data-state='start'][data-start='grow'] .tr {
+  animation: progress-grow var(--t-3) var(--ease-out);
+}
+@keyframes progress-grow {
+  from {
+    opacity: 0;
+    scale: 0.95 0.5;
   }
 }
-.running-bar-w {
-  display: grid;
-  gap: 12px;
-  justify-items: center;
-  font-size: 14px;
-  color: var(--mute);
+.progress .k[data-state='start'][data-start='chase'] .tr {
+  overflow: hidden;
+}
+.progress .k[data-state='start'][data-start='chase'] .ch {
+  opacity: 1;
+  animation: progress-chase 1.1s var(--ease-out) infinite;
+}
+.progress .k[data-state='start'][data-start='chase'] .ch + .ch {
+  animation-delay: 0.45s;
+}
+@keyframes progress-chase {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 340% 0;
+  }
+}
+.progress .k[data-state='start'][data-start='shimmer'] .tr {
+  background: linear-gradient(90deg, var(--c-fill) 30%, var(--c-accent-soft) 50%, var(--c-fill) 70%)
+    0 0 / 300% 100%;
+  animation: progress-shimmer 1.2s linear infinite;
+}
+@keyframes progress-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- progress: steady progress ---------- */
+.progress .k[data-progress='steps'] .fi {
+  transition-property: background-color, opacity;
+}
+.progress .k[data-state='progress'][data-progress='glow'] .tr {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.progress
+  .k[data-progress='follow']:is(
+    [data-state='progress'],
+    [data-state='stall'],
+    [data-state='paused']
+  )
+  .pc {
+  right: auto;
+  left: 0;
+  translate: calc(var(--v, 0) * 100cqi - 50%) 0;
+  transition:
+    translate 110ms linear,
+    opacity var(--t-2) var(--ease-out);
+}
+
+/* ---------- stall: slower than it should be ---------- */
+.progress .k[data-state='stall'][data-stall='pulse'] .fi {
+  animation: progress-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes progress-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.progress .k[data-state='stall'][data-stall='stripes'] .fi {
+  background: repeating-linear-gradient(
+      -45deg,
+      var(--c-accent) 0 6px,
+      var(--c-accent-soft) 6px 12px
+    )
+    0 0 / 17px 100%;
+  animation: progress-stripes 0.6s linear infinite;
+}
+@keyframes progress-stripes {
+  to {
+    background-position: 17px 0;
+  }
+}
+.progress .k[data-state='stall'][data-stall='hint'] .ms {
+  color: var(--c-warning);
+}
+.progress .k[data-state='stall'][data-stall='hint'] .fi {
+  background: var(--c-warning);
+}
+
+/* ---------- paused: stopped by the person ---------- */
+.progress .k[data-state='paused'][data-paused='dim'] .fi {
+  opacity: 0.4;
+}
+.progress .k[data-state='paused'][data-paused='grey'] .fi {
+  background: var(--c-text-3);
+}
+.progress .k[data-state='paused'][data-paused='icon'] .pc {
+  opacity: 0;
+}
+.progress .k[data-state='paused'][data-paused='icon'] [data-ic='pause'] {
+  opacity: 1;
+}
+
+/* ---------- error: the upload failed ---------- */
+.progress .k[data-state='error'] .fi {
+  background: var(--c-danger);
+}
+.progress .k[data-state='error'] .ms {
+  color: var(--c-danger);
+}
+.progress .k[data-state='error'][data-error='shake'] .tr.nw {
+  animation: progress-shake var(--t-3) var(--ease-out);
+}
+@keyframes progress-shake {
+  25% {
+    translate: -4px 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+  75% {
+    translate: -2px 0;
+  }
+}
+.progress .k[data-state='error'][data-error='notch'] .tr {
+  background: var(--c-danger-soft);
+}
+.progress .k[data-state='error'][data-error='notch'] .fi {
+  clip-path: inset(0 calc((1 - var(--v, 0)) * 100% + 3px) 0 0 round var(--r-full));
+}
+
+/* ---------- success: done ---------- */
+.progress .k[data-state='success'] .fi {
+  background: var(--c-positive);
+}
+.progress .k[data-state='success'][data-success='tick'] .pc {
+  opacity: 0;
+}
+.progress .k[data-state='success'][data-success='tick'] [data-ic='check'] {
+  opacity: 1;
+  color: var(--c-positive);
+}
+.progress .k[data-state='success'][data-success='fold'] .tr {
+  opacity: 0;
+  scale: 1 0;
+  transition-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress .go,
+  .progress .tr,
+  .progress .fi,
+  .progress .ch,
+  .progress .pc,
+  .progress .ms,
+  .progress .tr .ic {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* 250. Ring progress */
@@ -1458,18 +1710,136 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 249. Running bar */
+/* 249. Progress bar */
 {
 UI.push({
-  id: 'running-bar',
-  title: 'Running bar',
-  desc: 'Two segments chase each other along the track when the wait has no known end.',
-  html: `<div class="running-bar-w"><div class="running-bar" role="progressbar" aria-label="Loading"><i></i><i></i></div>Connecting to the model</div>`,
+  id: 'progress',
+  title: 'Progress bar',
+  desc: 'An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry.',
+  states: ['start', 'progress', 'stall', 'paused', 'error', 'success'],
+  looks: {
+    start: ['grow', 'chase', 'shimmer'],
+    progress: ['smooth', 'steps', 'glow', 'follow'],
+    stall: ['pulse', 'stripes', 'hint'],
+    paused: ['dim', 'grey', 'icon'],
+    error: ['red', 'shake', 'notch'],
+    success: ['green', 'tick', 'fold'],
+  },
+  html: `<div class="progress"><div class="k"><div class="hd">${ic('file', 20)}<p><b>holiday-photos.zip</b><small class="ms" role="status">Ready to upload, 48 MB</small></p><button class="go" type="button"><span class="gl">Upload</span></button></div><div class="tr" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fi"></i><i class="ch"></i><i class="ch"></i><span class="pc">0%</span>${ic('pause', 12)}${ic('check', 12)}</div></div></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      tr = q(r, '.tr'),
+      ms = q(r, '.ms'),
+      go = q(r, '.go'),
+      gl = q(r, '.gl'),
+      pc = q(r, '.pc');
+    lookDefaults(k, this.looks);
+    const MB = 48,
+      STALL_AT = 46,
+      FAIL_AT = 72,
+      TICK = 110,
+      // What each forced state shows
+      DEMO = { start: 0, progress: 0.6, stall: 0.46, paused: 0.6, error: 0.72, success: 1 },
+      BTN = {
+        idle: 'Upload',
+        start: 'Cancel',
+        progress: 'Pause',
+        stall: 'Pause',
+        paused: 'Resume',
+        error: 'Retry',
+        success: 'Done',
+      };
+    let real = 0,
+      v = 0,
+      runs = 0,
+      failed = false,
+      stalled = false,
+      tm;
+    const show = (x) => {
+      v = x;
+      const p = Math.round(x * 100);
+      k.style.setProperty('--v', x);
+      pc.textContent = p + '%';
+      tr.setAttribute('aria-valuenow', p);
+    };
+    const say = (s) => {
+      const p = Math.round(v * 100),
+        got = Math.round(v * MB);
+      ms.textContent =
+        {
+          start: 'Connecting…',
+          progress: `${got} of ${MB} MB`,
+          stall: 'Taking longer than usual…',
+          paused: `Paused at ${got} of ${MB} MB`,
+          error: `Upload failed at ${p}%. The connection dropped.`,
+          success: 'Uploaded',
+        }[s] || `Ready to upload, ${MB} MB`;
+      gl.textContent = BTN[s] || BTN.idle;
+    };
+    const L0 = life(k, {
+      settle: {},
+      onState: (s) => {
+        say(s);
+        if (s == 'error' && k.dataset.error == 'shake') replay(tr, 'nw');
+        if (real) return;
+        clearInterval(tm);
+        if (s in DEMO) show(DEMO[s]);
+        else show(0);
+        say(s);
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const step = () => {
+      if (!stalled && v >= STALL_AT / 100 && v < (STALL_AT + 3) / 100) {
+        stalled = true;
+        L.set('stall');
+        clearInterval(tm);
+        tm = later(RM ? 300 : 1600, run);
+        return;
+      }
+      if (failed && v >= FAIL_AT / 100) {
+        failed = false;
+        clearInterval(tm);
+        L.set('error');
+        return;
+      }
+      show(Math.min(1, v + 0.025));
+      if (k.dataset.state == 'stall') L.set('progress');
+      say('progress');
+      if (v >= 1) {
+        clearInterval(tm);
+        L.set('success');
+        tm = later(2400, () => (show(0), L.set(null)));
+      }
+    };
+    const run = () => {
+      clearInterval(tm);
+      L.set('progress');
+      tm = setInterval(step, TICK);
+    };
+    go.addEventListener('click', () => {
+      const s = k.dataset.state;
+      if (s == 'progress' || s == 'stall') (clearInterval(tm), L.set('paused'));
+      else if (s == 'paused' || s == 'error') run();
+      else if (s == 'start') (clearTimeout(tm), show(0), L.set(null));
+      else if (s == 'success') (clearTimeout(tm), show(0), L.set(null));
+      else {
+        // A fresh upload: every second one drops the connection once
+        runs++;
+        failed = runs % 2 == 0;
+        stalled = false;
+        show(0);
+        L.set('start');
+        tm = later(RM ? 200 : 900, run);
+      }
+    });
+    show(0);
+  },
 });
 
 }
 UI.at(-1).n = 249;
-UI.at(-1).path = '../components/12-progress/010-running-bar/demo.html';
+UI.at(-1).path = '../components/12-progress/000-progress/demo.html';
 /* 250. Ring progress */
 {
 UI.push({
