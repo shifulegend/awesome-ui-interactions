@@ -1,0 +1,410 @@
+/* Date picker: a date field and its calendar through their whole lifecycle. The picker (.k)
+   is the lifecycle element: data-state on it, set by life() and the script; each state's look
+   is data-<state>. data-shown keeps the calendar out; data-has marks a picked date. A month
+   change replays .go with --dir (1 forward, -1 back). The calendar floats over a box of fixed
+   height and always draws six weeks, so nothing around it moves. */
+.date-picker {
+  width: min(var(--frame-w), 320px);
+  height: 420px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: var(--sp-2);
+}
+.date-picker .lb {
+  color: var(--c-text-2);
+  font: 600 var(--fs-2) / 1.2 var(--font);
+}
+.date-picker .k {
+  --dir: 1;
+  position: relative;
+}
+.date-picker .fd {
+  display: grid;
+  grid-template-columns: 18px 1fr 16px;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  color: var(--c-text-2);
+  font: 500 var(--fs-3) / 1 var(--font);
+  text-align: left;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.date-picker .fd:active {
+  scale: 0.97;
+}
+.date-picker .fd > svg:last-child {
+  transition: rotate var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-shown] .fd > svg:last-child {
+  rotate: 180deg;
+}
+.date-picker .k[data-has] .fd {
+  color: var(--c-text);
+}
+.date-picker .tx.jp {
+  animation: date-picker-text var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-shown] .fd {
+  border-color: var(--c-accent);
+}
+
+/* The calendar */
+.date-picker .pp {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 6px;
+  padding: var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-panel);
+  box-shadow: 0 16px 32px -18px var(--c-scrim);
+  transform-origin: top center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    visibility 0s linear var(--t-2);
+}
+.date-picker .k[data-shown] .pp {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+.date-picker header {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+}
+.date-picker .mo {
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+  text-align: center;
+}
+.date-picker .pv,
+.date-picker .nx {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.date-picker .pv:active,
+.date-picker .nx:active {
+  scale: 0.97;
+}
+.date-picker .pv:disabled,
+.date-picker .nx:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.date-picker .wd,
+.date-picker .g {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.date-picker .wd b {
+  color: var(--c-text-3);
+  font: 600 var(--fs-1) / 20px var(--font);
+  text-align: center;
+}
+.date-picker .g {
+  grid-auto-rows: 38px;
+}
+.date-picker .c {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 1px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.date-picker .c:active {
+  scale: 0.97;
+}
+/* Today has a dot */
+.date-picker .c.td::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+}
+/* Days it can't take: past ones fade, full ones are struck through */
+.date-picker .c[aria-disabled='true'] {
+  color: var(--c-text-3);
+  cursor: default;
+}
+.date-picker .c[data-why='is full'] {
+  text-decoration: line-through;
+}
+.date-picker .c[aria-pressed='true'] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.date-picker .c[aria-pressed='true']::after {
+  background: var(--c-on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .date-picker .c:not([aria-pressed='true'], [aria-disabled='true']):hover,
+  .date-picker :is(.pv, .nx):not(:disabled):hover {
+    background: var(--c-fill);
+  }
+}
+.date-picker .c:focus-visible,
+.date-picker :is(.pv, .nx):focus-visible {
+  outline-color: var(--c-focus);
+}
+.date-picker .nt {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--c-text-2);
+  font: 500 var(--fs-2) / 1.4 var(--font);
+  text-align: center;
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.date-picker .k[data-state='hover'][data-hover='tint'] .fd {
+  background: var(--c-fill);
+}
+.date-picker .k[data-state='hover'][data-hover='border'] .fd {
+  border-color: var(--c-text-2);
+}
+.date-picker .k[data-state='hover'][data-hover='lift'] .fd {
+  translate: 0 -1px;
+  box-shadow: 0 6px 16px -10px var(--c-scrim);
+}
+
+/* ---------- Focus: on the field, a day or an arrow ---------- */
+.date-picker .k[data-state='focus'][data-focus='ring'] :is(:focus-visible, .fx-on) {
+  outline-color: var(--c-focus);
+}
+.date-picker .k[data-state='focus'][data-focus='glow'] :is(:focus-visible, .fx-on) {
+  outline-color: transparent;
+  box-shadow:
+    0 0 0 2px var(--c-focus),
+    0 0 0 6px var(--c-accent-soft);
+}
+.date-picker .k[data-state='focus'][data-focus='fill'] :is(:focus-visible, .fx-on) {
+  outline-color: transparent;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+
+/* ---------- Open: the calendar comes out ---------- */
+.date-picker .k[data-state='open'][data-open='drop'] .pp {
+  animation: date-picker-drop var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-state='open'][data-open='scale'] .pp {
+  animation: date-picker-scale var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-state='open'][data-open='fade'] .pp {
+  animation: date-picker-fade var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-state='open'][data-open='unfold'] .pp {
+  animation: date-picker-unfold var(--t-3) var(--ease-out);
+}
+
+/* ---------- Month: the next or last month comes in ---------- */
+.date-picker .k.go[data-month='slide'] .g {
+  animation: date-picker-slide var(--t-3) var(--ease-out);
+}
+.date-picker .k.go[data-month='fade'] .g {
+  animation: date-picker-fade var(--t-3) var(--ease-out);
+}
+.date-picker .k.go[data-month='rise'] .g {
+  animation: date-picker-rise var(--t-3) var(--ease-out);
+}
+.date-picker .k.go .mo {
+  animation: date-picker-fade var(--t-3) var(--ease-out);
+}
+
+/* ---------- Pick: a day is taken ---------- */
+.date-picker .k[data-state='pick'][data-pick='pop'] .c.jp {
+  animation: date-picker-pop var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-state='pick'][data-pick='fill'] .c.jp {
+  animation: date-picker-fill var(--t-3) var(--ease-out);
+}
+.date-picker .k[data-state='pick'][data-pick='ring'] .c.jp {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+
+/* ---------- Blocked: a day that has passed or is full ---------- */
+.date-picker .k[data-state='blocked'] .c[data-no] {
+  color: var(--c-danger);
+}
+.date-picker .k[data-state='blocked'] .nt {
+  color: var(--c-danger);
+}
+.date-picker .k[data-state='blocked'][data-blocked='shake'] .c[data-no] {
+  animation: date-picker-shake var(--t-4) var(--ease-out);
+}
+.date-picker .k[data-state='blocked'][data-blocked='strike'] .c[data-no] {
+  background: var(--c-danger-soft);
+}
+.date-picker .k[data-state='blocked'][data-blocked='note'] .nt {
+  font-weight: 600;
+  animation: date-picker-note var(--t-3) var(--ease-out);
+}
+
+/* ---------- Close: the calendar goes away ---------- */
+.date-picker .k[data-state='close'][data-close='fade'] .pp {
+  animation: date-picker-out var(--t-2) var(--ease-in) both;
+}
+.date-picker .k[data-state='close'][data-close='sink'] .pp {
+  animation: date-picker-sink var(--t-3) var(--ease-in) both;
+}
+.date-picker .k[data-state='close'][data-close='quick'] .pp {
+  animation: date-picker-out var(--t-1) var(--ease-in) both;
+}
+
+@keyframes date-picker-text {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes date-picker-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes date-picker-scale {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+@keyframes date-picker-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes date-picker-unfold {
+  from {
+    clip-path: inset(0 0 100% 0 round var(--r-l));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-l));
+  }
+}
+@keyframes date-picker-slide {
+  from {
+    opacity: 0;
+    translate: calc(var(--dir) * 24px) 0;
+  }
+}
+@keyframes date-picker-rise {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--dir) * 10px);
+  }
+}
+@keyframes date-picker-pop {
+  50% {
+    scale: 1.15;
+  }
+}
+@keyframes date-picker-fill {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(71% at 50% 50%);
+  }
+}
+@keyframes date-picker-shake {
+  20%,
+  60% {
+    translate: -3px 0;
+  }
+  40%,
+  80% {
+    translate: 3px 0;
+  }
+}
+@keyframes date-picker-note {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes date-picker-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: visible;
+  }
+}
+@keyframes date-picker-sink {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: visible;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-picker .k .pp,
+  .date-picker .k .g,
+  .date-picker .k .mo,
+  .date-picker .k .c,
+  .date-picker .k .nt,
+  .date-picker .tx {
+    animation: none !important;
+    translate: none !important;
+  }
+  .date-picker .k .fd {
+    translate: none !important;
+  }
+}

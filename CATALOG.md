@@ -1,6 +1,6 @@
 # Catalogue
 
-All 914 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 935 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -157,9 +157,9 @@ All 914 interactions, grouped by category. Each folder holds a `style.css` and a
 
 ## Pickers and uploads
 
-- **139. Swatch picker**: A ring springs around the colour you choose and the preview follows. `components/06-pickers/010-swatch-picker/`
-- **140. Drop zone**: Drag a file over the box: it lifts and lights up, then names the file. `components/06-pickers/020-drop-zone/`
-- **141. Month calendar**: A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker. `components/06-pickers/030-mini-calendar/`
+- **139. Date picker**: A date field and its calendar through their whole life: hover, focus, opening, changing month, picking a day, trying a day that is taken, and closing. Click the field or press Enter or the down arrow on it; in the calendar the arrow keys move by day and week, Page Up and Page Down by month, and Escape closes it. Then pick a state above to try each look. `components/06-pickers/000-date-picker/`
+- **140. Swatch picker**: A ring springs around the colour you choose and the preview follows. `components/06-pickers/010-swatch-picker/`
+- **141. Drop zone**: Drag a file over the box: it lifts and lights up, then names the file. `components/06-pickers/020-drop-zone/`
 - **142. Date range picker**: Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates. `components/06-pickers/040-range-calendar/`
 - **143. Time wheel**: Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place. `components/06-pickers/050-time-wheel/`
 - **144. Emoji picker**: Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it. `components/06-pickers/060-emoji-picker/`
