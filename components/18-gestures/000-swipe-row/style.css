@@ -1,0 +1,315 @@
+/* Swipe row: one message row through a whole swipe. The state is data-state on .k, set by
+   life() and the script; each state's look is data-<state> on .k. The row's face (.fg) moves
+   by --dx with translate only; data-side says which action lies under it. */
+.swipe-row {
+  position: relative;
+  width: min(var(--frame-w), 360px);
+  display: grid;
+}
+.swipe-row .k {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-fill);
+  --dx: 0px;
+}
+.swipe-row .bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-5);
+  font: 600 var(--fs-3) / 1 var(--font);
+  opacity: 0;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out);
+}
+.swipe-row .bg svg {
+  transition: scale var(--t-2) var(--ease-out);
+}
+.swipe-row .bg span {
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.swipe-row .ar {
+  background: var(--c-positive-soft);
+  color: var(--c-positive);
+}
+.swipe-row .dl {
+  justify-content: flex-end;
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+.swipe-row .dl span {
+  translate: 6px 0;
+}
+.swipe-row .k[data-side='archive'] .ar,
+.swipe-row .k[data-side='delete'] .dl {
+  opacity: 1;
+}
+.swipe-row .fg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 68px;
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  background: var(--c-raised);
+  color: var(--c-text);
+  translate: var(--dx) 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  transition:
+    translate var(--t-3) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out),
+    opacity var(--t-3) var(--ease-out),
+    clip-path var(--t-3) var(--ease-out);
+}
+.swipe-row .nt .fg {
+  transition: none;
+}
+.swipe-row .av {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font: 600 var(--fs-4) / 1 var(--font);
+  font-style: normal;
+}
+.swipe-row .fg p {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+.swipe-row .fg b {
+  font: 600 var(--fs-4) / 1.3 var(--font);
+}
+.swipe-row .fg p span {
+  overflow: hidden;
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swipe-row .ac {
+  display: flex;
+}
+.swipe-row .ac button,
+.swipe-row .un {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--c-text-3);
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.swipe-row .ac button:active,
+.swipe-row .un:active {
+  scale: 0.97;
+}
+.swipe-row .ac button:focus-visible,
+.swipe-row .un:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .swipe-row .ac button:hover {
+    background: var(--c-fill);
+    color: var(--c-text);
+  }
+  .swipe-row .un:hover {
+    background: var(--c-fill);
+  }
+}
+/* The chevrons that hint at a swipe */
+.swipe-row .ch {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--c-text-3);
+  opacity: 0;
+  transition: opacity var(--t-2) var(--ease-out);
+}
+
+/* The undo row left after an archive or delete */
+.swipe-row .ud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  border: 1px dashed var(--c-line);
+  border-radius: var(--r-l);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.3 var(--font);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.swipe-row .un {
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-line);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-3) / 1 var(--font);
+}
+.swipe-row[data-gone] .k {
+  visibility: hidden;
+}
+.swipe-row[data-gone] .ud {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.swipe-row .k[data-state='hover'][data-hover='tint'] .fg {
+  background: var(--c-panel);
+}
+.swipe-row .k[data-state='hover'][data-hover='peek'] .fg {
+  translate: 6px 0;
+}
+.swipe-row .k[data-state='hover'][data-hover='hint'] .ch {
+  opacity: 1;
+}
+
+/* ---------- Drag: the face follows the pointer with no lag ---------- */
+.swipe-row .k:is([data-state='drag'], [data-state='armed']) .fg {
+  cursor: grabbing;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.swipe-row .k:is([data-state='drag'], [data-state='armed'])[data-drag='lift'] .fg {
+  box-shadow: 0 8px 20px -8px var(--c-scrim);
+  scale: 0.99;
+}
+.swipe-row .k:is([data-state='drag'], [data-state='armed'])[data-drag='resist'] .fg {
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+/* ---------- Armed: past the line, letting go acts ---------- */
+.swipe-row .k[data-state='armed'][data-armed='grow'] .bg svg {
+  scale: 1.25;
+}
+.swipe-row .k[data-state='armed'][data-armed='fill'] .ar {
+  background: var(--c-positive);
+  color: var(--c-on-status);
+}
+.swipe-row .k[data-state='armed'][data-armed='fill'] .dl {
+  background: var(--c-danger);
+  color: var(--c-on-status);
+}
+.swipe-row .k[data-state='armed'][data-armed='label'] .bg span {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Snap back after a short drag ---------- */
+.swipe-row .k[data-state='snap'][data-snap='spring'] .fg {
+  transition: translate var(--t-4) var(--ease-spring);
+}
+.swipe-row .k[data-state='snap'][data-snap='ease'] .fg {
+  transition: translate var(--t-2) var(--ease-out);
+}
+.swipe-row .k[data-state='snap'][data-snap='bounce'] .fg {
+  transition: translate var(--t-4) cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+/* ---------- Archive and delete: the face leaves its way ---------- */
+.swipe-row .k[data-state='archive'][data-archive='slide'] .fg {
+  translate: 110% 0;
+}
+.swipe-row .k[data-state='archive'][data-archive='fold'] .fg {
+  clip-path: inset(0 0 100% 0);
+}
+.swipe-row .k[data-state='archive'][data-archive='fade'] .fg,
+.swipe-row .k[data-state='delete'][data-delete='fade'] .fg {
+  opacity: 0;
+}
+.swipe-row .k[data-state='delete'][data-delete='slide'] .fg {
+  translate: -110% 0;
+}
+.swipe-row .k[data-state='delete'][data-delete='wipe'] .fg {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* ---------- Restore after undo ---------- */
+.swipe-row .k[data-state='restore'][data-restore='drop'] .fg {
+  animation: swipe-row-drop var(--t-3) var(--ease-out) both;
+}
+.swipe-row .k[data-state='restore'][data-restore='slide'] .fg {
+  animation: swipe-row-slide var(--t-3) var(--ease-out) both;
+}
+.swipe-row .k[data-state='restore'][data-restore='fade'] .fg {
+  animation: swipe-row-fade var(--t-3) var(--ease-out) both;
+}
+@keyframes swipe-row-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes swipe-row-slide {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes swipe-row-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-row .fg,
+  .swipe-row .k[data-state] .fg {
+    transition:
+      opacity var(--t-2) linear,
+      background-color var(--t-2) linear;
+    animation-name: swipe-row-fade !important;
+    scale: 1 !important;
+  }
+  .swipe-row .k:is([data-state='archive'], [data-state='delete']) .fg {
+    translate: 0 0 !important;
+    clip-path: none !important;
+    opacity: 0;
+  }
+  .swipe-row .k[data-state='hover'] .fg {
+    translate: 0 0;
+  }
+  .swipe-row .bg svg,
+  .swipe-row .bg span {
+    transition: none;
+  }
+}
