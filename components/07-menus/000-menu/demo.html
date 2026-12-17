@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sort menu · UI micro-interactions</title>
+<title>Dropdown menu · UI micro-interactions</title>
 <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
    here, so the whole collection reads as one family. Components must not hard-code these.
@@ -483,89 +483,466 @@ body {
 
 </style>
 <style>
-/* Sort menu */
-.sort-menu {
+/* Dropdown menu */
+/* Dropdown menu: one element through its whole lifecycle. The state is data-state on .m, set
+   by life(); each state's look is data-<state> on .m. The menu shows while the state is open,
+   item or select; --h is the highlighted row, --i the chosen one. Item looks apply to
+   whichever row is highlighted (.hv). */
+.menu {
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.menu .m {
+  --ink: var(--c-accent);
+  --row: 36px;
+  --h: -1;
   position: relative;
-  font-size: 13px;
+  width: 212px;
+  transition: opacity var(--t-3) var(--ease-out);
 }
-.sort-menu > button {
-  display: flex;
+.menu .t {
+  height: 40px;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 9px;
-  border: 0;
-  background: var(--s2);
-  color: var(--ink);
-  font: 600 13px system-ui;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
 }
-.sort-menu > button svg.ar {
-  transition: rotate 0.25s var(--out);
+.menu .t > .ic:last-child {
+  color: var(--c-text-3);
+  transition: rotate var(--t-3) var(--ease-spring);
 }
-.sort-menu.desc > button svg.ar {
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .t > .ic:last-child {
   rotate: 180deg;
 }
-.sort-menu [role='menu'] {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 6px);
-  z-index: 5;
-  width: 200px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: var(--shl);
-  animation: sort-menu-in 0.18s var(--out);
-}
-.sort-menu [role='menu'][hidden] {
-  display: none;
-}
-.sort-menu [role='menuitemradio'] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 7px 10px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
+.menu .tl {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 18px;
+  overflow: hidden;
   text-align: left;
 }
-.sort-menu [role='menuitemradio']:focus {
-  background: var(--s1);
-  outline: none;
+.menu .tl span {
+  grid-area: 1 / 1;
+  line-height: 18px;
 }
-.sort-menu [role='menuitemradio'] span {
-  font-size: 11px;
-  color: var(--mute);
+.menu .v0 {
+  opacity: 0;
 }
-.sort-menu [role='menuitemradio'][aria-checked='true'] {
-  color: var(--blue);
-  font-weight: 700;
+.menu .ls {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: var(--e-2);
+  transform-origin: top left;
+  visibility: hidden;
+  opacity: 0;
 }
-.sort-menu ul {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  width: 200px;
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .ls {
+  visibility: visible;
+  opacity: 1;
 }
-.sort-menu li {
+.menu .o {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--row);
   display: flex;
-  justify-content: space-between;
-  padding: 5px 2px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-3) / 1 var(--font);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    padding var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out);
 }
-.sort-menu li small {
-  color: var(--mute);
+.menu .o .ic {
+  color: var(--c-text-3);
+  transition:
+    color var(--t-2),
+    scale var(--t-3) var(--ease-spring);
 }
-@keyframes sort-menu-in {
+.menu .o[aria-checked='true'] {
+  font-weight: 600;
+}
+.menu .hl,
+.menu .ck {
+  position: absolute;
+  pointer-events: none;
+}
+.menu .hl {
+  left: 6px;
+  right: 6px;
+  top: calc(6px + var(--h) * var(--row));
+  height: var(--row);
+  border-radius: var(--r-s);
+  background: var(--c-fill);
+  opacity: 0;
+  transition:
+    top var(--t-3) var(--ease-spring),
+    opacity var(--t-2);
+}
+.menu .ck {
+  z-index: 2;
+  right: 16px;
+  top: calc(6px + var(--i) * var(--row) + (var(--row) - 16px) / 2);
+  height: 16px;
+  color: var(--ink);
+  display: grid;
+}
+.menu .rp {
+  position: absolute;
+  left: var(--x, 50%);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  scale: 0;
+  pointer-events: none;
+}
+
+/* ---------- open: how the menu arrives ---------- */
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .ls {
+  animation: var(--menu-in, menu-origin) var(--t-4) var(--ease-spring) backwards;
+}
+.menu .m[data-open='origin'] {
+  --menu-in: menu-origin;
+}
+@keyframes menu-origin {
   from {
     opacity: 0;
-    translate: 0 -4px;
+    scale: 0.4;
   }
+}
+.menu .m[data-open='drop'] {
+  --menu-in: menu-drop;
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+.menu .m[data-open='scale'] .ls {
+  transform-origin: top center;
+}
+.menu .m[data-open='scale'] {
+  --menu-in: menu-scale;
+}
+@keyframes menu-scale {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+.menu .m[data-open='unfold'] .ls {
+  transform-origin: top center;
+}
+.menu .m[data-open='unfold'] {
+  --menu-in: menu-unfold;
+}
+@keyframes menu-unfold {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-70deg);
+  }
+}
+.menu .m[data-open='stagger'] {
+  --menu-in: menu-drop;
+}
+.menu .m[data-open='stagger']:is([data-state='open'], [data-state='item']) .o {
+  animation: menu-row var(--t-4) var(--ease-spring) backwards;
+  animation-delay: calc(var(--n) * 45ms + 40ms);
+}
+@keyframes menu-row {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+.menu .m[data-open='blind'] {
+  --menu-in: menu-blind;
+}
+@keyframes menu-blind {
+  from {
+    clip-path: inset(0 0 100% 0 round var(--r-l));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-l));
+  }
+}
+.menu .m[data-open='spring'] {
+  --menu-in: menu-spring;
+}
+.menu .m[data-open='spring'] .ls {
+  animation-duration: var(--t-5) !important;
+}
+@keyframes menu-spring {
+  0% {
+    opacity: 0;
+    scale: 0.6 0.2;
+  }
+  45% {
+    opacity: 1;
+    scale: 1.04 1.08;
+  }
+  70% {
+    scale: 0.98 0.97;
+  }
+}
+.menu .m[data-open='blur'] {
+  --menu-in: menu-blur;
+}
+@keyframes menu-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 1.04;
+  }
+}
+.menu .m[data-open='slide'] {
+  --menu-in: menu-slide;
+}
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+
+/* ---------- item: the highlighted row ---------- */
+.menu .m[data-item='glide'] .hl {
+  opacity: calc(var(--h) + 1);
+}
+.menu .m[data-item='tint'] .o.hv {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+.menu .m[data-item='tint'] .o.hv .ic {
+  color: var(--ink);
+}
+.menu .m[data-item='bar'] .o.hv {
+  background: var(--c-panel);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.menu .m[data-item='indent'] .o.hv {
+  padding-left: calc(var(--sp-3) + 8px);
+  background: var(--c-panel);
+}
+.menu .m[data-item='icon'] .o.hv .ic {
+  color: var(--ink);
+  scale: 1.25;
+}
+.menu .m[data-item='underline'] .o span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--t-3) var(--ease-out);
+}
+.menu .m[data-item='underline'] .o.hv span {
+  background-size: 100% 1.5px;
+}
+.menu .m[data-item='invert'] .o.hv {
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='invert'] .o.hv .ic {
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='invert'] .o.hv ~ .ck {
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='dock'] .o.hv {
+  scale: 1.06;
+  background: var(--c-panel);
+  box-shadow: var(--e-1);
+}
+
+/* ---------- select: choosing a row ---------- */
+.menu .m[data-select='check'] .ck {
+  transition: top var(--t-4) var(--ease-spring);
+}
+.menu .m[data-select='flash'][data-state='select'] .o[aria-checked='true'] {
+  animation: menu-flash 0.5s steps(2, jump-none) 1;
+}
+@keyframes menu-flash {
+  0%,
+  100% {
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  50% {
+    background: transparent;
+  }
+}
+.menu .m[data-select='collapse'][data-state='select'] .ls {
+  animation: menu-collapse var(--t-5) var(--ease-in) forwards;
+}
+@keyframes menu-collapse {
+  40% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.3 0.1;
+  }
+}
+.menu .m[data-select='ripple'][data-state='select'] .o[aria-checked='true'] .rp {
+  animation: menu-ripple 0.55s var(--ease-out);
+}
+@keyframes menu-ripple {
+  from {
+    scale: 0;
+    opacity: 1;
+  }
+  to {
+    scale: 30;
+    opacity: 0;
+  }
+}
+.menu .m[data-select='label'] .tl.go .v0 {
+  animation: menu-up-out var(--t-4) var(--ease-out) forwards;
+}
+.menu .m[data-select='label'] .tl.go .v1 {
+  animation: menu-up-in var(--t-4) var(--ease-spring);
+}
+@keyframes menu-up-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes menu-up-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+/* ---------- close: how the menu leaves ---------- */
+.menu .m[data-state='close'] .ls {
+  visibility: visible;
+  animation: var(--menu-out, menu-fade) var(--t-3) var(--ease-in) forwards;
+}
+.menu .m[data-close='fade'] {
+  --menu-out: menu-fade;
+}
+@keyframes menu-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.menu .m[data-close='shrink'] {
+  --menu-out: menu-shrink;
+}
+@keyframes menu-shrink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.menu .m[data-close='lift'] {
+  --menu-out: menu-lift;
+}
+@keyframes menu-lift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+.menu .m[data-close='blind'] {
+  --menu-out: menu-unblind;
+}
+@keyframes menu-unblind {
+  from {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round var(--r-l));
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0 round var(--r-l));
+  }
+}
+
+/* ---------- the button: hover, focus and press ---------- */
+.menu .m[data-state='hover'][data-hover='tint'] .t {
+  background: var(--c-panel);
+}
+.menu .m[data-state='hover'][data-hover='lift'] .t {
+  translate: 0 -2px;
+  box-shadow: var(--e-1);
+}
+.menu .m[data-state='hover'][data-hover='ring'] .t {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.menu .t:focus-visible {
+  outline: none;
+}
+.menu .m[data-state='focus'][data-focus='ring'] .t {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.menu .m[data-state='focus'][data-focus='halo'] .t {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+.menu .o:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+.menu .m[data-state='press'][data-press='sink'] .t {
+  scale: 0.96;
+  background: var(--c-panel);
+}
+.menu .m[data-state='press'][data-press='squash'] .t {
+  scale: 1.04 0.92;
+}
+.menu .m[data-state='disabled'] {
+  opacity: 0.45;
+}
+.menu .m[data-state='disabled'] .t {
+  cursor: not-allowed;
 }
 
 </style>
@@ -575,9 +952,9 @@ body {
   <div class="stage"></div>
   <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
-    <h1>Sort menu</h1>
-    <p>Picking the current sort again flips its direction; the arrow on the button turns to match and the list reorders.</p>
-    <nav><a href="../../../categories/menus.html#i188">See the rest of this category</a></nav>
+    <h1>Dropdown menu</h1>
+    <p>One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look.</p>
+    <nav><a href="../../../categories/menus.html#i178">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -968,76 +1345,93 @@ const lookDefaults = (el, looks = {}) =>
 
 </script>
 <script>
-/* Sort menu */
+/* Dropdown menu */
 UI.push({
-  id: 'sort-menu',
-  title: 'Sort menu',
-  desc: 'Picking the current sort again flips its direction; the arrow on the button turns to match and the list reorders.',
-  html: `<div class="sort-menu"><button aria-haspopup="menu" aria-expanded="false"><span>Name</span>${ic('arU', 14, 2.5).replace('<svg', '<svg class="ar"')}</button><div role="menu" hidden></div><ul aria-live="polite"></ul></div>`,
+  id: 'menu',
+  title: 'Dropdown menu',
+  desc: 'One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look.',
+  states: ['hover', 'focus', 'press', 'open', 'item', 'select', 'close', 'disabled'],
+  looks: {
+    hover: ['tint', 'lift', 'ring'],
+    focus: ['ring', 'halo'],
+    press: ['sink', 'squash'],
+    open: ['origin', 'drop', 'scale', 'unfold', 'stagger', 'blind', 'spring', 'blur', 'slide'],
+    item: ['glide', 'tint', 'bar', 'indent', 'icon', 'underline', 'invert', 'dock'],
+    select: ['check', 'flash', 'collapse', 'ripple', 'label'],
+    close: ['fade', 'shrink', 'lift', 'blind'],
+  },
+  html: (() => {
+    const O = [
+      ['clock', 'Newest'],
+      ['undo', 'Oldest'],
+      ['heart', 'Most liked'],
+      ['sort', 'Name A to Z'],
+    ];
+    return `<div class="menu"><div class="m"><button class="t" type="button" aria-haspopup="menu" aria-expanded="false">${ic('sort', 16)}<span class="tl"><span class="v0">Newest</span><span class="v1">Newest</span></span>${ic('chD', 16, 2)}</button><div class="ls" role="menu"><span class="hl" aria-hidden="true"></span><span class="ck" aria-hidden="true">${ic('check', 16, 2.25)}</span>${O.map(
+      ([k, t], i) =>
+        `<button class="o" type="button" role="menuitemradio" aria-checked="${!i}" tabindex="-1" style="--n:${i}">${ic(k, 16)}<span>${t}</span><i class="rp"></i></button>`,
+    ).join('')}</div></div></div>`;
+  })(),
   init(r) {
-    const w = q(r, '.sort-menu'),
-      b = q(w, '.sort-menu>button'),
-      m = q(w, '[role=menu]'),
-      ul = q(w, 'ul'),
-      D = [
-        ['Budget.xlsx', 42, 3],
-        ['Agenda.docx', 8, 1],
-        ['Photos.zip', 920, 9],
-        ['Contract.pdf', 120, 5],
-      ],
-      K = [
-        ['Name', 'A to Z', 'Z to A'],
-        ['Size', 'Smallest', 'Largest'],
-        ['Modified', 'Oldest', 'Newest'],
-      ];
-    let key = 0,
-      desc = false;
-    const list = () => {
-      const L = [...D].sort((a, b2) => {
-        const x = key == 0 ? a[0].localeCompare(b2[0]) : key == 1 ? a[1] - b2[1] : a[2] - b2[2];
-        return desc ? -x : x;
-      });
-      ul.innerHTML = L.map((f) => `<li>${f[0]}<small>${f[1]} KB</small></li>`).join('');
-      q(b, 'span').textContent = K[key][0];
-      w.classList.toggle('desc', desc);
-      m.innerHTML = K.map(
-        (k, j) =>
-          `<button role="menuitemradio" aria-checked="${j == key}" tabindex="-1">${k[0]}<span>${j == key ? (desc ? k[2] : k[1]) : ''}</span></button>`,
-      ).join('');
+    const m = q(r, '.m'),
+      t = q(r, '.t'),
+      O = qa(r, '.o'),
+      v0 = q(r, '.v0'),
+      v1 = q(r, '.v1');
+    lookDefaults(m, this.looks);
+    let cur = 0;
+    const hi = (i) => {
+      m.style.setProperty('--h', i);
+      O.forEach((o, k) => o.classList.toggle('hv', k == i));
     };
-    const open = (x) => {
-      m.hidden = !x;
-      b.setAttribute('aria-expanded', x);
-      if (x) q(m, '[aria-checked="true"]').focus();
+    const choose = (i) => {
+      v0.textContent = v1.textContent;
+      v1.textContent = O[i].textContent;
+      cur = i;
+      m.style.setProperty('--i', i);
+      O.forEach((o, k) => o.setAttribute('aria-checked', k == i));
+      replay(q(m, '.tl'), 'go');
     };
-    b.onclick = () => open(m.hidden);
-    m.onclick = (e) => {
-      const i = qa(m, 'button').indexOf(e.target.closest('button'));
-      if (i < 0) return;
-      if (i == key) desc = !desc;
-      else {
-        key = i;
-        desc = false;
-      }
-      list();
-      open(false);
-      b.focus();
-    };
-    m.onkeydown = (e) => {
-      const L = qa(m, 'button'),
-        i = L.indexOf(document.activeElement);
-      if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
-        e.preventDefault();
-        L[(i + (e.key == 'ArrowDown' ? 1 : -1) + 3) % 3].focus();
-      } else if (e.key == 'Escape') {
-        open(false);
-        b.focus();
-      }
-    };
-    outside(r, () => {
-      if (!m.hidden) open(false);
+    m.style.setProperty('--i', 0);
+    const L = life(m, {
+      settle: { select: 600, close: 420 },
+      onState: (s, from) => {
+        t.setAttribute('aria-expanded', ['open', 'item', 'select'].includes(s));
+        if (s == 'open' || s == 'item') hi(s == 'item' ? (cur + 1) % 4 : -1);
+        if (s == 'select') choose((cur + 1) % 4);
+        if (from == 'select' && s != 'close' && L) L.set('close');
+      },
     });
-    list();
+    const open = () => ['open', 'item', 'select'].includes(m.dataset.state);
+    t.addEventListener('click', () => {
+      if (m.dataset.state == 'disabled') return;
+      if (open()) L.set('close');
+      else {
+        L.set('open');
+        hi(-1);
+      }
+    });
+    O.forEach((o, i) => {
+      o.addEventListener('pointerenter', () => hi(i));
+      o.addEventListener('click', (e) => {
+        const b = o.getBoundingClientRect();
+        o.style.setProperty('--x', e.clientX - b.left + 'px');
+        choose(i);
+        L.set('select');
+      });
+    });
+    m.addEventListener('keydown', (e) => {
+      if (!open()) return;
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      const h = +getComputedStyle(m).getPropertyValue('--h') || 0;
+      if (d) {
+        e.preventDefault();
+        hi((h + d + 4) % 4);
+        O[(h + d + 4) % 4].focus();
+      }
+      if (e.key == 'Escape') (L.set('close'), t.focus());
+    });
+    outside(m, () => open() && L.set('close'));
   },
 });
 

@@ -813,7 +813,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 253. Dot bounce */
+/* 250. Dot bounce */
 .dot-bounce {
   display: flex;
   gap: 8px;
@@ -848,7 +848,7 @@ main {
   }
 }
 
-/* 254. Orbit dots */
+/* 251. Orbit dots */
 .orbit-dots {
   position: relative;
   width: 70px;
@@ -887,7 +887,7 @@ main {
   opacity: 0.25;
 }
 
-/* 255. Morph spinner */
+/* 252. Morph spinner */
 .morph-spinner {
   width: 48px;
   height: 48px;
@@ -922,7 +922,7 @@ main {
   }
 }
 
-/* 256. Skeleton handoff */
+/* 253. Skeleton handoff */
 .skeleton-handoff {
   --glint: light-dark(rgb(255 255 255/0.8), rgb(255 255 255/0.16));
   width: 220px;
@@ -1049,7 +1049,7 @@ main {
   font-size: 13px;
 }
 
-/* 257. Shimmer text */
+/* 254. Shimmer text */
 .shimmer-text {
   font-size: 22px;
   font-weight: 700;
@@ -1094,7 +1094,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Spinners and loaders</h1>
       <p class="lede">
-        Numbers 253 to 257. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 250 to 254. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1520,7 +1520,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 253. Dot bounce */
+/* 250. Dot bounce */
 {
 UI.push({
   id: 'dot-bounce',
@@ -1530,9 +1530,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 253;
+UI.at(-1).n = 250;
 UI.at(-1).path = '../components/11-loaders/010-dot-bounce/demo.html';
-/* 254. Orbit dots */
+/* 251. Orbit dots */
 {
 UI.push({
   id: 'orbit-dots',
@@ -1542,9 +1542,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 254;
+UI.at(-1).n = 251;
 UI.at(-1).path = '../components/11-loaders/020-orbit-dots/demo.html';
-/* 255. Morph spinner */
+/* 252. Morph spinner */
 {
 UI.push({
   id: 'morph-spinner',
@@ -1554,9 +1554,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 255;
+UI.at(-1).n = 252;
 UI.at(-1).path = '../components/11-loaders/030-morph-spinner/demo.html';
-/* 256. Skeleton handoff */
+/* 253. Skeleton handoff */
 {
 UI.push({
   id: 'skeleton-handoff',
@@ -1580,9 +1580,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 256;
+UI.at(-1).n = 253;
 UI.at(-1).path = '../components/11-loaders/040-skeleton-handoff/demo.html';
-/* 257. Shimmer text */
+/* 254. Shimmer text */
 {
 UI.push({
   id: 'shimmer-text',
@@ -1592,7 +1592,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 257;
+UI.at(-1).n = 254;
 UI.at(-1).path = '../components/11-loaders/050-shimmer-text/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

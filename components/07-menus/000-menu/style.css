@@ -1,0 +1,460 @@
+/* Dropdown menu: one element through its whole lifecycle. The state is data-state on .m, set
+   by life(); each state's look is data-<state> on .m. The menu shows while the state is open,
+   item or select; --h is the highlighted row, --i the chosen one. Item looks apply to
+   whichever row is highlighted (.hv). */
+.menu {
+  width: var(--frame-w);
+  height: 204px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.menu .m {
+  --ink: var(--c-accent);
+  --row: 36px;
+  --h: -1;
+  position: relative;
+  width: 212px;
+  transition: opacity var(--t-3) var(--ease-out);
+}
+.menu .t {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1 var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    background-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-3) var(--ease-out);
+}
+.menu .t > .ic:last-child {
+  color: var(--c-text-3);
+  transition: rotate var(--t-3) var(--ease-spring);
+}
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .t > .ic:last-child {
+  rotate: 180deg;
+}
+.menu .tl {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 18px;
+  overflow: hidden;
+  text-align: left;
+}
+.menu .tl span {
+  grid-area: 1 / 1;
+  line-height: 18px;
+}
+.menu .v0 {
+  opacity: 0;
+}
+.menu .ls {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  box-shadow: var(--e-2);
+  transform-origin: top left;
+  visibility: hidden;
+  opacity: 0;
+}
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .ls {
+  visibility: visible;
+  opacity: 1;
+}
+.menu .o {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--c-text);
+  font: 400 var(--fs-3) / 1 var(--font);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    padding var(--t-3) var(--ease-spring),
+    scale var(--t-3) var(--ease-spring),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.menu .o .ic {
+  color: var(--c-text-3);
+  transition:
+    color var(--t-2),
+    scale var(--t-3) var(--ease-spring);
+}
+.menu .o[aria-checked='true'] {
+  font-weight: 600;
+}
+.menu .hl,
+.menu .ck {
+  position: absolute;
+  pointer-events: none;
+}
+.menu .hl {
+  left: 6px;
+  right: 6px;
+  top: calc(6px + var(--h) * var(--row));
+  height: var(--row);
+  border-radius: var(--r-s);
+  background: var(--c-fill);
+  opacity: 0;
+  transition:
+    top var(--t-3) var(--ease-spring),
+    opacity var(--t-2);
+}
+.menu .ck {
+  z-index: 2;
+  right: 16px;
+  top: calc(6px + var(--i) * var(--row) + (var(--row) - 16px) / 2);
+  height: 16px;
+  color: var(--ink);
+  display: grid;
+}
+.menu .rp {
+  position: absolute;
+  left: var(--x, 50%);
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  scale: 0;
+  pointer-events: none;
+}
+
+/* ---------- open: how the menu arrives ---------- */
+.menu .m:is([data-state='open'], [data-state='item'], [data-state='select']) .ls {
+  animation: var(--menu-in, menu-origin) var(--t-4) var(--ease-spring) backwards;
+}
+.menu .m[data-open='origin'] {
+  --menu-in: menu-origin;
+}
+@keyframes menu-origin {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.menu .m[data-open='drop'] {
+  --menu-in: menu-drop;
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+.menu .m[data-open='scale'] .ls {
+  transform-origin: top center;
+}
+.menu .m[data-open='scale'] {
+  --menu-in: menu-scale;
+}
+@keyframes menu-scale {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+.menu .m[data-open='unfold'] .ls {
+  transform-origin: top center;
+}
+.menu .m[data-open='unfold'] {
+  --menu-in: menu-unfold;
+}
+@keyframes menu-unfold {
+  from {
+    opacity: 0;
+    transform: perspective(500px) rotateX(-70deg);
+  }
+}
+.menu .m[data-open='stagger'] {
+  --menu-in: menu-drop;
+}
+.menu .m[data-open='stagger']:is([data-state='open'], [data-state='item']) .o {
+  animation: menu-row var(--t-4) var(--ease-spring) backwards;
+  animation-delay: calc(var(--n) * 45ms + 40ms);
+}
+@keyframes menu-row {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+.menu .m[data-open='blind'] {
+  --menu-in: menu-blind;
+}
+@keyframes menu-blind {
+  from {
+    clip-path: inset(0 0 100% 0 round var(--r-l));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-l));
+  }
+}
+.menu .m[data-open='spring'] {
+  --menu-in: menu-spring;
+}
+.menu .m[data-open='spring'] .ls {
+  animation-duration: var(--t-5) !important;
+}
+@keyframes menu-spring {
+  0% {
+    opacity: 0;
+    scale: 0.6 0.2;
+  }
+  45% {
+    opacity: 1;
+    scale: 1.04 1.08;
+  }
+  70% {
+    scale: 0.98 0.97;
+  }
+}
+.menu .m[data-open='blur'] {
+  --menu-in: menu-blur;
+}
+@keyframes menu-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 1.04;
+  }
+}
+.menu .m[data-open='slide'] {
+  --menu-in: menu-slide;
+}
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+
+/* ---------- item: the highlighted row ---------- */
+.menu .m[data-item='glide'] .hl {
+  opacity: calc(var(--h) + 1);
+}
+.menu .m[data-item='tint'] .o.hv {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+.menu .m[data-item='tint'] .o.hv .ic {
+  color: var(--ink);
+}
+.menu .m[data-item='bar'] .o.hv {
+  background: var(--c-panel);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.menu .m[data-item='indent'] .o.hv {
+  padding-left: calc(var(--sp-3) + 8px);
+  background: var(--c-panel);
+}
+.menu .m[data-item='icon'] .o.hv .ic {
+  color: var(--ink);
+  scale: 1.25;
+}
+.menu .m[data-item='underline'] .o span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--t-3) var(--ease-out);
+}
+.menu .m[data-item='underline'] .o.hv span {
+  background-size: 100% 1.5px;
+}
+.menu .m[data-item='invert'] .o.hv {
+  background: var(--c-inverse);
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='invert'] .o.hv .ic {
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='invert'] .o.hv ~ .ck {
+  color: var(--c-on-inverse);
+}
+.menu .m[data-item='dock'] .o.hv {
+  scale: 1.06;
+  background: var(--c-panel);
+  box-shadow: var(--e-1);
+}
+
+/* ---------- select: choosing a row ---------- */
+.menu .m[data-select='check'] .ck {
+  transition: top var(--t-4) var(--ease-spring);
+}
+.menu .m[data-select='flash'][data-state='select'] .o[aria-checked='true'] {
+  animation: menu-flash 0.5s steps(2, jump-none) 1;
+}
+@keyframes menu-flash {
+  0%,
+  100% {
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  50% {
+    background: transparent;
+  }
+}
+.menu .m[data-select='collapse'][data-state='select'] .ls {
+  animation: menu-collapse var(--t-5) var(--ease-in) forwards;
+}
+@keyframes menu-collapse {
+  40% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.3 0.1;
+  }
+}
+.menu .m[data-select='ripple'][data-state='select'] .o[aria-checked='true'] .rp {
+  animation: menu-ripple 0.55s var(--ease-out);
+}
+@keyframes menu-ripple {
+  from {
+    scale: 0;
+    opacity: 1;
+  }
+  to {
+    scale: 30;
+    opacity: 0;
+  }
+}
+.menu .m[data-select='label'] .tl.go .v0 {
+  animation: menu-up-out var(--t-4) var(--ease-out) forwards;
+}
+.menu .m[data-select='label'] .tl.go .v1 {
+  animation: menu-up-in var(--t-4) var(--ease-spring);
+}
+@keyframes menu-up-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes menu-up-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+/* ---------- close: how the menu leaves ---------- */
+.menu .m[data-state='close'] .ls {
+  visibility: visible;
+  animation: var(--menu-out, menu-fade) var(--t-3) var(--ease-in) forwards;
+}
+.menu .m[data-close='fade'] {
+  --menu-out: menu-fade;
+}
+@keyframes menu-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.menu .m[data-close='shrink'] {
+  --menu-out: menu-shrink;
+}
+@keyframes menu-shrink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.menu .m[data-close='lift'] {
+  --menu-out: menu-lift;
+}
+@keyframes menu-lift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+.menu .m[data-close='blind'] {
+  --menu-out: menu-unblind;
+}
+@keyframes menu-unblind {
+  from {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round var(--r-l));
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0 round var(--r-l));
+  }
+}
+
+/* ---------- the button: hover, focus and press ---------- */
+.menu .m[data-state='hover'][data-hover='tint'] .t {
+  background: var(--c-panel);
+}
+.menu .m[data-state='hover'][data-hover='lift'] .t {
+  translate: 0 -2px;
+  box-shadow: var(--e-1);
+}
+.menu .m[data-state='hover'][data-hover='ring'] .t {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.menu .t:focus-visible {
+  outline: none;
+}
+.menu .m[data-state='focus'][data-focus='ring'] .t {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.menu .m[data-state='focus'][data-focus='halo'] .t {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-focus) 30%, transparent);
+}
+.menu .o:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-focus);
+}
+.menu .m[data-state='press'][data-press='sink'] .t {
+  scale: 0.96;
+  background: var(--c-panel);
+}
+.menu .m[data-state='press'][data-press='squash'] .t {
+  scale: 1.04 0.92;
+}
+.menu .m[data-state='disabled'] {
+  opacity: 0.45;
+}
+.menu .m[data-state='disabled'] .t {
+  cursor: not-allowed;
+}
