@@ -126,7 +126,28 @@ const auditPage = async ([w, h], path) => {
           r = el.getBoundingClientRect(),
           cs = getComputedStyle(st),
           pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        // Popovers and calendars are positioned out of the design's own box, so they count
+        // too: every visible absolutely placed part that no part of the design clips.
+        const clipped = (n) => {
+          for (let p = n.parentElement; p && p != el; p = p.parentElement)
+            if (getComputedStyle(p).overflow != 'visible') return true;
+          return false;
+        };
+        let top = r.top,
+          bottom = r.bottom;
+        for (const n of el.querySelectorAll('*')) {
+          const ns = getComputedStyle(n);
+          if (ns.position != 'absolute' && ns.position != 'fixed') continue;
+          const nr = n.getBoundingClientRect();
+          if (!nr.width || !nr.height) continue;
+          if (!n.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          if (clipped(n)) continue;
+          top = Math.min(top, nr.top);
+          bottom = Math.max(bottom, nr.bottom);
+        }
         return {
+          pt: top - s.top,
+          pbm: bottom - s.top,
           x: r.left - s.left,
           y: r.top - s.top,
           w: r.width,
@@ -157,8 +178,8 @@ const auditPage = async ([w, h], path) => {
     // The frame clips anything outside it, so a design that grows past its padding in any state
     // is cut off. A design that fills the frame (position: absolute) may use the padding too.
     // A design that needs more room declares frame: 'tall'.
-    let top = a.y,
-      bottom = a.y + a.h,
+    let top = a.pt,
+      bottom = a.pbm,
       upDown = 0;
     const url = page.url();
     const steps = [];
@@ -207,8 +228,8 @@ const auditPage = async ([w, h], path) => {
       }
       const b = await measure().catch(() => null);
       if (!b) break;
-      top = Math.min(top, b.y);
-      bottom = Math.max(bottom, b.y + b.h);
+      top = Math.min(top, b.pt);
+      bottom = Math.max(bottom, b.pbm);
       const dx = Math.abs(b.x - a.x),
         dw = Math.abs(b.w - a.w);
       // A design that grows downwards, like a menu opening, is centred in its frame, so its

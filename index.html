@@ -5705,6 +5705,14 @@ main {
   gap: var(--sp-2);
   justify-content: center;
 }
+.drop-zone .bt .btn {
+  /* Keep each label on one line rather than letting the row squeeze it */
+  flex: none;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-4);
+  white-space: nowrap;
+}
 
 /* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
 .drop-zone .k[data-state='hover'][data-hover='tint'] {

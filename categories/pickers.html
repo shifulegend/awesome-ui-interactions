@@ -834,6 +834,8 @@ main {
 .date-picker .k {
   --dir: 1;
   position: relative;
+  /* The field's own height, so the calendar opens just under it */
+  align-self: start;
 }
 .date-picker .fd {
   display: grid;
@@ -1468,6 +1470,14 @@ main {
   display: flex;
   gap: var(--sp-2);
   justify-content: center;
+}
+.drop-zone .bt .btn {
+  /* Keep each label on one line rather than letting the row squeeze it */
+  flex: none;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-4);
+  white-space: nowrap;
 }
 
 /* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
@@ -4359,7 +4369,7 @@ UI.push({
       cur = d;
       qa(g, '.c[tabindex="0"]').forEach((c) => (c.tabIndex = -1));
       const c = cell(d);
-      if (c) ((c.tabIndex = 0), c.focus());
+      if (c) ((c.tabIndex = 0), c.focus({ preventScroll: true }));
     };
     const setOpen = (b) => {
       shown = b;

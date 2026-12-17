@@ -18,6 +18,8 @@
 .date-picker .k {
   --dir: 1;
   position: relative;
+  /* The field's own height, so the calendar opens just under it */
+  align-self: start;
 }
 .date-picker .fd {
   display: grid;

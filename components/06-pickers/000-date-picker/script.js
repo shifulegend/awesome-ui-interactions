@@ -91,7 +91,7 @@ UI.push({
       cur = d;
       qa(g, '.c[tabindex="0"]').forEach((c) => (c.tabIndex = -1));
       const c = cell(d);
-      if (c) ((c.tabIndex = 0), c.focus());
+      if (c) ((c.tabIndex = 0), c.focus({ preventScroll: true }));
     };
     const setOpen = (b) => {
       shown = b;
