@@ -6,7 +6,7 @@ It's also a way to get the AI slop out of your UI. Ask a coding agent for an int
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
-<!-- count -->776 interactions in 20 categories so far.<!-- /count -->
+<!-- count -->796 interactions in 20 categories so far.<!-- /count -->
 
 ## Why this exists
 
@@ -114,7 +114,7 @@ Class names are prefixed with the card's id (`.button`, `.button .b`), so they w
 | 17 | [Lists and tables](https://shifulegend.github.io/awesome-ui-interactions/categories/lists.html) | 24 | 266 to 267 |
 | 18 | [Drag, swipe and gestures](https://shifulegend.github.io/awesome-ui-interactions/categories/gestures.html) | 22 | 268 to 269 |
 | 19 | [Chat and AI](https://shifulegend.github.io/awesome-ui-interactions/categories/chat.html) | 33 | 270 to 281 |
-| 20 | [Text effects](https://shifulegend.github.io/awesome-ui-interactions/categories/text.html) | 1 | 282 to 282 |
+| 20 | [Text effects](https://shifulegend.github.io/awesome-ui-interactions/categories/text.html) | 21 | 282 to 282 |
 <!-- /categories -->
 
 ## Accessibility

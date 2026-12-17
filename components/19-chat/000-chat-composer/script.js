@@ -104,7 +104,10 @@ UI.push({
       const s = k.dataset.state;
       if (s == 'stream') {
         const b = q(lg, '.live');
-        if (b) ((b.textContent += ' …'), finish(b, 'Stopped'));
+        if (b) {
+          b.textContent = b.textContent ? b.textContent + ' …' : 'Stopped before replying.';
+          finish(b, 'Stopped');
+        }
         return;
       }
       const v = tx.value.trim();

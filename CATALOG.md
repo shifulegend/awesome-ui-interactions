@@ -1,6 +1,6 @@
 # Catalogue
 
-All 776 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 796 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -342,4 +342,4 @@ All 776 interactions, grouped by category. Each folder holds a `style.css` and a
 
 ## Text effects
 
-- **282. Scramble text**: Letters flicker through random symbols before settling on the next word. `components/20-text/010-scramble-text/`
+- **282. Live headline**: A status line through its whole life: loading, arriving, updating with new news, hover, copy and expanding its detail. Press Next update to change it, Copy to copy it and More to expand it; then pick a state above to try each look. `components/20-text/000-live-headline/`
