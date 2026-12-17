@@ -6,6 +6,7 @@
 }
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 body {
   margin: 0;

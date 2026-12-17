@@ -19,6 +19,7 @@
 </style>
   </head>
   <body class="home">
+    <div class="lead">
     <header class="band top">
       <a class="mark" href="./" aria-label="Awesome UI interactions, home"><span class="dot"></span>awesome-ui-interactions</a>
       <nav aria-label="Site">
@@ -30,9 +31,8 @@
       <div class="intro">
         <h1 id="h">UI interactions you can try here, then copy.</h1>
         <p class="lede">
-          Buttons, switches, menus and fields, each built through its whole life: hover, press,
-          loading, success and error. Every one is plain HTML, CSS and JavaScript, with no
-          framework and no build step.
+          Every button, switch, menu and field here is built through its whole life, from hover to
+          loading to a wrong code. Plain HTML, CSS and JavaScript, no framework.
         </p>
         <label class="srch big" for="q"
           ><svg
@@ -60,41 +60,34 @@
           licensed.
         </p>
       </div>
-      <div class="app" aria-label="A checkout built only from pieces in this collection">
-        <div class="part head wide" data-part="04-reactions/000-like">
-          <div class="prod">
-            <span class="sw" aria-hidden="true"></span>
-            <span><b>Linen overshirt</b><small>$48, in sand</small></span>
-          </div>
+      <div class="app" aria-label="A pretend speaker setup built only from pieces in this collection">
+        <div class="part head wide">
+          <span class="dev" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="12" cy="14" r="3.5"/><path d="M12 7h.01"/></svg></span>
+          <p><b>Kitchen speaker</b><small>Set up in four steps. Every part here is a piece you can copy.</small></p>
+        </div>
+        <div class="part wide" data-part="05-inputs/001-code">
+          <p class="lab"><span>1. Pair</span><a class="src" href="#part:05-inputs/001-code">{{title:05-inputs/001-code}}</a></p>
           <div class="slot"></div>
-          <a class="src" href="#part:04-reactions/000-like">{{title:04-reactions/000-like}}</a>
         </div>
         <div class="part" data-part="07-menus/000-menu">
-          <p class="lab">Size<a class="src" href="#part:07-menus/000-menu">{{title:07-menus/000-menu}}</a></p>
-          <div class="slot"></div>
-        </div>
-        <div class="part" data-part="05-inputs/000-text-field">
-          <p class="lab">Receipt<a class="src" href="#part:05-inputs/000-text-field">{{title:05-inputs/000-text-field}}</a></p>
-          <div class="slot"></div>
-        </div>
-        <div class="part wide" data-part="03-selection/001-radio">
-          <p class="lab">Delivery<a class="src" href="#part:03-selection/001-radio">{{title:03-selection/001-radio}}</a></p>
+          <p class="lab"><span>2. Room</span><a class="src" href="#part:07-menus/000-menu">{{title:07-menus/000-menu}}</a></p>
           <div class="slot"></div>
         </div>
         <div class="part" data-part="02-toggles/000-switch">
-          <p class="lab">Extras<a class="src" href="#part:02-toggles/000-switch">{{title:02-toggles/000-switch}}</a></p>
+          <p class="lab"><span>3. Listen for</span><a class="src" href="#part:02-toggles/000-switch">{{title:02-toggles/000-switch}}</a></p>
           <div class="slot"></div>
         </div>
-        <div class="part" data-part="03-selection/000-checkbox">
-          <p class="lab">Next time<a class="src" href="#part:03-selection/000-checkbox">{{title:03-selection/000-checkbox}}</a></p>
+        <div class="part wide" data-part="10-sliders/000-slider">
+          <p class="lab"><span>4. Volume</span><a class="src" href="#part:10-sliders/000-slider">{{title:10-sliders/000-slider}}</a></p>
           <div class="slot"></div>
         </div>
         <div class="part wide" data-part="01-buttons/000-button">
           <div class="slot"></div>
-          <p class="lab end"><a class="src" href="#part:01-buttons/000-button">{{title:01-buttons/000-button}}</a></p>
+          <p class="lab end"><span class="cap">A pretend setup. Nothing leaves this page.</span><a class="src" href="#part:01-buttons/000-button">{{title:01-buttons/000-button}}</a></p>
         </div>
       </div>
     </section>
+    </div>
     <main class="band">
       <section id="results" hidden aria-live="polite">
         <p class="count" id="count"></p>
@@ -103,7 +96,7 @@
       <section id="cats" aria-labelledby="ch">
         <div class="sect">
           <h2 id="ch">Browse by category</h2>
-          <p>Every tile plays its category's best piece. Open one to try all of its states and looks.</p>
+          <p>Each tile plays its category's main piece. Open one to try every state and look.</p>
         </div>
         <div class="tiles">{{tiles}}</div>
       </section>

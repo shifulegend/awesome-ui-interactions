@@ -1,6 +1,6 @@
 # Catalogue
 
-All 638 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 656 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -115,8 +115,8 @@ All 638 interactions, grouped by category. Each folder holds a `style.css` and a
 ## Text fields and forms
 
 - **99. Text field**: One text field through its whole life: hover, focus, typing, checking, valid, error, disabled, enter and leave. Pick a state above it, then try each look. `components/05-inputs/000-text-field/`
-- **100. Peek password**: The eye blinks and its slash wipes away as the password shows. `components/05-inputs/030-peek-password/`
-- **101. Code boxes**: Each digit jumps to the next box; paste fills all five; backspace walks back. `components/05-inputs/050-code-boxes/`
+- **100. Code entry**: A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it. `components/05-inputs/001-code/`
+- **101. Peek password**: The eye blinks and its slash wipes away as the password shows. `components/05-inputs/030-peek-password/`
 - **102. Number stepper**: Plus and minus roll the number up or down, and stop at the limits. `components/05-inputs/070-number-stepper/`
 - **103. Tag chips**: Enter or comma turns text into a chip; backspace removes the last one. `components/05-inputs/080-tag-chips/`
 - **104. Auto-grow composer**: The message box grows with each line, and Send wakes up once there is text. `components/05-inputs/090-auto-grow-composer/`

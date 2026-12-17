@@ -6,7 +6,7 @@ It's also a way to get the AI slop out of your UI. Ask a coding agent for an int
 
 **See them live:** https://shifulegend.github.io/awesome-ui-interactions/
 
-<!-- count -->638 interactions in 20 categories so far.<!-- /count -->
+<!-- count -->656 interactions in 20 categories so far.<!-- /count -->
 
 ## Why this exists
 
@@ -89,7 +89,7 @@ Class names are prefixed with the card's id (`.button`, `.button .b`), so they w
 | 2 | [Switches and toggles](https://shifulegend.github.io/awesome-ui-interactions/categories/toggles.html) | 55 | 26 to 43 |
 | 3 | [Checkboxes, radios and chips](https://shifulegend.github.io/awesome-ui-interactions/categories/selection.html) | 74 | 44 to 66 |
 | 4 | [Likes, ratings and reactions](https://shifulegend.github.io/awesome-ui-interactions/categories/reactions.html) | 71 | 67 to 98 |
-| 5 | [Text fields and forms](https://shifulegend.github.io/awesome-ui-interactions/categories/inputs.html) | 75 | 99 to 142 |
+| 5 | [Text fields and forms](https://shifulegend.github.io/awesome-ui-interactions/categories/inputs.html) | 93 | 99 to 142 |
 | 6 | [Pickers and uploads](https://shifulegend.github.io/awesome-ui-interactions/categories/pickers.html) | 35 | 143 to 177 |
 | 7 | [Menus and dropdowns](https://shifulegend.github.io/awesome-ui-interactions/categories/menus.html) | 75 | 178 to 219 |
 | 8 | [Search and commands](https://shifulegend.github.io/awesome-ui-interactions/categories/search.html) | 40 | 220 to 232 |

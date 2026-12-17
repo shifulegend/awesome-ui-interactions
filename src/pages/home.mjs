@@ -4,12 +4,13 @@ const root = document.documentElement;
 const M = window.Motion;
 if (M && root.classList.contains('pre')) {
   const { animate, stagger } = M;
-  const spring = { type: 'spring', stiffness: 220, damping: 26 };
-  animate('.hero .intro > *', { opacity: [0, 1], y: [16, 0] }, { ...spring, delay: stagger(0.07) });
+  // A short ease-out, not a spring: springs are kept for things you drag
+  const ease = { duration: 0.28, ease: [0.23, 1, 0.32, 1] };
+  animate('.hero .intro > *', { opacity: [0, 1], y: [12, 0] }, { ...ease, delay: stagger(0.06) });
   animate(
     '.app .part',
-    { opacity: [0, 1], y: [20, 0] },
-    { ...spring, delay: stagger(0.06, { startDelay: 0.2 }) },
+    { opacity: [0, 1], y: [12, 0] },
+    { ...ease, delay: stagger(0.05, { startDelay: 0.18 }) },
   );
 }
 root.classList.remove('pre');

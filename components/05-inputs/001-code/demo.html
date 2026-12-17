@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code boxes · UI micro-interactions</title>
+<title>Code entry · UI micro-interactions</title>
 <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
    here, so the whole collection reads as one family. Components must not hard-code these.
@@ -12,21 +12,22 @@
 :root {
   color-scheme: light dark;
 
-  /* Colour roles, light and dark */
-  --c-bg: light-dark(#ffffff, #0d1015);
-  --c-panel: light-dark(#f5f5f7, #14181f);
-  --c-raised: light-dark(#ffffff, #1f2530);
-  --c-fill: light-dark(#eeeef2, #272d38);
-  --c-fill-2: light-dark(#dcdce4, #363d4a);
-  --c-line: light-dark(#e3e3ea, #2a303b);
-  --c-text: light-dark(#121419, #f0f1f4);
-  --c-text-2: light-dark(#5d6170, #9ba1ad);
-  --c-text-3: light-dark(#9a9eaa, #646b78);
-  --c-inverse: light-dark(#1b1a20, #f2f2f5);
-  --c-on-inverse: light-dark(#ffffff, #131218);
-  --c-accent: light-dark(#0b5cff, #4d8bff);
-  --c-accent-soft: light-dark(#e6efff, #16264a);
-  --c-on-accent: #ffffff;
+  /* Colour roles, light and dark. Neutrals lean a hair toward the accent's hue (355, a raspberry
+     pink, mixed in OKLCH); text roles keep 4.5:1 on the page and on panels in both modes. */
+  --c-bg: light-dark(#fefbfc, #120d0e);
+  --c-panel: light-dark(#f7f2f3, #191315);
+  --c-raised: light-dark(#ffffff, #241b1e);
+  --c-fill: light-dark(#f0e9eb, #2c2427);
+  --c-fill-2: light-dark(#ddd5d8, #3c3236);
+  --c-line: light-dark(#e6dfe1, #342b2e);
+  --c-text: light-dark(#1b1416, #f4f1f2);
+  --c-text-2: light-dark(#5c5256, #bdb5b8);
+  --c-text-3: light-dark(#72696c, #8d8386);
+  --c-inverse: light-dark(#1b1416, #f4f1f2);
+  --c-on-inverse: light-dark(#ffffff, #120d0e);
+  --c-accent: light-dark(#cd167b, #f471aa);
+  --c-accent-soft: light-dark(#ffeaf1, #481d30);
+  --c-on-accent: light-dark(#ffffff, #1c0c12);
   --c-positive: light-dark(#00a05a, #2fc57f);
   --c-positive-soft: light-dark(#e3f6ec, #12301f);
   --c-warning: light-dark(#f0a500, #ffc23d);
@@ -56,7 +57,8 @@
   --r-full: 999px;
 
   /* Type */
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-1: 11px;
   --fs-2: 12px;
@@ -153,6 +155,7 @@
 }
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -478,54 +481,349 @@ body {
 
 </style>
 <style>
-/* Code boxes */
-.code-boxes {
-  display: flex;
-  gap: 8px;
+/* Code entry */
+/* Code entry: one element through its whole lifecycle. One real input (so paste, autofill and
+   backspace behave as the platform does) lies over six painted cells. The state is
+   data-state on .k, set by life(); each state's look is data-<state> on .k. A cell gets .f
+   when it holds a digit, .a when it is the next to fill, and .nw is replayed as a digit lands. */
+.code {
+  width: var(--frame-w);
+  display: grid;
 }
-.code-boxes input {
-  width: 44px;
-  height: 54px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--s1);
-  text-align: center;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink);
-  outline: 0;
+.code .k {
+  display: grid;
+  gap: var(--sp-2);
+}
+.code .cl {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  font-weight: 600;
+}
+.code .bx {
+  position: relative;
+  max-width: 340px;
+}
+.code .in {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  opacity: 0;
+  cursor: text;
+}
+.code .cs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.code .c {
+  position: relative;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 650 22px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
   transition:
-    border-color 0.15s,
-    scale 0.15s;
-  caret-color: var(--blue);
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
 }
-.code-boxes input:focus {
-  border-color: var(--blue);
-  scale: 1.06;
+.code .c.f {
+  border-color: var(--c-fill-2);
 }
-.code-boxes input.f {
-  border-color: var(--ink);
+.code .c b {
+  display: block;
 }
-.code-boxes.ok input {
-  border-color: var(--green);
-  background: color-mix(in srgb, var(--green) 12%, var(--s1));
-  animation: code-boxes 0.4s var(--spring) backwards;
+/* The next cell to fill, while the field has focus */
+.code :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  border-color: var(--c-accent);
 }
-.code-boxes.ok input:nth-child(2) {
-  animation-delay: 0.04s;
+.code .c::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 24px;
+  border-radius: 1px;
+  background: var(--c-accent);
+  opacity: 0;
 }
-.code-boxes.ok input:nth-child(3) {
-  animation-delay: 0.08s;
+
+/* ---------- focus ---------- */
+/* caret: a blinking bar in the next cell */
+.code .k[data-focus='caret'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a:not(.f)::after {
+  animation: code-blink 1s steps(1) infinite;
 }
-.code-boxes.ok input:nth-child(4) {
-  animation-delay: 0.12s;
-}
-.code-boxes.ok input:nth-child(5) {
-  animation-delay: 0.16s;
-}
-@keyframes code-boxes {
+@keyframes code-blink {
+  0%,
   50% {
-    translate: 0 -6px;
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+/* ring: a soft ring round the next cell */
+.code .k[data-focus='ring'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+/* lift: the next cell rises a little */
+.code .k[data-focus='lift'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  translate: 0 -3px;
+  box-shadow: var(--e-1);
+}
+
+/* ---------- type: how a digit lands ---------- */
+.code .k[data-type='pop'] .c.nw b {
+  animation: code-pop var(--t-2) var(--ease-out);
+}
+@keyframes code-pop {
+  from {
+    scale: 1.25;
+    opacity: 0.4;
+  }
+}
+.code .k[data-type='rise'] .c.nw b {
+  animation: code-rise var(--t-2) var(--ease-out);
+}
+@keyframes code-rise {
+  from {
+    translate: 0 8px;
+    opacity: 0;
+  }
+}
+.code .k[data-type='flip'] .c.nw b {
+  animation: code-flip var(--t-3) var(--ease-out);
+}
+@keyframes code-flip {
+  from {
+    transform: perspective(200px) rotateX(-80deg);
+    opacity: 0;
+  }
+}
+.code .k[data-type='blur'] .c.nw b {
+  animation: code-blur var(--t-3) var(--ease-out);
+}
+@keyframes code-blur {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- fill: a pasted or autofilled code, all six at once ---------- */
+.code .k[data-state='fill'][data-fill='cascade'] .c.nw b {
+  animation: code-rise var(--t-2) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.code .k[data-state='fill'][data-fill='wave'] .c.nw {
+  animation: code-wave var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes code-wave {
+  40% {
+    translate: 0 -5px;
+    border-color: var(--c-accent);
+  }
+}
+.code .k[data-state='fill'][data-fill='snap'] .c.nw b {
+  animation: code-snap var(--t-2) var(--ease-out);
+}
+@keyframes code-snap {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- checking ---------- */
+.code .k[data-checking='shimmer'][data-state='checking'] .c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, var(--c-accent-soft) 50%, transparent 70%);
+  background-size: 300% 100%;
+  animation: code-shimmer 900ms linear infinite;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes code-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.code .k[data-checking='pulse'][data-state='checking'] .c {
+  animation: code-pulse 720ms var(--ease-in-out) infinite alternate;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@keyframes code-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.code .pb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transform-origin: left;
+  scale: 0 1;
+  opacity: 0;
+}
+.code .k[data-checking='bar'][data-state='checking'] .pb {
+  opacity: 1;
+  animation: code-bar 900ms var(--ease-out) forwards;
+}
+@keyframes code-bar {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ---------- wrong ---------- */
+.code .k[data-state='wrong'] .c {
+  border-color: var(--c-danger);
+}
+.code .k[data-state='wrong'] .ms {
+  color: var(--c-danger);
+}
+.code .k[data-wrong='shake'][data-state='wrong'] .cs {
+  animation: code-shake var(--t-4) var(--ease-out);
+}
+@keyframes code-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.code .k[data-wrong='tint'][data-state='wrong'] .c {
+  background: var(--c-danger-soft);
+  animation: code-tint var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 30ms);
+}
+@keyframes code-tint {
+  from {
+    background-color: var(--c-raised);
+  }
+}
+.code .k[data-wrong='drop'][data-state='wrong'] .c b {
+  animation: code-drop var(--t-3) var(--ease-in) forwards;
+  animation-delay: calc(120ms + var(--i) * 30ms);
+}
+@keyframes code-drop {
+  to {
+    translate: 0 14px;
+    opacity: 0;
+  }
+}
+
+/* ---------- success ---------- */
+.code .ok {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  fill: var(--c-positive);
+  stroke: var(--c-on-status);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+}
+.code .ok path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.code .k[data-state='success'] .c {
+  border-color: var(--c-positive);
+}
+.code .k[data-state='success'] .ms {
+  color: var(--c-positive);
+}
+/* tick: the digits fold into the middle and a tick draws */
+.code .k[data-success='tick'][data-state='success'] .c {
+  translate: calc((2.5 - var(--i)) * 100%) 0;
+  opacity: 0;
+  transition-duration: var(--t-3);
+}
+.code .k:is([data-success='tick'], [data-success='merge'])[data-state='success'] .ok {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--t-2) var(--ease-out) 180ms,
+    scale var(--t-2) var(--ease-out) 180ms;
+}
+.code .k:is([data-success='tick'], [data-success='merge'])[data-state='success'] .ok path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-3) var(--ease-out) 260ms;
+}
+/* merge: the cells close their gaps into one green bar, and the tick shows on it */
+.code .k[data-success='merge'][data-state='success'] .c {
+  translate: calc((2.5 - var(--i)) * var(--sp-2)) 0;
+  border-radius: 0;
+  background: var(--c-positive-soft);
+}
+.code .k[data-success='merge'][data-state='success'] .c b {
+  opacity: 0;
+}
+.code .k[data-success='merge'][data-state='success'] .c:first-child {
+  border-radius: var(--r-m) 0 0 var(--r-m);
+}
+.code .k[data-success='merge'][data-state='success'] .c:last-child {
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+}
+/* green: each cell fills green in turn and keeps its digit */
+.code .k[data-success='green'][data-state='success'] .c {
+  background: var(--c-positive-soft);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.code .ms {
+  margin: var(--sp-1) 0 0;
+  min-height: 20px;
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  transition: color var(--t-2) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .code .c,
+  .code .c b,
+  .code .cs,
+  .code .c::before,
+  .code .c::after,
+  .code .pb {
+    animation: none !important;
+  }
+  .code .c {
+    translate: none !important;
   }
 }
 
@@ -536,9 +834,9 @@ body {
   <div class="stage"></div>
   <div class="states" role="group" aria-label="Show a state" hidden></div>
   <header>
-    <h1>Code boxes</h1>
-    <p>Each digit jumps to the next box; paste fills all five; backspace walks back.</p>
-    <nav><a href="../../../categories/inputs.html#i101">See the rest of this category</a></nav>
+    <h1>Code entry</h1>
+    <p>A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it.</p>
+    <nav><a href="../../../categories/inputs.html#i100">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
@@ -929,57 +1227,101 @@ const lookDefaults = (el, looks = {}) =>
 
 </script>
 <script>
-/* Code boxes */
+/* Code entry */
 UI.push({
-  id: 'code-boxes',
-  title: 'Code boxes',
-  desc: 'Each digit jumps to the next box; paste fills all five; backspace walks back.',
-  html: `<div class="col"><div class="code-boxes" role="group" aria-label="Five digit code">${[1, 2, 3, 4, 5].map((i) => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${i}" autocomplete="off">`).join('')}</div><p class="hint" style="position:static">Type or paste 4 2 0 1 7</p></div>`,
+  id: 'code',
+  title: 'Code entry',
+  desc: 'A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it.',
+  states: ['focus', 'type', 'fill', 'checking', 'wrong', 'success'],
+  looks: {
+    focus: ['caret', 'ring', 'lift'],
+    type: ['pop', 'rise', 'flip', 'blur'],
+    fill: ['cascade', 'wave', 'snap'],
+    checking: ['shimmer', 'pulse', 'bar'],
+    wrong: ['shake', 'tint', 'drop'],
+    success: ['tick', 'merge', 'green'],
+  },
+  html: `<div class="code"><div class="k"><p class="cl">Enter the code we texted you</p><div class="bx"><input class="in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false" aria-label="Six digit code"><div class="cs" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => `<span class="c" style="--i:${i}"><b></b></span>`).join('')}</div><i class="pb" aria-hidden="true"></i><svg class="ok" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M12.5 20.5l5 5 10-10.5" pathLength="1"/></svg></div><p class="ms" role="status">Type or paste 2 4 6 8 1 0</p></div></div>`,
   init(r) {
-    const w = q(r, '.code-boxes'),
-      is = qa(r, 'input'),
-      h = q(r, '.hint');
-    const chk = () => {
-      const v = is.map((i) => i.value).join('');
-      w.classList.toggle('ok', v.length == 5);
-      if (v.length == 5) {
-        h.textContent = 'Code accepted';
-        is[4].blur();
-      } else h.textContent = 'Type or paste 4 2 0 1 7';
+    const k = q(r, '.k'),
+      inp = q(r, '.in'),
+      cs = qa(r, '.c'),
+      ms = q(r, '.ms');
+    lookDefaults(k, this.looks);
+    const GOOD = '246810',
+      TXT = {
+        checking: 'Checking the code…',
+        wrong: 'That code didn’t work. Try 2 4 6 8 1 0.',
+        success: 'You’re signed in',
+      },
+      // What each forced state shows, so its look has digits to act on
+      DEMO = { type: '24', fill: GOOD, checking: GOOD, wrong: '135790', success: GOOD };
+    let real = 0,
+      shown = '',
+      T = [];
+    const at = (t, f) => T.push(later(RM ? Math.min(t, 200) : t, f));
+    // Paint the cells from a value. New digits replay their entrance; the cell after the last
+    // digit is the active one while the field has focus.
+    const paint = (v, from = shown) => {
+      cs.forEach((c, i) => {
+        q(c, 'b').textContent = v[i] || '';
+        c.classList.toggle('f', i < v.length);
+        c.classList.toggle('a', i == Math.min(v.length, 5));
+        if (i >= from.length && i < v.length) replay(c, 'nw');
+      });
+      shown = v;
     };
-    is.forEach((i, k) => {
-      i.addEventListener('input', () => {
-        i.value = i.value.replace(/\D/g, '').slice(-1);
-        i.classList.toggle('f', !!i.value);
-        if (i.value && k < 4) is[k + 1].focus();
-        chk();
-      });
-      i.addEventListener('keydown', (e) => {
-        if (e.key == 'Backspace' && !i.value && k > 0) {
-          is[k - 1].value = '';
-          is[k - 1].classList.remove('f');
-          is[k - 1].focus();
-          e.preventDefault();
-          chk();
-        }
-        if (e.key == 'ArrowLeft' && k > 0) is[k - 1].focus();
-        if (e.key == 'ArrowRight' && k < 4) is[k + 1].focus();
-      });
-      i.addEventListener('paste', (e) => {
-        const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 5);
-        if (!d) return;
-        e.preventDefault();
-        [...d].forEach((c, j) => {
-          if (is[j]) {
-            is[j].value = c;
-            is[j].classList.add('f');
-          }
-        });
-        is[Math.min(d.length, 4)].focus();
-        chk();
-      });
-      i.addEventListener('focus', () => i.select());
+    const say = (s) => {
+      const t = TXT[s] || 'Type or paste 2 4 6 8 1 0';
+      if (ms.textContent != t) ms.textContent = t;
+    };
+    const L0 = life(k, {
+      settle: { type: 260, fill: 520 },
+      onState: (s) => {
+        say(s);
+        inp.readOnly = ['checking', 'wrong', 'success'].includes(s);
+        if (real) return;
+        // A state chip was pressed: show it with example digits, or the real value again
+        if (s in DEMO) {
+          paint('', '');
+          requestAnimationFrame(() => paint(DEMO[s], s == 'type' ? '2' : ''));
+        } else paint(inp.value, inp.value);
+      },
     });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const reset = () => {
+      inp.value = '';
+      paint('');
+      L.set(null);
+    };
+    const check = () => {
+      L.set('checking');
+      at(900, () => {
+        if (inp.value == GOOD) {
+          L.set('success');
+          at(2600, reset);
+        } else {
+          L.set('wrong');
+          at(900, () => (reset(), inp.focus()));
+        }
+      });
+    };
+    inp.addEventListener('input', () => {
+      if (inp.readOnly) return;
+      const v = inp.value.replace(/\D/g, '').slice(0, 6),
+        before = shown;
+      inp.value = v;
+      paint(v);
+      // Two or more digits at once is a paste or an autofill
+      if (v.length > before.length) L.set(v.length - before.length > 1 ? 'fill' : 'type');
+      if (v.length == 6) at(v.length - before.length > 1 ? 520 : 200, check);
+    });
+    // The caret always sits after the last digit, as in the cells
+    const end = () => inp.setSelectionRange(inp.value.length, inp.value.length);
+    inp.addEventListener('focus', () => (end(), paint(inp.value)));
+    inp.addEventListener('pointerup', end);
+    inp.addEventListener('keydown', (e) => e.key.startsWith('Arrow') && e.preventDefault());
+    paint('');
   },
 });
 

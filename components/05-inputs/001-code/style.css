@@ -1,0 +1,344 @@
+/* Code entry: one element through its whole lifecycle. One real input (so paste, autofill and
+   backspace behave as the platform does) lies over six painted cells. The state is
+   data-state on .k, set by life(); each state's look is data-<state> on .k. A cell gets .f
+   when it holds a digit, .a when it is the next to fill, and .nw is replayed as a digit lands. */
+.code {
+  width: var(--frame-w);
+  display: grid;
+}
+.code .k {
+  display: grid;
+  gap: var(--sp-2);
+}
+.code .cl {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-4);
+  font-weight: 600;
+}
+.code .bx {
+  position: relative;
+  max-width: 340px;
+}
+.code .in {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  opacity: 0;
+  cursor: text;
+}
+.code .cs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.code .c {
+  position: relative;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 650 22px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--t-2) var(--ease-out),
+    background-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
+}
+.code .c.f {
+  border-color: var(--c-fill-2);
+}
+.code .c b {
+  display: block;
+}
+/* The next cell to fill, while the field has focus */
+.code :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  border-color: var(--c-accent);
+}
+.code .c::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 24px;
+  border-radius: 1px;
+  background: var(--c-accent);
+  opacity: 0;
+}
+
+/* ---------- focus ---------- */
+/* caret: a blinking bar in the next cell */
+.code .k[data-focus='caret'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a:not(.f)::after {
+  animation: code-blink 1s steps(1) infinite;
+}
+@keyframes code-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+/* ring: a soft ring round the next cell */
+.code .k[data-focus='ring'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+/* lift: the next cell rises a little */
+.code .k[data-focus='lift'] :is(.bx:focus-within, .k[data-state='focus'] .bx) .c.a {
+  translate: 0 -3px;
+  box-shadow: var(--e-1);
+}
+
+/* ---------- type: how a digit lands ---------- */
+.code .k[data-type='pop'] .c.nw b {
+  animation: code-pop var(--t-2) var(--ease-out);
+}
+@keyframes code-pop {
+  from {
+    scale: 1.25;
+    opacity: 0.4;
+  }
+}
+.code .k[data-type='rise'] .c.nw b {
+  animation: code-rise var(--t-2) var(--ease-out);
+}
+@keyframes code-rise {
+  from {
+    translate: 0 8px;
+    opacity: 0;
+  }
+}
+.code .k[data-type='flip'] .c.nw b {
+  animation: code-flip var(--t-3) var(--ease-out);
+}
+@keyframes code-flip {
+  from {
+    transform: perspective(200px) rotateX(-80deg);
+    opacity: 0;
+  }
+}
+.code .k[data-type='blur'] .c.nw b {
+  animation: code-blur var(--t-3) var(--ease-out);
+}
+@keyframes code-blur {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ---------- fill: a pasted or autofilled code, all six at once ---------- */
+.code .k[data-state='fill'][data-fill='cascade'] .c.nw b {
+  animation: code-rise var(--t-2) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.code .k[data-state='fill'][data-fill='wave'] .c.nw {
+  animation: code-wave var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes code-wave {
+  40% {
+    translate: 0 -5px;
+    border-color: var(--c-accent);
+  }
+}
+.code .k[data-state='fill'][data-fill='snap'] .c.nw b {
+  animation: code-snap var(--t-2) var(--ease-out);
+}
+@keyframes code-snap {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- checking ---------- */
+.code .k[data-checking='shimmer'][data-state='checking'] .c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, var(--c-accent-soft) 50%, transparent 70%);
+  background-size: 300% 100%;
+  animation: code-shimmer 900ms linear infinite;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes code-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.code .k[data-checking='pulse'][data-state='checking'] .c {
+  animation: code-pulse 720ms var(--ease-in-out) infinite alternate;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@keyframes code-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.code .pb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transform-origin: left;
+  scale: 0 1;
+  opacity: 0;
+}
+.code .k[data-checking='bar'][data-state='checking'] .pb {
+  opacity: 1;
+  animation: code-bar 900ms var(--ease-out) forwards;
+}
+@keyframes code-bar {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ---------- wrong ---------- */
+.code .k[data-state='wrong'] .c {
+  border-color: var(--c-danger);
+}
+.code .k[data-state='wrong'] .ms {
+  color: var(--c-danger);
+}
+.code .k[data-wrong='shake'][data-state='wrong'] .cs {
+  animation: code-shake var(--t-4) var(--ease-out);
+}
+@keyframes code-shake {
+  20%,
+  60% {
+    translate: -6px 0;
+  }
+  40%,
+  80% {
+    translate: 6px 0;
+  }
+}
+.code .k[data-wrong='tint'][data-state='wrong'] .c {
+  background: var(--c-danger-soft);
+  animation: code-tint var(--t-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 30ms);
+}
+@keyframes code-tint {
+  from {
+    background-color: var(--c-raised);
+  }
+}
+.code .k[data-wrong='drop'][data-state='wrong'] .c b {
+  animation: code-drop var(--t-3) var(--ease-in) forwards;
+  animation-delay: calc(120ms + var(--i) * 30ms);
+}
+@keyframes code-drop {
+  to {
+    translate: 0 14px;
+    opacity: 0;
+  }
+}
+
+/* ---------- success ---------- */
+.code .ok {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  fill: var(--c-positive);
+  stroke: var(--c-on-status);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+}
+.code .ok path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.code .k[data-state='success'] .c {
+  border-color: var(--c-positive);
+}
+.code .k[data-state='success'] .ms {
+  color: var(--c-positive);
+}
+/* tick: the digits fold into the middle and a tick draws */
+.code .k[data-success='tick'][data-state='success'] .c {
+  translate: calc((2.5 - var(--i)) * 100%) 0;
+  opacity: 0;
+  transition-duration: var(--t-3);
+}
+.code .k:is([data-success='tick'], [data-success='merge'])[data-state='success'] .ok {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--t-2) var(--ease-out) 180ms,
+    scale var(--t-2) var(--ease-out) 180ms;
+}
+.code .k:is([data-success='tick'], [data-success='merge'])[data-state='success'] .ok path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-3) var(--ease-out) 260ms;
+}
+/* merge: the cells close their gaps into one green bar, and the tick shows on it */
+.code .k[data-success='merge'][data-state='success'] .c {
+  translate: calc((2.5 - var(--i)) * var(--sp-2)) 0;
+  border-radius: 0;
+  background: var(--c-positive-soft);
+}
+.code .k[data-success='merge'][data-state='success'] .c b {
+  opacity: 0;
+}
+.code .k[data-success='merge'][data-state='success'] .c:first-child {
+  border-radius: var(--r-m) 0 0 var(--r-m);
+}
+.code .k[data-success='merge'][data-state='success'] .c:last-child {
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+}
+/* green: each cell fills green in turn and keeps its digit */
+.code .k[data-success='green'][data-state='success'] .c {
+  background: var(--c-positive-soft);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.code .ms {
+  margin: var(--sp-1) 0 0;
+  min-height: 20px;
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  transition: color var(--t-2) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .code .c,
+  .code .c b,
+  .code .cs,
+  .code .c::before,
+  .code .c::after,
+  .code .pb {
+    animation: none !important;
+  }
+  .code .c {
+    translate: none !important;
+  }
+}

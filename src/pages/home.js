@@ -40,26 +40,21 @@ const PART = Object.fromEntries(UI.map((x) => [x.key, x]));
 // (post) the piece starts.
 const TWEAK = {
   '01-buttons/000-button': {
-    pre(el, t = 'Place order') {
+    pre(el, t = 'Finish setup') {
       q(el, '.tx').textContent = q(el, '.rl').textContent = t;
       q(el, '.lt').innerHTML = [...t].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
-      q(el, '.ok').lastChild.textContent = ' Ordered';
+      q(el, '.ok').lastChild.textContent = ' All set';
     },
   },
   '02-toggles/000-switch': {
     post(el) {
-      q(el, '.lbl').textContent = 'Gift wrap';
-      q(el, '.s').setAttribute('aria-label', 'Gift wrap');
-    },
-  },
-  '03-selection/000-checkbox': {
-    pre(el) {
-      q(el, '.tx').textContent = 'Save my details';
+      q(el, '.lbl').textContent = 'Wake word';
+      q(el, '.s').setAttribute('aria-label', 'Wake word');
     },
   },
   '07-menus/000-menu': {
     pre(el) {
-      const S = ['Small', 'Medium', 'Large', 'Extra large'];
+      const S = ['Kitchen', 'Living room', 'Bedroom', 'Office'];
       qa(el, '.o span').forEach((s, i) => (s.textContent = S[i]));
       qa(el, '.tl span').forEach((s) => (s.textContent = S[0]));
     },
@@ -90,7 +85,20 @@ qa(document, '.app [data-part]').forEach((p) => {
 
 // ---------- tiles: each plays its category's first piece when it scrolls in ----------
 // A piece with a lifecycle walks through these of its states; any other gets a tap.
-const TOUR = ['hover', 'focus', 'press', 'open', 'item', 'select', 'switch', 'drag', 'release', 'on', 'loading', 'success'];
+const TOUR = [
+  'hover',
+  'focus',
+  'press',
+  'open',
+  'item',
+  'select',
+  'switch',
+  'drag',
+  'release',
+  'on',
+  'loading',
+  'success',
+];
 const STEP = 700,
   HOLD = 1200;
 const tap = (b) => {

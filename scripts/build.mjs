@@ -153,7 +153,7 @@ const homeParts = [...new Set([...heroParts, ...tileParts])];
 const tiles = cats
   .map((k) => {
     const c = k.items[0];
-    return `<article class="tile" data-tile="${c.cat.dir}/${c.name}"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/${k.key}.html"><b>${esc(k.name)}</b><span>${sum(k.items)}</span></a></article>`;
+    return `<article class="tile" data-tile="${c.cat.dir}/${c.name}"><div class="stage" inert aria-hidden="true"><div class="fr"></div></div><a class="go" href="categories/${k.key}.html"><b>${esc(k.name)}</b><span>${sum(k.items)} to try</span></a></article>`;
   })
   .join('');
 const homeJs = [

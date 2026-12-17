@@ -1,25 +1,36 @@
-/* Home page only. One accent, the system font, character from size and spacing. */
+/* Hallmark · shape: product demo then category grid · genre: modern-minimal · theme: custom · job: try · idea: "every piece on this page is one you can copy" · vibe: "quiet page, the pieces do the talking"
+ * hero: a pretend speaker setup built from live pieces, beside the headline · nav: wordmark left, two text links right · footer: one line and the source link · imagery: the product · signature: the setup panel made of the gallery's own pieces, led by the code entry
+ * axes: redesign on the 2026-12-17 audit · contrast: pass · fold: pass */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the tile grid keeps its shape; kept because every tile is a live piece, not a picture */
+/* Hallmark · waive 1 · system font stack on the display head · the owner allows system fonts only until a font licence is approved, so weight 800 and tight tracking carry the headline */
+
+/* Home page only. One raspberry accent, the system font, character from size, weight and a
+   surface ladder: the lead band on the panel tone, the setup raised on it, the tiles below on
+   the page tone with their stages on the panel tone again. */
 .home {
   background: var(--c-bg);
 }
 .home .band {
-  max-width: 1280px;
+  max-width: 1320px;
   margin-inline: auto;
+}
+.lead {
+  background: var(--c-panel);
+  border-bottom: 1px solid var(--c-line);
 }
 .top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-4);
-  height: 64px;
+  height: 68px;
 }
 .mark {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
   color: var(--c-text);
-  font: 600 var(--fs-4) / 1 var(--mono);
-  letter-spacing: -0.01em;
+  font: 650 var(--fs-4) / 1 var(--mono);
   text-decoration: none;
 }
 .mark .dot {
@@ -30,89 +41,131 @@
 }
 .top nav {
   display: flex;
-  gap: var(--sp-5);
+  gap: var(--sp-2);
 }
 .top nav a,
 .foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--sp-2);
   color: var(--c-text-2);
   font-size: var(--fs-4);
   font-weight: 500;
   text-decoration: none;
   transition: color var(--t-2) var(--ease-out);
 }
-.top nav a:hover,
-.foot a:hover {
-  color: var(--c-accent);
+@media (hover: hover) {
+  .top nav a:hover,
+  .foot a:hover,
+  .app .src:hover {
+    color: var(--c-accent);
+  }
+  .home .tile:hover {
+    border-color: var(--c-fill-2);
+    box-shadow: var(--e-1);
+  }
+  .home .hits a:hover {
+    border-color: var(--c-accent);
+  }
 }
 
 /* ---------- first screen ---------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 480px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-  min-height: min(860px, calc(100svh - 64px));
+  gap: clamp(32px, 6vw, 96px);
+  min-height: min(820px, calc(100svh - 68px));
   padding-block: var(--sp-6) var(--sp-8);
 }
 .hero h1 {
   margin: 0;
   max-width: 11ch;
-  font-size: clamp(42px, 6.4vw, 80px);
+  font-size: clamp(46px, 6.4vw, 92px);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .hero .lede {
   margin: var(--sp-6) 0 0;
-  max-width: 50ch;
+  max-width: 44ch;
   color: var(--c-text-2);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.55;
 }
 .home .srch.big {
-  max-width: 520px;
+  max-width: 500px;
   margin-top: var(--sp-7);
   border: 1px solid var(--c-line);
-  background: var(--c-panel);
-  transition:
-    border-color var(--t-2) var(--ease-out),
-    box-shadow var(--t-2) var(--ease-out);
+  background: var(--c-raised);
 }
+/* The focus ring shows at once, never fades in */
 .home .srch.big:focus-within {
+  outline: 0;
   border-color: var(--c-accent);
   box-shadow: 0 0 0 4px var(--c-accent-soft);
 }
 .quiet {
   margin: var(--sp-4) 0 0;
-  color: var(--c-text-3);
+  color: var(--c-text-2);
   font-size: var(--fs-4);
   font-variant-numeric: tabular-nums;
 }
 .quiet .nf,
 .quiet number-flow {
-  color: var(--c-text-2);
-  font-weight: 600;
+  color: var(--c-text);
+  font-weight: 650;
 }
 
-/* The checkout: every part is a real piece from the collection */
+/* The setup: every part is a real piece from the collection */
 .app {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--sp-5) var(--sp-4);
-  padding: var(--sp-5);
+  gap: var(--sp-6) var(--sp-5);
+  padding: var(--sp-6);
   border: 1px solid var(--c-line);
-  border-radius: 24px;
+  border-radius: 28px;
   background: var(--c-raised);
-  box-shadow: var(--e-3);
+  box-shadow: var(--e-2);
 }
 .app .wide {
   grid-column: 1 / -1;
 }
 .app .head {
-  padding-bottom: var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-5);
   border-bottom: 1px solid var(--c-line);
+}
+.app .head p {
+  margin: 0;
+}
+.app .head b {
+  display: block;
+  font-size: var(--fs-6);
+  letter-spacing: -0.01em;
+}
+.app .head small {
+  display: block;
+  margin-top: 2px;
+  color: var(--c-text-2);
+  font-size: var(--fs-4);
+  line-height: 1.4;
+}
+.app .dev {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-l);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
 }
 .app .part:has(.menu) {
   position: relative;
@@ -121,116 +174,96 @@
 .app .lab {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: var(--sp-3);
+  min-height: 20px;
   margin: 0 0 var(--sp-2);
   color: var(--c-text);
-  font-size: var(--fs-3);
-  font-weight: 600;
+  font-size: var(--fs-4);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .app .lab.end {
-  justify-content: flex-end;
-  margin: var(--sp-2) 0 0;
+  margin: var(--sp-3) 0 0;
+}
+.app .lab.end .cap {
+  color: var(--c-text-2);
+  font-weight: 400;
+  font-size: var(--fs-3);
 }
 .app .src {
-  color: var(--c-text-3);
-  font: 500 var(--fs-2) / 1.2 var(--mono);
-  text-decoration: none;
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.2 var(--font);
+  text-decoration: underline;
+  text-decoration-color: var(--c-fill-2);
+  text-underline-offset: 3px;
   white-space: nowrap;
   transition: color var(--t-2) var(--ease-out);
 }
-.app .src::after {
-  content: ' \2197';
-}
-.app .src:hover {
-  color: var(--c-accent);
-}
-.app .head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--sp-1) var(--sp-3);
-}
-.app .head .src {
-  grid-column: 1 / -1;
-  justify-self: end;
-}
-.prod {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.prod .sw {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-m);
-  background: color-mix(in srgb, var(--c-warning) 30%, var(--c-fill));
-}
-.prod b {
-  display: block;
-  font-size: var(--fs-5);
-}
-.prod small {
-  color: var(--c-text-2);
-  font-size: var(--fs-3);
-}
+
 /* Fit the pieces to the panel: no demo notes, full width */
 .app .slot > * {
   width: 100%;
 }
 .app .note,
-.tile .note {
+.tile .note,
+.app .code .cl {
   display: none;
 }
-.app .head .like {
-  width: auto;
+.app .code .bx {
+  max-width: none;
 }
-.app .text-field {
-  padding: 0;
+.app .code .c {
+  height: 56px;
 }
-/* Size and Receipt sit side by side, so their labels and fields share one line and one height */
-.app .lab {
-  min-height: 20px;
-  align-items: center;
+.app .code .ms {
+  margin: 0;
+}
+/* The slider's own label repeats the part's, so it stays for screen readers only */
+.app .slider .lb {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .app .menu .t,
-.app .text-field .f {
-  height: 50px;
+.app .switch .row {
+  height: 52px;
 }
 .app .switch,
-.app .checkbox {
-  justify-items: start;
+.app .menu {
+  justify-items: stretch;
 }
 .app .switch .row {
   width: 100%;
-  min-height: 50px;
+  flex-wrap: nowrap;
   justify-content: space-between;
   padding: 0 var(--sp-2) 0 var(--sp-4);
   border: 1px solid var(--c-line);
   border-radius: var(--r-m);
 }
-.app .checkbox .c {
-  width: 100%;
-}
-.app .radio .g,
-.app .radio .o {
-  width: 100%;
+/* Its demo label has a fixed width for the demo frame, which made it wrap above the toggle */
+.app .switch .lbl {
+  width: auto;
+  text-align: left;
 }
 .app .button {
   justify-items: stretch;
 }
 .app .button .b {
   width: 100%;
+  height: 52px;
 }
 .app .menu {
   height: auto;
-  justify-items: stretch;
 }
-.app .menu .m {
+.app .menu .m,
+.app .menu .t {
   width: 100%;
 }
 .app .menu .t {
-  width: 100%;
   justify-content: space-between;
 }
 .app .menu .t > .ic:first-child,
@@ -238,7 +271,7 @@
   display: none;
 }
 .app .menu .ls {
-  top: 56px;
+  top: 58px;
   z-index: 5;
 }
 
@@ -249,24 +282,24 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-2) var(--sp-6);
-  padding-top: var(--sp-8);
-  margin-bottom: var(--sp-5);
-  border-top: 1px solid var(--c-line);
+  padding-top: clamp(64px, 8vw, 120px);
+  margin-bottom: var(--sp-6);
 }
 .sect h2 {
   margin: 0;
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 .sect p {
   margin: 0;
-  max-width: 52ch;
+  max-width: 46ch;
   color: var(--c-text-2);
 }
 .home .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: var(--sp-4);
   padding: 0;
 }
@@ -277,23 +310,20 @@
   padding: 0;
   gap: 0;
   border: 1px solid var(--c-line);
-  border-radius: 20px;
-  background: var(--c-bg);
+  border-radius: var(--r-xl);
+  background: var(--c-raised);
   overflow: hidden;
   transition:
-    translate var(--t-3) var(--ease-out),
-    box-shadow var(--t-3) var(--ease-out);
-}
-.home .tile:hover {
-  translate: 0 -2px;
-  box-shadow: var(--e-2);
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out);
 }
 .tile .stage {
   /* The stage fills whatever height the row gives the tile, so a short title never leaves a
-     strip of the tile's own background between the stage and the label */
+     strip between the stage and the label */
   height: auto;
-  min-height: 184px;
+  min-height: 236px;
   border-bottom: 0;
+  background: var(--c-panel);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -304,16 +334,16 @@
   height: var(--frame-h);
   display: grid;
   place-items: center;
-  scale: 0.8;
 }
 .tile .go {
+  /* Room for a two-line name, so the footers in one row line up */
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-3);
-  padding: 14px var(--sp-4);
+  min-height: 68px;
+  padding: var(--sp-3) var(--sp-5);
   border-top: 1px solid var(--c-line);
-  background: var(--c-raised);
   color: var(--c-text);
   text-decoration: none;
   outline: none;
@@ -329,8 +359,9 @@
 }
 .tile .go span {
   flex: none;
-  color: var(--c-text-3);
-  font: 500 var(--fs-2) / 1.3 var(--mono);
+  color: var(--c-text-2);
+  font-size: var(--fs-3);
+  font-variant-numeric: tabular-nums;
 }
 .home .tile:has(.go:focus-visible) {
   outline: 2px solid var(--c-focus);
@@ -340,24 +371,22 @@
   border-left: 1px solid var(--c-line);
   background: var(--c-panel);
 }
-.home .hits a:hover {
-  border-color: var(--c-accent);
-}
 .home .foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: var(--sp-3);
-  margin-top: var(--sp-8);
-  padding-block: var(--sp-6) var(--sp-8);
+  margin-top: clamp(64px, 8vw, 120px);
+  padding-block: var(--sp-5) var(--sp-7);
   border-top: 1px solid var(--c-line);
-  color: var(--c-text-3);
+  color: var(--c-text-2);
   font-size: var(--fs-4);
 }
 .home .foot p {
   margin: 0;
 }
-/* While a search is open the checkout steps aside, so the results sit right under it */
+/* While a search is open the setup steps aside, so the results sit right under it */
 .searching .hero {
   grid-template-columns: minmax(0, 1fr);
   min-height: 0;
@@ -371,12 +400,18 @@
   opacity: 0;
 }
 
-/* ---------- phone: the checkout becomes a swipe row of live pieces ---------- */
+/* ---------- phone: the setup becomes a swipe row of live pieces ---------- */
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding-block: var(--sp-4) var(--sp-7);
+    padding-block: var(--sp-3) var(--sp-7);
+  }
+  .hero .lede {
+    margin-top: var(--sp-4);
+  }
+  .home .srch.big {
+    margin-top: var(--sp-5);
   }
   .app {
     display: flex;
@@ -396,22 +431,23 @@
     display: none;
   }
   .app .part {
-    flex: 0 0 min(84%, 340px);
-    min-height: 260px;
-    padding: var(--sp-4);
+    flex: 0 0 min(86%, 360px);
+    min-height: 232px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--sp-5);
     border: 1px solid var(--c-line);
-    border-radius: 20px;
+    border-radius: var(--r-xl);
     background: var(--c-raised);
     scroll-snap-align: start;
   }
   .app .head {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    justify-items: start;
-    gap: var(--sp-5);
-    border-bottom: 1px solid var(--c-line);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
   }
-  .sect {
-    padding-top: var(--sp-7);
+  .app .lab:first-child {
+    margin-bottom: var(--sp-4);
   }
 }

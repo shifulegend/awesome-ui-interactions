@@ -12,21 +12,22 @@
 :root {
   color-scheme: light dark;
 
-  /* Colour roles, light and dark */
-  --c-bg: light-dark(#ffffff, #0d1015);
-  --c-panel: light-dark(#f5f5f7, #14181f);
-  --c-raised: light-dark(#ffffff, #1f2530);
-  --c-fill: light-dark(#eeeef2, #272d38);
-  --c-fill-2: light-dark(#dcdce4, #363d4a);
-  --c-line: light-dark(#e3e3ea, #2a303b);
-  --c-text: light-dark(#121419, #f0f1f4);
-  --c-text-2: light-dark(#5d6170, #9ba1ad);
-  --c-text-3: light-dark(#9a9eaa, #646b78);
-  --c-inverse: light-dark(#1b1a20, #f2f2f5);
-  --c-on-inverse: light-dark(#ffffff, #131218);
-  --c-accent: light-dark(#0b5cff, #4d8bff);
-  --c-accent-soft: light-dark(#e6efff, #16264a);
-  --c-on-accent: #ffffff;
+  /* Colour roles, light and dark. Neutrals lean a hair toward the accent's hue (355, a raspberry
+     pink, mixed in OKLCH); text roles keep 4.5:1 on the page and on panels in both modes. */
+  --c-bg: light-dark(#fefbfc, #120d0e);
+  --c-panel: light-dark(#f7f2f3, #191315);
+  --c-raised: light-dark(#ffffff, #241b1e);
+  --c-fill: light-dark(#f0e9eb, #2c2427);
+  --c-fill-2: light-dark(#ddd5d8, #3c3236);
+  --c-line: light-dark(#e6dfe1, #342b2e);
+  --c-text: light-dark(#1b1416, #f4f1f2);
+  --c-text-2: light-dark(#5c5256, #bdb5b8);
+  --c-text-3: light-dark(#72696c, #8d8386);
+  --c-inverse: light-dark(#1b1416, #f4f1f2);
+  --c-on-inverse: light-dark(#ffffff, #120d0e);
+  --c-accent: light-dark(#cd167b, #f471aa);
+  --c-accent-soft: light-dark(#ffeaf1, #481d30);
+  --c-on-accent: light-dark(#ffffff, #1c0c12);
   --c-positive: light-dark(#00a05a, #2fc57f);
   --c-positive-soft: light-dark(#e3f6ec, #12301f);
   --c-warning: light-dark(#f0a500, #ffc23d);
@@ -56,7 +57,8 @@
   --r-full: 999px;
 
   /* Type */
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-1: 11px;
   --fs-2: 12px;
@@ -153,6 +155,7 @@
 }
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -531,7 +534,7 @@ body {
   <header>
     <h1>Peek password</h1>
     <p>The eye blinks and its slash wipes away as the password shows.</p>
-    <nav><a href="../../../categories/inputs.html#i100">See the rest of this category</a></nav>
+    <nav><a href="../../../categories/inputs.html#i101">See the rest of this category</a></nav>
   </header>
 </main>
 <script>
