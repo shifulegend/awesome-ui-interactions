@@ -1,0 +1,317 @@
+/* Accordion: three sections through their whole lifecycle. Each section (.it) is a lifecycle
+   element: data-state on the section, set by life() and the script; each state's look is
+   data-<state> on the section. Sections sit at fixed places; an open one pushes the rows
+   after it down with translate (.it[data-shown] ~ .it), and its panel shows with clip-path, so
+   opening never reflows the page. The frame is tall enough for one open section. */
+.accordion {
+  --row: 56px;
+  --panel: 116px;
+  width: min(var(--frame-w), 360px);
+  display: grid;
+}
+.accordion .k {
+  position: relative;
+  height: calc(var(--row) * 3 + var(--panel));
+}
+.accordion .it {
+  position: absolute;
+  inset: calc(var(--j) * var(--row)) 0 auto;
+  border-bottom: 1px solid var(--c-line);
+  transition:
+    translate var(--t-3) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.accordion .it[data-shown] ~ .it {
+  translate: 0 var(--panel);
+}
+.accordion h4 {
+  margin: 0;
+}
+.accordion .hd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  height: var(--row);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--c-raised);
+  color: var(--c-text);
+  font: 600 var(--fs-4) / 1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-1) var(--ease-out),
+    scale var(--t-1) var(--ease-out),
+    opacity var(--t-2) var(--ease-out);
+}
+.accordion .hd svg {
+  flex: none;
+  color: var(--c-text-2);
+  transition:
+    rotate var(--t-3) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.accordion .it[data-shown] .hd svg {
+  rotate: 180deg;
+}
+.accordion .tt {
+  position: relative;
+}
+.accordion .tt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--t-2) var(--ease-out);
+}
+.accordion .hd:focus-visible {
+  outline-color: transparent;
+}
+/* The panel under each header, shown by clip-path */
+.accordion .pn {
+  position: absolute;
+  inset: var(--row) 0 auto;
+  height: var(--panel);
+  padding: var(--sp-1) var(--sp-3) 0;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--t-3) var(--ease-out),
+    visibility 0s var(--t-3);
+}
+.accordion .it[data-shown] .pn {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path var(--t-3) var(--ease-out);
+}
+.accordion ul {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0 0 0 var(--sp-4);
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.45 var(--font);
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out);
+}
+.accordion li {
+  transition:
+    opacity var(--t-3) var(--ease-out),
+    translate var(--t-3) var(--ease-out);
+}
+.accordion li::marker {
+  color: var(--c-accent);
+}
+.accordion .nt {
+  display: none;
+  color: var(--c-text-2);
+  font: 400 var(--fs-3) / 1.45 var(--font);
+}
+/* The three dots, shimmer or spinner while an answer loads */
+.accordion .ld {
+  position: absolute;
+  left: var(--sp-3);
+  top: var(--sp-2);
+  display: none;
+  gap: 6px;
+}
+.accordion .ld b {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--c-text-3);
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.accordion .it[data-state='hover'][data-hover='tint'] .hd {
+  background: var(--c-fill);
+}
+.accordion .it[data-state='hover'][data-hover='nudge'] .hd svg {
+  translate: 0 2px;
+}
+.accordion .it[data-state='hover'][data-hover='line'] .tt::after {
+  scale: 1 1;
+}
+
+/* ---------- Focus ---------- */
+.accordion .it[data-state='focus'][data-focus='ring'] .hd {
+  outline-color: var(--c-focus);
+}
+.accordion .it[data-state='focus'][data-focus='bar'] .hd {
+  box-shadow: inset 3px 0 0 var(--c-focus);
+}
+.accordion .it[data-state='focus'][data-focus='tint'] .hd {
+  background: var(--c-accent-soft);
+}
+
+/* ---------- Press ---------- */
+.accordion .it[data-state='press'][data-press='sink'] .hd {
+  translate: 0 1px;
+}
+.accordion .it[data-state='press'][data-press='dim'] .hd {
+  opacity: 0.7;
+}
+.accordion .it[data-state='press'][data-press='squish'] .hd {
+  scale: 0.98;
+}
+
+/* ---------- Loading: the answer is fetched the first time ---------- */
+.accordion .it[data-state='loading'] ul {
+  opacity: 0;
+}
+.accordion .it[data-state='loading'] .ld {
+  display: flex;
+}
+.accordion .it[data-state='loading'][data-loading='dots'] .ld b {
+  animation: accordion-dot 0.9s ease-in-out infinite;
+}
+.accordion .it[data-state='loading'][data-loading='dots'] .ld b:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.accordion .it[data-state='loading'][data-loading='dots'] .ld b:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.accordion .it[data-state='loading'][data-loading='shimmer'] .ld {
+  display: grid;
+  right: var(--sp-3);
+  gap: 10px;
+}
+.accordion .it[data-state='loading'][data-loading='shimmer'] .ld b {
+  width: auto;
+  height: 10px;
+  border-radius: var(--r-s);
+  background: linear-gradient(90deg, var(--c-fill) 30%, var(--c-fill-2) 50%, var(--c-fill) 70%) 0
+    0 / 300% 100%;
+  animation: accordion-shimmer 1.3s linear infinite;
+}
+.accordion .it[data-state='loading'][data-loading='shimmer'] .ld b:nth-child(3) {
+  width: 55%;
+}
+.accordion .it[data-state='loading'][data-loading='spin'] .ld b {
+  display: none;
+}
+.accordion .it[data-state='loading'][data-loading='spin'] .ld b:first-child {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--c-fill);
+  border-top-color: var(--c-accent);
+  background: none;
+  animation: accordion-spin 0.7s linear infinite;
+}
+
+/* ---------- Open: the answer arrives ---------- */
+.accordion .it[data-state='open'][data-open='slide'] ul {
+  animation: accordion-slide var(--t-3) var(--ease-out) both;
+}
+.accordion .it[data-open='reveal'] .pn,
+.accordion .it[data-state='open'][data-open='reveal'] .pn {
+  transition-duration: var(--t-4);
+}
+.accordion .it[data-state='open'][data-open='fade'] ul {
+  animation: accordion-fade var(--t-3) var(--ease-out) both;
+}
+.accordion .it[data-state='open'][data-open='fade'] .pn {
+  transition-duration: 0s;
+}
+.accordion .it[data-state='open'][data-open='cascade'] li {
+  animation: accordion-slide var(--t-3) var(--ease-out) both;
+  animation-delay: calc(var(--n) * 60ms);
+}
+
+/* ---------- Close ---------- */
+.accordion .it[data-state='close'][data-close='fold'] .pn {
+  transition-duration: var(--t-3);
+}
+.accordion .it[data-state='close'][data-close='fade'] .pn {
+  clip-path: inset(0 0 0 0);
+  opacity: 0;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    visibility 0s var(--t-2);
+}
+.accordion .it[data-state='close'][data-close='quick'] .pn,
+.accordion .it[data-state='close'][data-close='quick'] ~ .it {
+  transition-duration: var(--t-1);
+}
+
+/* ---------- Disabled: a section that can't open yet ---------- */
+.accordion .it[data-state='disabled'] .hd {
+  cursor: not-allowed;
+}
+.accordion .it[data-state='disabled'][data-disabled='dim'] .hd {
+  opacity: 0.45;
+}
+.accordion .it[data-state='disabled'][data-disabled='lock'] .hd {
+  color: var(--c-text-3);
+}
+.accordion .it[data-state='disabled'][data-disabled='lock'] .hd svg {
+  color: var(--c-text-3);
+  rotate: 0deg;
+}
+.accordion .it[data-state='disabled'][data-disabled='note'] .hd .tt::before {
+  content: 'Soon: ';
+  color: var(--c-text-3);
+  font-weight: 500;
+}
+.accordion .it[data-state='disabled'][data-shown] .nt {
+  display: block;
+}
+.accordion .it[data-state='disabled'][data-shown] ul {
+  display: none;
+}
+
+@keyframes accordion-dot {
+  50% {
+    opacity: 0.3;
+    translate: 0 -3px;
+  }
+}
+@keyframes accordion-shimmer {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes accordion-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes accordion-slide {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes accordion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .it,
+  .accordion .pn,
+  .accordion .hd,
+  .accordion .hd svg {
+    transition-duration: 0s !important;
+  }
+  .accordion .it[data-state] :is(ul, li, .ld b) {
+    animation: none !important;
+  }
+}
