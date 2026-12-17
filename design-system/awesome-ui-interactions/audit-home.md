@@ -76,3 +76,35 @@ product), 7a and 48 (no colour or font literals outside tokens), 19 (no buzzword
    face, underlined, at full contrast. One line says the setup is pretend.
 5. Tiles show their piece at full size on a tinted stage, and say "64 to try".
 6. A short ease-out opening, space instead of hairlines between sections, 48px section heads.
+
+## Round 2 (2026-12-17, after the redesign)
+
+Checked by hand against the same gates and in a real browser at 1280 x 800 and 500 x 900 on the
+live site at 65ace1f, then fixed and pushed as aa0da54.
+
+**Critic pass, read as a visitor would.** The first screen now shows something to play with and
+plays it once by itself: the code entry types 2 4 6 8 1 0, checks it and ticks. Four things still
+let it down, and each is fixed:
+
+- **The headline wrapped into four ragged lines.** It is now three set lines, sized from its own
+  column's width (container units) so the longest line always fits.
+- **On a phone the setup was a swipe row.** Four of the five steps were off screen, and the row,
+  being a scroll box, cut the open room menu off after one item. The phone now shows the whole
+  setup in one column; the menu opens over the steps below it.
+- **The counts rolled up from 100.** For half a second the page claimed 100 interactions, and a
+  screen reader read each digit as it rolled. The counts are now plain text with the true numbers,
+  and NumberFlow is gone from the page.
+- **Small misalignments in the tiles.** The Wi-Fi switch sat right of centre (its demo label has a
+  fixed width) and the like count sat a few pixels high. Both are centred now.
+
+**Gates.**
+
+- **10a (animate transform and opacity only):** the slider moved its knob with `left` and its fill
+  with `width`. It now moves the knob with `translate` across the track's measured width and clips
+  a full-width fill with `clip-path`, so a step never reflows the page.
+- **Motion:** one entrance (0.28 s, ease-out, 12 px rise, staggered), then calm. Presses scale to
+  0.97, nothing starts from scale 0, hover sits inside `(hover: hover) and (pointer: fine)`, and
+  every piece has its own reduced-motion rule.
+- **Not checked here:** dark mode (the test browser cannot switch colour schemes; the palette pairs
+  were checked for contrast in code, all text at 4.5:1 or more) and the screenshot of the code
+  mid-entry (the test browser hides a typed one-time code in screenshots).
