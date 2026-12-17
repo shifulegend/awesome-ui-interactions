@@ -1,0 +1,392 @@
+/* Number stepper: one field through its whole lifecycle. The field (.k) is the lifecycle
+   element: data-state on it, set by life() and the script; each state's look is data-<state>.
+   A step replays the .go class, so every step, held or not, plays the step look. --dir is 1
+   going up and -1 going down; data-way names the button that moved it. data-top and
+   data-bottom mark a value sitting at a limit. The field never changes size. */
+.number {
+  width: min(var(--frame-w), 320px);
+  display: grid;
+  gap: var(--sp-2);
+}
+.number .lb {
+  color: var(--c-text-2);
+  font: 600 var(--fs-2) / 1.2 var(--font);
+}
+.number .k {
+  --dir: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  height: 56px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.number .dn,
+.number .up {
+  display: grid;
+  place-items: center;
+  margin: 4px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.number .dn:active,
+.number .up:active {
+  scale: 0.97;
+}
+@media (hover: hover) and (pointer: fine) {
+  .number .dn:hover,
+  .number .up:hover {
+    background: var(--c-fill);
+  }
+}
+/* At a limit, the button that would go past it reads quieter, but still answers */
+.number .k[data-bottom] .dn,
+.number .k[data-top] .up {
+  color: var(--c-text-3);
+}
+.number .vw {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+}
+.number .in,
+.number .gh {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--c-text);
+  font: 600 var(--fs-5) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  align-self: center;
+}
+.number .in {
+  height: 100%;
+  outline: none;
+  transition: color var(--t-2) var(--ease-out);
+}
+.number .gh {
+  pointer-events: none;
+  opacity: 0;
+}
+/* The hold bar and the focus line share the bottom edge */
+.number .hb,
+.number .k::after {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.number .k::after {
+  content: '';
+  left: 60px;
+  right: 60px;
+  transform-origin: center;
+  transition: transform var(--t-3) var(--ease-out);
+}
+.number .ok {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: var(--r-full);
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.number .nt {
+  display: grid;
+  margin: 0;
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+.number .hn,
+.number .er {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.number .hn {
+  color: var(--c-text-2);
+}
+.number .er {
+  color: var(--c-danger);
+  opacity: 0;
+}
+.number .sm {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.number .k[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.number .k[data-state='hover'][data-hover='buttons'] :is(.dn, .up) {
+  background: var(--c-fill);
+}
+.number .k[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: 0 6px 16px -10px var(--c-scrim);
+}
+
+/* ---------- Focus: the number is ready to type or step with the arrow keys ---------- */
+.number .k[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.number .k[data-state='focus'][data-focus='glow'] {
+  border-color: var(--c-focus);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.number .k[data-state='focus'][data-focus='line'] {
+  border-color: var(--c-text-3);
+}
+.number .k[data-state='focus'][data-focus='line']::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Step: every step plays this, held or not ---------- */
+.number .k[data-state='step'] .in {
+  color: var(--c-accent);
+}
+.number .k.go[data-step='roll'] .in {
+  animation: number-roll-in var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='roll'] .gh {
+  animation: number-roll-out var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='slide'] .in {
+  animation: number-slide-in var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='slide'] .gh {
+  animation: number-slide-out var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='bump'] .in {
+  animation: number-bump var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='flash'] .vw {
+  animation: number-flash var(--t-4) var(--ease-out);
+}
+
+/* ---------- Hold: a held button runs, faster as it goes ---------- */
+.number .k[data-state='hold'] .in {
+  color: var(--c-accent);
+}
+.number .k[data-state='hold'][data-hold='bar'] .hb {
+  animation: number-bar var(--t-5) linear infinite;
+}
+.number .k[data-state='hold'][data-hold='pulse'][data-way='up'] .up,
+.number .k[data-state='hold'][data-hold='pulse'][data-way='down'] .dn {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  animation: number-pulse var(--t-5) var(--ease-out) infinite;
+}
+.number .k[data-state='hold'][data-hold='glow'] {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+
+/* ---------- Limit: a step past the end is turned back ---------- */
+.number .k[data-state='limit'] {
+  border-color: var(--c-danger);
+}
+.number .k[data-state='limit'] ~ .sm {
+  color: var(--c-danger);
+}
+.number .k[data-state='limit'][data-limit='bounce'] .in {
+  animation: number-bounce var(--t-4) var(--ease-out);
+}
+.number .k[data-state='limit'][data-limit='shake'] {
+  animation: number-shake var(--t-4) var(--ease-out);
+}
+.number .k[data-state='limit'][data-limit='dim'][data-way='up'] .up,
+.number .k[data-state='limit'][data-limit='dim'][data-way='down'] .dn {
+  opacity: 0.35;
+}
+.number .k[data-state='limit'][data-limit='dim'] .in {
+  color: var(--c-text-2);
+}
+
+/* ---------- Invalid: a typed value it can't take ---------- */
+.number .k[data-state='invalid'] {
+  border-color: var(--c-danger);
+}
+.number .k[data-state='invalid'] ~ .nt .hn {
+  opacity: 0;
+}
+.number .k[data-state='invalid'] ~ .nt .er {
+  opacity: 1;
+}
+.number .k[data-state='invalid'][data-invalid='red'] {
+  background: var(--c-danger-soft);
+}
+.number .k[data-state='invalid'][data-invalid='red'] .in {
+  color: var(--c-danger);
+}
+.number .k[data-state='invalid'][data-invalid='note'] ~ .nt .er {
+  font-weight: 600;
+  animation: number-note var(--t-3) var(--ease-out);
+}
+.number .k[data-state='invalid'][data-invalid='shake'] {
+  animation: number-shake var(--t-4) var(--ease-out);
+}
+
+/* ---------- Commit: a typed value is taken ---------- */
+.number .k[data-state='commit'] {
+  border-color: var(--c-positive);
+}
+.number .k[data-state='commit'][data-commit='tick'] .ok {
+  opacity: 1;
+  scale: 1;
+}
+.number .k[data-state='commit'][data-commit='flash'] {
+  animation: number-done var(--t-5) var(--ease-out);
+}
+.number .k[data-state='commit'][data-commit='settle'] .in {
+  color: var(--c-positive);
+  animation: number-settle var(--t-4) var(--ease-out);
+}
+
+@keyframes number-roll-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--dir) * 14px);
+  }
+}
+@keyframes number-roll-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--dir) * -14px);
+  }
+}
+@keyframes number-slide-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--dir) * 18px) 0;
+  }
+}
+@keyframes number-slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: calc(var(--dir) * -18px) 0;
+  }
+}
+@keyframes number-bump {
+  40% {
+    scale: 1.15;
+  }
+}
+@keyframes number-flash {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes number-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes number-pulse {
+  50% {
+    scale: 0.97;
+  }
+}
+@keyframes number-bounce {
+  30% {
+    translate: calc(var(--dir) * 6px) 0;
+  }
+  60% {
+    translate: calc(var(--dir) * -2px) 0;
+  }
+}
+@keyframes number-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+@keyframes number-note {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes number-done {
+  from {
+    background-color: var(--c-positive-soft);
+  }
+}
+@keyframes number-settle {
+  from {
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number .k,
+  .number .k .in,
+  .number .k .gh,
+  .number .k .vw,
+  .number .k .hb,
+  .number .k :is(.dn, .up),
+  .number .nt .er {
+    animation: none !important;
+    translate: none !important;
+  }
+  .number .k[data-state='hold'][data-hold='bar'] .hb {
+    transform: scaleX(1);
+  }
+}

@@ -1,6 +1,6 @@
 # Catalogue
 
-All 894 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
+All 914 interactions, grouped by category. Each folder holds a `style.css` and a `script.js`; the live demos are at https://shifulegend.github.io/awesome-ui-interactions/.
 
 ## Buttons
 
@@ -113,8 +113,8 @@ All 894 interactions, grouped by category. Each folder holds a `style.css` and a
 
 - **96. Text field**: One text field through its whole life: hover, focus, typing, checking, valid, error, disabled, enter and leave. Pick a state above it, then try each look. `components/05-inputs/000-text-field/`
 - **97. Code entry**: A six digit sign-in code through its whole life: typing, pasting or autofill, checking, a wrong code and the digits turning into a tick. Type 2 4 6 8 1 0, or pick a state above it. `components/05-inputs/001-code/`
-- **98. Peek password**: The eye blinks and its slash wipes away as the password shows. `components/05-inputs/030-peek-password/`
-- **99. Number stepper**: Plus and minus roll the number up or down, and stop at the limits. `components/05-inputs/070-number-stepper/`
+- **98. Number stepper**: A number field through its whole life: hover, focus, stepping, holding a button to run, hitting its limits, a typed value it can’t take, and saving a typed value. Use the buttons, hold one down, type and press Enter, or use the arrow keys; then pick a state above to try each look. `components/05-inputs/002-number/`
+- **99. Peek password**: The eye blinks and its slash wipes away as the password shows. `components/05-inputs/030-peek-password/`
 - **100. Tag chips**: Enter or comma turns text into a chip; backspace removes the last one. `components/05-inputs/080-tag-chips/`
 - **101. Auto-grow composer**: The message box grows with each line, and Send wakes up once there is text. `components/05-inputs/090-auto-grow-composer/`
 - **102. Amount formatting**: Commas appear as you type an amount, the caret stays where it was, and the amount is spelled out underneath. `components/05-inputs/130-currency-format/`
@@ -146,196 +146,195 @@ All 894 interactions, grouped by category. Each folder holds a `style.css` and a
 - **128. Dictation button**: The mic pulses while listening and words appear in the box one at a time. This demo plays a scripted sentence. `components/05-inputs/430-voice-dictation/`
 - **129. Arrow-up history**: Like a terminal: press up and down in the field to step back through what you entered before. `components/05-inputs/440-input-history/`
 - **130. Grows when focused**: A slim one-line comment box that opens into a full text area with buttons once you click into it. `components/05-inputs/450-expand-to-textarea/`
-- **131. Bump at the limit**: Pushing past the minimum or maximum nudges the number against the wall and says what the limit is. `components/05-inputs/460-limit-bounce-number/`
-- **132. Paste a list**: Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged. `components/05-inputs/470-paste-to-rows/`
-- **133. Confirm password match**: While you retype the password, a row of segments shows character by character whether it still matches. `components/05-inputs/480-confirm-match/`
-- **134. Day, month, year boxes**: Three small boxes that hop to the next one as each fills and step back on Backspace; arrows nudge the value. `components/05-inputs/490-segmented-date/`
-- **135. Fill-in-the-blanks form**: The form reads as a sentence; each blank is a real dropdown or field, and a summary updates underneath. `components/05-inputs/500-mad-libs/`
-- **136. Revert one field**: Changing a saved value shows a Revert button inside that field, which puts the original back. `components/05-inputs/510-field-undo/`
-- **137. Inline help**: A small question mark beside the label opens an explanation in place, pushing the field down rather than covering it. `components/05-inputs/530-inline-help/`
-- **138. Swap from and to**: The round button between two fields swaps their values, spinning as the two texts pass each other. `components/05-inputs/540-swap-fields/`
-- **139. PIN pad**: An on-screen keypad fills four dots; a wrong code shakes them red, the right one (2580 here) turns them green. `components/05-inputs/550-pin-pad/`
+- **131. Paste a list**: Paste a list of emails separated by commas, spaces or new lines and each becomes its own chip, with bad ones flagged. `components/05-inputs/470-paste-to-rows/`
+- **132. Confirm password match**: While you retype the password, a row of segments shows character by character whether it still matches. `components/05-inputs/480-confirm-match/`
+- **133. Day, month, year boxes**: Three small boxes that hop to the next one as each fills and step back on Backspace; arrows nudge the value. `components/05-inputs/490-segmented-date/`
+- **134. Fill-in-the-blanks form**: The form reads as a sentence; each blank is a real dropdown or field, and a summary updates underneath. `components/05-inputs/500-mad-libs/`
+- **135. Revert one field**: Changing a saved value shows a Revert button inside that field, which puts the original back. `components/05-inputs/510-field-undo/`
+- **136. Inline help**: A small question mark beside the label opens an explanation in place, pushing the field down rather than covering it. `components/05-inputs/530-inline-help/`
+- **137. Swap from and to**: The round button between two fields swaps their values, spinning as the two texts pass each other. `components/05-inputs/540-swap-fields/`
+- **138. PIN pad**: An on-screen keypad fills four dots; a wrong code shakes them red, the right one (2580 here) turns them green. `components/05-inputs/550-pin-pad/`
 
 ## Pickers and uploads
 
-- **140. Swatch picker**: A ring springs around the colour you choose and the preview follows. `components/06-pickers/010-swatch-picker/`
-- **141. Drop zone**: Drag a file over the box: it lifts and lights up, then names the file. `components/06-pickers/020-drop-zone/`
-- **142. Month calendar**: A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker. `components/06-pickers/030-mini-calendar/`
-- **143. Date range picker**: Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates. `components/06-pickers/040-range-calendar/`
-- **144. Time wheel**: Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place. `components/06-pickers/050-time-wheel/`
-- **145. Emoji picker**: Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it. `components/06-pickers/060-emoji-picker/`
-- **146. Colour picker**: Drag in the square for shade and along the bar for hue, or use the arrow keys on either handle. `components/06-pickers/070-hsv-picker/`
-- **147. Quick date choices**: Common choices like Tomorrow or Next Monday show the real date underneath, so nobody has to count days. `components/06-pickers/080-quick-dates/`
-- **148. Size picker**: Sold-out sizes stay visible but crossed through; tapping one says so and offers to notify you instead of doing nothing. `components/06-pickers/090-size-picker/`
-- **149. Seat map**: Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose. `components/06-pickers/100-seat-picker/`
-- **150. Repeat on days**: Tap the days a habit repeats; the sentence below turns the choice into plain words like “Every weekday”. `components/06-pickers/110-recurrence-days/`
-- **151. Phone country code**: The flag and code sit inside the phone field; the list is searchable by country name or code. `components/06-pickers/120-country-code/`
-- **152. Duration picker**: Hours and minutes step up and down with a rolling digit, and minutes carry over into hours past 55. `components/06-pickers/130-duration-picker/`
-- **153. Font picker**: Each option is written in its own typeface, and hovering previews it on the sample text before you choose. `components/06-pickers/140-font-picker/`
-- **154. Avatar picker**: Pick a face and a background colour; the large preview pops each time it changes. `components/06-pickers/150-avatar-picker/`
-- **155. Gradient builder**: Set two colour stops and an angle; the preview and the CSS line update together so you can copy the result. `components/06-pickers/160-gradient-builder/`
-- **156. Time zone picker**: Each city shows its current local time with a sun or moon, so you see at a glance who is awake before you choose. `components/06-pickers/170-timezone-picker/`
-- **157. Icon picker**: A searchable grid of icons; matching is by name and by related words, so “trash” finds the bin. `components/06-pickers/180-icon-picker/`
-- **158. Month and year picker**: For things like card expiry: a grid of months with the year above, where past months are greyed out. `components/06-pickers/190-month-picker/`
-- **159. Appointment slots**: Pick a day and the free times for it slide in; booked times stay visible but struck through. `components/06-pickers/200-time-slots/`
-- **160. Clock dial**: Drag the hand round the clock face, or click a number, to choose the hour; arrow keys work too. `components/06-pickers/210-clock-dial/`
-- **161. Mood check-in**: Five faces start grey; the one you pick fills with colour and grows, and a word names the mood. `components/06-pickers/220-mood-picker/`
-- **162. Aspect ratio picker**: Each choice draws its own shape, and the frame above reshapes smoothly to the one you pick. `components/06-pickers/230-aspect-picker/`
-- **163. Plan cards**: Radio buttons styled as whole cards; the chosen card gets a ring and its dot springs in. `components/06-pickers/240-plan-picker/`
-- **164. Delivery options**: Each option shows the actual arrival date, and the order total rolls to the new amount when you switch. `components/06-pickers/250-delivery-options/`
-- **165. Saved addresses**: Pick from saved places, or add a new one in place; the new address joins the list already chosen. `components/06-pickers/260-saved-address/`
-- **166. Language picker**: Each language is written in its own script with the English name beside it, and search matches either one. `components/06-pickers/270-language-picker/`
-- **167. Theme preview tiles**: Light, dark and system shown as tiny screens instead of words, with arrow keys moving between them. `components/06-pickers/280-theme-picker/`
-- **168. People picker**: Type a name to see matching teammates with their avatars; picked people become chips and drop out of the suggestions. `components/06-pickers/290-people-picker/`
-- **169. Type a date in words**: Write “next fri” or “in 3 days” and the field shows the real date it understood, before you commit to it. `components/06-pickers/300-natural-date/`
-- **170. Recent colours row**: Colours you add from the custom picker slide into the front of a short recent row; the oldest drops off the end. `components/06-pickers/310-recent-colors/`
-- **171. Payment method list**: Saved methods as tappable rows with a brand chip; a card that expires soon says so before you pick it. `components/06-pickers/320-payment-method/`
-- **172. Ruler scroller**: Drag the ruler sideways under a fixed needle to pick a value, the way weight and height pickers work on phones. `components/06-pickers/340-number-scroller/`
-- **173. File chooser with list**: Chosen files appear as a list with readable sizes, and files over the size limit are flagged rather than silently dropped. `components/06-pickers/350-file-picker/`
-- **174. Paint your availability**: Press and drag across the week grid to paint free hours; starting on a free cell clears instead. `components/06-pickers/360-availability-grid/`
+- **139. Swatch picker**: A ring springs around the colour you choose and the preview follows. `components/06-pickers/010-swatch-picker/`
+- **140. Drop zone**: Drag a file over the box: it lifts and lights up, then names the file. `components/06-pickers/020-drop-zone/`
+- **141. Month calendar**: A compact month grid: arrows slide between months, and the arrow keys move the selected day like a real date picker. `components/06-pickers/030-mini-calendar/`
+- **142. Date range picker**: Pick a start and an end; while choosing the end, the range previews under your pointer and the night count updates. `components/06-pickers/040-range-calendar/`
+- **143. Time wheel**: Scroll each column like the wheels on a phone alarm; the middle row is the chosen value and snaps into place. `components/06-pickers/050-time-wheel/`
+- **144. Emoji picker**: Search by name or jump between groups; hovering an emoji shows its name in the footer before you pick it. `components/06-pickers/060-emoji-picker/`
+- **145. Colour picker**: Drag in the square for shade and along the bar for hue, or use the arrow keys on either handle. `components/06-pickers/070-hsv-picker/`
+- **146. Quick date choices**: Common choices like Tomorrow or Next Monday show the real date underneath, so nobody has to count days. `components/06-pickers/080-quick-dates/`
+- **147. Size picker**: Sold-out sizes stay visible but crossed through; tapping one says so and offers to notify you instead of doing nothing. `components/06-pickers/090-size-picker/`
+- **148. Seat map**: Pick up to four seats on a small cinema map; taken seats are dimmed and the total updates as you choose. `components/06-pickers/100-seat-picker/`
+- **149. Repeat on days**: Tap the days a habit repeats; the sentence below turns the choice into plain words like “Every weekday”. `components/06-pickers/110-recurrence-days/`
+- **150. Phone country code**: The flag and code sit inside the phone field; the list is searchable by country name or code. `components/06-pickers/120-country-code/`
+- **151. Duration picker**: Hours and minutes step up and down with a rolling digit, and minutes carry over into hours past 55. `components/06-pickers/130-duration-picker/`
+- **152. Font picker**: Each option is written in its own typeface, and hovering previews it on the sample text before you choose. `components/06-pickers/140-font-picker/`
+- **153. Avatar picker**: Pick a face and a background colour; the large preview pops each time it changes. `components/06-pickers/150-avatar-picker/`
+- **154. Gradient builder**: Set two colour stops and an angle; the preview and the CSS line update together so you can copy the result. `components/06-pickers/160-gradient-builder/`
+- **155. Time zone picker**: Each city shows its current local time with a sun or moon, so you see at a glance who is awake before you choose. `components/06-pickers/170-timezone-picker/`
+- **156. Icon picker**: A searchable grid of icons; matching is by name and by related words, so “trash” finds the bin. `components/06-pickers/180-icon-picker/`
+- **157. Month and year picker**: For things like card expiry: a grid of months with the year above, where past months are greyed out. `components/06-pickers/190-month-picker/`
+- **158. Appointment slots**: Pick a day and the free times for it slide in; booked times stay visible but struck through. `components/06-pickers/200-time-slots/`
+- **159. Clock dial**: Drag the hand round the clock face, or click a number, to choose the hour; arrow keys work too. `components/06-pickers/210-clock-dial/`
+- **160. Mood check-in**: Five faces start grey; the one you pick fills with colour and grows, and a word names the mood. `components/06-pickers/220-mood-picker/`
+- **161. Aspect ratio picker**: Each choice draws its own shape, and the frame above reshapes smoothly to the one you pick. `components/06-pickers/230-aspect-picker/`
+- **162. Plan cards**: Radio buttons styled as whole cards; the chosen card gets a ring and its dot springs in. `components/06-pickers/240-plan-picker/`
+- **163. Delivery options**: Each option shows the actual arrival date, and the order total rolls to the new amount when you switch. `components/06-pickers/250-delivery-options/`
+- **164. Saved addresses**: Pick from saved places, or add a new one in place; the new address joins the list already chosen. `components/06-pickers/260-saved-address/`
+- **165. Language picker**: Each language is written in its own script with the English name beside it, and search matches either one. `components/06-pickers/270-language-picker/`
+- **166. Theme preview tiles**: Light, dark and system shown as tiny screens instead of words, with arrow keys moving between them. `components/06-pickers/280-theme-picker/`
+- **167. People picker**: Type a name to see matching teammates with their avatars; picked people become chips and drop out of the suggestions. `components/06-pickers/290-people-picker/`
+- **168. Type a date in words**: Write “next fri” or “in 3 days” and the field shows the real date it understood, before you commit to it. `components/06-pickers/300-natural-date/`
+- **169. Recent colours row**: Colours you add from the custom picker slide into the front of a short recent row; the oldest drops off the end. `components/06-pickers/310-recent-colors/`
+- **170. Payment method list**: Saved methods as tappable rows with a brand chip; a card that expires soon says so before you pick it. `components/06-pickers/320-payment-method/`
+- **171. Ruler scroller**: Drag the ruler sideways under a fixed needle to pick a value, the way weight and height pickers work on phones. `components/06-pickers/340-number-scroller/`
+- **172. File chooser with list**: Chosen files appear as a list with readable sizes, and files over the size limit are flagged rather than silently dropped. `components/06-pickers/350-file-picker/`
+- **173. Paint your availability**: Press and drag across the week grid to paint free hours; starting on a free cell clears instead. `components/06-pickers/360-availability-grid/`
 
 ## Menus and dropdowns
 
-- **175. Dropdown menu**: One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look. `components/07-menus/000-menu/`
-- **176. Right-click menu**: Right-click or long-press the area and a menu opens at the pointer. `components/07-menus/020-right-click-menu/`
-- **177. Speed dial**: The plus turns into a cross and three actions fan up out of it. `components/07-menus/040-speed-dial/`
-- **178. More actions menu**: The three-dot menu: arrow keys move through items, and Delete asks “Click again to delete” before it acts. `components/07-menus/050-kebab-menu/`
-- **179. Submenu that forgives**: Moving diagonally toward an open submenu doesn’t snap it shut: it waits a moment while your pointer heads that way. `components/07-menus/060-nested-submenu/`
-- **180. Split button with options**: The main half does the action; the arrow half picks a different action, which then becomes the main button’s label. `components/07-menus/070-split-action-menu/`
-- **181. Desktop menu bar**: Like a desktop app: once one menu is open, hovering or pressing left and right moves straight to the next menu. `components/07-menus/080-app-menubar/`
-- **182. Radial menu**: Press and hold the button, slide toward an option and let go to choose it; a simple click opens it for normal tapping. `components/07-menus/090-radial-menu/`
-- **183. Menu with checkboxes**: Choosing a column keeps the menu open so you can tick several; the button shows how many are on. `components/07-menus/100-view-options-menu/`
-- **184. Account menu**: The avatar opens a menu with who you’re signed in as at the top and sign-out kept apart at the bottom. `components/07-menus/120-account-menu/`
-- **185. Type to jump in a menu**: With the menu focused, typing letters jumps to the first matching item, and shortcut keys are shown on the right. `components/07-menus/130-typeahead-menu/`
-- **186. Menu icon that becomes a close icon**: The three lines fold into an X while the menu below opens and its links fade in one after another. `components/07-menus/140-hamburger-morph/`
-- **187. Select with groups**: A dropdown whose options are grouped under headings and carry a short description; arrow keys skip the headings. `components/07-menus/150-grouped-select/`
-- **188. Share menu**: A copy-link row whose button turns green and says Copied, with quick share targets underneath. `components/07-menus/160-share-menu/`
-- **189. Dropdown with a filter**: A long dropdown that opens with its own filter box focused; typing narrows the list and Enter picks the highlighted item. `components/07-menus/170-searchable-dropdown/`
-- **190. Move to folder**: Browse into folders inside the menu, sliding in each level, and move the file to whichever folder you end up in. `components/07-menus/180-move-to-menu/`
-- **191. Slash command menu**: Typing / in the editor opens a list of blocks to insert; keep typing to filter it and press Enter to add one. `components/07-menus/190-slash-command/`
-- **192. Status dropdown**: A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast. `components/07-menus/200-status-select/`
-- **193. Assign to someone**: A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has. `components/07-menus/210-assignee-select/`
-- **194. Menu of switches**: A dropdown whose items are switches, so you can change several settings without it closing; the subtitle says what each one is doing now. `components/07-menus/220-quick-settings-menu/`
-- **195. Filter with counts**: A filter chip that opens checkboxes showing how many results each choice has; the chip then names what’s on. `components/07-menus/230-filter-counts-menu/`
-- **196. Date range presets**: Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it. `components/07-menus/240-date-presets-menu/`
-- **197. Text style dropdown**: Each style is shown at its real size and weight in the list, and the sample paragraph takes it on as you move through. `components/07-menus/250-text-style-menu/`
-- **198. Notifications dropdown**: Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go. `components/07-menus/260-notification-menu/`
-- **199. Bulk action bar**: Ticking any row raises a dark bar with the count and actions that apply to all of them at once. `components/07-menus/270-bulk-action-bar/`
-- **200. Linked dropdowns**: Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick. `components/07-menus/290-cascading-select/`
-- **201. Tag menu with create**: Tick existing tags or type a new name: when nothing matches, the last row offers to create it with a fresh colour. `components/07-menus/300-tag-assign-menu/`
-- **202. Zoom control**: Minus and plus step through sensible zoom levels, and clicking the percentage opens presets like Fit and 100%. `components/07-menus/310-zoom-menu/`
-- **203. Action sheet**: The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels. `components/07-menus/320-action-sheet/`
-- **204. Undo history**: The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point. `components/07-menus/330-undo-history-menu/`
-- **205. Export menu with progress**: Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready. `components/07-menus/340-export-menu/`
-- **206. Hover menu that waits**: Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them. `components/07-menus/350-hover-intent-nav/`
-- **207. Links that tuck into More**: When the bar gets narrow, links from the end move into a More menu instead of wrapping; drag the slider to squeeze it. `components/07-menus/360-priority-plus/`
-- **208. Recently used first**: The dropdown remembers your last picks and lists them at the top, above the full list. `components/07-menus/370-recent-first-select/`
-- **209. Press and hold for actions**: Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too. `components/07-menus/380-long-press-menu/`
-- **210. Wide menu with columns**: A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom. `components/07-menus/390-mega-menu/`
-- **211. Workspace switcher**: Switch between teams from the sidebar header; each has a number shortcut, and the logo flips in when it changes. `components/07-menus/400-workspace-switcher/`
-- **212. Currency switcher**: Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one. `components/07-menus/410-currency-switcher/`
-- **213. Breadcrumbs with sibling menus**: Each part of the path opens a menu of its neighbours, so you can jump sideways to another folder without going back up. `components/07-menus/420-breadcrumb-menu/`
-- **214. Actions on row hover**: Row actions stay out of sight until you hover or tab into a row, then slide in over the date so lists stay calm. `components/07-menus/430-row-hover-actions/`
-- **215. Pin items to the top**: Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list. `components/07-menus/440-pinned-menu/`
-- **216. Keyboard shortcut list**: Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps. `components/07-menus/450-shortcut-sheet/`
+- **174. Dropdown menu**: One dropdown through its whole life: the button, opening, moving through items, choosing and closing. Pick a state above it, then try each look. `components/07-menus/000-menu/`
+- **175. Right-click menu**: Right-click or long-press the area and a menu opens at the pointer. `components/07-menus/020-right-click-menu/`
+- **176. Speed dial**: The plus turns into a cross and three actions fan up out of it. `components/07-menus/040-speed-dial/`
+- **177. More actions menu**: The three-dot menu: arrow keys move through items, and Delete asks “Click again to delete” before it acts. `components/07-menus/050-kebab-menu/`
+- **178. Submenu that forgives**: Moving diagonally toward an open submenu doesn’t snap it shut: it waits a moment while your pointer heads that way. `components/07-menus/060-nested-submenu/`
+- **179. Split button with options**: The main half does the action; the arrow half picks a different action, which then becomes the main button’s label. `components/07-menus/070-split-action-menu/`
+- **180. Desktop menu bar**: Like a desktop app: once one menu is open, hovering or pressing left and right moves straight to the next menu. `components/07-menus/080-app-menubar/`
+- **181. Radial menu**: Press and hold the button, slide toward an option and let go to choose it; a simple click opens it for normal tapping. `components/07-menus/090-radial-menu/`
+- **182. Menu with checkboxes**: Choosing a column keeps the menu open so you can tick several; the button shows how many are on. `components/07-menus/100-view-options-menu/`
+- **183. Account menu**: The avatar opens a menu with who you’re signed in as at the top and sign-out kept apart at the bottom. `components/07-menus/120-account-menu/`
+- **184. Type to jump in a menu**: With the menu focused, typing letters jumps to the first matching item, and shortcut keys are shown on the right. `components/07-menus/130-typeahead-menu/`
+- **185. Menu icon that becomes a close icon**: The three lines fold into an X while the menu below opens and its links fade in one after another. `components/07-menus/140-hamburger-morph/`
+- **186. Select with groups**: A dropdown whose options are grouped under headings and carry a short description; arrow keys skip the headings. `components/07-menus/150-grouped-select/`
+- **187. Share menu**: A copy-link row whose button turns green and says Copied, with quick share targets underneath. `components/07-menus/160-share-menu/`
+- **188. Dropdown with a filter**: A long dropdown that opens with its own filter box focused; typing narrows the list and Enter picks the highlighted item. `components/07-menus/170-searchable-dropdown/`
+- **189. Move to folder**: Browse into folders inside the menu, sliding in each level, and move the file to whichever folder you end up in. `components/07-menus/180-move-to-menu/`
+- **190. Slash command menu**: Typing / in the editor opens a list of blocks to insert; keep typing to filter it and press Enter to add one. `components/07-menus/190-slash-command/`
+- **191. Status dropdown**: A coloured status pill that opens a short list; each status has its own icon and a number key to pick it fast. `components/07-menus/200-status-select/`
+- **192. Assign to someone**: A people dropdown with avatars that puts you first as “Me” and shows how many open tasks each person already has. `components/07-menus/210-assignee-select/`
+- **193. Menu of switches**: A dropdown whose items are switches, so you can change several settings without it closing; the subtitle says what each one is doing now. `components/07-menus/220-quick-settings-menu/`
+- **194. Filter with counts**: A filter chip that opens checkboxes showing how many results each choice has; the chip then names what’s on. `components/07-menus/230-filter-counts-menu/`
+- **195. Date range presets**: Common ranges with their real dates beside each, plus a custom range at the bottom that only opens when you need it. `components/07-menus/240-date-presets-menu/`
+- **196. Text style dropdown**: Each style is shown at its real size and weight in the list, and the sample paragraph takes it on as you move through. `components/07-menus/250-text-style-menu/`
+- **197. Notifications dropdown**: Unread items carry a dot and a tint; reading one clears its dot, and “Mark all read” empties the badge in one go. `components/07-menus/260-notification-menu/`
+- **198. Bulk action bar**: Ticking any row raises a dark bar with the count and actions that apply to all of them at once. `components/07-menus/270-bulk-action-bar/`
+- **199. Linked dropdowns**: Choosing a state fills the city list and highlights it; the city list stays disabled until there’s something to pick. `components/07-menus/290-cascading-select/`
+- **200. Tag menu with create**: Tick existing tags or type a new name: when nothing matches, the last row offers to create it with a fresh colour. `components/07-menus/300-tag-assign-menu/`
+- **201. Zoom control**: Minus and plus step through sensible zoom levels, and clicking the percentage opens presets like Fit and 100%. `components/07-menus/310-zoom-menu/`
+- **202. Action sheet**: The phone-style menu that rises from the bottom, with the destructive choice in red and Cancel set apart; tapping outside also cancels. `components/07-menus/320-action-sheet/`
+- **203. Undo history**: The arrow beside Undo lists recent steps; hovering one highlights everything that would be undone back to that point. `components/07-menus/330-undo-history-menu/`
+- **204. Export menu with progress**: Each format says what it’s good for; choosing one keeps the menu open and fills a thin bar under that row until the file is ready. `components/07-menus/340-export-menu/`
+- **205. Hover menu that waits**: Menus open only when the pointer settles for a moment and close only after it’s been gone a moment, so sweeping across the bar doesn’t flash them. `components/07-menus/350-hover-intent-nav/`
+- **206. Links that tuck into More**: When the bar gets narrow, links from the end move into a More menu instead of wrapping; drag the slider to squeeze it. `components/07-menus/360-priority-plus/`
+- **207. Recently used first**: The dropdown remembers your last picks and lists them at the top, above the full list. `components/07-menus/370-recent-first-select/`
+- **208. Press and hold for actions**: Holding a message shrinks it slightly while a shade spreads from your finger, then quick actions pop up; right-click or the menu key works too. `components/07-menus/380-long-press-menu/`
+- **209. Wide menu with columns**: A big dropdown laid out in columns with icons and one-line descriptions, plus a highlighted strip at the bottom. `components/07-menus/390-mega-menu/`
+- **210. Workspace switcher**: Switch between teams from the sidebar header; each has a number shortcut, and the logo flips in when it changes. `components/07-menus/400-workspace-switcher/`
+- **211. Currency switcher**: Switching currency re-prices the plan with a quick slide, using the right symbol and number format for each one. `components/07-menus/410-currency-switcher/`
+- **212. Breadcrumbs with sibling menus**: Each part of the path opens a menu of its neighbours, so you can jump sideways to another folder without going back up. `components/07-menus/420-breadcrumb-menu/`
+- **213. Actions on row hover**: Row actions stay out of sight until you hover or tab into a row, then slide in over the date so lists stay calm. `components/07-menus/430-row-hover-actions/`
+- **214. Pin items to the top**: Hover an item to reveal its pin; pinned items jump up into their own section at the top of the list. `components/07-menus/440-pinned-menu/`
+- **215. Keyboard shortcut list**: Press ? (or the button) for a searchable list of shortcuts grouped by area, with keys drawn as keycaps. `components/07-menus/450-shortcut-sheet/`
 
 ## Search and commands
 
-- **217. Search field**: One search field through its whole life: hover, focus, waiting for you to stop typing, results arriving, moving through them, matches marked, clearing and no results. Pick a state above it, then try each look. `components/08-search/000-search/`
-- **218. Command palette**: Type to filter commands, move with arrows, run with Enter. `components/08-search/030-command-palette/`
-- **219. Recent searches**: Focusing the empty box shows your last searches; each can be removed on its own, and new searches go to the top. `components/08-search/040-recent-searches/`
-- **220. Search inside a scope**: Pick where to search and the scope sits as a chip inside the box; Backspace on an empty box removes it. `components/08-search/050-scoped-search/`
-- **221. Ghost text completion**: The likely rest of your query appears faintly after the cursor; Tab or the right arrow accepts it. `components/08-search/060-ghost-complete/`
-- **222. Filters typed as tokens**: Type a filter like from:asha or is:unread and, after a space, it turns into a two-part token you can remove. `components/08-search/070-search-tokens/`
-- **223. Grouped search results**: Results come back sorted into People, Pages and Files with a count for each; arrow keys run straight through all groups. `components/08-search/090-grouped-results/`
-- **224. Fuzzy file search**: Letters can be scattered, like “usrctl” for user_controller; matched letters are bolded and tighter matches rank higher. `components/08-search/100-fuzzy-search/`
-- **225. Voice search**: The mic opens a listening state with moving bars, shows the words as they’re heard, then drops the query into the box. Scripted here. `components/08-search/120-voice-search/`
-- **226. Find in page bar**: Every match is highlighted, the current one stands out and scrolls into view, and Enter or Shift+Enter steps through them. `components/08-search/130-find-in-page/`
-- **227. Trending searches**: Before you type, a ranked list of what others are searching shows which topics are rising, and a tap fills the box. `components/08-search/140-trending-searches/`
-- **228. Results with a preview pane**: Moving through results with the arrow keys or the pointer shows a preview on the right, so you can check before opening. `components/08-search/150-result-preview/`
-- **229. Press / to search**: The box shows its shortcut; pressing / anywhere on the card jumps into it with a quick glow, and the hint hides while you type. `components/08-search/170-search-hotkey/`
+- **216. Search field**: One search field through its whole life: hover, focus, waiting for you to stop typing, results arriving, moving through them, matches marked, clearing and no results. Pick a state above it, then try each look. `components/08-search/000-search/`
+- **217. Command palette**: Type to filter commands, move with arrows, run with Enter. `components/08-search/030-command-palette/`
+- **218. Recent searches**: Focusing the empty box shows your last searches; each can be removed on its own, and new searches go to the top. `components/08-search/040-recent-searches/`
+- **219. Search inside a scope**: Pick where to search and the scope sits as a chip inside the box; Backspace on an empty box removes it. `components/08-search/050-scoped-search/`
+- **220. Ghost text completion**: The likely rest of your query appears faintly after the cursor; Tab or the right arrow accepts it. `components/08-search/060-ghost-complete/`
+- **221. Filters typed as tokens**: Type a filter like from:asha or is:unread and, after a space, it turns into a two-part token you can remove. `components/08-search/070-search-tokens/`
+- **222. Grouped search results**: Results come back sorted into People, Pages and Files with a count for each; arrow keys run straight through all groups. `components/08-search/090-grouped-results/`
+- **223. Fuzzy file search**: Letters can be scattered, like “usrctl” for user_controller; matched letters are bolded and tighter matches rank higher. `components/08-search/100-fuzzy-search/`
+- **224. Voice search**: The mic opens a listening state with moving bars, shows the words as they’re heard, then drops the query into the box. Scripted here. `components/08-search/120-voice-search/`
+- **225. Find in page bar**: Every match is highlighted, the current one stands out and scrolls into view, and Enter or Shift+Enter steps through them. `components/08-search/130-find-in-page/`
+- **226. Trending searches**: Before you type, a ranked list of what others are searching shows which topics are rising, and a tap fills the box. `components/08-search/140-trending-searches/`
+- **227. Results with a preview pane**: Moving through results with the arrow keys or the pointer shows a preview on the right, so you can check before opening. `components/08-search/150-result-preview/`
+- **228. Press / to search**: The box shows its shortcut; pressing / anywhere on the card jumps into it with a quick glow, and the hint hides while you type. `components/08-search/170-search-hotkey/`
 
 ## Navigation and tabs
 
-- **230. Tabs**: One set of tabs through its whole life: hovering a tab, focus, pressing, the marker moving to the new tab and the panel changing. Pick a state above it, then try each look. `components/09-navigation/000-tabs/`
-- **231. Accordion**: An accordion through its whole life: hover, focus, press, an answer that loads the first time, opening, closing and a section that is not open yet. One section opens at a time; the rows below slide down rather than the page reflowing. Then pick a state above to try each look. `components/09-navigation/001-accordion/`
-- **232. Burger morph**: Three lines fold into a cross: the middle fades, the others meet and rotate. `components/09-navigation/010-burger-morph/`
-- **233. Stretch dots**: The active page dot stretches into a pill as the slide changes. `components/09-navigation/040-stretch-dots/`
-- **234. Folding breadcrumbs**: Middle levels hide behind an ellipsis that unfolds on click. `components/09-navigation/050-folding-breadcrumbs/`
-- **235. Collapsing rail**: The sidebar folds into an icon rail and the labels fade out. `components/09-navigation/070-collapsing-rail/`
+- **229. Tabs**: One set of tabs through its whole life: hovering a tab, focus, pressing, the marker moving to the new tab and the panel changing. Pick a state above it, then try each look. `components/09-navigation/000-tabs/`
+- **230. Accordion**: An accordion through its whole life: hover, focus, press, an answer that loads the first time, opening, closing and a section that is not open yet. One section opens at a time; the rows below slide down rather than the page reflowing. Then pick a state above to try each look. `components/09-navigation/001-accordion/`
+- **231. Burger morph**: Three lines fold into a cross: the middle fades, the others meet and rotate. `components/09-navigation/010-burger-morph/`
+- **232. Stretch dots**: The active page dot stretches into a pill as the slide changes. `components/09-navigation/040-stretch-dots/`
+- **233. Folding breadcrumbs**: Middle levels hide behind an ellipsis that unfolds on click. `components/09-navigation/050-folding-breadcrumbs/`
+- **234. Collapsing rail**: The sidebar folds into an icon rail and the labels fade out. `components/09-navigation/070-collapsing-rail/`
 
 ## Sliders, dials and steppers
 
-- **236. Slider**: One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look. `components/10-sliders/000-slider/`
-- **237. Price range**: Two knobs set a minimum and maximum and can never cross. `components/10-sliders/020-price-range/`
-- **238. Velocity tilt**: Drag fast and the value bubble swings the other way, then settles upright. `components/10-sliders/030-velocity-tilt/`
-- **239. Rotary knob**: Drag around the dial, or use arrow keys, and the arc follows. `components/10-sliders/040-rotary-knob/`
-- **240. Volume waves**: The speaker grows and loses sound waves with the level, and mutes at zero. `components/10-sliders/050-volume-waves/`
-- **241. Compare wipe**: Drag the handle to wipe between two versions of the same picture. `components/10-sliders/060-compare-wipe/`
+- **235. Slider**: One slider through its whole life: hover, focus, grabbing the knob, dragging, letting go onto a step and the value changing from the keyboard. Pick a state above it, then try each look. `components/10-sliders/000-slider/`
+- **236. Price range**: Two knobs set a minimum and maximum and can never cross. `components/10-sliders/020-price-range/`
+- **237. Velocity tilt**: Drag fast and the value bubble swings the other way, then settles upright. `components/10-sliders/030-velocity-tilt/`
+- **238. Rotary knob**: Drag around the dial, or use arrow keys, and the arc follows. `components/10-sliders/040-rotary-knob/`
+- **239. Volume waves**: The speaker grows and loses sound waves with the level, and mutes at zero. `components/10-sliders/050-volume-waves/`
+- **240. Compare wipe**: Drag the handle to wipe between two versions of the same picture. `components/10-sliders/060-compare-wipe/`
 
 ## Spinners and loaders
 
-- **242. Loader**: One loader through its whole life: appearing, spinning, taking longer than usual, finishing, failing and leaving. Press Sync now, or pick a state above it and try each look. `components/11-loaders/000-loader/`
-- **243. Morph spinner**: One shape turns while it shifts between square, circle and leaf, changing colour. `components/11-loaders/030-morph-spinner/`
-- **244. Skeleton handoff**: A light band sweeps the placeholders, and its last pass uncovers the real card. `components/11-loaders/040-skeleton-handoff/`
-- **245. Shimmer text**: A highlight runs through the words while the assistant is thinking. `components/11-loaders/050-shimmer-text/`
+- **241. Loader**: One loader through its whole life: appearing, spinning, taking longer than usual, finishing, failing and leaving. Press Sync now, or pick a state above it and try each look. `components/11-loaders/000-loader/`
+- **242. Morph spinner**: One shape turns while it shifts between square, circle and leaf, changing colour. `components/11-loaders/030-morph-spinner/`
+- **243. Skeleton handoff**: A light band sweeps the placeholders, and its last pass uncovers the real card. `components/11-loaders/040-skeleton-handoff/`
+- **244. Shimmer text**: A highlight runs through the words while the assistant is thinking. `components/11-loaders/050-shimmer-text/`
 
 ## Progress and steps
 
-- **246. Progress bar**: An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry. `components/12-progress/000-progress/`
-- **247. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
-- **248. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
-- **249. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
+- **245. Progress bar**: An upload through its whole life: the wait before the first byte, steady progress, a stall, a pause, a failure with a retry, and done. Press Upload; every second run fails once so you can retry. `components/12-progress/000-progress/`
+- **246. Ring progress**: A ring fills as the number counts up, then turns green at 100. `components/12-progress/020-ring-progress/`
+- **247. Step tracker**: The line fills between steps and each finished circle swaps its number for a tick. `components/12-progress/030-step-tracker/`
+- **248. Reading progress**: A thin bar at the top tracks how far you have scrolled the text. `components/12-progress/040-reading-progress/`
 
 ## Toasts, alerts and badges
 
-- **250. Toast**: One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look. `components/13-feedback/000-toast/`
-- **251. Notification badge**: A count badge through its whole life: appearing, counting up, passing 99, a mention that keeps pulsing, hover on its bell, and being read. Use the buttons to send messages, then open the bell to read them; then pick a state above to try each look. `components/13-feedback/001-badge/`
-- **252. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
-- **253. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
-- **254. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
+- **249. Toast**: One toast through its whole life: arriving, counting down, pausing while you point at it, stacking with others, being swiped away, Undo and leaving. Press Archive, or pick a state above it and try each look. `components/13-feedback/000-toast/`
+- **250. Notification badge**: A count badge through its whole life: appearing, counting up, passing 99, a mention that keeps pulsing, hover on its bell, and being read. Use the buttons to send messages, then open the bell to read them; then pick a state above to try each look. `components/13-feedback/001-badge/`
+- **251. Timed banner**: A banner drops in, a line shows its time running out, and hover pauses it. `components/13-feedback/040-timed-banner/`
+- **252. Delete with undo**: A deleted row slides away and a bar with a shrinking timer offers Undo. `components/13-feedback/050-delete-with-undo/`
+- **253. Success morph**: The form folds away and a green circle draws its tick in its place. `components/13-feedback/060-success-morph/`
 
 ## Dialogs, sheets and drawers
 
-- **255. Dialog**: One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look. `components/14-overlays/000-dialog/`
-- **256. Bottom sheet**: A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look. `components/14-overlays/001-sheet/`
-- **257. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
+- **254. Dialog**: One confirm dialog through its whole life: opening over a dimmed page, working after you confirm, a nudge when you tap outside it, and closing. Press Delete project, or pick a state above it and try each look. `components/14-overlays/000-dialog/`
+- **255. Bottom sheet**: A bottom sheet through its whole life: opening, resting over the page, being dragged, snapping back, expanding to full height, flicked away, and closing. Drag it by its top, tap the handle, tap outside or press Escape; then pick a state above to try each look. `components/14-overlays/001-sheet/`
+- **256. Inline confirm**: A small question pops right above the button instead of a full dialog. `components/14-overlays/010-inline-confirm/`
 
 ## Tooltips, hints and tours
 
-- **258. Tooltip**: One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it. `components/15-tooltips/000-tooltip/`
+- **257. Tooltip**: One tooltip shared by a row of icon buttons, through its whole life: the short wait before it shows, opening, moving to a neighbour without waiting again, showing at once for the keyboard, confirming a press, and closing. Point along the row, or tab to it. `components/15-tooltips/000-tooltip/`
 
 ## Cards
 
-- **259. Content card**: A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look. `components/16-cards/000-content-card/`
-- **260. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
-- **261. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
+- **258. Content card**: A card through its whole life: loading, entering, hover, press, focus, opening its detail, being selected and being dismissed with an undo. Open it, tick it or dismiss it, then pick a state above to try each look. `components/16-cards/000-content-card/`
+- **259. Flip card**: Click and the card turns over in 3D to show its back. `components/16-cards/030-flip-card/`
+- **260. Card deck**: Fling the top card left or right and the next one rises to take its place. `components/16-cards/050-card-deck/`
 
 ## Lists and tables
 
-- **262. List row**: A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look. `components/17-lists/000-list-row/`
-- **263. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
+- **261. List row**: A to-do row through its whole life: added, hovered, focused, dragged, ticked off, edited and deleted. Add a task, drag a row by its grip (or use the arrow keys on it), tick one, edit one, delete one, then pick a state above to try each look. `components/17-lists/000-list-row/`
+- **262. Done sinks**: Ticking a task slides it to the bottom while the rest glide up. `components/17-lists/020-done-sinks/`
 
 ## Drag, swipe and gestures
 
-- **264. Swipe row**: A message row through a whole swipe: hover hint, drag, armed past the line, snap back, archive or delete, and back again with undo. Swipe right to archive, left to delete, or use its two buttons; then pick a state above to try each look. `components/18-gestures/000-swipe-row/`
-- **265. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
+- **263. Swipe row**: A message row through a whole swipe: hover hint, drag, armed past the line, snap back, archive or delete, and back again with undo. Swipe right to archive, left to delete, or use its two buttons; then pick a state above to try each look. `components/18-gestures/000-swipe-row/`
+- **264. Pull to refresh**: Pull the list down against growing resistance and let go to reload. `components/18-gestures/020-pull-to-refresh/`
 
 ## Chat and AI
 
-- **266. Chat composer**: A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look. `components/19-chat/000-chat-composer/`
-- **267. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
-- **268. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
-- **269. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
-- **270. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
-- **271. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
-- **272. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
-- **273. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
-- **274. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
-- **275. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
-- **276. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
-- **277. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
+- **265. Chat composer**: A message box through a whole exchange: focus, typing, attaching a file, sending, the reply streaming in (send turns to stop), a failed send with retry, and done. Type and press Enter; every third send fails once. Then pick a state above to try each look. `components/19-chat/000-chat-composer/`
+- **266. Typing bubble**: Three dots breathe in a bubble while the reply is on its way, then the message pops in. `components/19-chat/010-typing-bubble/`
+- **267. Streamed reply**: Words arrive in small bursts behind a blinking caret, and you can stop at any time. `components/19-chat/030-streamed-reply/`
+- **268. Copy code**: The code block header has a Copy button that answers with a green tick. `components/19-chat/050-copy-code/`
+- **269. Answer versions**: Regenerate spins up a new answer, and arrows flip between the versions. `components/19-chat/060-answer-versions/`
+- **270. Edit in place**: Your sent message turns into an editable box, and saving flashes it green. `components/19-chat/070-edit-in-place/`
+- **271. Attachment chip**: Each file becomes a chip with an upload ring that turns into its size. `components/19-chat/080-attachment-chip/`
+- **272. Read ticks**: A message shows a clock, then one tick, two ticks, and finally turns blue when read. `components/19-chat/090-read-ticks/`
+- **273. Voice bars**: Tap record and the bars dance like a live voice level; tap again to stop. `components/19-chat/100-voice-bars/`
+- **274. Model picker**: A model menu that shows each model’s context size at a glance. `components/19-chat/110-model-picker/`
+- **275. Context meter**: A bar shows how full the model’s memory is, and compacts the history when it nears the limit. `components/19-chat/120-context-meter/`
+- **276. Jump to latest**: Scroll up and a pill appears; new messages count on it, and a tap takes you down. `components/19-chat/130-jump-to-latest/`
 
 ## Text effects
 
-- **278. Live headline**: A status line through its whole life: loading, arriving, updating with new news, hover, copy and expanding its detail. Press Next update to change it, Copy to copy it and More to expand it; then pick a state above to try each look. `components/20-text/000-live-headline/`
+- **277. Live headline**: A status line through its whole life: loading, arriving, updating with new news, hover, copy and expanding its detail. Press Next update to change it, Copy to copy it and More to expand it; then pick a state above to try each look. `components/20-text/000-live-headline/`

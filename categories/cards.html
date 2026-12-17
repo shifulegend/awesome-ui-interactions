@@ -805,7 +805,7 @@ main {
   margin: 16px 0 10px;
 }
 
-/* 259. Content card */
+/* 258. Content card */
 /* Content card: one card through its whole lifecycle. The state is data-state on .k, set by
    life() and the script; each state's look is data-<state> on .k. Selection is its own
    attribute (data-on) so a card can be selected and hovered or open at once. The detail sits
@@ -1301,7 +1301,7 @@ main {
   }
 }
 
-/* 260. Flip card */
+/* 259. Flip card */
 .flip-card {
   width: 190px;
   height: 180px;
@@ -1355,7 +1355,7 @@ main {
   margin-bottom: 4px;
 }
 
-/* 261. Card deck */
+/* 260. Card deck */
 .card-deck {
   position: relative;
   width: 180px;
@@ -1410,7 +1410,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Cards</h1>
       <p class="lede">
-        Numbers 259 to 261. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 258 to 260. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -1840,7 +1840,7 @@ const lookDefaults = (el, looks = {}) =>
     ([s, L]) => el.hasAttribute('data-' + s) || el.setAttribute('data-' + s, L[0]),
   );
 
-/* 259. Content card */
+/* 258. Content card */
 {
 UI.push({
   id: 'content-card',
@@ -1944,9 +1944,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 259;
+UI.at(-1).n = 258;
 UI.at(-1).path = '../components/16-cards/000-content-card/demo.html';
-/* 260. Flip card */
+/* 259. Flip card */
 {
 UI.push({
   id: 'flip-card',
@@ -1960,9 +1960,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 260;
+UI.at(-1).n = 259;
 UI.at(-1).path = '../components/16-cards/030-flip-card/demo.html';
-/* 261. Card deck */
+/* 260. Card deck */
 {
 UI.push({
   id: 'card-deck',
@@ -2052,7 +2052,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 261;
+UI.at(-1).n = 260;
 UI.at(-1).path = '../components/16-cards/050-card-deck/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first

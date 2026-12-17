@@ -6,7 +6,7 @@
     <title>Text fields and forms · Awesome UI interactions</title>
     <meta
       name="description"
-      content="93 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
+      content="113 text fields and forms interactions in plain HTML, CSS and JavaScript, each a live demo."
     />
     <style>
 /* The design system. Every design takes its colour, space, shape, type and motion from
@@ -1727,7 +1727,401 @@ main {
   }
 }
 
-/* 98. Peek password */
+/* 98. Number stepper */
+/* Number stepper: one field through its whole lifecycle. The field (.k) is the lifecycle
+   element: data-state on it, set by life() and the script; each state's look is data-<state>.
+   A step replays the .go class, so every step, held or not, plays the step look. --dir is 1
+   going up and -1 going down; data-way names the button that moved it. data-top and
+   data-bottom mark a value sitting at a limit. The field never changes size. */
+.number {
+  width: min(var(--frame-w), 320px);
+  display: grid;
+  gap: var(--sp-2);
+}
+.number .lb {
+  color: var(--c-text-2);
+  font: 600 var(--fs-2) / 1.2 var(--font);
+}
+.number .k {
+  --dir: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  height: 56px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-l);
+  background: var(--c-raised);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    border-color var(--t-2) var(--ease-out),
+    box-shadow var(--t-2) var(--ease-out),
+    outline-color var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.number .dn,
+.number .up {
+  display: grid;
+  place-items: center;
+  margin: 4px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--t-2) var(--ease-out),
+    color var(--t-2) var(--ease-out),
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-1) var(--ease-out);
+}
+.number .dn:active,
+.number .up:active {
+  scale: 0.97;
+}
+@media (hover: hover) and (pointer: fine) {
+  .number .dn:hover,
+  .number .up:hover {
+    background: var(--c-fill);
+  }
+}
+/* At a limit, the button that would go past it reads quieter, but still answers */
+.number .k[data-bottom] .dn,
+.number .k[data-top] .up {
+  color: var(--c-text-3);
+}
+.number .vw {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+}
+.number .in,
+.number .gh {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--c-text);
+  font: 600 var(--fs-5) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  align-self: center;
+}
+.number .in {
+  height: 100%;
+  outline: none;
+  transition: color var(--t-2) var(--ease-out);
+}
+.number .gh {
+  pointer-events: none;
+  opacity: 0;
+}
+/* The hold bar and the focus line share the bottom edge */
+.number .hb,
+.number .k::after {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.number .k::after {
+  content: '';
+  left: 60px;
+  right: 60px;
+  transform-origin: center;
+  transition: transform var(--t-3) var(--ease-out);
+}
+.number .ok {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: var(--r-full);
+  background: var(--c-positive);
+  color: var(--c-on-status);
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    scale var(--t-2) var(--ease-out);
+}
+.number .nt {
+  display: grid;
+  margin: 0;
+  font: 500 var(--fs-2) / 1.4 var(--font);
+}
+.number .hn,
+.number .er {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--t-2) var(--ease-out),
+    translate var(--t-2) var(--ease-out);
+}
+.number .hn {
+  color: var(--c-text-2);
+}
+.number .er {
+  color: var(--c-danger);
+  opacity: 0;
+}
+.number .sm {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--c-text);
+  font: 500 var(--fs-3) / 1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hover (lifecycle state; life() sets hover only for a mouse) ---------- */
+.number .k[data-state='hover'][data-hover='tint'] {
+  background: var(--c-fill);
+}
+.number .k[data-state='hover'][data-hover='buttons'] :is(.dn, .up) {
+  background: var(--c-fill);
+}
+.number .k[data-state='hover'][data-hover='lift'] {
+  translate: 0 -1px;
+  box-shadow: 0 6px 16px -10px var(--c-scrim);
+}
+
+/* ---------- Focus: the number is ready to type or step with the arrow keys ---------- */
+.number .k[data-state='focus'][data-focus='ring'] {
+  outline-color: var(--c-focus);
+}
+.number .k[data-state='focus'][data-focus='glow'] {
+  border-color: var(--c-focus);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+.number .k[data-state='focus'][data-focus='line'] {
+  border-color: var(--c-text-3);
+}
+.number .k[data-state='focus'][data-focus='line']::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Step: every step plays this, held or not ---------- */
+.number .k[data-state='step'] .in {
+  color: var(--c-accent);
+}
+.number .k.go[data-step='roll'] .in {
+  animation: number-roll-in var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='roll'] .gh {
+  animation: number-roll-out var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='slide'] .in {
+  animation: number-slide-in var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='slide'] .gh {
+  animation: number-slide-out var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='bump'] .in {
+  animation: number-bump var(--t-3) var(--ease-out);
+}
+.number .k.go[data-step='flash'] .vw {
+  animation: number-flash var(--t-4) var(--ease-out);
+}
+
+/* ---------- Hold: a held button runs, faster as it goes ---------- */
+.number .k[data-state='hold'] .in {
+  color: var(--c-accent);
+}
+.number .k[data-state='hold'][data-hold='bar'] .hb {
+  animation: number-bar var(--t-5) linear infinite;
+}
+.number .k[data-state='hold'][data-hold='pulse'][data-way='up'] .up,
+.number .k[data-state='hold'][data-hold='pulse'][data-way='down'] .dn {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  animation: number-pulse var(--t-5) var(--ease-out) infinite;
+}
+.number .k[data-state='hold'][data-hold='glow'] {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+
+/* ---------- Limit: a step past the end is turned back ---------- */
+.number .k[data-state='limit'] {
+  border-color: var(--c-danger);
+}
+.number .k[data-state='limit'] ~ .sm {
+  color: var(--c-danger);
+}
+.number .k[data-state='limit'][data-limit='bounce'] .in {
+  animation: number-bounce var(--t-4) var(--ease-out);
+}
+.number .k[data-state='limit'][data-limit='shake'] {
+  animation: number-shake var(--t-4) var(--ease-out);
+}
+.number .k[data-state='limit'][data-limit='dim'][data-way='up'] .up,
+.number .k[data-state='limit'][data-limit='dim'][data-way='down'] .dn {
+  opacity: 0.35;
+}
+.number .k[data-state='limit'][data-limit='dim'] .in {
+  color: var(--c-text-2);
+}
+
+/* ---------- Invalid: a typed value it can't take ---------- */
+.number .k[data-state='invalid'] {
+  border-color: var(--c-danger);
+}
+.number .k[data-state='invalid'] ~ .nt .hn {
+  opacity: 0;
+}
+.number .k[data-state='invalid'] ~ .nt .er {
+  opacity: 1;
+}
+.number .k[data-state='invalid'][data-invalid='red'] {
+  background: var(--c-danger-soft);
+}
+.number .k[data-state='invalid'][data-invalid='red'] .in {
+  color: var(--c-danger);
+}
+.number .k[data-state='invalid'][data-invalid='note'] ~ .nt .er {
+  font-weight: 600;
+  animation: number-note var(--t-3) var(--ease-out);
+}
+.number .k[data-state='invalid'][data-invalid='shake'] {
+  animation: number-shake var(--t-4) var(--ease-out);
+}
+
+/* ---------- Commit: a typed value is taken ---------- */
+.number .k[data-state='commit'] {
+  border-color: var(--c-positive);
+}
+.number .k[data-state='commit'][data-commit='tick'] .ok {
+  opacity: 1;
+  scale: 1;
+}
+.number .k[data-state='commit'][data-commit='flash'] {
+  animation: number-done var(--t-5) var(--ease-out);
+}
+.number .k[data-state='commit'][data-commit='settle'] .in {
+  color: var(--c-positive);
+  animation: number-settle var(--t-4) var(--ease-out);
+}
+
+@keyframes number-roll-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--dir) * 14px);
+  }
+}
+@keyframes number-roll-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--dir) * -14px);
+  }
+}
+@keyframes number-slide-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--dir) * 18px) 0;
+  }
+}
+@keyframes number-slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: calc(var(--dir) * -18px) 0;
+  }
+}
+@keyframes number-bump {
+  40% {
+    scale: 1.15;
+  }
+}
+@keyframes number-flash {
+  from {
+    background-color: var(--c-accent-soft);
+  }
+}
+@keyframes number-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes number-pulse {
+  50% {
+    scale: 0.97;
+  }
+}
+@keyframes number-bounce {
+  30% {
+    translate: calc(var(--dir) * 6px) 0;
+  }
+  60% {
+    translate: calc(var(--dir) * -2px) 0;
+  }
+}
+@keyframes number-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+@keyframes number-note {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes number-done {
+  from {
+    background-color: var(--c-positive-soft);
+  }
+}
+@keyframes number-settle {
+  from {
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number .k,
+  .number .k .in,
+  .number .k .gh,
+  .number .k .vw,
+  .number .k .hb,
+  .number .k :is(.dn, .up),
+  .number .nt .er {
+    animation: none !important;
+    translate: none !important;
+  }
+  .number .k[data-state='hold'][data-hold='bar'] .hb {
+    transform: scaleX(1);
+  }
+}
+
+/* 99. Peek password */
 .peek-password input {
   width: 100%;
   height: 50px;
@@ -1769,78 +2163,6 @@ main {
 }
 .peek-password.bl .lid {
   scale: 1 0.1;
-}
-
-/* 99. Number stepper */
-.number-stepper {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--s2);
-  border-radius: 14px;
-  padding: 4px;
-}
-.number-stepper button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--s1);
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgb(0 0 0/0.1);
-}
-.number-stepper button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.number-stepper .v {
-  width: 56px;
-  height: 44px;
-  overflow: hidden;
-  position: relative;
-  text-align: center;
-  font-size: 22px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.number-stepper .v span {
-  position: absolute;
-  inset: 0;
-  line-height: 44px;
-}
-.number-stepper .v .in {
-  animation: number-stepper-i 0.25s var(--out);
-}
-.number-stepper .v .ou {
-  animation: number-stepper-o 0.25s var(--out) forwards;
-}
-.number-stepper[data-d='-1'] .v .in {
-  animation-name: number-stepper-id;
-}
-.number-stepper[data-d='-1'] .v .ou {
-  animation-name: number-stepper-od;
-}
-@keyframes number-stepper-i {
-  from {
-    translate: 0 100%;
-  }
-}
-@keyframes number-stepper-o {
-  to {
-    translate: 0 -100%;
-  }
-}
-@keyframes number-stepper-id {
-  from {
-    translate: 0 -100%;
-  }
-}
-@keyframes number-stepper-od {
-  to {
-    translate: 0 100%;
-  }
 }
 
 /* 100. Tag chips */
@@ -3285,63 +3607,7 @@ main {
   color: var(--mute);
 }
 
-/* 131. Bump at the limit */
-.limit-bounce-number {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--mute);
-}
-.limit-bounce-number .f {
-  display: flex;
-  align-items: center;
-  border-radius: 12px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  overflow: hidden;
-}
-.limit-bounce-number button {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: var(--s1);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-.limit-bounce-number button:disabled {
-  color: var(--s3);
-}
-.limit-bounce-number input {
-  width: 64px;
-  height: 44px;
-  border: 0;
-  text-align: center;
-  font: 700 18px system-ui;
-  background: none;
-  color: var(--ink);
-}
-.limit-bounce-number .f.hitL input {
-  animation: limit-bounce-number-l 0.3s;
-}
-.limit-bounce-number .f.hitR input {
-  animation: limit-bounce-number-r 0.3s;
-}
-@keyframes limit-bounce-number-l {
-  40% {
-    translate: -6px;
-  }
-}
-@keyframes limit-bounce-number-r {
-  40% {
-    translate: 6px;
-  }
-}
-
-/* 132. Paste a list */
+/* 131. Paste a list */
 .paste-to-rows {
   width: 270px;
   font-size: 13px;
@@ -3411,7 +3677,7 @@ main {
   }
 }
 
-/* 133. Confirm password match */
+/* 132. Confirm password match */
 .confirm-match {
   width: 250px;
   display: flex;
@@ -3459,7 +3725,7 @@ main {
   border-color: var(--green);
 }
 
-/* 134. Day, month, year boxes */
+/* 133. Day, month, year boxes */
 .segmented-date {
   font-size: 13px;
   color: var(--mute);
@@ -3499,7 +3765,7 @@ main {
   color: var(--mute);
 }
 
-/* 135. Fill-in-the-blanks form */
+/* 134. Fill-in-the-blanks form */
 .mad-libs {
   width: 280px;
   font-size: 17px;
@@ -3541,7 +3807,7 @@ main {
   margin-top: 6px;
 }
 
-/* 136. Revert one field */
+/* 135. Revert one field */
 .field-undo {
   width: 260px;
   font-size: 13px;
@@ -3596,7 +3862,7 @@ main {
   min-height: 16px;
 }
 
-/* 137. Inline help */
+/* 136. Inline help */
 .inline-help {
   width: 260px;
   font-size: 13px;
@@ -3658,7 +3924,7 @@ main {
   color: var(--ink);
 }
 
-/* 138. Swap from and to */
+/* 137. Swap from and to */
 .swap-fields {
   position: relative;
   width: 250px;
@@ -3726,7 +3992,7 @@ main {
   }
 }
 
-/* 139. PIN pad */
+/* 138. PIN pad */
 .pin-pad {
   display: flex;
   flex-direction: column;
@@ -3799,7 +4065,7 @@ main {
       <p class="crumb"><a href="../index.html">Awesome UI interactions</a></p>
       <h1><span class="dot"></span>Text fields and forms</h1>
       <p class="lede">
-        Numbers 96 to 139. Every card is live: click, hover, hold, drag or type on it.
+        Numbers 96 to 138. Every card is live: click, hover, hold, drag or type on it.
         Open a title to get that one on its own page.
       </p>
     </header>
@@ -4397,7 +4663,206 @@ UI.push({
 }
 UI.at(-1).n = 97;
 UI.at(-1).path = '../components/05-inputs/001-code/demo.html';
-/* 98. Peek password */
+/* 98. Number stepper */
+{
+UI.push({
+  id: 'number',
+  title: 'Number stepper',
+  desc: 'A number field through its whole life: hover, focus, stepping, holding a button to run, hitting its limits, a typed value it can’t take, and saving a typed value. Use the buttons, hold one down, type and press Enter, or use the arrow keys; then pick a state above to try each look.',
+  states: ['hover', 'focus', 'step', 'hold', 'limit', 'invalid', 'commit'],
+  looks: {
+    hover: ['tint', 'buttons', 'lift'],
+    focus: ['ring', 'glow', 'line'],
+    step: ['roll', 'bump', 'slide', 'flash'],
+    hold: ['bar', 'pulse', 'glow'],
+    limit: ['bounce', 'shake', 'dim'],
+    invalid: ['red', 'note', 'shake'],
+    commit: ['tick', 'flash', 'settle'],
+  },
+  html: `<div class="number"><span class="lb" aria-hidden="true">Guests</span><div class="k"><button class="dn" type="button" aria-label="One fewer guest" tabindex="-1">${ic('minus', 18, 2.2)}</button><span class="vw"><input class="in" type="text" inputmode="numeric" role="spinbutton" aria-label="Guests" autocomplete="off" value="2"><span class="gh" aria-hidden="true"></span><span class="ok" aria-hidden="true">${ic('check', 14, 2.6)}</span></span><button class="up" type="button" aria-label="One more guest" tabindex="-1">${ic('plus', 18, 2.2)}</button><i class="hb" aria-hidden="true"></i></div><p class="nt"><span class="hn">1 to 8 guests, 2 to a room</span><span class="er">Enter a whole number from 1 to 8</span></p><p class="sm" aria-live="polite"></p></div>`,
+  init(r) {
+    const k = q(r, '.k'),
+      inp = q(r, '.in'),
+      gh = q(r, '.gh'),
+      sm = q(r, '.sm'),
+      er = q(r, '.er'),
+      MIN = 1,
+      MAX = 8,
+      PER_ROOM = 2,
+      DELAY = 420,
+      FIRST = 170,
+      FAST = 60,
+      SPEEDUP = 0.82,
+      MOMENT = 520,
+      LIMIT = 620,
+      COMMIT = 900,
+      DEMO = { step: 3, hold: 6, limit: MAX, commit: 4 };
+    lookDefaults(k, this.looks);
+    // The error line describes the field while it shows
+    er.id = 'number-er-' + Math.random().toString(36).slice(2, 8);
+    let real = 0,
+      demo = 0,
+      v = 2,
+      tm,
+      rep;
+    const plural = (n, w) => `${n} ${w}${n == 1 ? '' : 's'}`;
+    const sum = (n) => plural(n, 'guest') + ', ' + plural(Math.ceil(n / PER_ROOM), 'room');
+    const bounds = (n) => {
+      k.toggleAttribute('data-top', n >= MAX);
+      k.toggleAttribute('data-bottom', n <= MIN);
+    };
+    // Show n, rolling the old number out in the direction of travel
+    const show = (n, dir = 1) => {
+      gh.textContent = inp.value;
+      inp.value = n;
+      inp.setAttribute('aria-valuenow', n);
+      k.style.setProperty('--dir', dir < 0 ? -1 : 1);
+      k.dataset.way = dir < 0 ? 'down' : 'up';
+      sm.textContent = sum(n);
+      bounds(n);
+      replay(k, 'go');
+    };
+    const valid = (b) => {
+      if (b) (inp.removeAttribute('aria-invalid'), inp.removeAttribute('aria-describedby'));
+      else (inp.setAttribute('aria-invalid', 'true'), inp.setAttribute('aria-describedby', er.id));
+    };
+    const L0 = life(k, {
+      settle: {},
+      onState: (s) => {
+        if (real) return;
+        // Back to live: the field shows the real value again
+        if (!k.__life.forced) {
+          if (demo) ((demo = 0), valid(true), show(v));
+          return;
+        }
+        demo = 1;
+        valid(s != 'invalid');
+        if (s == 'invalid') inp.value = '12';
+        else if (DEMO[s]) show(DEMO[s]);
+        else inp.value = v;
+        if (s == 'limit') sm.textContent = plural(MAX, 'guest') + ' is the most';
+      },
+    });
+    const L = { set: (x) => ((real = 1), L0.set(x), (real = 0)) };
+    const moment = (s, ms) => {
+      clearTimeout(tm);
+      L.set(s);
+      tm = later(ms, () => {
+        if (k.dataset.state == s) L.set(null);
+        // The limit note gives way to the summary again
+        if (s == 'limit') sm.textContent = sum(v);
+      });
+    };
+    // One step of d; false when it runs into a limit
+    const step = (d, held) => {
+      const n = v + d;
+      if (n < MIN || n > MAX) {
+        k.style.setProperty('--dir', d < 0 ? -1 : 1);
+        k.dataset.way = d < 0 ? 'down' : 'up';
+        moment('limit', LIMIT);
+        sm.textContent =
+          d > 0 ? plural(MAX, 'guest') + ' is the most' : `At least ${plural(MIN, 'guest')}`;
+        return false;
+      }
+      v = n;
+      show(v, d);
+      if (!held) moment('step', MOMENT);
+      return true;
+    };
+    // A half-typed value gives way to the button or key
+    const drop = () => {
+      if (inp.value != String(v)) ((inp.value = v), valid(true));
+      if (k.dataset.state == 'invalid') L.set(null);
+    };
+    const stop = () => {
+      clearTimeout(rep);
+      if (k.dataset.state == 'hold') L.set(null);
+    };
+    [
+      [q(r, '.up'), 1],
+      [q(r, '.dn'), -1],
+    ].forEach(([b, d]) => {
+      b.addEventListener('pointerdown', (e) => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        drop();
+        if (!step(d)) return;
+        // Held down, it starts to run after a pause, then speeds up
+        let gap = FIRST;
+        const run = () => {
+          L.set('hold');
+          if (!step(d, true)) return stop();
+          gap = Math.max(FAST, gap * SPEEDUP);
+          rep = later(gap, run);
+        };
+        rep = later(DELAY, run);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => b.addEventListener(t, stop));
+      // Assistive tech can still press the buttons
+      b.addEventListener('click', (e) => e.detail == 0 && (drop(), step(d)));
+    });
+    const commit = () => {
+      const t = inp.value.trim();
+      if (!/^\d+$/.test(t) || +t < MIN || +t > MAX) {
+        valid(false);
+        L.set('invalid');
+        return false;
+      }
+      valid(true);
+      if (+t == v) {
+        inp.value = v;
+        if (k.dataset.state == 'invalid') L.set(null);
+        return true;
+      }
+      const d = +t - v;
+      v = +t;
+      show(v, d);
+      moment('commit', COMMIT);
+      return true;
+    };
+    const KEYS = { ArrowUp: 1, ArrowDown: -1, PageUp: 3, PageDown: -3 };
+    inp.addEventListener('keydown', (e) => {
+      if (e.key == 'Enter') return (e.preventDefault(), commit());
+      let n;
+      if (KEYS[e.key]) n = v + KEYS[e.key];
+      else if (e.key == 'Home') n = MIN;
+      else if (e.key == 'End') n = MAX;
+      else return;
+      e.preventDefault();
+      drop();
+      // Past an end, the field bumps against it
+      if (n == v || n < MIN || n > MAX) {
+        const c = clamp(n, MIN, MAX);
+        if (c == v) return step(n > v ? 1 : -1);
+        n = c;
+      }
+      step(n - v);
+    });
+    inp.addEventListener('input', () => {
+      if (k.dataset.state == 'invalid') (valid(true), L.set(null));
+    });
+    // Leaving a value it can’t take puts the last good one back
+    inp.addEventListener('blur', () => {
+      if (commit()) return;
+      later(COMMIT, () => {
+        if (k.dataset.state != 'invalid' || document.activeElement == inp) return;
+        inp.value = v;
+        valid(true);
+        L.set(null);
+      });
+    });
+    inp.setAttribute('aria-valuemin', MIN);
+    inp.setAttribute('aria-valuemax', MAX);
+    inp.setAttribute('aria-valuenow', v);
+    sm.textContent = sum(v);
+    bounds(v);
+  },
+});
+
+}
+UI.at(-1).n = 98;
+UI.at(-1).path = '../components/05-inputs/002-number/demo.html';
+/* 99. Peek password */
 {
 UI.push({
   id: 'peek-password',
@@ -4423,44 +4888,8 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 98;
-UI.at(-1).path = '../components/05-inputs/030-peek-password/demo.html';
-/* 99. Number stepper */
-{
-UI.push({
-  id: 'number-stepper',
-  title: 'Number stepper',
-  desc: 'Plus and minus roll the number up or down, and stop at the limits.',
-  html: `<div class="col"><div class="number-stepper" role="group" aria-label="Replies to compare"><button class="m" aria-label="Fewer">${ic('minus', 18, 2.6)}</button><div class="v" aria-live="polite"><span>3</span></div><button class="p" aria-label="More">${ic('plus', 18, 2.6)}</button></div><span class="hint" style="position:static">Replies to compare, 1 to 8</span></div>`,
-  init(r) {
-    const w = q(r, '.number-stepper'),
-      v = q(r, '.v'),
-      m = q(r, '.m'),
-      p = q(r, '.p');
-    let n = 3;
-    const set = (d) => {
-      const nn = clamp(n + d, 1, 8);
-      if (nn == n) return;
-      n = nn;
-      w.dataset.d = d;
-      const o = v.lastElementChild;
-      o.className = 'ou';
-      later(260, () => o.remove());
-      const s = document.createElement('span');
-      s.className = 'in';
-      s.textContent = n;
-      v.append(s);
-      m.disabled = n == 1;
-      p.disabled = n == 8;
-    };
-    m.onclick = () => set(-1);
-    p.onclick = () => set(1);
-  },
-});
-
-}
 UI.at(-1).n = 99;
-UI.at(-1).path = '../components/05-inputs/070-number-stepper/demo.html';
+UI.at(-1).path = '../components/05-inputs/030-peek-password/demo.html';
 /* 100. Tag chips */
 {
 UI.push({
@@ -5593,50 +6022,7 @@ UI.push({
 }
 UI.at(-1).n = 130;
 UI.at(-1).path = '../components/05-inputs/450-expand-to-textarea/demo.html';
-/* 131. Bump at the limit */
-{
-UI.push({
-  id: 'limit-bounce-number',
-  title: 'Bump at the limit',
-  desc: 'Pushing past the minimum or maximum nudges the number against the wall and says what the limit is.',
-  html: `<div class="limit-bounce-number"><div class="f"><button class="m" aria-label="Fewer tickets">${ic('minus', 16, 2.5)}</button><input aria-label="Tickets" value="2" inputmode="numeric"><button class="p" aria-label="More tickets">${ic('plus', 16, 2.5)}</button></div><small aria-live="polite">1 to 6 tickets per order</small></div>`,
-  init(r) {
-    const f = q(r, '.f'),
-      i = q(r, 'input'),
-      s = q(r, 'small');
-    const hit = (c) => {
-      f.classList.remove('hitL', 'hitR');
-      void f.offsetWidth;
-      f.classList.add(c);
-    };
-    const set = (v) => {
-      if (v < 1) {
-        hit('hitL');
-        s.textContent = 'At least 1 ticket';
-        v = 1;
-      } else if (v > 6) {
-        hit('hitR');
-        s.textContent = 'Up to 6 tickets per order';
-        v = 6;
-      } else s.textContent = '1 to 6 tickets per order';
-      i.value = v;
-    };
-    q(r, '.m').onclick = () => set((+i.value || 1) - 1);
-    q(r, '.p').onclick = () => set((+i.value || 1) + 1);
-    i.onchange = () => set(parseInt(i.value) || 1);
-    i.onkeydown = (e) => {
-      if (e.key == 'ArrowUp' || e.key == 'ArrowDown') {
-        e.preventDefault();
-        set((+i.value || 1) + (e.key == 'ArrowUp' ? 1 : -1));
-      }
-    };
-  },
-});
-
-}
-UI.at(-1).n = 131;
-UI.at(-1).path = '../components/05-inputs/460-limit-bounce-number/demo.html';
-/* 132. Paste a list */
+/* 131. Paste a list */
 {
 UI.push({
   id: 'paste-to-rows',
@@ -5686,9 +6072,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 132;
+UI.at(-1).n = 131;
 UI.at(-1).path = '../components/05-inputs/470-paste-to-rows/demo.html';
-/* 133. Confirm password match */
+/* 132. Confirm password match */
 {
 UI.push({
   id: 'confirm-match',
@@ -5725,9 +6111,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 133;
+UI.at(-1).n = 132;
 UI.at(-1).path = '../components/05-inputs/480-confirm-match/demo.html';
-/* 134. Day, month, year boxes */
+/* 133. Day, month, year boxes */
 {
 UI.push({
   id: 'segmented-date',
@@ -5766,9 +6152,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 134;
+UI.at(-1).n = 133;
 UI.at(-1).path = '../components/05-inputs/490-segmented-date/demo.html';
-/* 135. Fill-in-the-blanks form */
+/* 134. Fill-in-the-blanks form */
 {
 UI.push({
   id: 'mad-libs',
@@ -5790,9 +6176,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 135;
+UI.at(-1).n = 134;
 UI.at(-1).path = '../components/05-inputs/500-mad-libs/demo.html';
-/* 136. Revert one field */
+/* 135. Revert one field */
 {
 UI.push({
   id: 'field-undo',
@@ -5821,9 +6207,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 136;
+UI.at(-1).n = 135;
 UI.at(-1).path = '../components/05-inputs/510-field-undo/demo.html';
-/* 137. Inline help */
+/* 136. Inline help */
 {
 UI.push({
   id: 'inline-help',
@@ -5842,9 +6228,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 137;
+UI.at(-1).n = 136;
 UI.at(-1).path = '../components/05-inputs/530-inline-help/demo.html';
-/* 138. Swap from and to */
+/* 137. Swap from and to */
 {
 UI.push({
   id: 'swap-fields',
@@ -5867,9 +6253,9 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 138;
+UI.at(-1).n = 137;
 UI.at(-1).path = '../components/05-inputs/540-swap-fields/demo.html';
-/* 139. PIN pad */
+/* 138. PIN pad */
 {
 UI.push({
   id: 'pin-pad',
@@ -5922,7 +6308,7 @@ UI.push({
 });
 
 }
-UI.at(-1).n = 139;
+UI.at(-1).n = 138;
 UI.at(-1).path = '../components/05-inputs/550-pin-pad/demo.html';
 /* Renders one category page. Each component has already pushed itself onto UI
    and been given its number by the build script. Components start the first
