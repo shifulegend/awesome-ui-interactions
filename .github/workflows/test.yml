@@ -34,7 +34,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-audit.mjs
         env:
-          AUDIT_STRICT: ${{ vars.AUDIT_STRICT || '0' }}
+          AUDIT_STRICT: ${{ vars.AUDIT_STRICT || '1' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
