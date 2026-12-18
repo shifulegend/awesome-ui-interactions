@@ -138,6 +138,10 @@
     background: var(--c-fill);
   }
 }
+/* More and Less share one width, so the label swap never moves the buttons */
+.live-headline .br .mo {
+  min-width: 4.5em;
+}
 .live-headline .br .cp {
   margin-left: auto;
   min-width: 44px;
