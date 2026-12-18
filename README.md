@@ -1,5 +1,7 @@
 # Awesome UI interactions
 
+[![Sponsor](https://img.shields.io/github/sponsors/shifulegend?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/shifulegend)
+
 A collection of over 1,000 small interface details: buttons that squash, menus that grow out of their trigger, sliders that lean when you drag them fast, chat bubbles that fly into place. Every one is a working demo written in plain HTML, CSS and JavaScript, with no framework and no dependencies, so you can read it in a minute and drop it into whatever you're building.
 
 It's also a way to get the AI slop out of your UI. Ask a coding agent for an interface and you tend to get the same one every time: a gradient hero, a grid of identical rounded cards, buttons that do nothing when you press them. What separates that from something that feels made by a person who cared is mostly the small moments. How a switch moves. What a button does while it waits. How a list makes room for a new row. This repo is a pile of those moments, written plainly enough that you or your agent can lift them into a real project.
@@ -146,6 +148,13 @@ npm run format
 ```
 
 To add an interaction, make a new folder in the right category with a `style.css` and a `script.js`, then run the build. The number in the folder name only sets the order inside its category. The site numbers everything from 1 upwards when it builds, so you never renumber by hand. Please keep class names prefixed with the id, and keep keyboard and reduced-motion support.
+
+## Support Awesome UI interactions
+
+The collection is free and MIT-licensed. Sponsorships fund new interactions, keyboard and reduced-motion checks, browser testing, and keeping the live demo site running.
+
+- **Individuals:** [Sponsor on GitHub](https://github.com/sponsors/shifulegend) (monthly or one-time)
+- **Teams & Companies:** Logo placement and maintenance sponsorship tiers are available on [GitHub Sponsors](https://github.com/sponsors/shifulegend).
 
 ## Licence
 
