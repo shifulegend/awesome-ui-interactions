@@ -144,8 +144,11 @@ You only need Node 20 or newer.
 npm install        # jsdom for the tests, prettier for formatting
 npm run build      # rebuilds index.html, the category pages and every demo.html
 npm test           # checks every component folder, then loads every page (with and without reduced motion) and pokes every interaction
+npm run qa         # motion and layout QA gate in a real browser (first run: npx playwright install chromium)
 npm run format
 ```
+
+These checks run on your machine; the repo has no GitHub Actions workflows. GitHub Pages publishes the site straight from `main`, so commit the rebuilt pages along with your change.
 
 To add an interaction, make a new folder in the right category with a `style.css` and a `script.js`, then run the build. The number in the folder name only sets the order inside its category. The site numbers everything from 1 upwards when it builds, so you never renumber by hand. Please keep class names prefixed with the id, and keep keyboard and reduced-motion support.
 
